@@ -1684,6 +1684,9 @@ function zhCompare(target,got){
 const diffHTML=c=>c.a.split('').map((ch,i)=>c.hit[i]?esc(ch):'<span class="x">'+esc(ch)+'</span>').join('');
 const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
 let readOff=!SRec,activeRec=null;
+/* iOS Safari: abort() làm kẹt micro cả trình duyệt → chỉ dùng stop() */
+const SR_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function recKill(r){if(!r)return;try{SR_IOS?r.stop():r.abort()}catch(e){}}
 const MICSVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 function setReadOff(msg){
   readOff=true;const n=$('#t-note');n.hidden=false;n.textContent=msg;
@@ -1693,7 +1696,7 @@ function setReadOff(msg){
 function testRead(i){
   if(readOff||T.graded)return;
   const w=T.list[i],s=TS[w.h][0],btn=$('#tm'+i),cell=btn.parentElement,heard=cell.querySelector('.theard'),res=cell.querySelector('.tres');
-  if(activeRec){try{activeRec.abort();}catch(e){}}
+  const busy=!!activeRec;recKill(activeRec);
   let rec;try{rec=new SRec();}catch(e){return setReadOff('Không mở được chức năng nghe trên máy này. Cột Đọc câu sẽ không tính điểm.');}
   rec.lang='zh-CN';rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=false;
   let alts=[],fatal=false;
@@ -1704,7 +1707,7 @@ function testRead(i){
     else if(e.error==='no-speech')heard.textContent='Máy chưa nghe thấy, đọc to hơn nhé.';
   };
   rec.onend=()=>{
-    activeRec=null;btn.classList.remove('on');
+    if(activeRec===rec)activeRec=null;btn.classList.remove('on');
     if(fatal)return;
     const prev=T.rd[i];
     if(!alts.length){btn.querySelector('span').textContent=prev?'Đọc lại':'Đọc';return;}
@@ -1717,12 +1720,14 @@ function testRead(i){
     const done=r.sc===2||r.tries>=2;btn.disabled=done;btn.querySelector('span').textContent=done?'Đã chấm':'Đọc lại (lần 2)';
     if(r.sc===2)sfx.ok();testTotals();
   };
-  try{rec.start();activeRec=rec;btn.classList.add('on');btn.querySelector('span').textContent='Đang nghe…';heard.textContent='Đọc to cả câu';res.innerHTML='';}
-  catch(e){setReadOff('Không mở được micro ở trang này. Cột Đọc câu sẽ không tính điểm.');}
+  /* iOS: chờ phiên cũ nhả micro rồi mới nghe tiếp */
+  const go=()=>{try{rec.start();activeRec=rec;btn.classList.add('on');btn.querySelector('span').textContent='Đang nghe…';heard.textContent='Đọc to cả câu';res.innerHTML='';}
+  catch(e){setReadOff('Không mở được micro ở trang này. Cột Đọc câu sẽ không tính điểm.');}};
+  if(SR_IOS&&busy)setTimeout(go,700);else go();
 }
 
 const T={n:0,list:[],res:{},rd:{},graded:false};
-function testStart(){stopCurrent();stopCurrent=()=>{if(activeRec){try{activeRec.abort();}catch(e){}}};show('g-test');testNew();
+function testStart(){stopCurrent();stopCurrent=()=>{recKill(activeRec);};show('g-test');testNew();
   if(!SRec)setReadOff('Trình duyệt này chưa hỗ trợ chấm phần đọc. Hãy mở bằng Chrome hoặc Edge (máy tính, Android) hoặc Safari (iPhone). Cột Đọc câu sẽ không tính điểm.');}
 function testNew(){
   const P=pool();T.list=P.slice();T.res={};T.rd={};T.graded=false;
@@ -1773,7 +1778,7 @@ $('#t-new').addEventListener('click',testNew);
 
 $('#t-grade').addEventListener('click',()=>{
   T.list.forEach((w,i)=>testCheck(i,true));T.graded=true;$('#t-grade').disabled=true;
-  if(activeRec){try{activeRec.abort();}catch(e){}}
+  recKill(activeRec);
   document.querySelectorAll('.tmic').forEach(b=>{b.disabled=true;});
   if(!readOff)T.list.forEach((w,i)=>{if(!T.rd[i]){const c=$('#tm'+i).parentElement;c.querySelector('.tres').innerHTML='<span class="no">Chưa đọc · 0</span>';}});
   const sm=testSum(),max=sm.max,pts=sm.pts;
