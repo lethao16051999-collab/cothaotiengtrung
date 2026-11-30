@@ -54,3 +54,4 @@
 #ppt-v iframe{flex:1;width:100%;border:0;background:#2a1a1e}
 .hm-t small{display:block;font:600 .85rem var(--ui,Nunito,sans-serif);color:#8e2a4f}
 .ppt-l li.ppt-x2{background:#fff7e0;border-color:#c9a227}
+.ppt-xt{background:#fff7e0;border:2px solid #c9a227;border-radius:14px;padding:8px 10px 2px;margin:0 0 12px}.ppt-xt>b{color:#5c1730;display:block;margin:0 4px 6px}.ppt-xt .ppt-l{margin:0}.ppt-b .ppt-xs{display:block;color:#8a5a00;font-weight:700}
