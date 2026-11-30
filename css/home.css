@@ -53,3 +53,4 @@
 .ppt-vb button{border:0;border-radius:10px;padding:7px 14px;background:#c9a227;color:#3a0f20;font:800 .95rem var(--ui,Nunito,sans-serif);cursor:pointer}
 #ppt-v iframe{flex:1;width:100%;border:0;background:#2a1a1e}
 .hm-t small{display:block;font:600 .85rem var(--ui,Nunito,sans-serif);color:#8e2a4f}
+.ppt-l li.ppt-x2{background:#fff7e0;border-color:#c9a227}

@@ -619,7 +619,7 @@ sample:[["A","喂，生日快乐！对不起，昨天我太忙了。","Wéi, sh�
 ["A","太好了！明年你过生日，我给你做面条儿！","Tài hǎo le! Míngnián nǐ guò shēngrì, wǒ gěi nǐ zuò miàntiáor!","Hay quá! Sinh nhật năm sau, mình nấu mì cho bạn!"]]}
 ]},
 /* ===== HSK2 · Ôn tập Bài 7–9 · Luyện nói theo nhiệm vụ · thêm 12/11/2026 ===== */
-{key:"2-r3",after:9,bai:[7,8,9],t:"Ôn tập Bài 7–9",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
+{key:"2-r3",after:9,bai:[7,8,9],link:{href:"on-tap-hsk2-b789.html",t:"📘 Ôn tập Bài 7–9",sub:"Chữ Hán · Cấu trúc · Luyện nói · Thuyết trình"},t:"Ôn tập Bài 7–9",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
 sub:"Luyện nói theo nhiệm vụ · 9 thẻ đóng vai",prep:120,time:180,
 tasks:[
 /* ---------- BÀI 7 ---------- */

@@ -102,7 +102,9 @@ ${pvBar()}<div class="stack ot ${hidePy?"hidepy":""} ${hideVi?"hidevi":""}">${OT
 /* ô "Ôn tập" chèn ngay sau ô Bài <after> */
 const _otLessons=lessons;lessons=function(mode){let h=_otLessons(mode);if(mode!="ol"||!OT[olLv])return h;
  OT[olLv].forEach(s=>{const dn=otDoneL().filter(id=>s.tasks.some(t=>t.id==id)).length;
-  const tile=`<div class="ls go otls" onclick="otOpen('${s.key}')"><b>🎲 ${s.t}</b><span class="lt">${s.sub}</span><small>${dn?`<i class="sc ${dn==s.tasks.length?"ok":"no"}">${dn}/${s.tasks.length} thẻ</i>`:"Bốc thăm →"}</small></div>`;
+  let tile=`<div class="ls go otls" onclick="otOpen('${s.key}')"><b>🎲 ${s.t}</b><span class="lt">${s.sub}</span><small>${dn?`<i class="sc ${dn==s.tasks.length?"ok":"no"}">${dn}/${s.tasks.length} thẻ</i>`:"Bốc thăm →"}</small></div>`;
+  /* 30/11/2026: bộ ôn có trang ôn tập riêng (link) → thêm ô thứ hai ngay sau ô bốc thẻ */
+  if(s.link)tile+=`<a class="ls go otls" href="${s.link.href}" style="text-decoration:none"><b>${s.link.t}</b><span class="lt">${s.link.sub}</span><small>Vào ôn →</small></a>`;
   const re=new RegExp(`(<div class="ls[^"]*"[^>]*openL\\(${s.after}\\)[^>]*>[\\s\\S]*?</small></div>)`);
   h=re.test(h)?h.replace(re,"$1"+tile):h.replace(/<\/div>$/,tile+"</div>")});return h};
 const _otDrawOl=drawOl;drawOl=function(){if(OTON&&!cur&&otSet()&&(typeof napOk!="function"||napOk(olLv))){$("lp-ol").innerHTML=otView();return}return _otDrawOl()};
