@@ -1,7 +1,7 @@
-/* Trang chủ: nút "PPT giáo trình" thay "Điểm danh" (6/11/2026). Mở cửa sổ chọn HSK1-2-3 → danh sách bài → link slide. */
+/* Trang chủ: nút "PPT giáo trình" thay "Điểm danh" (6/11/2026). Mở cửa sổ chọn HSK1-2-3-4 → danh sách bài → link slide. */
 (function(){
- const LV=[["hsk1","PPT HSK 1","img/bia-hsk1.webp"],["hsk2","PPT HSK 2","img/bia-hsk2.webp"],["hsk3","PPT HSK 3","img/bia-hsk3.webp"]];
- function lt(i){try{if(i==0&&typeof LT1!="undefined")return LT1;if(i==1&&typeof LT2!="undefined")return LT2;if(i==2&&typeof LT3!="undefined")return LT3}catch(e){}return []}
+ const LV=[["hsk1","PPT HSK 1","img/bia-hsk1.webp"],["hsk2","PPT HSK 2","img/bia-hsk2.webp"],["hsk3","PPT HSK 3","img/bia-hsk3.webp"],["hsk4","PPT HSK 4","img/bia-hsk4-ppt.webp"]];
+ function lt(i){try{if(i==0&&typeof LT1!="undefined")return LT1;if(i==1&&typeof LT2!="undefined")return LT2;if(i==2&&typeof LT3!="undefined")return LT3;if(i==3&&typeof LT4!="undefined")return LT4}catch(e){}return []}
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  let box;
  function make(){box=document.createElement("div");box.id="ppt-m";box.innerHTML='<div class="ppt-p" role="dialog" aria-label="PPT giáo trình"><button class="ppt-x" aria-label="Đóng">×</button><div class="ppt-c"></div></div>';
