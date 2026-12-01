@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK5 – Luyện phần Điền từ | cô Thảo tiếng Trung</title>
+<style>
+:root{--plum:#7a1f3d;--plum2:#5c1530;--gold:#c9a227;--cream:#fbf6ec;--line:#e6dccb;--ok:#2e7d32;--bad:#c62828;--ink:#2b2420;--muted:#7a6f66}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,"Noto Sans","Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+header{background:var(--plum);color:#fff;padding:18px 16px 0}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0 0 14px;opacity:.85;font-size:14px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:var(--plum2);color:#f3e6d0;padding:10px 16px;font-size:15px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
+nav button.on{background:var(--cream);color:var(--plum)}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.sec{display:none}.sec.on{display:block}
+h2{color:var(--plum);margin:6px 0 8px;font-size:21px}
+.note{color:var(--muted);font-size:14px;margin:0 0 14px}
+.zh{font-size:22px;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
+.py{color:var(--muted);font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+.btn{border:1px solid var(--plum);background:#fff;color:var(--plum);padding:7px 13px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
+.btn:hover{background:#f6ecef}
+.btn.solid{background:var(--plum);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.score{font-weight:700;color:var(--plum);margin-left:auto;font-size:15px}
+details.ref{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+details.ref summary{cursor:pointer;font-weight:700;color:var(--plum)}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:middle}
+th{background:#f3e9da;color:var(--plum2);font-size:14px;position:sticky;top:0;z-index:1}
+/* Part 1 */
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.card.ok{border-left-color:var(--ok)}.card.bad{border-left-color:var(--bad)}
+.vi{font-size:17px;font-weight:600}
+.num{display:inline-block;min-width:28px;color:var(--plum);font-weight:800}
+textarea{width:100%;margin:8px 0;padding:8px 10px;font-size:20px;border:1px solid var(--line);border-radius:8px;font-family:inherit;resize:vertical;min-height:46px}
+.hint,.ans{display:none;margin-top:6px;padding:8px 10px;border-radius:8px}
+.hint{background:#fff8e1;color:#7a5b00;font-weight:600}
+.ans{background:#f1f8f1}
+.ans.show,.hint.show{display:block}
+.row-btns{display:flex;gap:6px;flex-wrap:wrap}
+.mark{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+.mark.ok.sel{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mark.bad.sel{background:var(--bad);color:#fff;border-color:var(--bad)}
+/* Part 2 */
+.tbl-wrap{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+td.stt{width:44px;text-align:center;color:var(--muted)}
+td input{width:100%;padding:7px 8px;font-size:16px;border:1px solid var(--line);border-radius:6px;font-family:inherit}
+td.reveal{min-width:170px}
+.hid{color:transparent;background:repeating-linear-gradient(45deg,#eee,#eee 6px,#f7f7f7 6px,#f7f7f7 12px);border-radius:6px;user-select:none}
+.grp{font-size:13px;color:var(--muted);white-space:nowrap}
+td.act{white-space:nowrap;width:1%}
+.small{padding:5px 9px;font-size:13px}
+tr.known td{background:#f1f8f1}
+/* Part 3 */
+select{padding:8px;font-size:15px;border-radius:8px;border:1px solid var(--plum)}
+.timer{font-size:22px;font-weight:800;color:var(--plum);font-variant-numeric:tabular-nums;min-width:80px}
+.timer.late{color:var(--bad)}
+.passage{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.passage h3{margin:0 0 8px;color:var(--plum);font-size:16px}
+.ptext{font-size:21px;line-height:2.1;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.blank{display:inline-block;min-width:64px;text-align:center;border-bottom:2px solid var(--plum);color:var(--plum);font-weight:800;font-size:17px;padding:0 4px;line-height:1.4}
+.blank.ok{color:var(--ok);border-color:var(--ok)}.blank.bad{color:var(--bad);border-color:var(--bad)}
+.q{border-top:1px dashed var(--line);padding:8px 0}
+.q b{color:var(--plum)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:18px;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.opt.sel{background:var(--plum);color:#fff;border-color:var(--plum)}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.expl{display:none;margin-top:6px;background:#f7f2ea;border-radius:8px;padding:6px 10px;font-size:15px}
+.done .expl{display:block}
+.result{display:none;background:#fff;border:2px solid var(--gold);border-radius:12px;padding:12px 16px;margin:10px 0 16px;font-size:17px}
+.result.show{display:block}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){.zh{font-size:20px}.ptext{font-size:19px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="./" style="color:#f3e6d0;text-decoration:none;font-size:14px;font-weight:600">← Ôn HSK 5</a>
+  <h1>HSK5 · Luyện phần Điền từ (câu 46–60)</h1>
+  <p>cô Thảo tiếng Trung · Mục tiêu: đúng 12/15 câu trong 15 phút</p>
+  <nav>
+    <button class="on" data-sec="p1">1. Luyện dịch 关联词</button>
+    <button data-sec="p2">2. Cụm từ 搭配 &amp; 近义词</button>
+    <button data-sec="p3">3. Luyện đề đục lỗ</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ PHẦN 1 ============ -->
+<section id="p1" class="sec on">
+  <h2>Phần 1 – Luyện dịch câu có từ nối (关联词)</h2>
+  <p class="note">Dịch câu tiếng Việt sang tiếng Trung, bắt buộc dùng đúng cặp từ nối. Bí thì bấm <b>Gợi ý</b> để xem cặp cần dùng. Dịch xong bấm <b>Xem đáp án</b>, so sánh rồi tự chấm Đúng/Sai.</p>
+  <details class="ref">
+    <summary>Bảng 14 cặp từ nối cần thuộc (bấm để mở)</summary>
+    <div style="overflow:auto;margin-top:10px"><table id="pairTbl"></table></div>
+  </details>
+  <div class="bar">
+    <button class="btn" id="p1Shuffle">Trộn thứ tự</button>
+    <button class="btn" id="p1ShowAll">Hiện tất cả đáp án</button>
+    <button class="btn" id="p1Reset">Làm lại</button>
+    <span class="score" id="p1Score"></span>
+  </div>
+  <div id="p1List"></div>
+</section>
+
+<!-- ============ PHẦN 2 ============ -->
+<section id="p2" class="sec">
+  <h2>Phần 2 – Cụm động từ – tân ngữ &amp; từ cận nghĩa</h2>
+  <p class="note">Điền nghĩa tiếng Việt vào ô trống rồi bấm <b>Xem</b> để kiểm tra. Thuộc rồi thì bấm <b>✓</b> để đánh dấu. Đổi sang chế độ <b>Việt → Trung</b> để luyện nhớ ngược.</p>
+  <div class="bar">
+    <select id="p2Set">
+      <option value="all">Tất cả</option>
+      <option value="a">4.2 Cụm động – tân (搭配)</option>
+      <option value="b">4.3 Từ cận nghĩa (近义词)</option>
+    </select>
+    <button class="btn" id="p2Mode">Chế độ: Trung → Việt</button>
+    <button class="btn" id="p2Shuffle">Trộn thứ tự</button>
+    <button class="btn" id="p2ShowAll">Hiện tất cả</button>
+    <button class="btn" id="p2HideAll">Che tất cả</button>
+    <button class="btn" id="p2Unknown">Chỉ hiện từ chưa thuộc</button>
+    <span class="score" id="p2Score"></span>
+  </div>
+  <div class="tbl-wrap"><table id="p2Tbl"></table></div>
+</section>
+
+<!-- ============ PHẦN 3 ============ -->
+<section id="p3" class="sec">
+  <h2>Phần 3 – Luyện đề đục lỗ tổng hợp</h2>
+  <p class="note">Chọn đề, bấm <b>Bắt đầu 15 phút</b>, chọn đáp án ngay dưới mỗi đoạn. Làm xong bấm <b>Nộp bài</b> để xem điểm và giải thích từng câu.</p>
+  <div class="bar">
+    <select id="p3Pick"></select>
+    <button class="btn gold" id="p3Start">Bắt đầu 15 phút</button>
+    <span class="timer" id="p3Timer">15:00</span>
+    <button class="btn solid" id="p3Submit">Nộp bài</button>
+    <button class="btn" id="p3Reset">Làm lại</button>
+  </div>
+  <div class="result" id="p3Result"></div>
+  <div id="p3Body"></div>
+</section>
+</main>
+<footer>cô Thảo tiếng Trung · 0366534081</footer>
+
+<script>
+/* ---------------- DỮ LIỆU PHẦN 1 ---------------- */
+const PAIRS=[
+ ["虽然/尽管……但是/却/可是","chuyển ý","tuy… nhưng"],
+ ["即使……也","giả thiết nhượng bộ","dù cho (chưa xảy ra)… vẫn"],
+ ["无论/不管……都/也","không điều kiện","bất kể… đều"],
+ ["只要……就","điều kiện đủ","chỉ cần… là"],
+ ["只有……才","điều kiện duy nhất","chỉ có… mới"],
+ ["不但/不仅……而且/还/也","tăng tiến","không những… mà còn"],
+ ["既然……就","suy luận từ sự thật","đã… thì"],
+ ["因为……所以 / 由于……因此","nhân quả","vì… nên"],
+ ["如果/要是/假如……就","giả thiết","nếu… thì"],
+ ["除非……否则/不然","điều kiện duy nhất","trừ phi… nếu không"],
+ ["与其……不如","lựa chọn","thà… còn hơn (chọn vế sau)"],
+ ["宁可……也不","lựa chọn","thà… chứ không"],
+ ["不是……而是","đính chính","không phải… mà là"],
+ ["于是 / 否则 / 甚至 / 何况","đơn lẻ","thế là / nếu không thì / thậm chí / huống hồ"]
+];
+const TRANS=[
+ {vi:"Tuy công việc rất bận, nhưng ngày nào anh ấy cũng học tiếng Trung một tiếng.",pair:"虽然……但是",zh:"虽然工作很忙，但是他每天都学一个小时汉语。"},
+ {vi:"Mặc dù mưa rất to, nhưng mọi người đều đến đúng giờ.",pair:"尽管……但是",zh:"尽管雨下得很大，但是大家都准时到了。"},
+ {vi:"Dù cho ngày mai trời mưa, chúng ta cũng phải đi.",pair:"即使……也",zh:"即使明天下雨，我们也要去。"},
+ {vi:"Dù có khó hơn nữa, tôi cũng sẽ không bỏ cuộc.",pair:"即使……也",zh:"即使再难，我也不会放弃。"},
+ {vi:"Bất kể bận đến đâu, mẹ đều nấu bữa sáng cho tôi.",pair:"无论……都",zh:"无论多忙，妈妈都给我做早饭。"},
+ {vi:"Bất kể ai đến, anh ấy đều rất nhiệt tình.",pair:"不管……都",zh:"不管谁来，他都很热情。"},
+ {vi:"Chỉ cần bạn cố gắng, nhất định sẽ thi đỗ.",pair:"只要……就",zh:"只要你努力，就一定能通过考试。"},
+ {vi:"Chỉ cần có thời gian, tôi sẽ đi du lịch.",pair:"只要……就",zh:"只要有时间，我就去旅游。"},
+ {vi:"Chỉ có luyện tập mỗi ngày mới nâng cao được trình độ.",pair:"只有……才",zh:"只有每天练习，才能提高水平。"},
+ {vi:"Chỉ có bác sĩ mới biết nên uống thuốc gì.",pair:"只有……才",zh:"只有医生才知道应该吃什么药。"},
+ {vi:"Món ăn ở nhà hàng này không những ngon mà còn rất rẻ.",pair:"不但……而且",zh:"这家饭馆的菜不但好吃，而且很便宜。"},
+ {vi:"Cô ấy không chỉ biết nói tiếng Trung mà còn biết nói tiếng Anh.",pair:"不仅……还",zh:"她不仅会说汉语，还会说英语。"},
+ {vi:"Đã mệt rồi thì nghỉ sớm đi.",pair:"既然……就",zh:"既然累了，就早点儿休息吧。"},
+ {vi:"Đã quyết định rồi thì đừng thay đổi nữa.",pair:"既然……就",zh:"既然决定了，就别再改变了。"},
+ {vi:"Vì tắc đường nên hôm nay tôi đến muộn.",pair:"因为……所以",zh:"因为堵车，所以我今天迟到了。"},
+ {vi:"Do thời tiết xấu nên chuyến bay bị hủy.",pair:"由于……因此",zh:"由于天气不好，因此航班被取消了。"},
+ {vi:"Nếu ngày mai rảnh thì bạn đến nhà tôi chơi nhé.",pair:"如果……就",zh:"如果明天有空，你就来我家玩儿吧。"},
+ {vi:"Trừ phi bạn xin lỗi cô ấy, nếu không cô ấy sẽ không tha thứ cho bạn.",pair:"除非……否则",zh:"除非你向她道歉，否则她不会原谅你。"},
+ {vi:"Đứng đây chờ xe buýt thì thà đi bộ còn hơn.",pair:"与其……不如",zh:"与其在这儿等公交车，不如走路去。"},
+ {vi:"Tôi thà tăng ca, chứ không để công việc sang ngày mai.",pair:"宁可……也不",zh:"我宁可加班，也不把工作留到明天。"},
+ {vi:"Không phải tôi không muốn đi, mà là không có thời gian.",pair:"不是……而是",zh:"我不是不想去，而是没有时间。"},
+ {vi:"Anh ấy rất mệt, thế là đi ngủ sớm.",pair:"于是",zh:"他很累，于是早早地睡了。"},
+ {vi:"Mau mặc thêm áo vào, nếu không sẽ bị cảm đấy.",pair:"否则",zh:"快多穿点儿衣服，否则会感冒的。"},
+ {vi:"Anh ấy bận đến mức thậm chí không có thời gian ăn cơm.",pair:"甚至",zh:"他忙得甚至没有时间吃饭。"},
+ {vi:"Câu này thầy giáo còn không làm được, huống hồ là chúng ta.",pair:"何况",zh:"这道题老师都做不出来，何况我们呢？"}
+];
+
+/* ---------------- DỮ LIỆU PHẦN 2 ---------------- */
+/* [nhóm, tiếng Trung, pinyin, nghĩa]  nhóm: a = 4.2 搭配, b = 4.3 近义词 */
+const WORDS=[
+ ["a","解决问题","jiějué wèntí","giải quyết vấn đề"],
+ ["a","解决困难","jiějué kùnnan","giải quyết khó khăn"],
+ ["a","解决矛盾","jiějué máodùn","giải quyết mâu thuẫn"],
+ ["a","克服困难","kèfú kùnnan","khắc phục khó khăn"],
+ ["a","克服缺点","kèfú quēdiǎn","khắc phục khuyết điểm"],
+ ["a","提高水平","tígāo shuǐpíng","nâng cao trình độ"],
+ ["a","提高能力","tígāo nénglì","nâng cao năng lực"],
+ ["a","提高效率","tígāo xiàolǜ","nâng cao hiệu suất"],
+ ["a","提高质量","tígāo zhìliàng","nâng cao chất lượng"],
+ ["a","改善条件","gǎishàn tiáojiàn","cải thiện điều kiện"],
+ ["a","改善关系","gǎishàn guānxi","cải thiện quan hệ"],
+ ["a","改善环境","gǎishàn huánjìng","cải thiện môi trường"],
+ ["a","改善生活","gǎishàn shēnghuó","cải thiện cuộc sống"],
+ ["a","改进方法","gǎijìn fāngfǎ","cải tiến phương pháp"],
+ ["a","改进技术","gǎijìn jìshù","cải tiến kỹ thuật"],
+ ["a","改正错误","gǎizhèng cuòwù","sửa sai lầm, sửa lỗi"],
+ ["a","改变看法","gǎibiàn kànfǎ","thay đổi cách nhìn"],
+ ["a","改变主意","gǎibiàn zhǔyi","thay đổi ý định"],
+ ["a","改变习惯","gǎibiàn xíguàn","thay đổi thói quen"],
+ ["a","发挥作用","fāhuī zuòyòng","phát huy tác dụng"],
+ ["a","发挥优势","fāhuī yōushì","phát huy ưu thế"],
+ ["a","发展经济","fāzhǎn jīngjì","phát triển kinh tế"],
+ ["a","造成影响","zàochéng yǐngxiǎng","gây ảnh hưởng (xấu)"],
+ ["a","造成损失","zàochéng sǔnshī","gây tổn thất"],
+ ["a","造成污染","zàochéng wūrǎn","gây ô nhiễm"],
+ ["a","引起注意","yǐnqǐ zhùyì","gây sự chú ý"],
+ ["a","引起重视","yǐnqǐ zhòngshì","khiến (mọi người) coi trọng"],
+ ["a","引起兴趣","yǐnqǐ xìngqù","khơi gợi hứng thú"],
+ ["a","养成习惯","yǎngchéng xíguàn","hình thành thói quen"],
+ ["a","保持联系","bǎochí liánxì","giữ liên lạc"],
+ ["a","保持距离","bǎochí jùlí","giữ khoảng cách"],
+ ["a","保持健康","bǎochí jiànkāng","giữ sức khỏe"],
+ ["a","保持安静","bǎochí ānjìng","giữ yên lặng"],
+ ["a","保护环境","bǎohù huánjìng","bảo vệ môi trường"],
+ ["a","保护动物","bǎohù dòngwù","bảo vệ động vật"],
+ ["a","遵守规定","zūnshǒu guīdìng","tuân thủ quy định"],
+ ["a","遵守纪律","zūnshǒu jìlǜ","tuân thủ kỷ luật"],
+ ["a","遵守交通规则","zūnshǒu jiāotōng guīzé","tuân thủ luật giao thông"],
+ ["a","达到目标","dádào mùbiāo","đạt mục tiêu"],
+ ["a","达到要求","dádào yāoqiú","đạt yêu cầu"],
+ ["a","达到标准","dádào biāozhǔn","đạt tiêu chuẩn"],
+ ["a","实现理想","shíxiàn lǐxiǎng","thực hiện lý tưởng"],
+ ["a","实现梦想","shíxiàn mèngxiǎng","thực hiện ước mơ"],
+ ["a","满足要求","mǎnzú yāoqiú","đáp ứng yêu cầu"],
+ ["a","满足需要","mǎnzú xūyào","đáp ứng nhu cầu"],
+ ["a","符合要求","fúhé yāoqiú","phù hợp yêu cầu"],
+ ["a","符合条件","fúhé tiáojiàn","phù hợp điều kiện"],
+ ["a","符合实际","fúhé shíjì","phù hợp thực tế"],
+ ["a","承担责任","chéngdān zérèn","gánh vác trách nhiệm"],
+ ["a","承担费用","chéngdān fèiyong","chịu chi phí"],
+ ["a","采取措施","cǎiqǔ cuòshī","áp dụng biện pháp"],
+ ["a","取得成绩","qǔdé chéngjì","đạt thành tích"],
+ ["a","取得成功","qǔdé chénggōng","giành thành công"],
+ ["a","取得进步","qǔdé jìnbù","đạt được tiến bộ"],
+ ["a","积累经验","jīlěi jīngyàn","tích lũy kinh nghiệm"],
+ ["a","积累知识","jīlěi zhīshi","tích lũy kiến thức"],
+ ["a","珍惜时间","zhēnxī shíjiān","trân trọng thời gian"],
+ ["a","珍惜机会","zhēnxī jīhuì","trân trọng cơ hội"],
+ ["a","抓住机会","zhuāzhù jīhuì","nắm bắt cơ hội"],
+ ["a","浪费时间","làngfèi shíjiān","lãng phí thời gian"],
+ ["a","节省时间","jiéshěng shíjiān","tiết kiệm thời gian"],
+ ["a","降低成本","jiàngdī chéngběn","giảm giá thành"],
+ ["a","降低价格","jiàngdī jiàgé","hạ giá"],
+ ["a","缩短距离","suōduǎn jùlí","rút ngắn khoảng cách"],
+ ["a","缩短时间","suōduǎn shíjiān","rút ngắn thời gian"],
+ ["a","扩大范围","kuòdà fànwéi","mở rộng phạm vi"],
+ ["a","扩大影响","kuòdà yǐngxiǎng","mở rộng ảnh hưởng"],
+ ["a","适应环境","shìyìng huánjìng","thích nghi với môi trường"],
+ ["a","适应变化","shìyìng biànhuà","thích nghi với thay đổi"],
+ ["a","表达感情","biǎodá gǎnqíng","bày tỏ tình cảm"],
+ ["a","表达意见","biǎodá yìjiàn","bày tỏ ý kiến"],
+ ["a","接受意见","jiēshòu yìjiàn","tiếp nhận ý kiến"],
+ ["a","接受批评","jiēshòu pīpíng","tiếp nhận phê bình"],
+ ["a","完成任务","wánchéng rènwu","hoàn thành nhiệm vụ"],
+ ["a","制定计划","zhìdìng jìhuà","lập kế hoạch"],
+ ["b","了解情况","liǎojiě qíngkuàng","tìm hiểu / nắm rõ tình hình (biết thông tin)"],
+ ["b","理解父母","lǐjiě fùmǔ","hiểu và thông cảm cho bố mẹ"],
+ ["b","发生变化","fāshēng biànhuà","xảy ra thay đổi (变化 là danh từ)"],
+ ["b","丰富的经验","fēngfù de jīngyàn","kinh nghiệm phong phú"],
+ ["b","难忘的经历","nánwàng de jīnglì","trải nghiệm khó quên"],
+ ["b","我以为……","wǒ yǐwéi……","tôi tưởng là… (thực tế không phải)"],
+ ["b","我认为……","wǒ rènwéi……","tôi cho rằng… (quan điểm)"],
+ ["b","很突然","hěn tūrán","rất đột ngột (突然 làm tính từ được)"],
+ ["b","忽然下雨了","hūrán xià yǔ le","bỗng nhiên trời mưa (忽然 chỉ là phó từ)"],
+ ["b","帮助别人","bāngzhù biérén","giúp đỡ người khác"],
+ ["b","帮个忙","bāng ge máng","giúp một tay (帮忙 không mang tân ngữ)"],
+ ["b","适合你","shìhé nǐ","hợp với bạn (适合 + tân ngữ)"],
+ ["b","很合适","hěn héshì","rất phù hợp (合适 không có tân ngữ)"],
+ ["b","后果很严重","hòuguǒ hěn yánzhòng","hậu quả rất nghiêm trọng"],
+ ["b","研究成果","yánjiū chéngguǒ","thành quả nghiên cứu"],
+ ["b","比赛结果","bǐsài jiéguǒ","kết quả trận đấu"],
+ ["b","保存文件","bǎocún wénjiàn","lưu tài liệu"],
+ ["b","保证完成","bǎozhèng wánchéng","cam đoan hoàn thành"],
+ ["b","增加人数","zēngjiā rénshù","tăng số người"],
+ ["b","经济增长","jīngjì zēngzhǎng","tăng trưởng kinh tế"],
+ ["b","尊重别人的选择","zūnzhòng biérén de xuǎnzé","tôn trọng lựa chọn của người khác"],
+ ["b","尊敬老师","zūnjìng lǎoshī","kính trọng thầy cô"],
+ ["b","及时发现","jíshí fāxiàn","phát hiện kịp thời"],
+ ["b","按时吃药","ànshí chī yào","uống thuốc đúng giờ (theo quy định)"],
+ ["b","准时到达","zhǔnshí dàodá","đến đúng giờ"],
+ ["b","原来是你！","yuánlái shì nǐ!","hóa ra là bạn! (phát hiện điều mới)"],
+ ["b","我本来想去","wǒ běnlái xiǎng qù","vốn dĩ tôi định đi"],
+ ["b","周末他往往去爬山","zhōumò tā wǎngwǎng qù pá shān","cuối tuần anh ấy thường đi leo núi (có quy luật)"],
+ ["b","主要原因","zhǔyào yuányīn","nguyên nhân chủ yếu"],
+ ["b","很重要","hěn zhòngyào","rất quan trọng"],
+ ["b","关心孩子","guānxīn háizi","quan tâm con cái"],
+ ["b","关注新闻","guānzhù xīnwén","theo dõi tin tức"]
+];
+
+/* ---------------- DỮ LIỆU PHẦN 3 ----------------
+   Thêm đề mới: chép một khối { title, passages:[…] } vào mảng TESTS.
+   Trong text, chỗ trống ghi {46}, {47}…; ans là chỉ số đáp án (0=A,1=B,2=C,3=D). */
+const TESTS=[
+{title:"精讲精练 – Đề 1",src:"Nguồn: 新汉语水平考试精讲精练 HSK五级 · 模拟试卷1 (tr.6–8). Sách không kèm đáp án – đáp án và giải thích do cô Thảo/Claude soạn.",passages:[
+ {label:"第46–48题",text:"中国传统医学由汉、藏、蒙等多个民族的传统医药学共同{46}。它既有东方传统医药学的神秘之处，又有现代医药学所不及的奇特功效。它含有神话、传说的{47}，它的许多原理至今也无法用现代医学理论进行科学的解释，但这种“神秘”的医药学却常常有着神奇的功效。比如，在很长一个时期内，藏医的传授是在寺庙中以隐秘的{48}进行的，它用青藏高原所独有的植物、动物、矿物对患者进行治疗，它对包括癌症、中风在内的多种令现代医学束手无策的疾病都有着较好的疗效。",
+  qs:[{n:46,o:["配合","组成","合作","组织"],a:1,e:"由……（共同）组成 = do… hợp thành. 配合/合作 cần đối tượng cùng làm, không đi với 由."},
+      {n:47,o:["效果","作用","原料","成分"],a:3,e:"含有……成分 = có chứa thành phần (yếu tố) thần thoại, truyền thuyết."},
+      {n:48,o:["方式","用途","措施","办法"],a:0,e:"以……的方式进行 = được tiến hành theo cách thức… – cụm cố định."}]},
+ {label:"第49–52题",text:"一位心理学教授到精神病院参观，了解精神病人的生活状态。一天下来，他观察这些人疯疯癫癫、出人意料的行为，积累了不少研究资料。想不到{49}返回时，他发现自己的车胎被人卸掉了。“一定是哪个病人干的！”教授愤愤地想，然后动手拿备用胎准备装上。可是，事情{50}了。卸车胎的人居然将螺钉也都卸掉了。没有螺钉，有备用胎也装不上去啊！教授一筹莫展。就在他着急万分的时候，一个精神病人蹦蹦跳跳地过来了，嘴里唱着不知名的欢乐歌曲。他发现了困境中的教授，停下来问发生了什么事。教授懒得理他，但出于礼貌还是告诉了他。病人哈哈大笑说：“我有办法！”他从另外三个轮胎上面各卸下一个螺钉，用这三个螺钉将备用胎装了上去。教授惊奇感激之余，大为{51}：“请问，你是怎么想到这个办法的？”病人笑嘻嘻地说道：“我是疯子，可不是呆子啊！”{52}，世界上有这样一种人，由于发现了工作中的乐趣，总会表现出与常人不一样的狂热，让人难以理解。许多人在笑话他们是疯子的同时，别人说不定还在笑他是呆子呢！",
+  qs:[{n:49,o:["准备","抓紧","因为","意外"],a:0,e:"想不到准备返回时 = không ngờ lúc chuẩn bị quay về. 意外 nghĩa trùng với 想不到; 因为 sai ngữ pháp."},
+      {n:50,o:["转变","可惜","重要","严重"],a:3,e:"事情严重了 = sự việc nghiêm trọng hơn (câu sau: ốc vít cũng bị tháo mất)."},
+      {n:51,o:["好奇","发愁","笑话","新鲜"],a:0,e:"大为好奇 = vô cùng tò mò, nên mới hỏi “你是怎么想到的？”."},
+      {n:52,o:["实际","一样","其实","相同"],a:2,e:"其实 đứng đầu câu, mở ra nhận xét/chân lý ở cuối bài. 实际 phải là 实际上."}]},
+ {label:"第53–56题",text:"鲁班出身于工匠家庭，他从小就跟随家人参加了许多土木建筑工程，逐渐掌握了生产劳动的技能，积累了丰富的实践经验。相传，有一年鲁班接受了一项大工程——建造一座大宫殿。这个工程需要很多木料，但是时间很紧。鲁班的徒弟们每天都上山砍伐木材，但是当时还没有锯子，只能用斧子砍，{53}很低。虽然徒弟们每天累得精疲力竭，可木料还是远远不够，{54}了工程的进度。在那个年代，完不成任务是要受重罚的！鲁班非常着急，就亲自上山察看。上山的时候，他随手拉了一把长在山上的一种野草，手一下子就被划破了。鲁班很奇怪，小小的一根草为什么这么锋利呢？他把草折下来仔细观察，发现草的两边都长有许多小细齿，他的手就是被这些细齿划破的。{55}小草的齿可以划破我的手，那带有很多小齿的铁条应该可以锯断大树吧？于是，有了这个想法的鲁班在金属工匠的帮助下做出了世界上第一把锯子——一把带有许多小齿的铁条。他用这把简陋的锯子去锯树，{56}。锯子就这样被发明出来了。不管这个故事是真是假，我们从这个故事中都可以得到这样一个启发：实践出真知，钻研出智慧。",
+  qs:[{n:53,o:["效果","效率","结果","作用"],a:1,e:"效率很低 = hiệu suất thấp (chặt bằng rìu thì chậm). 效果 là hiệu quả/kết quả đạt được, không đi với 低 trong ngữ cảnh tốc độ."},
+      {n:54,o:["耽误","缩短","延长","提前"],a:0,e:"耽误进度 = làm chậm trễ tiến độ. 延长 đi với 时间, không đi với 进度."},
+      {n:55,o:["虽然","即使","因为","既然"],a:3,e:"既然……那（就）…… = đã… thì…: suy luận từ sự thật vừa thấy."},
+      {n:56,o:["还跟以前一样慢","铁条竟然断掉了","果然又快又省力","根本就没法使用"],a:2,e:"Câu sau: 锯子就这样被发明出来了 → thành công; 果然 = quả nhiên đúng như dự đoán."}]},
+ {label:"第57–60题",text:"相传在战国时代的宋国有一个农民，他日出而作，日落而息，以种田为生。遇到好年景，也不过刚刚吃饱穿暖；一遇到灾荒，可就要忍饥挨饿了。他想{57}生活，但是太懒，胆子又特别小，所以他总希望能碰到送上门来的意外之财。{58}。深秋的一天，他正在田里耕地，周围有人在打猎，吆喝声此起彼伏，受惊的小动物没命地奔跑。突然，有一只野兔，不偏不倚，一头撞死在他田边的树上。当天，他美美地饱餐了一顿。{59}，他便不再种地了。每天，他把锄头放在身边，然后躺在树墩子旁边，等待着第二只、第三只野兔再次撞上来。可世上哪有那么多便宜事啊！这个农民不但没有再{60}到撞死的野兔，就连他自己的田地也一天一天地荒废了。",
+  qs:[{n:57,o:["改正","变化","改革","改善"],a:3,e:"改善生活 = cải thiện cuộc sống. 改正 đi với 错误; 改革 đi với 制度."},
+      {n:58,o:["他不得不每天等着","奇迹终于发生了","这怎么可能发生呢","这根本就不可能"],a:1,e:"Ngay sau đó con thỏ tự đâm vào cây → điều kỳ lạ (奇迹) cuối cùng đã xảy ra."},
+      {n:59,o:["从来","但是","从此","然后"],a:2,e:"从此 = từ đó trở đi + 便不再种地了 (thay đổi lâu dài). 从来 dùng với phủ định/kinh nghiệm."},
+      {n:60,o:["捡","找","接","分"],a:0,e:"捡到 = nhặt được (thỏ chết nằm sẵn). 找到 cần chủ động tìm."}]}
+]},
+{title:"精讲精练 – Đề 2",src:"Nguồn: 新汉语水平考试精讲精练 HSK五级 · 模拟试卷2 (tr.26–28). Sách không kèm đáp án – đáp án và giải thích do cô Thảo/Claude soạn.",passages:[
+ {label:"第46–48题",text:"我们生活在以电视文化为中心的时代，一些学者对此表示忧虑：电视将要摧毁的大部分正是{46}着人文精神的书本文化所取得的成果。现在，看电视代替了阅读，人们在电视面前变得思想懒惰，电视{47}了整个社会的文化水准和精神素质。电视愈是普及，精英文化愈是被冷落。他们的忧虑不无道理，但{48}一种平民意识。",
+  qs:[{n:46,o:["表示","标志","象征","代表"],a:3,e:"代表着人文精神的书本文化 = văn hóa sách vở đại diện cho tinh thần nhân văn."},
+      {n:47,o:["提高","减少","降低","减轻"],a:2,e:"降低水准/素质 = hạ thấp trình độ (người ta lười suy nghĩ). 减少 đi với số lượng."},
+      {n:48,o:["提供","缺乏","违反","维护"],a:1,e:"不无道理，但缺乏…… = có lý nhưng thiếu… (chuyển ý, mang sắc thái phê bình)."}]},
+ {label:"第49–52题",text:"有一家公司的门卫，本职工作干久了，逐渐生出了厌倦情绪。他不如刚参加工作时那么认真负责了，对人爱搭不理的，对工作只是一味地{49}。不久，公司上级部门派来一名新经理，这个懒散的门卫{50}。他积极主动地和人打招呼，一如刚上岗时那样精神焕发。员工们为这位门卫前后判若两人的表现而感到迷惑不解。他们私下议论，认为这是新经理给门卫加薪的结果。可是后来，他们{51}到新经理没给门卫加一分钱的工资，他只是把门卫的称呼改成了“防卫工程师”。这个新称谓激起了门卫对自己工作的{52}感，他干起工作来更带劲了。人不仅需要物质鼓励，更需要精神鼓励。有时候，善用精神激励，效果往往比物质上的奖励更好。",
+  qs:[{n:49,o:["担心","难过","应付","承担"],a:2,e:"一味地应付工作 = chỉ làm qua loa cho xong (vì đã chán việc)."},
+      {n:50,o:["竟然假装生病了","突然变得勤快了","仍然和以前一样","居然提出了辞职"],a:1,e:"Câu sau: 积极主动地和人打招呼 → bỗng trở nên chăm chỉ."},
+      {n:51,o:["询问","体验","打听","咨询"],a:2,e:"打听到 = dò hỏi được (tin nội bộ). 询问/咨询 không đi với bổ ngữ 到 trong nghĩa này."},
+      {n:52,o:["自豪","认真","责备","热爱"],a:0,e:"自豪感 = niềm tự hào (được gọi là “kỹ sư”). Trong 4 từ chỉ 自豪 ghép với 感."}]},
+ {label:"第53–56题",text:"向日葵跟着太阳转，主要是因为在它花盘下面的茎部含有一种“植物生长素”。这种植物生长素有两个{53}：第一，背光，{54}光线照射，背光部分的生长素会比向光部分多。第二，能够刺激细胞分裂，加快生长繁殖。清晨，太阳东升，向日葵花盘下面茎里的生长素集中在背光的一面，并且刺激背光一面的细胞{55}繁殖。于是背光一面生长得快，结果使整个花盘朝向太阳弯曲。{56}，植物生长素也就不断地背着阳光移动。",
+  qs:[{n:53,o:["特点","特色","对象","概念"],a:0,e:"有两个特点：第一……第二…… = có hai đặc điểm. 特色 dùng cho văn hóa, món ăn, vùng miền."},
+      {n:54,o:["争取","指挥","预报","遇到"],a:3,e:"遇到光线照射 = gặp ánh sáng chiếu vào."},
+      {n:55,o:["持续","加班","迅速","延长"],a:2,e:"迅速繁殖 = sinh sôi nhanh chóng (khớp với 加快生长繁殖, 生长得快)."},
+      {n:56,o:["阳光充足的时候","随着太阳的移动","随着夜晚的来临","缺少阳光的时候"],a:1,e:"随着太阳的移动 → chất sinh trưởng cũng 不断地 di chuyển ngược ánh nắng."}]},
+ {label:"第57–60题",text:"春秋时，晋献公听信谗言，杀了太子申生，又派人捉拿申生的弟弟重耳。重耳闻讯，逃出了晋国，在外流亡了十几年。经过千辛万苦，重耳来到了楚国。楚成王认为重耳日后必有大作为，于是{57}。一天，楚王设宴招待重耳，两人饮酒谈话，{58}十分融洽。突然，楚王问重耳：“你若有一天回晋国当上了国君，该怎么报答我呢？”重耳略一思索说：“美女侍从、珍宝丝绸，大王您有的是；珍禽羽毛、象牙兽皮，更是楚地的特产。晋国哪有什么珍奇物品献给大王呢？”楚王说：“公子过谦了，话虽然这么说，可总该对我有所{59}吧？”重耳笑笑，回答道：“要是托您的福，果真能回国当国君的话，我愿与贵国友好。假如有一天，晋楚之间发生战争，我一定命令军队先退避三十里。如果还不能得到您的原谅，我再与您交战。”四年后，重耳真的回到晋国当了国君，就是历史上有名的晋文公。晋国在他的治理下日益强大。公元前633年，楚国和晋国的军队在作战时相遇。晋文公为了实现他许下的诺言，下令军队后退九十里，驻扎在城濮。楚军见晋军后退，以为对方害怕了，马上追击。晋军利用楚军骄傲轻敌的弱点，集中兵力，大破楚军，{60}了“城濮之战”的胜利。",
+  qs:[{n:57,o:["把他赶出了楚国边境","假装很热情地接待他","将他抓起来交给晋国","把他当成尊贵的客人"],a:3,e:"Cho rằng Trùng Nhĩ sau này làm nên chuyện lớn + sau đó mở tiệc đãi → coi là khách quý."},
+      {n:58,o:["到处","气氛","环境","气候"],a:1,e:"气氛十分融洽 = bầu không khí rất hòa hợp."},
+      {n:59,o:["表扬","建议","意见","表示"],a:3,e:"有所表示 = có chút bày tỏ (đáp lễ) – cụm cố định."},
+      {n:60,o:["实现","取得","得到","完成"],a:1,e:"取得胜利 = giành thắng lợi."}]}
+]},
+{title:"模拟试题集 – Đề 1",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷1 (tr.7–8). Đáp án theo phần 答案说明 của sách (tr.241).",passages:[
+ {label:"第46–48题",text:"有一个人看到一个残疾人摆设的小摊，就随手扔下一百元。但是不久他又回来了，并非常{46}地说：“不好意思，你是一个生意人，我竟然把你当成了乞丐。”过了一段时间，他再次经过这里，那个残疾人在一个商店的门口喊住他：“我一直{47}你的出现，你是第一个把我当成生意人{48}的人。你看，我现在有了自己的商店，已经是一个真正的生意人了。”",
+  qs:[{n:46,o:["愤怒","喜悦","遗憾","抱歉"],a:3,e:"Câu sau có 不好意思 → đang xin lỗi → 抱歉."},
+      {n:47,o:["接受","期待","讨论","鼓励"],a:1,e:"期待你的出现 = mong chờ anh xuất hiện (期待 = chờ đợi, mong ngóng)."},
+      {n:48,o:["看待","等候","认为","分析"],a:0,e:"把……当成……看待 = coi… như… – cụm cố định."}]},
+ {label:"第49–52题",text:"李宁被称为中国的“体操王子”。在第23届奥运会体操单项决赛的前一天，他在练习中不慎将胸大肌拉伤，疼得连手都抬不起来，深夜两三点钟还合不上眼。可是第二天到了决赛场上，李宁{49}拼命一搏，为国争光。让五星红旗高高飘扬在奥运会赛场上的坚定{50}支撑着他。比赛中，他完全忘记了伤痛，{51}出一副兴奋积极的样子，动作异常优美。最后他夺得了三枚金牌，让五星红旗三次飘扬在奥运会赛场上。领奖后，李宁在回答记者提问时说：“我们尽了最大努力{52}，我相信十亿人民会和我们一样欢笑的。”",
+  qs:[{n:49,o:["知道","分析","决心","考虑"],a:2,e:"可是 + bị thương mà vẫn thi → hạ quyết tâm 决心拼命一搏."},
+      {n:50,o:["理想","信念","标准","发言"],a:1,e:"坚定的信念 = niềm tin vững chắc – cụm cố định."},
+      {n:51,o:["反映","观察","显露","表现"],a:3,e:"表现出……的样子 = thể hiện ra vẻ… – cụm cố định."},
+      {n:52,o:["学习体育知识","回答这个问题","发挥出最佳水平","支持全国人民"],a:2,e:"尽了最大努力 + 发挥出最佳水平 = phát huy trình độ tốt nhất; hợp với lời phát biểu sau khi nhận giải."}]},
+ {label:"第53–56题",text:"有一个农夫养了几头猪，他经常给这些猪喝不太干净的水，结果被动物保护协会罚了一万块钱，{53}是他不善待动物。后来农夫改成给猪天天吃好吃的、价钱贵的东西，结果又被动物保护协会罚了一万块钱，这次是说他太{54}食物。有一天，保护协会的人又来{55}，他们问农夫现在给猪吃些什么东西，农夫说：“我不知道给它们吃什么才好，所以我就每天给它们一百块钱，{56}。”",
+  qs:[{n:53,o:["区别","道理","决定","理由"],a:3,e:"理由是…… = lý do (bị phạt) là… – nêu nguyên nhân chủ quan."},
+      {n:54,o:["节约","浪费","选择","热爱"],a:1,e:"Cho lợn ăn đồ ngon, đắt tiền → 浪费食物 = lãng phí thức ăn."},
+      {n:55,o:["考试","检查","研究","提问"],a:1,e:"Người của hội lại đến 检查 = kiểm tra (để phát hiện vấn đề)."},
+      {n:56,o:["让它们懂得消费观念","让它们高兴一下","让它们自己出去吃","让它们学习营养知识"],a:2,e:"Câu chốt hài: không biết cho ăn gì nên đưa tiền để chúng tự đi ăn."}]},
+ {label:"第57–60题",text:"到纽约，不去看看{57}于世界的自然历史博物馆，将会是一件{58}的事。这个由100多个国营、民营基金会，两百多家大公司及50多万会员支持的民营机构，收藏了数十万件价值连城的物品，{59}。其中还{60}在中国周口店发现的史前人类头盖骨。",
+  qs:[{n:57,o:["闻名","有名","出名","著名"],a:0,e:"闻名于世界 = nổi tiếng khắp thế giới – chỉ 闻名 đi được với 于."},
+      {n:58,o:["容易","新鲜","遗憾","兴奋"],a:2,e:"Đến New York mà không đi xem thì thật là 遗憾 (đáng tiếc)."},
+      {n:59,o:["价格太高了","真值得好好儿看一看","又美观又大方","世界上珍贵的东西"],a:1,e:"价值连城 = cực kỳ quý giá → thật đáng để xem kỹ."},
+      {n:60,o:["登记","概括","保留","包括"],a:3,e:"其中还包括…… = trong đó còn bao gồm… (từ khóa 其中)."}]}
+]},
+{title:"模拟试题集 – Đề 2",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷2 (tr.25–26). Đáp án theo phần 答案说明 của sách (tr.246–247).",passages:[
+ {label:"第46–48题",text:"当初，上帝在创造人类的时候，给每个人的身上都背了一个大袋子。其中一些人{46}向上帝抱怨，说上帝不{47}，为什么自己的袋子这么重，马上就要背不动了，而别人的袋子都比自己的轻很多。有一天，上帝叫这些人互相交换袋子。可是当他们互相交换了袋子以后，{48}觉得更重，觉得不如自己以前的袋子轻。",
+  qs:[{n:46,o:["常常","稍稍","慢慢","往常"],a:0,e:"常常 = thường xuyên (hay than phiền). 往常 là danh từ “ngày thường”, không đứng trước động từ như vậy."},
+      {n:47,o:["平行","平衡","平淡","公平"],a:3,e:"Túi mình nặng, người khác nhẹ → 上帝不公平 (không công bằng)."},
+      {n:48,o:["反正","反而","而且","反复"],a:1,e:"Kết quả ngược với mong đợi (đổi rồi lại thấy nặng hơn) → 反而."}]},
+ {label:"第49–52题",text:"有一个人在农村看到了{49}地，于是他找来两位好朋友帮忙看看怎么样。两位好朋友看了之后，{50}完全不一样。一位朋友对他说：“千万不能买那个地方，那里种的{51}活不了的树，小河还那么窄，一步就能跨过去，那儿的野草还有一人多高！”而另一位朋友却说：“{52}够你烧一辈子；你可以把小河挖成一个游泳池；从野草的面积大小来看，这是整个村子里最好的土地。”最后，这个人买下了那块土地，用了一年的时间，把那里建成了休闲农庄。",
+  qs:[{n:49,o:["一块","一张","一份","一个"],a:0,e:"Lượng từ của 地/土地 là 块 (khớp với 那块土地 ở cuối bài)."},
+      {n:50,o:["原因","理由","意见","思想"],a:2,e:"Nhờ bạn xem “怎么样” → muốn nghe 意见; hai người ý kiến hoàn toàn khác nhau."},
+      {n:51,o:["全部","所有","全都","全是"],a:3,e:"Câu đang thiếu động từ vị ngữ; chỉ 全是 có động từ 是."},
+      {n:52,o:["那片土地上的柴禾","那里的游泳池","那片土地上的小动物","那里的小河"],a:0,e:"够你烧一辈子 → thứ đốt được: 柴禾 (củi)."}]},
+ {label:"第53–56题",text:"五岁的汉克和爸爸、妈妈、哥哥一起到森林干活，{53}下起雨来，可是他们只带了一块雨披。这时爸爸{54}雨披给了妈妈，妈妈给了哥哥，哥哥又给了汉克。汉克问道：“为什么爸爸把雨披给了妈妈，妈妈给了哥哥，哥哥又给了我呢？”爸爸回答道：“因为爸爸比妈妈强大，妈妈比哥哥强大，哥哥又比你强大呀。我们都会{55}比较弱小的人。”汉克左右看了看，将雨披撑开，挡在了一朵在风雨中飘摇的小花上面。真正的强者不一定是多有力或者多有钱，{56}。责任可以让我们将事情做完整，而爱可以让我们将事情做好。",
+  qs:[{n:53,o:["突然","马上","立刻","从而"],a:0,e:"Chỉ mang một áo mưa → mưa đến bất ngờ → 突然."},
+      {n:54,o:["要","把","被","得"],a:1,e:"Câu chữ 把: 爸爸把雨披给了妈妈."},
+      {n:55,o:["保护","保存","保持","保险"],a:0,e:"Mạnh và yếu → 保护比较弱小的人 = bảo vệ người yếu hơn."},
+      {n:56,o:["还是多有力量","而是他对别人多有帮助","就是多有帮助","可是多有保证"],a:1,e:"不一定是……，而是…… = không hẳn là…, mà là…; bài nói về sự che chở, giúp đỡ người yếu."}]},
+ {label:"第57–60题",text:"团队精神是指团队的成员为了团队的利益和目标而共同合作的意愿和作风。高绩效团队优势的根源{57}成员个人能力的突出，而在于其成员{58}“合力”的强大，其中{59}关键作用的就是团队精神。就好像{60}，不是一个人球踢得好，这个球队就能胜利，而是需要大家一起努力、团结合作才能成功。",
+  qs:[{n:57,o:["忽视","不是","不强调","不在于"],a:3,e:"不在于……，而在于…… – hai vế đối nhau."},
+      {n:58,o:["整体","全部","共同","一起"],a:0,e:"“合力” nhấn mạnh sức mạnh tổng thể → 整体."},
+      {n:59,o:["具有","具备","起到","拥有"],a:2,e:"起到……作用 = phát huy/đóng vai trò – cụm cố định."},
+      {n:60,o:["我们平时看足球比赛","我们平时看篮球比赛","我们平时看排球比赛","我们平时看棒球比赛"],a:0,e:"Câu sau có 球踢得好 → 踢 chỉ dùng cho bóng đá."}]}
+]},
+{title:"模拟试题集 – Đề 3",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷3 (tr.43–44). Đáp án theo bảng 答案 của sách (tr.249).",passages:[
+ {label:"第46–48题",text:"有一个人，他很小就离开家，到外面去寻找人生的意义。他找了20年，走了几千里路，找得非常{46}，但仍然不知道什么才是人生真正的意义。一天晚上，天已经黑了，当他{47}一户人家时，看见一个男人和他的太太、孩子，正在一块儿说说笑笑，一家人在温暖的房间里感受着家庭的幸福，看起来很开心的样子。他看到之后，觉得已经{48}到了人生的意义，就结束了他的流浪，回到自己家里去了。其实人生的意义并不一定远在天边，只要我们用心去体会，它其实就在我们身边。我们并不是没有找到它，而是没有感觉到它而已。",
+  qs:[{n:46,o:["兴奋","遗憾","惊讶","辛苦"],a:3,e:"Tìm 20 năm, đi mấy nghìn dặm → 找得非常辛苦 (rất vất vả)."},
+      {n:47,o:["想起","经过","过去","回到"],a:1,e:"经过一户人家 = đi ngang qua một nhà. 过去 không mang tân ngữ địa điểm như vậy."},
+      {n:48,o:["捡","选","买","找"],a:3,e:"Cả bài nói 寻找人生的意义 → 找到了 = tìm thấy."}]},
+ {label:"第49–52题",text:"有一个年轻人一直认为自己胆小，前途无望，很自卑，于是决定去看心理医生。医生听后却说：“这怎么叫缺点呢？明明是个优点嘛！你只不过非常{49}罢了，而这样的人是最可靠、最值得信任的。”少年听后很疑惑。医生说：“谨慎是优点，而勇敢是另一种优点，只不过人们更重视勇敢这种优点。就好像白银跟黄金相比，人们更注重黄金，但并不{50}白银。如果你是战士，胆小{51}是缺点；但要是你是司机，胆小肯定就是优点了。如果你现在还觉得胆小是缺点的话，与其想办法克服，不如想办法增加自己的学识才干。当你拥有较多的见识和宽广的视野后，{52}，恐怕也很难了。”",
+  qs:[{n:49,o:["周到","谨慎","沉默","专心"],a:1,e:"Câu sau bác sĩ nói 谨慎是优点 → nhát gan thực ra là cẩn thận (谨慎)."},
+      {n:50,o:["承认","确定","否定","珍惜"],a:2,e:"更注重黄金，但并不否定白银 = coi trọng vàng hơn nhưng không phủ nhận bạc."},
+      {n:51,o:["显然","居然","竟然","依然"],a:0,e:"显然 = rõ ràng (là chiến sĩ thì nhát gan rõ ràng là khuyết điểm). 居然/竟然 chỉ sự bất ngờ."},
+      {n:52,o:["哪怕你非常勇敢","没有人会笑话你","只要你能坚持下去","即使你想做个胆小的人"],a:3,e:"Có hiểu biết rộng rồi thì dù muốn làm người nhát gan cũng khó → 即使……恐怕也很难."}]},
+ {label:"第53–56题",text:"有两个四五岁的小孩子，每天生活在密闭的房间里，房间的窗户整天都是关着的。有一天，他们觉得屋里太{53}了，当他们看见外面灿烂的阳光时，十分羡慕。于是他们俩商量：“我们可以一起把阳光{54}袋子里拿到房间里来。”说完，他们就拿着袋子去装阳光。等到他们把袋子拿到房间里的时候，阳光就没有了。正在厨房的妈妈看见他们{55}的行为，问道：“你们在做什么？”他们回答说：“房间太暗了，{56}。”妈妈笑道：“只要把窗户打开，阳光自然会进来，何必装进袋子里呢？”",
+  qs:[{n:53,o:["阴暗","温暖","明亮","潮湿"],a:0,e:"Cửa sổ đóng cả ngày + câu sau 房间太暗了 → 阴暗 (u tối)."},
+      {n:54,o:["存放","装进","进入","安装"],a:1,e:"把阳光装进袋子里 (câu chữ 把 + 装进 + 袋子里). Câu sau cũng có 去装阳光."},
+      {n:55,o:["特殊","奇特","特别","奇怪"],a:3,e:"Mẹ thấy hành động lạ nên hỏi “你们在做什么？” → 奇怪的行为."},
+      {n:56,o:["我们要装点儿阳光进来","我们要把房间打扫干净","我们要把灯打开","我们要把门打开"],a:0,e:"Khớp với câu trả lời của mẹ: 何必装进袋子里呢."}]},
+ {label:"第57–60题",text:"我今年大学毕业，不打算再读书了，因为我不{57}搞理论研究，觉得太枯燥。我希望每天都能看到自己亲手{58}出的成果，{59}，所以我想进公司工作，将来也许自己开个公司。希望这个公司的产品都是我自己创造出来的，我要把这些产品带到世界各地。我希望好好儿看看我们生活的这个世界，也想好好儿看看别人{60}是怎么生活的。我们只有不断创新和比较才能得到真正的进步。",
+  qs:[{n:57,o:["适应","适当","适宜","适合"],a:3,e:"适合 + động từ/tân ngữ: 不适合搞理论研究 = không hợp làm nghiên cứu lý thuyết."},
+      {n:58,o:["创作","创造","创立","创新"],a:1,e:"创造出成果 = tạo ra thành quả; câu sau cũng dùng 创造出来. 创作 dùng cho tác phẩm nghệ thuật."},
+      {n:59,o:["这会给我带来收获的喜悦","这会使我很辛苦","但是不能赚很多钱","这是我不喜欢做的事"],a:0,e:"Thấy thành quả tự tay làm ra → niềm vui thu hoạch; rồi 所以 muốn vào công ty."},
+      {n:60,o:["终究","终于","到处","到底"],a:3,e:"到底 trong câu hỏi = rốt cuộc (别人到底是怎么生活的)."}]}
+]},
+{title:"模拟试题集 – Đề 4",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷4 (tr.61–62). Đáp án theo bảng 答案 của sách (tr.254).",passages:[
+ {label:"第46–48题",text:"一只公鸡和一头牛聊天儿，公鸡说：“我{46}能飞到树顶，可是我没有勇气。”牛说：“为什么不吃一点儿我的牛粪呢？它很有{47}。”公鸡吃了一点儿牛粪，发现它确实给了它{48}的力量飞到第一棵树枝上。第二天，公鸡又吃了更多的牛粪，飞到了第二棵树枝上；两个星期后，公鸡骄傲地飞到了树顶。但不久以后，一个农夫看到了它，迅速把它从树上射了下来。",
+  qs:[{n:46,o:["希望","愿望","心愿","心事"],a:0,e:"Trước động từ (能飞) cần động từ 希望. 愿望/心愿/心事 đều là danh từ."},
+      {n:47,o:["力气","力量","营养","科学"],a:2,e:"很有营养 = rất bổ dưỡng – cụm cố định."},
+      {n:48,o:["足够","不够","大量","少量"],a:0,e:"Bay được lên cành → cho nó 足够的力量 (đủ sức)."}]},
+ {label:"第49–52题",text:"{49}，它是中华民族在长期的历史演进过程中不断创造并逐渐形成的。它{50}伴随着中国的开放和发展走出了中国，{51}到了世界各国。为了{52}中国武术在世界范围内的发展，国际奥委会把中国武术列为2008年北京奥运会的特设项目。",
+  qs:[{n:49,o:["中国人非常自豪的中国功夫","中国功夫是中国武术和气功的统称","亲爱的朋友们，你听说过中国功夫吗","来中国旅游，不学习中国功夫就太可惜了"],a:1,e:"Câu sau bắt đầu bằng 它是…… → câu đầu phải là một câu hoàn chỉnh giới thiệu khái niệm."},
+      {n:50,o:["经常","已经","常常","往往"],a:1,e:"已经……走出了中国 – hành động đã hoàn thành (có 了)."},
+      {n:51,o:["宣传","宣布","流放","流传"],a:3,e:"流传到世界各国 = lan truyền ra các nước."},
+      {n:52,o:["督促","促进","增加","长进"],a:1,e:"促进……发展 = thúc đẩy phát triển – cụm cố định."}]},
+ {label:"第53–56题",text:"传说，一个名叫理氏的女人在村头的河边洗衣服，忽然看见上游{53}下一个黄色的李子。理氏用树枝将这个拳头大小的黄李子捞了上来。洗完衣服，理氏又热又渴，{54}。不久，理氏就怀孕了。理氏怀了81年的胎，最后生下一个男孩。这男孩一生下来头发和眉毛就都是白色的，还有白白的长胡子。因此，理氏给他{55}了个名字叫“老子”。老子生下来就会{56}，他指着院子中的一棵李子树说：“李就是我的姓。”",
+  qs:[{n:53,o:["漂","滚","爬","走"],a:0,e:"Trên sông → quả mận 漂下来 (trôi xuống)."},
+      {n:54,o:["便将这个李子吃了","于是就把李子扔了","便回家去了","于是跳进了河里"],a:0,e:"Vừa nóng vừa khát → ăn quả mận; sau đó mới mang thai."},
+      {n:55,o:["拿","取","送","给"],a:1,e:"取名字 / 取了个名字 = đặt tên – cụm cố định."},
+      {n:56,o:["唱歌","跳舞","说话","说谎"],a:2,e:"Câu sau Lão Tử chỉ vào cây mận và nói → 会说话."}]},
+ {label:"第57–60题",text:"一天，夜深人静了，桌上的标点却开始吵架。逗号骄傲地说：“我的功劳最大。没有了我，句子怎么断开？人类怎么阅读？”句号不高兴地说：“我的功劳才最大，要不人类写的文章没有一句{57}的话！”感叹号嘟着小嘴说：“没了我，人类全是‘冷血动物’。”省略号急了，结结巴巴地说：“{58}。没了我，读者就没有了想象的空间。”这时，字典公公摸了摸胡子说：“你们每个人都有{59}，你们每个人都{60}不得！我想，只要大家一起努力，相互配合，文章就会更加精彩！”标点们听了都低下了头。",
+  qs:[{n:57,o:["完整","工整","完全","成功"],a:0,e:"Không có dấu chấm thì không có câu nào trọn vẹn → 完整的话."},
+      {n:58,o:["我，我没有功劳","功，功劳都是你们的","你，你们都走吧","我，我的功劳才最大"],a:3,e:"结结巴巴 (nói lắp) + đang tranh công giống các dấu khác → “我，我的功劳才最大”."},
+      {n:59,o:["优点","缺点","功劳","奖赏"],a:2,e:"Cả bài tranh 功劳 → ông Từ điển: ai cũng có công."},
+      {n:60,o:["加","缺","添","剪"],a:1,e:"缺不得 = không thể thiếu (giống 缺一不可)."}]}
+]},
+{title:"模拟试题集 – Đề 5",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷5 (tr.79–80). Đáp án theo bảng 答案 của sách (tr.259).",passages:[
+ {label:"第46–48题",text:"一个女孩走过一片草地，看见一只蝴蝶被刺弄伤了。她小心地为它{46}掉刺，让它飞向大自然。后来蝴蝶为了报恩，变成了一位仙女。仙女对小女孩说：“因为你很{47}，请你许个愿，我可以帮助你实现愿望。”小女孩想了想说：“我想要快乐。”于是仙女在她耳边悄悄地说了一句话，然后就走了。小女孩真的快乐地度过了一生。她年老时，有人问她：“请{48}我们，仙女到底说了什么？”她笑着说：“她告诉我，周围的每个人都需要我的关怀。”",
+  qs:[{n:46,o:["拔","插","打","钉"],a:0,e:"拔掉刺 = nhổ cái gai ra."},
+      {n:47,o:["快乐","孤独","善良","漂亮"],a:2,e:"Cô bé giúp con bướm → được báo ơn vì 善良 (tốt bụng)."},
+      {n:48,o:["告诉","通知","理解","需要"],a:0,e:"请告诉我们…… = xin hãy nói cho chúng tôi biết; câu trả lời cũng dùng 她告诉我."}]},
+ {label:"第49–52题",text:"有一天，少年时代的邓小平和村里的一群小伙伴在玩儿，看着巨大的石乌龟，他便对小伙伴们说：“我们爬到乌龟背上去玩儿好不好？”“我们可{49}，听大人们讲，这是不能{50}的，碰了它，会生病的。”可邓小平却不相信，他说：“一个石头做的乌龟有那么神奇吗？我不信，你们不敢爬，我去爬。”果然，邓小平在小伙伴们{51}的眼神中爬了上去，高兴地对站在下面的小伙伴们说：“{52}。”后来小伙伴们看邓小平也没有得什么病，也纷纷壮着胆子，爬上去玩耍。",
+  qs:[{n:49,o:["不信","不敢","不听","不拿"],a:1,e:"Câu sau của Đặng Tiểu Bình: 你们不敢爬 → 我们可不敢."},
+      {n:50,o:["摸","说","喝","打"],a:0,e:"不能摸 + 碰了它会生病 → 摸 (sờ, chạm)."},
+      {n:51,o:["欢喜","高兴","悲伤","吃惊"],a:3,e:"Các bạn sợ không dám, thấy cậu ấy trèo lên → ánh mắt 吃惊 (kinh ngạc)."},
+      {n:52,o:["我真的很害怕","太好玩儿了","乌龟真好吃","我生病了"],a:1,e:"高兴地说 → 太好玩儿了; sau đó các bạn cũng trèo lên chơi."}]},
+ {label:"第53–56题",text:"冬季运动会就要开始了，小鸟正在{53}：“为了锻炼身体，请朋友们积极报名参加比赛。”小狗、小兔、小马等都报名参加了比赛。“砰”的一声，裁判手中的枪响了。运动员飞快地跑了出去。小马跑在最{54}，小狗在它后面，小兔跑在最后面。小鸟大声地说：“现在跑在第一位的是小马。”这时候，小兔一着急，便摔倒了。大家都很{55}，不知道小兔伤得怎样。这时，小马突然转头向小兔跑去，背起小兔就往医务室里跑，而这个时候，小狗已经跑到了终点。当裁判把奖杯发给小狗时，小狗却捧着奖杯来到小马面前说：“{56}”",
+  qs:[{n:53,o:["演讲","苦恼","广播","唱歌"],a:2,e:"Chim nhỏ đang thông báo cho mọi người đăng ký → 广播 (phát thanh)."},
+      {n:54,o:["前面","后面","左面","右面"],a:0,e:"小狗在它后面 + 第一位的是小马 → 跑在最前面."},
+      {n:55,o:["害羞","担心","高兴","伤心"],a:1,e:"不知道小兔伤得怎样 → mọi người đều 担心 (lo lắng)."},
+      {n:56,o:["小兔怎么样了？","我得了第一名！","真正的冠军应该是你！","裁判出错了！"],a:2,e:"Chó cầm cúp đến trước mặt ngựa → nhường danh hiệu: nhà vô địch thật sự là bạn."}]},
+ {label:"第57–60题",text:"早茶是中国广东文化中很重要的一部分。{57}，茶水便自然是广东早茶中不可缺少的一部分。早茶的茶水以红茶为主，{58}乌龙茶、铁观音、普洱茶，也有人喜欢喝菊花茶。除了茶水外，早茶中还有茶点。茶点分为{59}两种：干点有饺子、包子、酥点等，湿点则有粥类、肉类、豆腐花等。其中又以干点做得最为精致，卖得{60}。吃早茶，成了广东人日常生活中不可缺少的一部分。",
+  qs:[{n:57,o:["什么是早茶","早茶有什么","既然称做“茶”","早茶中有茶水"],a:2,e:"既然……便/就…… = đã gọi là “trà” thì nước trà tất nhiên không thể thiếu."},
+      {n:58,o:["还有","没有","并且","而且"],a:0,e:"以红茶为主，还有…… = chủ yếu là hồng trà, ngoài ra còn có…"},
+      {n:59,o:["干湿","荤素","咸淡","冷热"],a:0,e:"Phía sau liệt kê 干点 và 湿点 → 干湿两种."},
+      {n:60,o:["最好","最差","最香","最冷"],a:0,e:"做得最为精致 → 卖得最好 (bán chạy nhất)."}]}
+]},
+{title:"模拟试题集 – Đề 6",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷6 (tr.97–98). Đáp án theo bảng 答案 của sách (tr.265).",passages:[
+ {label:"第46–48题",text:"有一位老人，{46}，并且体弱多病，所以他决定卖掉自己漂亮的住宅，搬到养老院去。住宅底价是8万英镑，因为很多人想购买，所以价钱在不断{47}。要不是身体不好，老人是不会卖掉这栋陪他度过大半生的住宅的。一个青年来到老人跟前，低声说：“我只有1万英镑。可是，如果您把住宅卖给我，我保证会让您生活在这里，和我一起生活。相信我，我会用整颗心来照顾您！”老人{48}了，把住宅以1万英镑的价钱卖给了他。",
+  qs:[{n:46,o:["无儿无女","快快乐乐","非常富有","自由自在"],a:0,e:"Không con cái + ốm yếu → phải vào viện dưỡng lão; cũng giải thích vì sao ông cảm động khi có người hứa chăm sóc."},
+      {n:47,o:["下降","上升","平稳","平常"],a:1,e:"Nhiều người muốn mua → giá không ngừng 上升 (tăng)."},
+      {n:48,o:["笑","哭","愤怒","愉快"],a:0,e:"老人笑了 rồi đồng ý bán. 愉快 là tính từ, không dùng như 笑了 ở đây."}]},
+ {label:"第49–52题",text:"小泽征尔是世界著名的指挥家。在一次世界优秀指挥家大赛中，他按照指定的乐谱{49}演奏，但他听到了错误的演奏声音。开始，他以为是乐队演奏出了错误，就停下来重新演奏，但还是{50}。他觉得是乐谱有问题。可是，在场的作曲家坚持说乐谱{51}没有问题。面对一大批音乐大师和权威人士，他想了又想，最后大声说：“{52}！”话音刚落，评委席上的评委们立即站起来，以热烈的掌声祝贺他夺得了第一名。",
+  qs:[{n:49,o:["指示","指挥","观看","欣赏"],a:1,e:"Ông là nhạc trưởng (指挥家) → 指挥演奏."},
+      {n:50,o:["正确","不对","问题","难看"],a:1,e:"但还是不对 = nhưng vẫn sai; sau đó ông nghi bản nhạc có vấn đề."},
+      {n:51,o:["绝对","可能","不会","能够"],a:0,e:"坚持说 + 绝对没有问题 = khăng khăng nói tuyệt đối không có vấn đề."},
+      {n:52,o:["乐谱真的没有错","大家谁都没有错","一定是乐谱错了","感谢大家对我的帮助"],a:2,e:"Ông tin vào phán đoán của mình (觉得是乐谱有问题) và thắng giải."}]},
+ {label:"第53–56题",text:"小猫、小熊、小羊还有小猴一起在森林里玩儿。他们看见小狗正在造房子，小猫说：“{53}”“好啊！”小羊说，“我要把房子造在{54}上。这样，我一出门就能吃到青青的草。”小猫说：“{55}。我要把房子造在小河边。这样，会有好多小鱼在河里等着我。”小熊说：“我是{56}在山洞里的，要不我们就在这里挖一个洞吧！”小猴听了说：“那怎么行？我看，还是住在树上最好，那多自在呀！”新房子到底造在哪儿呢？",
+  qs:[{n:53,o:["我们也来造一间房子，怎么样？","我们和小狗一起玩儿吧。","小狗多勤劳啊！","我们一起去小狗的新家吧。"],a:0,e:"Câu sau “好啊！” rồi mọi người bàn xây nhà ở đâu → lời rủ cùng xây nhà."},
+      {n:54,o:["沙漠","地球","山谷","草地"],a:3,e:"一出门就能吃到青青的草 → xây trên 草地."},
+      {n:55,o:["不好","同意","很好","好吗"],a:0,e:"Mèo phản đối ý của cừu rồi đưa ra ý mình (bờ sông) → 不好."},
+      {n:56,o:["居住","玩耍","吃饭","饮食"],a:0,e:"我是居住在山洞里的 = tôi sống trong hang."}]},
+ {label:"第57–60题",text:"随着中国国际{57}的不断提高，世界各地逐步掀起了“学汉语热”。中国的文化正逐步为世界所{58}、所接受，中国的工农业产品正逐步跨入更多国家的国门。{59}，或者只知道一些被歪曲了的形象。但是今天的中国{60}不同于以往，它正在以全新的姿态面对世界、面对未来。",
+  qs:[{n:57,o:["位置","地位","地步","地方"],a:1,e:"国际地位 = địa vị quốc tế – cụm cố định."},
+      {n:58,o:["了解","放弃","坚持","听说"],a:0,e:"为世界所了解、所接受 = được thế giới hiểu và chấp nhận."},
+      {n:59,o:["很多外国人原来对中国一无所知","很多外国人试图了解中国的情况","很多外国人从来不愿意到中国来","很多外国人迷上了中国文化"],a:0,e:"……，或者只知道一些被歪曲了的形象 → vế trước là “trước kia không biết gì”; 原来 đối lập với 今天."},
+      {n:60,o:["毕竟","既然","竟然","居然"],a:0,e:"毕竟不同于以往 = rốt cuộc/dù sao cũng đã khác xưa."}]}
+]},
+{title:"模拟试题集 – Đề 7",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷7 (tr.115–116). Đáp án theo bảng 答案 của sách (tr.270).",passages:[
+ {label:"第46–48题",text:"一位老太太坐在马路边，望着对面的高墙，总觉得它马上就会倒下。每次看到有人走过去，她就{46}地提醒说：“那个墙要倒了，离远点儿吧。”被提醒的人总是不解地看着她，然后顺着墙根走过去了，但那个墙并{47}倒。老太太很生气：“怎么不听我的话呢？”又有人走来，老太太又这样说。三天过去了，许多人从墙边走过去，并没有遇上危险。第四天，老太太感到有些{48}，便走到墙根下仔细观看，然而就在此时，墙倒了，老太太被掩埋在砖石中。",
+  qs:[{n:46,o:["善意","恶意","善良","温柔"],a:0,e:"善意地提醒 = nhắc nhở với ý tốt. 善良 là tính từ chỉ tính cách, ít dùng 善良地."},
+      {n:47,o:["没有","已经","刚刚","正好"],a:0,e:"并没有倒 = hoàn toàn không đổ (并 + phủ định)."},
+      {n:48,o:["难受","高兴","快乐","奇怪"],a:3,e:"Ba ngày tường không đổ → bà thấy 奇怪 (lạ), nên đến gần xem."}]},
+ {label:"第49–52题",text:"有一位女歌手，第一次登台演出，内心十分{49}。想到自己马上就要上场了，面对上千名观众，她的手心都在冒汗。“{50}”这时她突然觉得头脑一片空白，什么也记不住了，便产生了打退堂鼓的念头。就在这时，他的老师笑着走过来，随手将一个{51}塞到她的手里，说道：“这里面写着你要唱的歌词，如果你在台上忘了词，就{52}来看。”她握着这个纸团，像握着一根救命的稻草，匆匆上了台。也许有那个纸团握在手心，她的心里踏实了许多。那天她在台上发挥得很好，演出相当成功。但下台之后才发现，那个纸团里其实什么都没写。",
+  qs:[{n:49,o:["放松","轻松","紧张","兴奋"],a:2,e:"Lần đầu lên sân khấu, lòng bàn tay toát mồ hôi → 紧张."},
+      {n:50,o:["要是在舞台上忘了歌词怎么办？","要是我唱得不好怎么办？","大家会不会喜欢我呢？","要是我唱错了怎么办？"],a:0,e:"Câu sau: 头脑一片空白，什么也记不住了 + cô giáo đưa giấy ghi lời bài hát → sợ quên lời."},
+      {n:51,o:["纸团","苹果","信件","钢笔"],a:0,e:"Câu sau: 她握着这个纸团."},
+      {n:52,o:["关闭","打开","写下","留下"],a:1,e:"忘了词就打开来看 = quên lời thì mở ra xem."}]},
+ {label:"第53–56题",text:"这几天，动物们总是成群地在一起讨论着什么，原来主席选举大会就要举行了。“我看，应该选{53}，因为他是上次的主席！”鸭子说。“不行！不行！老虎{54}当了主席以后，心里就没有我们了，我才不要选他呢。”兔子说。“那就选我吧，我可{55}像老虎一样。”大熊猫说。“{56}！你整天除了吃就是睡，到时我们有事情找谁去呀？”小猫不客气地说。“我认为这个主席应该由小马来当。大家想想，每次我们有什么困难，是谁第一个站出来帮助我们的？”小狗动情地说。“对呀对呀，上次小马帮我把大米搬到了家，不然我可搬不动。”“上星期，我的脚摔断了，小马就每天送我上学。”动物们七嘴八舌地说着。最终小马当选了，他说：“我一定会好好儿为大家服务的。”",
+  qs:[{n:53,o:["老虎","兔子","小马","熊猫"],a:0,e:"Câu sau thỏ phản đối: 老虎……我才不要选他."},
+      {n:54,o:["曾经","已经","刚刚","自从"],a:0,e:"老虎曾经当了主席 = hổ đã từng làm chủ tịch (việc trong quá khứ)."},
+      {n:55,o:["不会","一定","肯定","可能"],a:0,e:"我可不会像老虎一样 = tôi sẽ không như hổ đâu."},
+      {n:56,o:["我同意","你太懒了","你太勤劳了","你太胖了"],a:1,e:"整天除了吃就是睡 → 你太懒了."}]},
+ {label:"第57–60题",text:"我们每个人对“禁烟”这个词都有自己的{57}，有些人认为这是一些大型的烟草厂应该承担的责任，有些人认为这是环保部门应该做的事情。其实，{58}！近年来一直在提倡“禁烟”，但是要取得突破，还需要大众的认知及公共努力。例如，在日常生活及公共社交场所，我们到处可以看到“雾烟”，也常常可以{59}“脏气”。所以，在家中、公共场所无禁忌地吸烟，不仅对自己是一种{60}，而且对身边的朋友、家人及下一代都会有很大的影响。",
+  qs:[{n:57,o:["谅解","方法","理解","理由"],a:2,e:"对……有自己的理解 = mỗi người có cách hiểu riêng; sau đó liệt kê các cách hiểu."},
+      {n:58,o:["这个事情与“环保”有关","这是我们每一个人的责任","我们一定要取得零的突破","在公共场所不能吸烟"],a:1,e:"其实 phản bác các ý trên (trách nhiệm của nhà máy, của ngành môi trường) → là trách nhiệm của mỗi người."},
+      {n:59,o:["闻到","听到","见到","喝到"],a:0,e:"脏气 (không khí bẩn) → 闻到 (ngửi thấy)."},
+      {n:60,o:["危害","危险","折磨","痛苦"],a:0,e:"对自己是一种危害 = là một sự nguy hại cho bản thân."}]}
+]},
+{title:"模拟试题集 – Đề 8",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷8 (tr.133–134). Đáp án theo bảng 答案 của sách (tr.275).",passages:[
+ {label:"第46–48题",text:"有个太太多年来不断抱怨对面的女人很{46}：“那个女人连衣服都洗不干净，她晒在院子里的衣服，上面总是有脏东西，我真的不知道，那样的衣服她可怎么穿啊……”直到有一天，有个{47}的朋友到她家，才发现对面的女人衣服洗不干净的秘密。朋友拿了一{48}抹布，把这个太太窗户上的灰抹掉，说：“看，这不就干净了吗？”原来，是这位太太自己家的窗户脏了。",
+  qs:[{n:46,o:["勤劳","懒","干净","穷"],a:1,e:"Phàn nàn người kia giặt quần áo không sạch → chê là 懒 (lười)."},
+      {n:47,o:["细心","真心","开心","乐观"],a:0,e:"Người bạn 细心 (tinh ý) mới phát hiện ra bí mật."},
+      {n:48,o:["张","块","支","顶"],a:1,e:"Lượng từ của 抹布 (giẻ lau) là 块."}]},
+ {label:"第49–52题",text:"有个小男孩，头{49}球帽，手拿球棒和棒球来到后院。“我是世界上最伟大的打击手！”他很有自信地说。然后把球往空中一扔，用力挥棒，但却{50}打中。他没有灰心，又往空中一扔，大喊一声：“{51}！”可惜又落空了。他停下来，仔仔细细地将球棒和棒球检查了一遍，然后站了起来，又试了一次。这次他仍然{52}自己：“我是最杰出的打击手！”然而他的第三次尝试又落空了。“哇！”他突然跳了起来，“原来我是第一流的投手！”",
+  qs:[{n:49,o:["穿","戴","拿","取"],a:1,e:"戴帽子 = đội mũ (穿 dùng cho quần áo, giày)."},
+      {n:50,o:["没有","已经","曾经","刚才"],a:0,e:"但却没有打中 = nhưng lại không đánh trúng; câu sau 没有灰心."},
+      {n:51,o:["我是最厉害的打击手","我为什么打不中","我一定要仔细检查","我又试了一次"],a:0,e:"Hô lên để tự khích lệ, khớp với câu đầu và câu 52."},
+      {n:52,o:["倾诉","告诉","劝说","安慰"],a:1,e:"告诉自己 = tự nhủ với bản thân."}]},
+ {label:"第53–56题",text:"春天来了，一只小羊{53}了羊妈妈，独自去玩儿。走了一会儿，小羊看见了许多青草，高兴极了，跑过去正要吃，突然，一只{54}的大灰狼从草丛中跑出来，吓了小羊一跳。“哈哈！{55}，正饿得难受，你正好可以填饱我的肚子。”说完就扑过来。聪明的小羊赶紧抱着肚子在地上打滚：“我好疼啊，一定是得了流感，{56}死了，你快来吃掉我吧。”大灰狼听了非常害怕：“你得了流感？我吃了你一定也会难受的。”于是便垂头丧气地跑了。",
+  qs:[{n:53,o:["离开","永别","离去","别离"],a:0,e:"离开 + tân ngữ (羊妈妈) = rời khỏi. 离去 không mang tân ngữ; 永别/别离 quá nặng nghĩa."},
+      {n:54,o:["难看","凶恶","诚恳","温柔"],a:1,e:"大灰狼 làm cừu giật mình → 凶恶 (hung dữ)."},
+      {n:55,o:["我已经好几天没吃东西了","我已经等你好多天了","我好想你啊","我实在忍受不了你了"],a:0,e:"Câu sau: 正饿得难受 → đã mấy ngày không ăn."},
+      {n:56,o:["难受","难过","委屈","害羞"],a:0,e:"难受死了 = khó chịu chết đi được (cơ thể đau). 难过 thiên về buồn trong lòng."}]},
+ {label:"第57–60题",text:"由于网络已经{57}目前青少年掌握信息的一种主要方式，他们不可避免地受到网络语言的影响，所以在语言表达、思维方式等方面都会有所改变。但是，极不规范的网络语言{58}，阻碍和{59}了他们对汉语的学习。因此有必要出台{60}的规定进行规范，使网络语言朝着有利于青少年的角度发展。",
+  qs:[{n:57,o:["行为","作为","成为","成长"],a:2,e:"已经成为……方式 = đã trở thành một cách thức…"},
+      {n:58,o:["容易使青少年受到黄色信息的污染","帮助青少年了解外面的世界","有利于拓展青少年的眼界和知识面","对青少年造成了十分不利的后果"],a:3,e:"但是 + 极不规范 → mặt tiêu cực, và nói về ngôn ngữ chứ không phải thông tin đồi trụy."},
+      {n:59,o:["误导","诱导","指导","指挥"],a:0,e:"阻碍和误导 = cản trở và dẫn dắt sai (mang nghĩa xấu, đi cùng 阻碍)."},
+      {n:60,o:["关联","相关","关系","关于"],a:1,e:"相关的规定 = các quy định liên quan – cụm cố định."}]}
+]},
+{title:"模拟试题集 – Đề 9",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷9 (tr.151–152). Đáp án theo bảng 答案 của sách (tr.281).",passages:[
+ {label:"第46–48题",text:"主人外出，召来三个仆人，按他们的不同才能{46}银子：甲五千、乙两千、丙一千。主人走后，甲、乙二人用得到的银子做生意，分别{47}了五千、两千。丙仆人胆小，为显示对主人的忠诚，他将一千两银子埋了起来。主人回来后，对甲、乙二人十分满意，说：“好，我要把许多事交给你们管理，让你们享受当主人的快乐。”然后把丙仆人赶出门外，并将一千两银子{48}给已拥有一万两银子的那个仆人。",
+  qs:[{n:46,o:["发放","奖励","没收","分开"],a:0,e:"发放银子 = phát bạc cho (lúc này chưa phải thưởng)."},
+      {n:47,o:["赢","赚","赔","少"],a:1,e:"做生意 → 赚了 (kiếm lời); 赢 dùng cho thi đấu, cờ bạc."},
+      {n:48,o:["拥有","惩罚","奖赏","施舍"],a:2,e:"Chủ hài lòng với người giỏi → 奖赏 (thưởng)."}]},
+ {label:"第49–52题",text:"有一次，拳王阿里乘坐一架飞机外出。飞机起飞时，空姐{49}每位乘客系好自己的安全带。阿里因为自己的特殊名望，并没有{50}空姐所说的去做。空姐看见了，便来到阿里的身边，再次要求他系好安全带。阿里说道：“{51}。”这位空姐微笑着对阿里说了一句让他清醒的话：“超人用得着坐飞机吗？”阿里愣了一下，乖乖地系好了自己的安全带。从此，阿里不再骄傲。他知道，一个人，无论怎样{52}，都不是无所不能的超人。",
+  qs:[{n:49,o:["命令","要求","宣传","传播"],a:1,e:"Câu sau 再次要求他系好安全带 → 要求. 命令 quá mạnh với tiếp viên."},
+      {n:50,o:["按照","遵守","遵循","安排"],a:0,e:"按照……所说的去做 = làm theo lời…"},
+      {n:51,o:["超人是不用系安全带的","我是拳王","你凭什么命令我","你没有资格和我说话"],a:0,e:"Câu đáp của tiếp viên “超人用得着坐飞机吗？” → trước đó Ali tự xưng siêu nhân."},
+      {n:52,o:["高兴","忧伤","杰出","清醒"],a:2,e:"无论怎样杰出，都不是…… = dù xuất sắc đến đâu cũng không phải siêu nhân."}]},
+ {label:"第53–56题",text:"有一天晚上，一颗星星从天上掉下来，穿破了一栋房子的屋顶，落在地上。住在这栋房子里的女人听到声音，跑来一看，{53}了一颗星星。她把星星抱起来，放在怀里。“{54}？”女人的丈夫问。“一颗星星。”女人回答，“我们没有小孩，可以把它留下来。”她让星星喝了东西，又把它喂饱，最后把星星放在小床上，替它盖好被子，星星很{55}。但是丈夫不高兴了：“我们要星星干什么？它没有眼睛，看不见东西。”“但是它会发光。”女人回答。“它没有腿，不能{56}。”丈夫又说。“但是它会给我们带来快乐和幸福。”女人回答。女人是对的，星星除了吃饭睡觉以外，其余的时间都陪伴在这对夫妻身边，把快乐和幸福带给了他们。其实，人生快乐和幸福才是最重要的。",
+  qs:[{n:53,o:["发现","创造","创新","制造"],a:0,e:"跑来一看，发现了一颗星星."},
+      {n:54,o:["你发现了什么","你在干什么","我来帮助你怎么样","你为什么还不回来"],a:0,e:"Câu trả lời “一颗星星” → câu hỏi là “phát hiện ra cái gì?”."},
+      {n:55,o:["生气","害怕","满意","害羞"],a:2,e:"Được cho ăn, đắp chăn → ngôi sao rất 满意 (hài lòng)."},
+      {n:56,o:["走路","唱歌","读书","吃饭"],a:0,e:"没有腿 → 不能走路."}]},
+ {label:"第57–60题",text:"为了{57}婚姻中的问题，很多美国夫妇会{58}婚姻顾问的帮助。不过，婚姻顾问提供的不是免费服务，跟心理医生一样，他们是按小时计费的，1小时收费从80美元到150美元不等。一般来讲，至少要每周进行一次面谈，连续5次到10次，需要400美元到1500美元。对很多美国家庭{59}说，这不是一个小数字，因为{60}。",
+  qs:[{n:57,o:["解答","解除","解释","解决"],a:3,e:"解决问题 = giải quyết vấn đề."},
+      {n:58,o:["寻求","寻找","要求","哀求"],a:0,e:"寻求帮助 = tìm kiếm sự giúp đỡ – cụm cố định."},
+      {n:59,o:["而","且","来","去"],a:2,e:"对……来说 = đối với… mà nói."},
+      {n:60,o:["婚姻顾问收费比较合理","很多家庭需要这种服务","这种顾问服务效果很好","很多家庭平均收入并不高"],a:3,e:"Giải thích vì sao 不是一个小数字 → thu nhập nhiều gia đình không cao."}]}
+]},
+{title:"模拟试题集 – Đề 10",src:"Nguồn: 新汉语水平考试模拟试题集 HSK五级 · 模拟试卷10 (tr.169–170). Đáp án theo bảng 答案 của sách (tr.286).",passages:[
+ {label:"第46–48题",text:"很久以前，有一位非常有名的小提琴家，在{46}演奏会上表演时，他拉着拉着，G弦忽然{47}。但是，当时他并没有停止演奏。他立刻换了一首曲子，{48}为在场的观众演奏。这首曲子从头到尾可以不用G弦。没想到的是，观众很喜欢这首曲子，他表演得非常成功，观众给了他热烈的掌声。他的这首曲子也流传至今，成了世界名曲。",
+  qs:[{n:46,o:["一次","每次","几次","这次"],a:0,e:"在一次演奏会上 = trong một buổi hòa nhạc (kể chuyện xưa)."},
+      {n:47,o:["开了","跑了","关了","断了"],a:3,e:"Dây đàn → 断了 (đứt); sau đó phải đổi bài không dùng dây G."},
+      {n:48,o:["担心","继续","不能","愿意"],a:1,e:"并没有停止演奏 → 继续为观众演奏."}]},
+ {label:"第49–52题",text:"爱神和恶鬼一起来到人间。春天的时候，他们一起去花园游玩。爱神说：“啊！这么漂亮的鲜花，真美啊！”恶鬼说：“美什么呀？我怎么不{49}？而且那花朵的下面还有刺呢！”夏天到了，他们一起去山林游玩。爱神说：“瞧，多么美好的{50}呀！”恶鬼说：“美好什么？那树上还有虫子呢！”秋天，他们一起到田野游玩。看到{51}孩子在做游戏，爱神说：“看，多可爱的孩子呀！”恶鬼说：“我可不这么认为，一群孩子吵吵闹闹，{52}。”冬天，他们看到了满是白雪的人间。爱神说：“哈！多么洁净的大地！”恶鬼说：“有什么呀！那雪下全是脏土！”其实，生活中并不缺少美好的东西，只是缺少一双发现它的眼睛。",
+  qs:[{n:49,o:["觉得","知道","了解","认识"],a:0,e:"我怎么不觉得（美）? = sao tôi chẳng thấy đẹp?"},
+      {n:50,o:["风格","风景","风采","风度"],a:1,e:"Đi chơi núi rừng → 美好的风景 (phong cảnh)."},
+      {n:51,o:["一堆","一排","一个","一群"],a:3,e:"Câu sau: 一群孩子吵吵闹闹 → 一群."},
+      {n:52,o:["多可爱呀","一点儿都不安静","玩儿得多开心呀","像花儿一样美丽"],a:1,e:"Quỷ luôn chê: 吵吵闹闹 → 一点儿都不安静."}]},
+ {label:"第53–56题",text:"有一个农夫遇到了{53}，人们让他去找上帝帮忙。于是农夫找到上帝，对他说：“您能帮助我吗？我{54}给您一头牛作为感谢。”后来，农夫真的得到了上帝的帮助。当想到要给上帝一头牛的时候，农夫却舍不得了。要是不给上帝，他又怕上帝不高兴。于是他把牛带到{55}上去卖，另外又带了一只鸡。他把牛的价钱定为一百元，但是他定了一个条件：要买他的牛，就必须买他的鸡，不过鸡的价钱是两万元。结果，{56}，这个农夫就将卖牛的一百元钱给了上帝。",
+  qs:[{n:53,o:["事情","困难","办法","原因"],a:1,e:"遇到困难 = gặp khó khăn – cụm cố định; nên mới nhờ Thượng đế."},
+      {n:54,o:["愿意","意思","思想","想法"],a:0,e:"我愿意给您…… = tôi sẵn lòng biếu ngài… (cần động từ năng nguyện)."},
+      {n:55,o:["公园","操场","商店","市场"],a:3,e:"带到市场上去卖 = mang ra chợ bán."},
+      {n:56,o:["什么也没卖出去","卖了很多东西","牛和鸡都卖了","只把鸡卖了"],a:2,e:"Mua bò thì bắt buộc mua gà → cả bò và gà đều bán được; ông chỉ đưa 100 đồng tiền bò."}]},
+ {label:"第57–60题",text:"白菜{57}大白菜，原产地是中国的北方。白菜在19世纪传入日本和欧美。白菜的{58}非常多，北方的白菜有山东胶州大白菜、北京青白、天津绿、东北大矮白菜、山西阳城的大毛边等。{59}，南方的这些白菜是从北方引进过去的。中国的老百姓{60}是北方老百姓都很喜欢吃白菜。",
+  qs:[{n:57,o:["又叫","还是","名字","叫做"],a:0,e:"白菜又叫大白菜 = cải thảo còn gọi là…"},
+      {n:58,o:["种类","种数","数量","数目"],a:0,e:"Liệt kê nhiều giống cải → 种类非常多."},
+      {n:59,o:["现在北方没有白菜了","现在南方没有白菜了","现在中国没有白菜了","现在中国的南方也有白菜了"],a:3,e:"Câu sau: 南方的这些白菜是从北方引进的 → bây giờ miền Nam cũng có."},
+      {n:60,o:["特殊","特别","奇特","奇怪"],a:1,e:"特别是…… = đặc biệt là… (phó từ nhấn mạnh)."}]}
+]},
+{title:"Đề mini 1",passages:[
+ {label:"第46–48题",text:"有一个年轻人很想学画画，就去找一位有名的画家。画家问他：“你为什么想学画画？”年轻人说：“因为我想{46}有名的画家，像您一样。”画家听了，让他先在院子里画一棵树。年轻人画了一天，觉得画得很好。画家看了看，说：“你只看到了树的样子，{47}没有看到树的生命。”接着，画家让他每天早上都来看这棵树，看它在不同的天气里有什么不同。三个月以后，年轻人再画这棵树时，画家终于满意地点了点头，说：“{48}。”",
+  qs:[{n:46,o:["认为","作为","成为","以为"],a:2,e:"成为 + danh từ chỉ người/thân phận (成为画家). 认为/以为 = cho rằng/tưởng."},
+      {n:47,o:["却","才","再","又"],a:0,e:"只看到了…却没有看到… → chuyển ý trong cùng chủ ngữ."},
+      {n:48,o:["你画的树太小了","现在你画的才是真正的树","明天你不用来了","这棵树已经很老了"],a:1,e:"终于满意地点了点头 → cần một lời khen."}]},
+ {label:"第49–52题",text:"现在，越来越多的年轻人选择在网上购物。网上购物不但方便，{49}价格往往比商店里便宜。但是，网上购物也有一些问题。比如，衣服的颜色和大小可能和图片上不一样，买到手以后才发现并不{50}自己。因此，专家提醒大家，买东西之前要仔细看看别人的评价，{51}一下卖家的信用情况。{52}，这样才能放心地享受网上购物带来的方便。",
+  qs:[{n:49,o:["但是","因此","否则","而且"],a:3,e:"不但…而且 → tăng tiến."},
+      {n:50,o:["合适","适合","适应","符合"],a:1,e:"Phía sau có tân ngữ 自己 → 适合. 合适 không mang tân ngữ."},
+      {n:51,o:["理解","发现","了解","认识"],a:2,e:"了解情况 = tìm hiểu thông tin (信用情况)."},
+      {n:52,o:["网上的东西质量都不好","最好还要选择能够退换的商品","商店里的服务更好","年轻人应该少买衣服"],a:1,e:"Tiếp tục lời khuyên, sau đó 这样才能放心."}]},
+ {label:"第53–56题",text:"很多公司的员工每天都要在电脑前坐八个小时以上。长时间坐着不动，对身体的{53}很大。医生建议，每工作一个小时，最好站起来活动五到十分钟。{54}只是简单地走一走、伸伸腰，也能{55}身体的疲劳。另外，{56}，比如坐的时候背要直，眼睛和屏幕要保持一定的距离，这些小习惯都对健康很有帮助。",
+  qs:[{n:53,o:["影响","作用","效果","印象"],a:0,e:"对……的影响很大 – cụm cố định."},
+      {n:54,o:["虽然","因为","只有","即使"],a:3,e:"Vế sau có 也 → 即使…也."},
+      {n:55,o:["提高","发挥","减轻","增加"],a:2,e:"减轻疲劳 = giảm mệt mỏi."},
+      {n:56,o:["坐的姿势也非常重要","很多人喜欢在家工作","公司应该给员工加工资","电脑的价格越来越低"],a:0,e:"比如 phía sau nói về tư thế ngồi."}]},
+ {label:"第57–60题",text:"小李是一家公司的销售员。刚开始工作时，他的成绩一直不好。一次，一个客户{57}了他的产品，小李非常失望。经理知道以后，对他说：“被拒绝是很正常的事情，重要的是要{58}原因。”小李听了经理的话，开始认真{59}每一次失败的经验。他发现，客户真正关心的不是产品有多少功能，而是产品能不能帮他们解决问题。从那以后，小李在介绍产品时，总是先问清楚客户的需要。一年以后，{60}。",
+  qs:[{n:57,o:["批评","拒绝","反对","否认"],a:1,e:"Câu sau của giám đốc: 被拒绝是很正常的."},
+      {n:58,o:["发明","发展","达到","找出"],a:3,e:"找出原因 = tìm ra nguyên nhân."},
+      {n:59,o:["结束","完成","总结","集合"],a:2,e:"总结经验 = tổng kết kinh nghiệm."},
+      {n:60,o:["他决定换一份工作","他成了公司里成绩最好的销售员","经理离开了公司","客户越来越少了"],a:1,e:"Kết quả tốt sau khi thay đổi cách làm."}]}
+]},
+{title:"Đề mini 2",passages:[
+ {label:"第46–48题",text:"很多人觉得自己每天都很忙，{46}一天下来却不知道自己做了什么。专家认为，这是因为他们没有{47}好自己的时间。一个简单的方法是：每天早上花五分钟，把今天要做的事情写下来，再按重要程度排好顺序。{48}，这样就不会把时间浪费在不重要的事情上了。",
+  qs:[{n:46,o:["因此","可是","而且","于是"],a:1,e:"Bận ↔ không biết đã làm gì → chuyển ý."},
+      {n:47,o:["保护","保存","照顾","安排"],a:3,e:"安排时间 = sắp xếp thời gian."},
+      {n:48,o:["先做最重要的，再做别的","写完以后就可以休息了","不重要的事情也要马上做","每天的事情越少越好"],a:0,e:"Sau khi xếp theo mức quan trọng → làm việc quan trọng trước."}]},
+ {label:"第49–52题",text:"我七岁那年，爸爸教我骑自行车。刚开始，我总是担心会{49}，所以一直让爸爸在后面扶着车。骑了几圈以后，我越骑越{50}。突然，我回头一看，发现爸爸早就松开了手，正站在远处对我笑。原来，我已经一个人骑了很长一段路了。后来我才明白，爸爸是想让我知道：{51}你相信自己，就能做到很多原来以为做不到的事。{52}。",
+  qs:[{n:49,o:["迟到","生病","摔倒","迷路"],a:2,e:"担心 + bố phải đỡ xe → sợ ngã."},
+      {n:50,o:["自信","紧张","害怕","着急"],a:0,e:"Sau đó tự đi được một đoạn dài → càng đi càng tự tin."},
+      {n:51,o:["只有","即使","无论","只要"],a:3,e:"Vế sau có 就 → 只要…就."},
+      {n:52,o:["我不喜欢骑自行车","爸爸的工作很忙","这件事让我一直记到今天","自行车是爸爸买的"],a:2,e:"Câu kết của bài hồi ức."}]},
+ {label:"第53–56题",text:"中国是茶的故乡，喝茶的历史已经有几千年了。茶不仅是一种饮料，还{53}着中国人的生活态度。比如，客人来了，主人一般会先给客人倒一杯茶，表示欢迎和{54}。不同地方的人喜欢喝的茶也不一样：南方人喜欢喝绿茶，北方人比较喜欢喝花茶。另外，喝茶对身体也有很多好处，它可以帮助人们{55}疲劳。不过，{56}，比如晚上喝太多浓茶会影响睡眠。",
+  qs:[{n:53,o:["表演","体现","表扬","发表"],a:1,e:"体现……态度 = thể hiện thái độ."},
+      {n:54,o:["尊重","批评","怀疑","抱怨"],a:0,e:"表示欢迎和尊重; 3 từ còn lại mang nghĩa xấu."},
+      {n:55,o:["增加","改正","实现","消除"],a:3,e:"消除疲劳 = xua tan mệt mỏi."},
+      {n:56,o:["喝茶的人越来越少","茶的价格很贵","喝茶也要注意方法","外国人不喜欢喝茶"],a:2,e:"不过 + 比如晚上喝太多 → lưu ý cách uống."}]},
+ {label:"第57–60题",text:"一位老人在公园里散步，看到一个小男孩站在一棵苹果树下，{57}地看着树上的苹果。老人问：“你想吃苹果吗？我帮你摘一个吧。”小男孩说：“不用了，谢谢！我是在{58}苹果自己掉下来。”老人笑着说：“那你可能要等很长时间了。”小男孩{59}地回答：“没关系，我爸爸说过，{60}。”",
+  qs:[{n:57,o:["认真","马虎","随便","粗心"],a:0,e:"Nhìn chăm chú; 3 từ kia đều là “cẩu thả”."},
+      {n:58,o:["看","想","等","找"],a:2,e:"Câu sau: 要等很长时间."},
+      {n:59,o:["难过","自信","生气","害羞"],a:1,e:"没关系 → bình thản, tự tin."},
+      {n:60,o:["吃苹果对身体好","公园里不能摘苹果","要早点儿回家","只要耐心等待，好东西总会来的"],a:3,e:"Áp dụng lời bố sai chỗ → gây cười."}]}
+]}
+];
+
+/* ---------------- CHUNG ---------------- */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===b.dataset.sec));
+  window.scrollTo(0,0);
+});
+
+/* ---------------- PHẦN 1 ---------------- */
+$("#pairTbl").innerHTML="<tr><th>Cặp từ nối</th><th>Quan hệ</th><th>Nghĩa</th></tr>"+PAIRS.map(p=>`<tr><td class="zh" style="font-size:19px">${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join("");
+let p1Order=TRANS.map((_,i)=>i), p1Mark={};
+function renderP1(){
+  $("#p1List").innerHTML=p1Order.map((i,k)=>{const t=TRANS[i];const m=p1Mark[i]||"";
+  return `<div class="card ${m}" data-i="${i}">
+    <div class="vi"><span class="num">${k+1}.</span>${esc(t.vi)}</div>
+    <textarea placeholder="Viết câu tiếng Trung…"></textarea>
+    <div class="row-btns">
+      <button class="btn small" data-act="hint">Gợi ý</button>
+      <button class="btn small solid" data-act="ans">Xem đáp án</button>
+      <button class="mark ok ${m==="ok"?"sel":""}" data-act="ok">✓ Đúng</button>
+      <button class="mark bad ${m==="bad"?"sel":""}" data-act="bad">✗ Sai</button>
+    </div>
+    <div class="hint">Dùng: <span class="zh" style="font-size:19px">${t.pair}</span></div>
+    <div class="ans"><span class="zh">${t.zh}</span><div class="py" style="margin-top:4px">Câu khác vẫn đúng nếu dùng đúng cặp từ nối và đúng vị trí.</div></div>
+  </div>`}).join("");
+  p1Score();
+}
+function p1Score(){const v=Object.values(p1Mark);$("#p1Score").textContent=`Đúng ${v.filter(x=>x==="ok").length}/${TRANS.length} · Đã chấm ${v.length}`}
+$("#p1List").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const c=b.closest(".card");const i=+c.dataset.i;
+  const a=b.dataset.act;
+  if(a==="hint")c.querySelector(".hint").classList.toggle("show");
+  if(a==="ans")c.querySelector(".ans").classList.toggle("show");
+  if(a==="ok"||a==="bad"){p1Mark[i]=a;c.classList.remove("ok","bad");c.classList.add(a);
+    c.querySelectorAll(".mark").forEach(x=>x.classList.toggle("sel",x.dataset.act===a));
+    c.querySelector(".ans").classList.add("show");p1Score()}
+});
+$("#p1Shuffle").onclick=()=>{shuffle(p1Order);renderP1()};
+$("#p1ShowAll").onclick=()=>document.querySelectorAll("#p1List .ans").forEach(x=>x.classList.add("show"));
+$("#p1Reset").onclick=()=>{p1Order=TRANS.map((_,i)=>i);p1Mark={};renderP1()};
+renderP1();
+
+/* ---------------- PHẦN 2 ---------------- */
+let p2Order=WORDS.map((_,i)=>i), p2Rev=false, p2Shown=new Set(), p2Known=new Set(), p2OnlyUnknown=false;
+function renderP2(){
+  const set=$("#p2Set").value;
+  const rows=p2Order.filter(i=>(set==="all"||WORDS[i][0]===set)&&(!p2OnlyUnknown||!p2Known.has(i)));
+  const head=p2Rev
+    ?"<tr><th>STT</th><th>Nhóm</th><th>Nghĩa tiếng Việt</th><th>Học sinh viết tiếng Trung</th><th>Đáp án</th><th></th></tr>"
+    :"<tr><th>STT</th><th>Nhóm</th><th>Tiếng Trung</th><th>Pinyin</th><th>Học sinh điền nghĩa</th><th>Nghĩa</th><th></th></tr>";
+  $("#p2Tbl").innerHTML=head+rows.map((i,k)=>{const w=WORDS[i];const sh=p2Shown.has(i);const kn=p2Known.has(i)?"known":"";
+    const grp=w[0]==="a"?"4.2 搭配":"4.3 近义词";
+    const act=`<td class="act"><button class="btn small" data-act="show">${sh?"Ẩn":"Xem"}</button> <button class="btn small" data-act="know" title="Đánh dấu đã thuộc">${p2Known.has(i)?"✓ Thuộc":"✓"}</button></td>`;
+    if(p2Rev) return `<tr class="${kn}" data-i="${i}"><td class="stt">${k+1}</td><td class="grp">${grp}</td><td>${esc(w[3])}</td><td><input placeholder="viết chữ Hán…"></td><td class="reveal ${sh?"":"hid"}"><span class="zh" style="font-size:20px">${w[1]}</span><br><span class="py">${w[2]}</span></td>${act}</tr>`;
+    return `<tr class="${kn}" data-i="${i}"><td class="stt">${k+1}</td><td class="grp">${grp}</td><td class="zh" style="font-size:21px">${w[1]}</td><td class="py">${w[2]}</td><td><input placeholder="nghĩa…"></td><td class="reveal ${sh?"":"hid"}">${esc(w[3])}</td>${act}</tr>`;
+  }).join("");
+  const tot=WORDS.filter(w=>set==="all"||w[0]===set).length;
+  const kn=[...p2Known].filter(i=>set==="all"||WORDS[i][0]===set).length;
+  $("#p2Score").textContent=`Đã thuộc ${kn}/${tot}`;
+}
+$("#p2Tbl").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const i=+b.closest("tr").dataset.i;
+  if(b.dataset.act==="show"){p2Shown.has(i)?p2Shown.delete(i):p2Shown.add(i)}
+  if(b.dataset.act==="know"){p2Known.has(i)?p2Known.delete(i):p2Known.add(i)}
+  const vals=[...document.querySelectorAll("#p2Tbl tr[data-i]")].map(r=>[r.dataset.i,r.querySelector("input").value]);
+  renderP2();
+  vals.forEach(([id,v])=>{const r=document.querySelector(`#p2Tbl tr[data-i="${id}"]`);if(r)r.querySelector("input").value=v});
+});
+$("#p2Set").onchange=renderP2;
+$("#p2Mode").onclick=()=>{p2Rev=!p2Rev;p2Shown.clear();$("#p2Mode").textContent=p2Rev?"Chế độ: Việt → Trung":"Chế độ: Trung → Việt";renderP2()};
+$("#p2Shuffle").onclick=()=>{shuffle(p2Order);renderP2()};
+$("#p2ShowAll").onclick=()=>{WORDS.forEach((_,i)=>p2Shown.add(i));renderP2()};
+$("#p2HideAll").onclick=()=>{p2Shown.clear();renderP2()};
+$("#p2Unknown").onclick=()=>{p2OnlyUnknown=!p2OnlyUnknown;$("#p2Unknown").textContent=p2OnlyUnknown?"Hiện tất cả từ":"Chỉ hiện từ chưa thuộc";renderP2()};
+renderP2();
+
+/* ---------------- PHẦN 3 ---------------- */
+const L="ABCD";let cur=0,answers={},submitted=false,timerId=null,left=900;
+$("#p3Pick").innerHTML=TESTS.map((t,i)=>`<option value="${i}">${esc(t.title)}</option>`).join("");
+function renderP3(){
+  const t=TESTS[cur];
+  $("#p3Body").innerHTML=(t.src?`<p class="note">${esc(t.src)}</p>`:"")+t.passages.map(p=>{
+    const txt=esc(p.text).replace(/\{(\d+)\}/g,(_,n)=>{
+      const q=p.qs.find(x=>x.n==n);const a=answers[n];
+      let cls="";if(submitted)cls=a===q.a?"ok":"bad";
+      return `<span class="blank ${cls}" id="bl${n}">(${n}) ${a!==undefined?L[a]:"____"}</span>`});
+    const qs=p.qs.map(q=>`<div class="q ${submitted?"done":""}"><b>${q.n}.</b>
+      <div class="opts">${q.o.map((o,k)=>{let c="";
+        if(submitted){if(k===q.a)c="right";else if(answers[q.n]===k)c="wrong"}
+        else if(answers[q.n]===k)c="sel";
+        return `<button class="opt ${c}" data-n="${q.n}" data-k="${k}">${L[k]}. ${esc(o)}</button>`}).join("")}</div>
+      <div class="expl">Đáp án <b>${L[q.a]}</b> – ${esc(q.e)}</div></div>`).join("");
+    return `<div class="passage"><h3>${esc(p.label)}</h3><div class="ptext">${txt}</div>${qs}</div>`}).join("");
+}
+$("#p3Body").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||submitted)return;
+  answers[+b.dataset.n]=+b.dataset.k;renderP3();
+});
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function stopTimer(){clearInterval(timerId);timerId=null}
+$("#p3Start").onclick=()=>{if(timerId||submitted)return;timerId=setInterval(()=>{left--;
+  $("#p3Timer").textContent=left>=0?fmt(left):"-"+fmt(-left);$("#p3Timer").classList.toggle("late",left<=60);
+  if(left===0)alertTime()},1000)};
+function alertTime(){$("#p3Result").innerHTML="⏰ Hết 15 phút! Câu nào chưa làm thì chọn bừa ngay, không để trống, rồi bấm Nộp bài.";$("#p3Result").classList.add("show")}
+$("#p3Submit").onclick=()=>{
+  if(submitted)return;submitted=true;stopTimer();
+  const qs=TESTS[cur].passages.flatMap(p=>p.qs);
+  const right=qs.filter(q=>answers[q.n]===q.a).length;
+  const blank=qs.filter(q=>answers[q.n]===undefined).length;
+  const used=900-left;
+  let msg=right>=12?"Đạt chỉ tiêu 12/15 🎉":right>=10?"Gần đạt – xem lại các câu sai và chép cụm đúng vào sổ.":"Chưa đạt – ôn lại bảng 关联词 / 搭配 rồi làm lại đề.";
+  $("#p3Result").innerHTML=`<b>Kết quả: ${right}/${qs.length} câu đúng</b>${blank?` · bỏ trống ${blank} câu`:""}${timerId!==null||used>0?` · thời gian ${fmt(Math.max(used,0))}`:""}<br>${msg}`;
+  $("#p3Result").classList.add("show");renderP3();window.scrollTo({top:0,behavior:"smooth"});
+};
+function resetP3(){answers={};submitted=false;stopTimer();left=900;$("#p3Timer").textContent="15:00";$("#p3Timer").classList.remove("late");$("#p3Result").classList.remove("show");renderP3()}
+$("#p3Reset").onclick=resetP3;
+$("#p3Pick").onchange=e=>{cur=+e.target.value;resetP3()};
+renderP3();
+</script>
+</body>
+</html>
