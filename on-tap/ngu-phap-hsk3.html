@@ -128,6 +128,14 @@ main{padding:clamp(18px,3vw,40px) clamp(16px,3.5vw,48px) 120px}
  .bar .go{margin-left:0;width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
+.fold{display:none}
+@media(min-width:901px){
+ .fold{display:inline-flex;align-items:center;margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+ .fold:hover{background:rgba(255,255,255,.24)}
+ body.gap .wrap{grid-template-columns:minmax(0,1fr);max-width:1100px}
+ body.gap aside{display:none}
+}
+@media print{.fold{display:none!important}}
 </style>
 <script src="so-loi.js"></script>
 </head>
@@ -135,6 +143,7 @@ main{padding:clamp(18px,3vw,40px) clamp(16px,3.5vw,48px) 120px}
 <header class="top">
  <a class="bk" href="./">← Ôn tập</a>
  <div><b>Ôn tập ngữ pháp HSK3</b> <span>· Giáo trình New HSK 3 (3.0) · cô Thảo tiếng Trung</span></div>
+ <button class="fold" id="fold" type="button">«</button>
  <button class="menu" id="menu" aria-controls="side" aria-expanded="false">☰ Danh sách bài</button>
 </header>
 <div class="wrap">
@@ -660,6 +669,13 @@ addEventListener('hashchange',route);
 addEventListener('resize',()=>document.querySelectorAll('#qs textarea').forEach(grow));
 route();SoLoi.fab();
 }
+</script>
+<script>
+{const b=document.getElementById('fold'),sd=document.querySelector('aside');
+const set=g=>{document.body.classList.toggle('gap',g);b.innerHTML=g?'☰ Hiện danh sách bài':'« Ẩn danh sách bài';const t=g?'Mở danh sách bài':'Thu gọn danh sách bài';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',String(!g));try{localStorage.setItem('ontapgap',g?'1':'')}catch(e){}};
+let g=false;try{g=localStorage.getItem('ontapgap')==='1'}catch(e){}set(g);
+b.onclick=()=>set(!document.body.classList.contains('gap'));
+sd&&sd.addEventListener('click',e=>{if(document.body.classList.contains('gap')&&e.target===sd)set(false)});}
 </script>
 </body>
 </html>

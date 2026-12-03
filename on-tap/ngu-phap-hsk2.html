@@ -125,6 +125,17 @@ h1{margin:4px 0 2px;font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--
 }
 @media(max-width:600px){.exs .c{font-size:20px}.pth h2{font-size:21px}.tabs{width:100%}.tabs button{flex:1;padding:9px 8px}}
 @media print{aside,.bar,.tog,.send,.manual{display:none!important}.app{display:block}.pt,.grp{break-inside:avoid;border-color:#ccc}.line{display:block}}
+.fold{display:none}
+@media(min-width:861px){
+ .fold{display:grid;place-items:center;position:fixed;top:16px;left:232px;z-index:20;width:38px;height:38px;border-radius:10px;border:1px solid rgba(253,243,225,.35);background:rgba(255,255,255,.12);color:var(--sideink);font-size:20px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+ .fold:hover{filter:brightness(.95);border-color:var(--sideink)}
+ body.gap .app{grid-template-columns:58px minmax(0,1fr)}
+ body.gap aside{padding:0;cursor:pointer;overflow:hidden}
+ body.gap aside>*{display:none!important}
+ body.gap .fold{left:10px}
+ body.gap main{margin:0 auto;width:100%}
+}
+@media print{.fold{display:none!important}}
 </style>
 <script src="so-loi.js"></script>
 </head>
@@ -261,6 +272,14 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('i
 window.addEventListener('hashchange',fromHash);
 fromHash();SoLoi.fab();
 }
+</script>
+<button class="fold" id="fold" type="button">«</button>
+<script>
+{const b=document.getElementById('fold'),sd=document.querySelector('aside');
+const set=g=>{document.body.classList.toggle('gap',g);b.innerHTML=g?'»':'«';const t=g?'Mở danh sách bài':'Thu gọn danh sách bài';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',String(!g));try{localStorage.setItem('ontapgap',g?'1':'')}catch(e){}};
+let g=false;try{g=localStorage.getItem('ontapgap')==='1'}catch(e){}set(g);
+b.onclick=()=>set(!document.body.classList.contains('gap'));
+sd.addEventListener('click',e=>{if(document.body.classList.contains('gap')&&e.target===sd)set(false)});}
 </script>
 </body>
 </html>
