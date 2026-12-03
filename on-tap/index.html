@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Trang "Ôn tập" (mở từ nút 📝 Ôn tập ở trang chủ). Xem tự do, không cần mã học viên.
-     Thêm tài liệu ôn tập mới: thêm một mục vào mảng OT bên dưới (t = tên, d = mô tả, h = đường dẫn, z = chữ Hán trang trí). -->
+     Ngữ pháp HSK1-2-3 nằm trong bản đồ hanh-trinh.html (thẻ xanh). Thêm tài liệu ôn tập khác: thêm một mục vào mảng OT bên dưới (t = tên, d = mô tả, h = đường dẫn, z = chữ Hán trang trí). -->
 <title>Ôn tập – Cô Thảo tiếng Trung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;900&display=swap">
@@ -28,21 +28,33 @@ h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.15;color:var(--plum)}
 .it.sl .z{background:var(--plum);color:#fff}
 .bd{font-style:normal;font-size:13px;background:#b3261e;color:#fff;border-radius:999px;padding:2px 10px;vertical-align:3px;margin-left:6px}
 @media(prefers-reduced-motion:reduce){.it{transition:none}.it:hover{transform:none}}
+.map-card{position:relative;display:block;overflow:hidden;border-radius:22px;padding:22px 20px 20px;min-height:220px;color:#fff;text-decoration:none;background:linear-gradient(160deg,#1c74ad,#36a3da 55%,#74bf58);box-shadow:0 8px 24px rgba(28,116,173,.3);transition:transform .15s}
+.map-card:hover,.map-card:focus-visible{transform:translateY(-2px);outline:none;box-shadow:0 10px 28px rgba(28,116,173,.45)}
+.map-card .mt{max-width:62%;position:relative;z-index:1}
+.map-card small{display:inline-block;background:#ffffff2b;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.map-card b{display:block;font-size:clamp(21px,4.6vw,27px);line-height:1.2;margin:8px 0 6px}
+.map-card p{margin:0 0 12px;font-size:15px;opacity:.95}
+.map-card .lv{display:flex;flex-wrap:wrap;gap:6px}
+.map-card .lv span{background:#fff;color:var(--plum);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700}
+.map-card .go{display:inline-block;margin-top:14px;background:var(--plum);border-radius:12px;padding:8px 16px;font-weight:700}
+.map-card img{position:absolute;right:-6px;bottom:0;height:96%;max-height:260px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.3))}
+.map-card .bar{height:8px;background:#ffffff40;border-radius:9px;overflow:hidden;margin-top:12px;max-width:260px}.map-card .bar i{display:block;height:100%;background:#f7d36b}
+@media(prefers-reduced-motion:reduce){.map-card{transition:none}.map-card:hover{transform:none}}
 </style></head><body>
 <div class="wrap">
 <a class="back" href="../">← Trang chủ</a>
 <div class="head"><div class="seal">复</div><div><h1>Ôn tập</h1><p>Tài liệu ôn tập tổng hợp theo giáo trình New HSK 3.0</p></div></div>
+<a class="map-card" href="hanh-trinh.html" aria-label="Hành trình ngữ pháp HSK1 đến HSK3"><div class="mt"><small>✈ Ngữ pháp New HSK 3.0</small><b>Hành trình khám phá Trung Hoa</b><p>Bay từ Việt Nam qua 3 sân bay HSK. Mỗi bài ngữ pháp là một chặng, có hướng dẫn viên Sen dẫn đường.</p><div class="lv"><span>HSK1 · 15 chặng</span><span>HSK2 · 15 chặng</span><span>HSK3 · 18 chặng</span></div><div class="bar"><i id="mp" style="width:0"></i></div><span class="go" id="mg">Bắt đầu hành trình →</span></div><img src="anh/sen.png" alt=""></a>
 <div class="list" id="list"></div>
 </div>
 <script>
 {
 const OT=[
- {t:"Ngữ pháp HSK1 3.0",d:"15 bài · 41 điểm ngữ pháp",h:"ngu-phap-hsk1.html",z:"语"},
- {t:"Ngữ pháp HSK2 3.0",d:"15 bài · 45 điểm ngữ pháp",h:"ngu-phap-hsk2.html",z:"法"},
- {t:"Ngữ pháp HSK3 3.0",d:"18 bài · 63 điểm ngữ pháp",h:"ngu-phap-hsk3.html",z:"文"},
  {t:"Sổ lỗi sai",d:"Câu em làm sai tự lưu vào đây để ôn lại",h:"so-loi-sai.html",z:"错",sl:1}
 ];
-let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem('ct-so-loi')||'{}')).length}catch(e){}
+let n=0,dn=0;try{dn=JSON.parse(localStorage.getItem('cothao-hanhtrinh')||'[]').length}catch(e){}
+document.getElementById('mp').style.width=(dn/48*100)+'%';if(dn)document.getElementById('mg').textContent=`Đi tiếp (${dn}/48 chặng) →`;
+try{n=Object.keys(JSON.parse(localStorage.getItem('ct-so-loi')||'{}')).length}catch(e){}
 document.getElementById('list').innerHTML=OT.map(o=>`<a class="it${o.sl?' sl':''}" href="${o.h}"><span class="z">${o.z}</span><div><b>${o.t}${o.sl&&n?` <em class="bd">${n} câu</em>`:''}</b><span>${o.d}</span></div><span class="a">›</span></a>`).join('');
 }
 </script>

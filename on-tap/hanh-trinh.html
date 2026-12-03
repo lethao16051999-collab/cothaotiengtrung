@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Trang "Hành trình HSK" trong mục Ôn tập: bản đồ 48 chặng (HSK1 15 · HSK2 15 · HSK3 18).
+     Sửa nội dung một chặng: tìm tên tỉnh trong mảng L bên dưới.
+     Ảnh: thư mục anh/ (ảnh lớn) và anh/t/ (ảnh nhỏ trên bản đồ), nguồn Unsplash, tên tác giả ở mảng CR. -->
+<title>Hành trình HSK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans:wght@600&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vui, phiêu lưu, có người dẫn đường thân thiện
+   IDEA: bản đồ kho báu: bay từ Việt Nam qua 3 sân bay HSK, hướng dẫn viên Sen dẫn khám phá từng vùng
+   PICTURE: lục địa minh họa giữa biển, đường uốn lượn, mỗi chặng có ảnh thật tròn; thẻ chặng mở ảnh lớn
+   COLOUR and TYPE: biển xanh, đỏ mận thương hiệu, vàng gold; Be Vietnam Pro + Noto Serif SC
+   LAYOUT: thanh tiến độ dính trên cùng, bản đồ cuộn dọc từ dưới lên, thẻ trượt từ đáy màn hình */
+:root{color-scheme:light;--plum:#7A1F3D;--gold:#E0A82E;--ink:#2a1218;--cream:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:170px}
+body{margin:0;background:linear-gradient(#1c74ad,#36a3da 40%,#2b8fc9);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff;padding:10px max(4vw,14px) 12px;box-shadow:0 4px 18px #0005}
+.in{max-width:560px;margin:0 auto}
+.row{display:flex;align-items:center;gap:10px}
+.back{color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.9;min-height:32px;display:inline-flex;align-items:center}
+.help{margin-left:auto;border:0;background:#ffffff26;color:#fff;border-radius:99px;min-height:36px;padding:0 12px 0 4px;font:600 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.help img{width:28px;height:28px;border-radius:50%}
+.top h1{margin:4px 0 0;font-size:clamp(20px,5vw,28px);line-height:1.1;font-weight:800;text-wrap:balance}
+.top p{margin:3px 0 8px;font-size:13px;opacity:.9}
+.bar{height:10px;background:#ffffff30;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f7d36b,var(--gold));transition:width .6s}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{flex:1 1 0;min-height:44px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;font:600 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;padding:5px 6px;line-height:1.2}
+.chip b{display:block;font-size:15px}.chip:hover{background:#ffffff33}
+.map{max-width:560px;margin:0 auto}
+svg{display:block;width:100%;height:auto}
+.node,.air{cursor:pointer}.node:focus,.air:focus{outline:none}
+.node:focus-visible .core,.node:hover .core{stroke-width:6}
+.zh{font:700 14px 'Noto Serif SC',serif;fill:#2a1218;paint-order:stroke;stroke:#fffbea;stroke-width:4px;text-anchor:middle}
+.num{font:800 16px 'Be Vietnam Pro',sans-serif;text-anchor:middle;dominant-baseline:central}
+.emo{font-size:20px;text-anchor:middle;dominant-baseline:central}
+.cl{animation:dr 38s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(70px)}}
+.bk{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .25s;z-index:8}
+.sh{position:fixed;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,110%);transition:transform .3s;background:var(--cream);border-radius:22px 22px 0 0;z-index:9;box-shadow:0 -10px 40px #0006;max-height:92vh;overflow:auto;overscroll-behavior:contain}
+.open .bk{opacity:1;pointer-events:auto}.open .sh{transform:translate(-50%,0)}
+.x{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;width:44px;height:44px;border:0;border-radius:50%;background:#fffaf0e6;font-size:24px;cursor:pointer;color:var(--ink);z-index:2;box-shadow:0 2px 8px #0003}
+.hero{position:relative;aspect-ratio:16/10;background:#d9c7a8;border-radius:22px 22px 0 0;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.cr{position:absolute;left:8px;top:8px;background:#000a;color:#fff;font-size:12px;padding:3px 9px;border-radius:99px;text-decoration:none}
+.cap{position:absolute;left:10px;bottom:8px;background:#fffaf0e6;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;max-width:58%}
+.bd{padding:14px 18px calc(22px + env(safe-area-inset-bottom))}
+.tag{display:inline-block;color:#fff;font-weight:600;font-size:13px;padding:4px 12px;border-radius:99px}
+.ttl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+.hz{margin:0;font:700 34px/1.1 'Noto Serif SC',serif;color:var(--plum)}
+.py{font:600 18px 'Noto Sans','Be Vietnam Pro',sans-serif;color:#9a6b10}
+.vi{font-size:16px;font-weight:600}
+.say{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.say img{width:56px;height:56px;border-radius:50%;flex:none;border:3px solid #fff;box-shadow:0 2px 8px #0002}
+.say p{margin:0;background:#fff;border-radius:4px 16px 16px 16px;padding:10px 12px;box-shadow:0 2px 8px #0001;font-size:15px}
+.say b{color:var(--plum)}
+.cards{display:grid;gap:10px}
+.cd{background:#f6ecd9;border-radius:16px;padding:10px 14px}
+.lab{font-size:13px;font-weight:800;color:var(--plum)}
+.kw .h{font:700 21px 'Noto Serif SC',serif}.kw .p{font:600 15px 'Noto Sans',sans-serif;color:#9a6b10;margin-left:6px}
+.cd p{margin:2px 0 0;font-size:15px}
+.acts{display:grid;gap:8px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:2px solid var(--plum);background:#fff;color:var(--plum);font:600 16px 'Be Vietnam Pro',sans-serif;text-decoration:none;cursor:pointer;padding:0 14px}
+.btn.pri{background:var(--plum);color:#fff}
+.btn:focus-visible,.chip:focus-visible,.x:focus-visible,.help:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{text-align:center;color:#fff;font-size:13px;opacity:.9;padding:10px 16px 28px}
+.note a{color:#fff}
+/* hướng dẫn lần đầu */
+.tour{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 30% 80%,#1c74adee,#0d3f63f5);display:none;align-items:flex-end;justify-content:center}
+.tour.on{display:flex}
+.tw{position:relative;width:min(560px,100%);height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.tw .gd{position:absolute;left:-6px;bottom:0;height:min(58vh,520px);width:auto;filter:drop-shadow(0 10px 30px #0006);pointer-events:none}
+.bub{position:relative;margin:0 14px calc(min(58vh,520px) * .55) auto;width:min(330px,62%);background:var(--cream);border-radius:20px 20px 4px 20px;padding:16px 16px 12px;box-shadow:0 10px 30px #0005}
+.bub h2{margin:0 0 6px;font-size:19px;line-height:1.25;color:var(--plum)}
+.bub p{margin:0 0 10px;font-size:15px}
+.dots{display:flex;gap:6px;margin-bottom:10px}.dots i{width:8px;height:8px;border-radius:50%;background:#d8c7a7}.dots i.a{background:var(--plum);width:20px;border-radius:9px}
+.tb{display:flex;gap:8px}.tb .btn{flex:1;min-height:44px;font-size:15px}
+@media(max-width:420px){.bub{width:auto;margin-left:38%;margin-right:10px;padding:13px 13px 10px}.bub h2{font-size:17px}.bub p{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.cl{animation:none}.sh,.bk,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="row"><a class="back" href="./">← Ôn tập</a><button class="help" id="help" aria-label="Xem lại hướng dẫn"><img src="anh/sen-mat.jpg" alt="">Hỏi Sen</button></div>
+  <h1>Hành trình khám phá Trung Hoa</h1>
+  <p id="now">Ngữ pháp HSK1 – HSK2 – HSK3 · mỗi bài là một chặng</p>
+  <div class="bar"><i id="pg" style="width:0"></i></div>
+  <div class="chips" id="chips"></div>
+</div></header>
+<main class="map" id="map"></main>
+<p class="note">Ảnh thật từ <a href="https://unsplash.com/?utm_source=co_thao_tieng_trung&amp;utm_medium=referral">Unsplash</a>, ghi tên tác giả trên từng ảnh. Tiến độ được lưu trên máy này.</p>
+<div id="bk" class="bk"></div>
+<div id="sh" class="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><button class="x" id="x" aria-label="Đóng">×</button><div id="sc"></div></div>
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-labelledby="tT"><div class="tw">
+  <img class="gd" src="anh/sen.png" alt="Hướng dẫn viên Sen">
+  <div class="bub"><div class="dots" id="dots"></div><h2 id="tT"></h2><p id="tP"></p><div class="tb"><button class="btn" id="tSkip">Bỏ qua</button><button class="btn pri" id="tNext">Tiếp →</button></div></div>
+</div></div>
+<script>
+{
+const LINK=(lv,n)=>`ngu-phap-hsk${lv}.html#bai-${n}`;
+const IMG=k=>`anh/${k}.jpg`,TH=k=>`anh/t/${k}.jpg`;
+/* tác giả ảnh: khóa chặng → [tên, username Unsplash] */
+const CR={"1-1": ["Willian Justen de Vasconcellos", "willianjusten"], "1-2": ["Lan Lin", "lanlinn"], "1-3": ["Dan Freeman", "danfreemanphoto"], "1-4": ["Siyun Tsang", "srt0"], "1-5": ["Weichao Deng", "juniperphoton"], "1-6": ["Sandra Mosconi", "sanmosconi"], "1-7": ["xiao huya", "xiaohuya"], "1-8": ["Lukas W.", "theluki"], "1-10": ["Robynne O", "roborobs"], "1-11": ["Bo Zhang", "bozh_ntu"], "1-12": ["kuangkuang xia", "xiakuangkuang"], "1-13": ["CY", "bearcy"], "1-14": ["jevens julian", "julian11"], "1-15": ["Yilei (Jerry) Bao", "yileijerrybao"], "2-1": ["Li Yang", "ly0ns"], "1-9": ["Jerry Wang", "jerry_318"], "2-2": ["MIGUEL BAIXAULI", "miguelbaixauli"], "2-4": ["Max Chen", "maxchen2k"], "2-5": ["Jun Ren", "renjunn"], "2-6": ["Aaron Greenwood", "onevibe"], "2-7": ["飞凌鱼京", "feilingyujing"], "2-3": ["Peijia Li", "peiijiaa"], "2-8": ["Xiaoyu Zhang", "timosee"], "2-9": ["ran liwen", "nikol_royce"], "2-10": ["Mauricio Manzato", "mauriciomanzato"], "2-11": ["Qingbao Meng", "ideasboom"], "2-12": ["Charles MingZ", "charlesmingz"], "2-13": ["Tristan", "esaenos"], "2-14": ["Terry", "blueskin"], "2-15": ["Xiaolin Zhang", "henry_zh"], "3-1": ["Rafik Wahba", "rafikwahba"], "3-2": ["lin zhaohai", "haydenlllam"], "3-3": ["Colby Thomas", "jrnxf"], "3-4": ["R HAI", "huakaiqingyou"], "3-5": ["Kitty A", "kittyphotography"], "3-7": ["Josef Wojcik", "yungchub"], "3-8": ["Gary", "gary9777"], "3-10": ["Say Wah Lee", "leesaywah"], "3-11": ["Fenghua", "fenghua1975"], "3-12": ["Chuck Eugene", "chuckhifi"], "3-13": ["Noppon Meenuch", "noppon_me"], "3-14": ["Shihan Yin", "zoe0916"], "3-6": ["Songyang", "00vsy"], "3-9": ["Amo Journey", "amojourney"], "3-16": ["Dendy", "dnd_sgn"], "3-17": ["Calvin Wong", "calvinnator"], "3-18": ["Henry Li", "henrylihao525"], "3-15": ["Mick Haupt", "rocinante_11"]};
+/* [chữ Hán, pinyin, tên Việt, chú thích ảnh, [Cảnh đẹp], [Ẩm thực], [Văn hóa]]  mỗi mục: [Hán, pinyin, lời giới thiệu] */
+const L=[
+{lv:1,name:'HSK1',c:'#2e8b57',air:['南宁','Nánníng','Nam Ninh'],area:'Hoa Nam – Tây Nam',
+ intro:'Chúng ta hạ cánh ở Nam Ninh – thủ phủ Quảng Tây, tỉnh giáp biên giới Việt Nam. Đi qua 15 tỉnh miền Nam và Tây Nam, mỗi tỉnh là một bài ngữ pháp. Qua đủ 15 chặng là lên máy bay tới Sân bay HSK2 Thượng Hải!',s:[
+['广西','Guǎngxī','Quảng Tây','Sông núi Quế Lâm',['桂林山水','Guìlín shānshuǐ','Sông Li uốn quanh hàng nghìn ngọn núi đá vôi. Cảnh này được in ở mặt sau tờ 20 tệ.'],['螺蛳粉','luósīfěn','Bún ốc Liễu Châu: bún gạo, nước dùng ốc, măng chua – mùi rất "đặc biệt" nhưng ăn là nghiện.'],['壮族','Zhuàngzú','Người Choang – dân tộc thiểu số đông nhất Trung Quốc, có tiếng nói gần với người Tày, Nùng ở Việt Nam.']],
+['广东','Guǎngdōng','Quảng Đông','Tháp Quảng Châu bên sông Châu Giang',['广州塔','Guǎngzhōu Tǎ','Tháp Quảng Châu cao 600 m, dáng thon nên được gọi vui là "eo thon" 小蛮腰.'],['早茶','zǎochá','Đi uống trà sáng, gọi há cảo 虾饺, xíu mại 烧卖 – thói quen của người Quảng Đông.'],['粤语','Yuèyǔ','Người Quảng Đông nói tiếng Quảng, khác hẳn tiếng Phổ thông. Nhiều người Hoa ở Chợ Lớn cũng nói tiếng này.']],
+['香港','Xiānggǎng','Hồng Kông','Cảng Victoria',['维多利亚港','Wéiduōlìyà Gǎng','Hai bờ cảng là rừng nhà chọc trời; buổi tối có màn trình diễn ánh sáng trên các tòa nhà.'],['菠萝包','bōluóbāo','Bánh mì "dứa": vỏ giòn ngọt nứt như quả dứa, thật ra bên trong không có dứa.'],['叮叮车','dīngdīng chē','Xe điện hai tầng chạy từ năm 1904, kêu "đinh đinh" nên có tên này.']],
+['澳门','Àomén','Ma Cao','Tàn tích nhà thờ Thánh Phao-lô',['大三巴牌坊','Dàsānbā Páifāng','Bức mặt tiền bằng đá còn lại sau trận hỏa hoạn năm 1835 – biểu tượng của Ma Cao.'],['葡式蛋挞','Púshì dàntà','Bánh tart trứng kiểu Bồ Đào Nha, vỏ ngàn lớp, mặt cháy xém thơm.'],['中西合璧','zhōngxī hébì','Ma Cao từng do Bồ Đào Nha quản lý tới năm 1999, biển tên đường vẫn ghi cả chữ Hán và tiếng Bồ.']],
+['海南','Hǎinán','Hải Nam','Biển Tam Á lúc hoàng hôn',['三亚','Sānyà','Tam Á có biển xanh, cát trắng, được gọi là "Hawaii phương Đông".'],['文昌鸡','Wénchāng jī','Gà Văn Xương – nguồn gốc của món cơm gà Hải Nam nổi tiếng khắp Đông Nam Á.'],['黎锦','Lí jǐn','Thổ cẩm của người Lê, được UNESCO ghi danh là di sản văn hóa phi vật thể.']],
+['云南','Yúnnán','Vân Nam','Ruộng bậc thang Nguyên Dương',['元阳梯田','Yuányáng tītián','Ruộng bậc thang của người Hà Nhì, di sản thế giới – mùa nước đổ phản chiếu cả bầu trời.'],['过桥米线','guòqiáo mǐxiàn','Bún qua cầu: chan nước dùng thật nóng vào bát, thịt lát mỏng chín ngay trong bát.'],['少数民族','shǎoshù mínzú','Vân Nam có 25 dân tộc thiểu số, nhiều nhất Trung Quốc, và giáp Lào Cai, Hà Giang của Việt Nam.']],
+['贵州','Guìzhōu','Quý Châu','Thác Hoàng Quả Thụ',['黄果树瀑布','Huángguǒshù Pùbù','Thác cao gần 78 m, rộng hơn 100 m; phía sau màn nước có hang Thủy Liêm để đi xuyên qua.'],['酸汤鱼','suāntāng yú','Cá nấu canh chua đỏ của người Miêu, vị chua từ cà chua lên men.'],['苗族银饰','Miáozú yínshì','Trang sức bạc của người Miêu (người H\'Mông ở Việt Nam cùng gốc với dân tộc này): mũ, vòng cổ bạc có bộ nặng tới vài ki-lô-gam trong ngày lễ.']],
+['四川','Sìchuān','Tứ Xuyên','Gấu trúc (ảnh minh họa)',['大熊猫','dàxióngmāo','Tứ Xuyên là quê hương của gấu trúc; Thành Đô có trung tâm nghiên cứu nuôi gấu trúc rất nổi tiếng.'],['麻婆豆腐','mápó dòufu','Đậu phụ Ma Bà: cay của ớt, tê đầu lưỡi nhờ hoa tiêu 花椒 – vị "麻辣" đặc trưng.'],['慢生活','màn shēnghuó','Người Thành Đô nổi tiếng sống chậm: ngồi quán trà cả buổi, chơi mạt chược, trò chuyện.']],
+['重庆','Chóngqìng','Trùng Khánh','Trùng Khánh về đêm',['洪崖洞','Hóngyá Dòng','Khu nhà sàn nhiều tầng bám vách núi, đêm lên đèn lung linh như trong phim hoạt hình.'],['火锅','huǒguō','Lẩu cay Trùng Khánh: nồi dầu ớt đỏ rực, nhúng lòng, vịt, rau – càng ăn càng nóng.'],['山城','shānchéng','"Thành phố núi": ở ga Lý Tử Bá, tàu điện chạy xuyên qua tầng 6–8 của một tòa nhà chung cư.']],
+['湖南','Húnán','Hồ Nam','Rừng cột đá Trương Gia Giới',['张家界','Zhāngjiājiè','Hàng nghìn cột đá cao vút giữa mây, được cho là gợi cảm hứng cho núi bay trong phim Avatar.'],['剁椒鱼头','duòjiāo yútóu','Đầu cá hấp phủ ớt băm đỏ – người Hồ Nam ăn cay "chỉ sợ không cay" 怕不辣.'],['湘绣','Xiāngxiù','Tranh thêu Hồ Nam, một trong "tứ đại danh thêu" của Trung Quốc.']],
+['湖北','Húběi','Hồ Bắc','Hoàng Hạc Lâu, Vũ Hán',['黄鹤楼','Huánghè Lóu','Lầu bên sông Trường Giang, gắn với bài thơ "Hoàng Hạc Lâu" của Thôi Hiệu mà người Việt rất thuộc.'],['热干面','règānmiàn','Mì khô trộn sốt vừng – bữa sáng quen thuộc của người Vũ Hán.'],['长江','Cháng Jiāng','Trường Giang là sông dài nhất Trung Quốc; ở Hồ Bắc có đập Tam Hiệp 三峡大坝 khổng lồ.']],
+['江西','Jiāngxī','Giang Tây','Bình sứ xanh trắng (ảnh minh họa)',['庐山','Lú Shān','Núi Lư Sơn với thác nước trong thơ Lý Bạch: "飞流直下三千尺" – thác bay thẳng xuống ba nghìn thước.'],['瓦罐汤','wǎguàn tāng','Canh hầm trong niêu đất nhỏ, xếp trong vại lớn hầm cả đêm – món sáng của Nam Xương.'],['青花瓷','qīnghuācí','Cảnh Đức Trấn làm sứ hơn nghìn năm, được gọi là "kinh đô đồ sứ"; nổi tiếng nhất là sứ xanh trắng.']],
+['福建','Fújiàn','Phúc Kiến','Phúc Kiến lên đèn',['土楼','tǔlóu','Thổ lâu: nhà đất hình tròn nhiều tầng, cả dòng họ người Khách Gia sống chung – di sản thế giới.'],['佛跳墙','fótiàoqiáng','"Phật nhảy tường": món hầm bào ngư, hải sâm… thơm đến mức Phật cũng muốn nhảy tường sang ăn.'],['乌龙茶','wūlóngchá','Quê hương trà Ô Long, nổi tiếng nhất là Thiết Quan Âm 铁观音.']],
+['浙江','Zhèjiāng','Chiết Giang','Ven Hồ Tây, Hàng Châu',['西湖','Xī Hú','Hồ Tây Hàng Châu – câu nói nổi tiếng: "Trên có thiên đường, dưới có Tô Hàng" 上有天堂，下有苏杭.'],['东坡肉','Dōngpō ròu','Thịt kho Đông Pha, mềm tan, gắn với nhà thơ Tô Đông Pha.'],['龙井茶','Lóngjǐng chá','Trà Long Tỉnh hái từ đồi chè quanh Hồ Tây, lá dẹt xanh, nước trà thơm mát.']],
+['江苏','Jiāngsū','Giang Tô','Chuyết Chính Viên, Tô Châu',['拙政园','Zhuōzhèng Yuán','Vườn lớn nhất Tô Châu: non bộ, hồ nước, hành lang uốn khúc – di sản thế giới.'],['松鼠桂鱼','sōngshǔ guìyú','Cá quế "sóc": khứa hoa, chiên giòn, rưới sốt chua ngọt, dựng lên như con sóc.'],['昆曲','kūnqǔ','Côn khúc – loại kịch hát cổ, được UNESCO ghi danh từ năm 2001.']]]},
+{lv:2,name:'HSK2',c:'#c4661a',air:['上海','Shànghǎi','Thượng Hải'],area:'Miền Trung – Tây Bắc – Đông Bắc',
+ intro:'Chào mừng tới Thượng Hải! Từ đây chúng ta ngược lên miền Trung, sang sa mạc Tây Bắc rồi vòng về Đông Bắc – 15 chặng, 15 bài. Đích đến: Sân bay HSK3 Bắc Kinh.',s:[
+['上海','Shànghǎi','Thượng Hải','Phố Đông nhìn từ Bến Thượng Hải',['外滩','Wàitān','Một bờ là nhà cổ kiểu châu Âu, bờ kia là tháp Minh Châu Phương Đông 东方明珠 và nhà chọc trời.'],['小笼包','xiǎolóngbāo','Bánh bao nhỏ có nước súp bên trong: cắn một lỗ nhỏ, húp súp trước rồi mới ăn.'],['旗袍','qípáo','Sườn xám – trang phục gắn với Thượng Hải những năm 1930.']],
+['安徽','Ānhuī','An Huy','Hoàng Sơn trên biển mây',['黄山','Huáng Shān','Thông lạ, đá kỳ, biển mây; người ta nói: "Đi Hoàng Sơn về, không cần xem núi khác nữa".'],['臭鳜鱼','chòu guìyú','Cá quế lên men: ngửi hơi "thối" nhưng thịt cá dai, thơm – món đặc sản An Huy.'],['徽派建筑','Huīpài jiànzhù','Nhà tường trắng ngói đen của làng cổ Tây Đệ, Hoằng Thôn – di sản thế giới.']],
+['山东','Shāndōng','Sơn Đông','Núi non Sơn Đông',['泰山','Tài Shān','Thái Sơn đứng đầu Ngũ Nhạc. Thành ngữ 有眼不识泰山: "có mắt mà không nhận ra Thái Sơn".'],['煎饼卷大葱','jiānbing juǎn dàcōng','Bánh tráng mỏng cuốn hành boa-rô sống – món dân dã của người Sơn Đông.'],['好客','hàokè','Sơn Đông là quê của Khổng Tử; người Sơn Đông nổi tiếng hiếu khách, rất coi trọng lễ nghĩa trên bàn tiệc.']],
+['河南','Hénán','Hà Nam','Chùa cổ (ảnh minh họa)',['少林寺','Shàolín Sì','Chùa Thiếu Lâm trên núi Tung Sơn 嵩山 – cái nôi của võ Thiếu Lâm.'],['烩面','huìmiàn','Mì sợi bản to kéo tay, nấu với canh thịt cừu đậm đà.'],['甲骨文','jiǎgǔwén','Hà Nam là vùng Trung Nguyên; chữ Giáp cốt – hệ thống chữ Hán cổ nhất đã biết – được tìm thấy ở An Dương.']],
+['山西','Shānxī','Sơn Tây','Cổ thành Bình Dao',['平遥古城','Píngyáo gǔchéng','Tường thành nhà Minh còn gần như nguyên vẹn, phố cổ là di sản thế giới.'],['刀削面','dāoxiāomiàn','Mì đao cắt: đầu bếp cầm khối bột, gọt từng sợi bay thẳng vào nồi nước sôi.'],['老陈醋','lǎo chéncù','Giấm già Sơn Tây – người Sơn Tây ăn gì cũng thích chấm giấm.']],
+['陕西','Shǎnxī','Thiểm Tây','Đội quân đất nung',['兵马俑','bīngmǎyǒng','Phát hiện năm 1974 khi nông dân đào giếng; hàng nghìn tượng lính, mỗi tượng một khuôn mặt.'],['羊肉泡馍','yángròu pàomó','Bẻ vụn bánh mì vào bát rồi chan canh thịt cừu nóng.'],['秦腔','qínqiāng','Tần xoang – lối hát kịch gào to, vang vọng của vùng Thiểm Tây.']],
+['甘肃','Gānsù','Cam Túc','Minh Sa Sơn – Nguyệt Nha Tuyền, Đôn Hoàng',['月牙泉','Yuèyá Quán','Hồ nước hình trăng khuyết nằm giữa những đồi cát của Đôn Hoàng mà hàng nghìn năm không bị cát vùi lấp.'],['兰州拉面','Lánzhōu lāmiàn','Mì kéo Lan Châu: "một trong, hai trắng, ba đỏ, bốn xanh, năm vàng" – nước trong, củ cải trắng, dầu ớt đỏ, rau thơm xanh, sợi mì vàng.'],['丝绸之路','Sīchóu zhī Lù','Cam Túc nằm trên Con đường tơ lụa; hang Mạc Cao 莫高窟 có hàng trăm hang tranh tượng Phật.']],
+['宁夏','Níngxià','Ninh Hạ','Đoàn lạc đà trên sa mạc',['沙坡头','Shāpōtóu','Nơi sa mạc gặp sông Hoàng Hà: trượt cát, cưỡi lạc đà, ngồi bè da dê 羊皮筏子.'],['手抓羊肉','shǒuzhuā yángròu','Thịt cừu luộc ăn bốc bằng tay, chấm muối tiêu.'],['回族','Huízú','Ninh Hạ là khu tự trị của người Hồi, có nhiều nhà thờ Hồi giáo và món ăn halal.']],
+['青海','Qīnghǎi','Thanh Hải','Hồ Thanh Hải',['青海湖','Qīnghǎi Hú','Hồ nước mặn lớn nhất Trung Quốc; tháng 7 hoa cải vàng nở rực quanh hồ.'],['牦牛酸奶','máoniú suānnǎi','Sữa chua làm từ sữa bò Tây Tạng (bò yak), đặc và thơm.'],['塔尔寺','Tǎ\'ěr Sì','Chùa Tháp Nhĩ nổi tiếng với "hoa bơ" – tượng nặn bằng bơ rất tinh xảo.']],
+['西藏','Xīzàng','Tây Tạng','Cung Potala, Lhasa',['布达拉宫','Bùdālā Gōng','Cung Potala ở Lhasa, nằm ở độ cao khoảng 3.700 m – trên "nóc nhà thế giới".'],['酥油茶','sūyóuchá','Trà bơ: trà đen đánh với bơ và muối, giúp giữ ấm trên cao nguyên.'],['哈达','hǎdá','Khăn trắng dài tặng khách quý để chúc may mắn.']],
+['新疆','Xīnjiāng','Tân Cương','Thảo nguyên Y Lê',['伊犁草原','Yīlí cǎoyuán','Thảo nguyên xanh mướt nhấp nhô dưới chân dãy Thiên Sơn 天山.'],['羊肉串','yángròuchuàn','Xiên thịt cừu nướng rắc thì là Ai Cập và ớt bột – món nướng nổi tiếng khắp Trung Quốc.'],['葡萄','pútao','Nho Thổ Lỗ Phồn 吐鲁番 rất ngọt nhờ nắng gắt; nho khô phơi trong những nhà gạch có lỗ thông gió.']],
+['内蒙古','Nèiměnggǔ','Nội Mông','Thảo nguyên Nội Mông',['呼伦贝尔','Hūlúnbèi\'ěr','Thảo nguyên mênh mông, bò dê thả như mây trôi trên cỏ xanh.'],['烤全羊','kǎo quányáng','Cừu nướng nguyên con – món đãi khách quý trên thảo nguyên, kèm trà sữa mặn.'],['那达慕','Nàdámù','Lễ hội Naadam: đua ngựa, đấu vật, bắn cung – ba môn của nam nhi thảo nguyên.']],
+['河北','Héběi','Hà Bắc','Trường Thành Kim Sơn Lĩnh',['金山岭长城','Jīnshānlǐng Chángchéng','Đoạn Vạn Lý Trường Thành còn vẻ hoang sơ, nhiều tháp canh nối tiếp trên sống núi.'],['驴肉火烧','lǘròu huǒshao','Bánh nướng giòn kẹp thịt lừa – câu nói vui: "Trên trời thịt rồng, dưới đất thịt lừa".'],['吴桥杂技','Wúqiáo zájì','Ngô Kiều được gọi là "quê hương xiếc" của Trung Quốc.']],
+['天津','Tiānjīn','Thiên Tân','Vòng quay "Mắt Thiên Tân"',['天津之眼','Tiānjīn zhī Yǎn','Vòng quay khổng lồ dựng ngay trên cây cầu bắc qua sông Hải Hà.'],['狗不理包子','Gǒubùlǐ bāozi','Bánh bao "Cẩu Bất Lý" trăm năm tuổi, mỗi chiếc có nhiều nếp gấp đều đặn.'],['相声','xiàngsheng','Tấu nói – hài đối đáp hai người; Thiên Tân có rất nhiều quán trà diễn tấu nói.']],
+['辽宁','Liáoníng','Liêu Ninh','Cố cung Thẩm Dương',['沈阳故宫','Shěnyáng Gùgōng','Hoàng cung của nhà Thanh trước khi dời vào Bắc Kinh, nay là di sản thế giới.'],['饺子','jiǎozi','Người Đông Bắc rất mê sủi cảo, đặc biệt là đêm giao thừa – cả nhà cùng gói.'],['二人转','èrrénzhuàn','Nhị nhân chuyển: một nam một nữ vừa hát vừa múa, pha trò rất vui nhộn.']]]},
+{lv:3,name:'HSK3',c:'#2b62a8',air:['北京','Běijīng','Bắc Kinh'],area:'18 thành phố – danh thắng',
+ intro:'Bắc Kinh đây rồi! Ở HSK3, chúng ta đi sâu vào 18 thành phố và danh thắng nổi tiếng khắp Trung Quốc. Qua chặng 18 là chinh phục trọn HSK3!',s:[
+['北京','Běijīng','Bắc Kinh','Sư tử đồng trước điện Thái Hòa, Tử Cấm Thành',['故宫','Gùgōng','Tử Cấm Thành – hoàng cung của 24 vị vua hai triều Minh, Thanh.'],['北京烤鸭','Běijīng kǎoyā','Vịt quay Bắc Kinh: da giòn, cuốn với bánh tráng mỏng, hành và tương ngọt.'],['胡同','hútòng','Những con ngõ nhỏ với nhà tứ hợp viện 四合院 – nét sống cũ của người Bắc Kinh.']],
+['哈尔滨','Hā\'ěrbīn','Cáp Nhĩ Tân · Hắc Long Giang','Lễ hội băng tuyết Cáp Nhĩ Tân',['冰雪大世界','Bīngxuě Dà Shìjiè','Thế giới băng tuyết với lâu đài băng khổng lồ; mùa đông có ngày xuống tới -30°C.'],['锅包肉','guōbāoròu','Thịt heo tẩm bột chiên giòn, rưới sốt chua ngọt – món ra đời ở Cáp Nhĩ Tân.'],['中央大街','Zhōngyāng Dàjiē','Phố cổ với nhiều tòa nhà kiểu châu Âu, gợi nhớ ảnh hưởng Nga ở thành phố này.']],
+['长白山','Chángbái Shān','Trường Bạch Sơn · Cát Lâm','Rừng tuyết mùa đông (ảnh minh họa)',['天池','Tiānchí','Hồ Thiên Trì nằm trên miệng núi lửa, ở biên giới Trung Quốc – Triều Tiên.'],['冷面','lěngmiàn','Mì lạnh kiểu Triều Tiên của vùng Diên Biên, nước dùng chua ngọt mát lạnh.'],['朝鲜族','Cháoxiǎnzú','Người Triều Tiên ở Diên Biên; biển hiệu trên phố ghi cả chữ Hán và chữ Hàn.']],
+['青岛','Qīngdǎo','Thanh Đảo · Sơn Đông','Cầu Sạn Kiều vươn ra biển',['栈桥','Zhànqiáo','Cây cầu đá vươn ra biển, cuối cầu là lầu Hồi Lan bát giác.'],['啤酒','píjiǔ','Bia Thanh Đảo nổi tiếng; nơi đây từng có cảnh lạ: mua bia tươi đựng túi ni-lông xách về nhà.'],['红瓦绿树','hóng wǎ lǜ shù','"Ngói đỏ cây xanh, trời xanh biển biếc" – nhiều nhà kiểu Đức xây từ đầu thế kỷ 20.']],
+['曲阜','Qūfù','Khúc Phụ · Sơn Đông','Khổng Miếu, Khúc Phụ',['孔庙','Kǒngmiào','"Tam Khổng": Khổng Miếu, Khổng Phủ, Khổng Lâm – di sản thế giới ở quê hương Khổng Tử.'],['孔府菜','Kǒngfǔ cài','Món ăn phủ Khổng: cầu kỳ, mỗi món có tên mang ý nghĩa tốt lành.'],['论语','Lúnyǔ','"学而时习之，不亦说乎" – Học rồi thường xuyên ôn lại, chẳng phải vui lắm sao?']],
+['开封','Kāifēng','Khai Phong · Hà Nam','Ẩm thực đường phố (ảnh minh họa)',['清明上河园','Qīngmíng Shàng Hé Yuán','Công viên dựng lại khung cảnh trong bức tranh "Thanh minh thượng hà đồ" của kinh đô Bắc Tống.'],['灌汤包','guàntāngbāo','Bánh bao nước nóng hổi – món phải thử ở chợ đêm Khai Phong.'],['包公','Bāo Gōng','Bao Công (Bao Thanh Thiên) – vị quan thanh liêm của phủ Khai Phong 开封府.']],
+['洛阳','Luòyáng','Lạc Dương · Hà Nam','Tượng Phật ở hang đá Long Môn',['龙门石窟','Lóngmén Shíkū','Hơn 100.000 tượng Phật khắc vào vách đá hai bên sông Y – di sản thế giới.'],['水席','shuǐxí','"Tiệc nước" 24 món, món nào cũng có nước dùng, dọn lần lượt như dòng nước chảy.'],['牡丹','mǔdan','Thành phố hoa mẫu đơn; tháng 4 có lễ hội hoa, khắp nơi rực rỡ.']],
+['西安','Xī\'ān','Tây An · Thiểm Tây','Lầu Chuông Tây An về đêm',['城墙','chéngqiáng','Tường thành cổ dài gần 14 km, có thể thuê xe đạp đạp vòng trên mặt thành.'],['肉夹馍','ròujiāmó','"Hamburger Trung Hoa": bánh nướng kẹp thịt hầm thái nhỏ.'],['长安','Cháng\'ān','Tây An xưa là Trường An – kinh đô nhà Đường, điểm khởi đầu Con đường tơ lụa.']],
+['喀什','Kāshí','Kashgar · Tân Cương','Phố cổ Kashgar',['喀什古城','Kāshí gǔchéng','Phố cổ với nhà gạch vàng, ngõ nhỏ ngoằn ngoèo như mê cung.'],['馕','náng','Bánh nang tròn nướng trong lò đất, thơm giòn, để được nhiều ngày.'],['巴扎','bāzhā','Chợ phiên lớn (bazaar): thảm, dao, gia vị, trái cây khô bày la liệt.']],
+['九寨沟','Jiǔzhàigōu','Cửu Trại Câu · Tứ Xuyên','Hồ nước Cửu Trại Câu mùa thu',['海子','hǎizi','Hơn 100 hồ nước trong vắt đủ sắc xanh, nhìn rõ cả thân cây dưới đáy hồ.'],['牦牛肉','máoniúròu','Thịt bò yak khô – món mang theo khi đi đường núi.'],['藏寨','Zàng zhài','"Cửu Trại" nghĩa là chín bản làng của người Tạng trong thung lũng.']],
+['成都','Chéngdū','Thành Đô · Tứ Xuyên','Diễn viên Xuyên kịch ở ngõ Khoan Trách, Thành Đô',['宽窄巷子','Kuānzhǎi Xiàngzi','Ngõ Rộng, ngõ Hẹp: phố cổ để đi dạo, uống trà, xem biểu diễn.'],['担担面','dàndànmiàn','Mì Đảm Đảm cay thơm – xưa người bán gánh mì đi rao khắp phố.'],['变脸','biànliǎn','Biến mặt trong Xuyên kịch: diễn viên đổi mặt nạ chỉ trong nháy mắt.']],
+['大理','Dàlǐ','Đại Lý · Vân Nam','Hồ Nhĩ Hải',['洱海','Ěrhǎi','"Gió Hạ Quan, hoa Thượng Quan, tuyết Thương Sơn, trăng Nhĩ Hải" – bốn cảnh đẹp của Đại Lý.'],['乳扇','rǔshàn','Phô mai sữa dạng lá mỏng của người Bạch, nướng lên quết mứt hoa hồng.'],['三道茶','sān dào chá','"Ba tuần trà" của người Bạch: một đắng, hai ngọt, ba hồi vị – như cuộc đời.']],
+['丽江','Lìjiāng','Lệ Giang · Vân Nam','Hắc Long Đàm và núi tuyết Ngọc Long',['玉龙雪山','Yùlóng Xuěshān','Núi tuyết Ngọc Long soi bóng xuống đầm Hắc Long 黑龙潭.'],['丽江粑粑','Lìjiāng bāba','Bánh nướng nhiều lớp của Lệ Giang, có vị ngọt hoặc mặn.'],['东巴文','Dōngbāwén','Chữ Đông Ba của người Nạp Tây – một trong số ít chữ tượng hình vẫn còn được dùng.']],
+['凤凰古城','Fènghuáng gǔchéng','Phượng Hoàng · Hồ Nam','Nhà sàn bên sông Đà Giang',['沱江','Tuó Jiāng','Những ngôi nhà sàn treo 吊脚楼 soi bóng xuống dòng sông Đà Giang.'],['姜糖','jiāngtáng','Kẹo gừng kéo tay, cay ấm – thấy người bán kéo kẹo ngay giữa phố.'],['边城','Biānchéng','Nhà văn Thẩm Tòng Văn 沈从文 quê ở đây, viết tiểu thuyết "Biên thành" nổi tiếng.']],
+['武当山','Wǔdāng Shān','Võ Đang · Hồ Bắc','Đạo quán trên núi mờ sương (ảnh minh họa)',['金顶','Jīndǐng','Điện Vàng trên đỉnh Thiên Trụ; cả quần thể đạo quán Võ Đang là di sản thế giới.'],['素斋','sùzhāi','Cơm chay của đạo quán, thanh đạm, dùng rau núi và nấm.'],['太极拳','tàijíquán','Quê hương Thái cực quyền phái Võ Đang – mềm mà khỏe, chậm mà chắc.']],
+['南京','Nánjīng','Nam Kinh · Giang Tô','Thuyền trên sông Tần Hoài',['秦淮河','Qínhuái Hé','Sông Tần Hoài và Phu Tử Miếu 夫子庙 – tối đến thuyền đèn lung linh.'],['盐水鸭','yánshuǐyā','Vịt muối Nam Kinh, thịt trắng mềm, vị mặn nhẹ thanh.'],['六朝古都','liù cháo gǔdū','"Cố đô sáu triều"; có lăng Minh Hiếu 明孝陵 của vua Chu Nguyên Chương.']],
+['乌镇','Wūzhèn','Ô Trấn · Chiết Giang','Ô Trấn về đêm',['水乡','shuǐxiāng','Trấn sông nước Giang Nam: kênh nhỏ, cầu đá, thuyền chèo qua trước cửa nhà.'],['姑嫂饼','gūsǎobǐng','Bánh "chị dâu em chồng" hơn trăm năm tuổi: giòn xốp, vừa ngọt vừa hơi mặn.'],['蓝印花布','lán yìnhuābù','Vải in hoa xanh chàm truyền thống, phơi thành từng dải dài trong xưởng nhuộm.']],
+['厦门','Xiàmén','Hạ Môn · Phúc Kiến','Bãi biển đảo Cổ Lãng',['鼓浪屿','Gǔlàng Yǔ','Đảo không có ô tô, nhiều nhà có đàn piano nên gọi là "đảo đàn" – di sản thế giới.'],['沙茶面','shāchámiàn','Mì sa tế: nước dùng sa tế đậm, thêm hải sản, lòng, đậu phụ.'],['闽南语','Mǐnnányǔ','Tiếng Mân Nam – nhiều người Hoa ở Đông Nam Á có gốc từ vùng này.']]]}];
+
+const TOUR=[
+ ['你好！Mình là Sen','Mình là hướng dẫn viên của bạn trong hành trình từ Việt Nam sang Trung Quốc. 48 bài ngữ pháp HSK1–HSK3 là 48 chặng đường.'],
+ ['Bay qua 3 sân bay','Hạ cánh Sân bay HSK1 Nam Ninh → đi 15 chặng tới Sân bay HSK2 Thượng Hải → 15 chặng tới Sân bay HSK3 Bắc Kinh → 18 chặng về đích.'],
+ ['Mỗi chặng là một vùng đất','Bấm vào chặng để xem ảnh thật, cảnh đẹp, món ngon và văn hóa của vùng đó – mỗi thứ kèm một từ tiếng Trung.'],
+ ['Ôn bài rồi đi tiếp','Trong thẻ có nút "Vào ôn ngữ pháp". Ôn xong, bấm "Đã qua chặng này" để con đường sáng lên. Sen sẽ đứng chờ ở chặng tiếp theo!'],
+ ['Lên đường thôi!','Cần xem lại hướng dẫn, bấm nút "Hỏi Sen" ở góc trên. 一路顺风！Chúc bạn thượng lộ bình an!']];
+
+const W=420,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,KEY='cothao-hanhtrinh',TK='cothao-hanhtrinh-tour';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+
+const seq=[];let d=0;
+seq.push({t:'start',d});d+=300;
+L.forEach((v,li)=>{seq.push({t:'air',li,d});d+=150;v.s.forEach((s,i)=>{seq.push({t:'st',li,i,d,k:v.lv+'-'+(i+1)});if(i<v.s.length-1)d+=88});d+=150});
+seq.push({t:'end',d});
+const H=d+270;
+seq.forEach(n=>{n.y=H-120-n.d;n.x=n.t=='start'?118:n.t=='st'?W/2+112*Math.sin(n.i*.8+n.li*1.7+1.1):W/2});
+const pts=seq.slice(1),stg=seq.filter(n=>n.t=='st'),airs=seq.filter(n=>n.t=='air'),S=seq[0],E=seq.at(-1);
+const yTop=E.y-150,yBot=airs[0].y+110,f=n=>n.toFixed(1);
+const cr=P=>{let s=`M${f(P[0].x)} ${f(P[0].y)}`;for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c;s+=`C${f(b.x+(c.x-a.x)/6)} ${f(b.y+(c.y-a.y)/6)} ${f(c.x-(e.x-b.x)/6)} ${f(c.y-(e.y-b.y)/6)} ${f(c.x)} ${f(c.y)}`}return s};
+const pathX=y=>{for(let j=0;j<pts.length-1;j++){const a=pts[j],b=pts[j+1];if(y<=a.y&&y>=b.y){const t=(a.y-y)/(a.y-b.y||1);return a.x+(b.x-a.x)*t}}return W/2};
+const taper=y=>{const t=Math.min((y-yTop)/110,(yBot-y)/110,1);return 170*(1-Math.max(t,0))**2};
+const xl=y=>16+12*Math.sin(y/53)+7*Math.sin(y/17+1)+taper(y),xr=y=>W-16-12*Math.sin(y/61+2)-7*Math.sin(y/23)-taper(y);
+let land='';for(let y=yTop;y<=yBot;y+=10)land+=`${f(xl(y))},${y} `;for(let y=yBot;y>=yTop;y-=10)land+=`${f(xr(y))},${y} `;
+const star=(cx,cy,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.4:r;p+=`${f(cx+q*Math.cos(a))},${f(cy+q*Math.sin(a))} `}return p};
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const side=n=>n.x>W/2?-1:1;
+const decor=(()=>{let o='';const R=[['tr','pm','mg','tr','pm'],['mb','dn','tr','mb','dn'],['pn','ms','pn','ms']];
+ for(let y=yTop+50;y<yBot-30;y+=24){if(airs.some(a=>Math.abs(y-a.y)<105))continue;
+  const reg=y>airs[1].y?0:y>airs[2].y?1:2;
+  for(let k=0;k<2;k++){const x=xl(y)+18+rnd()*(xr(y)-xl(y)-36);
+   if(Math.abs(x-pathX(y))<44)continue;
+   if(stg.some(n=>Math.hypot(x-n.x,y-n.y)<50||Math.hypot(x-n.x-side(n)*58,y-n.y+6)<40||Math.hypot(x-n.x+side(n)*58,y-n.y+10)<46))continue;
+   const id=R[reg][Math.floor(rnd()*R[reg].length)];o+=`<use href="#${id}" transform="translate(${f(x)},${y}) scale(${(.75+rnd()*.5).toFixed(2)})"/>`}}
+ return o})();
+const clouds=(()=>{let o='';for(let i=0;i<9;i++){const x=rnd()*W-40,y=yTop+rnd()*(yBot-yTop);o+=`<g transform="translate(${f(x)},${f(y)})" opacity=".75" pointer-events="none"><g class="cl" style="animation-duration:${30+i*4}s"><ellipse rx="26" ry="10" fill="#fff"/><circle cx="-8" cy="-7" r="11" fill="#fff"/><circle cx="9" cy="-9" r="13" fill="#fff"/></g></g>`}return o})();
+const curK=()=>{const n=stg.find(n=>!done.has(n.k));return n?n.k:null};
+
+function airSvg(n){const v=L[n.li];return `<g class="air" data-a="${n.li}" transform="translate(${n.x},${n.y})" tabindex="0" role="button" aria-label="Sân bay ${v.name}, ${v.air[2]}">
+<g transform="rotate(-12)"><rect x="-160" y="8" width="320" height="36" rx="6" fill="#5b6270"/><line x1="-145" y1="26" x2="145" y2="26" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/></g>
+<ellipse cx="0" cy="8" rx="78" ry="8" fill="#0003"/>
+<rect x="-66" y="-36" width="132" height="42" rx="8" fill="#fbf4e4" stroke="#7A1F3D" stroke-width="3"/>
+<path d="M-74 -34 Q0 -58 74 -34 Z" fill="#7A1F3D"/>
+${[-46,-24,-2,20,42].map(x=>`<rect x="${x}" y="-24" width="16" height="18" rx="3" fill="#7cc3e8"/>`).join('')}
+<rect x="66" y="-84" width="14" height="88" fill="#e9dfcc" stroke="#7A1F3D" stroke-width="2"/><rect x="56" y="-100" width="34" height="18" rx="5" fill="#2f8fbf" stroke="#7A1F3D" stroke-width="2"/>
+<rect x="-92" y="-104" width="146" height="44" rx="12" fill="${v.c}" stroke="#fff" stroke-width="3"/>
+<text x="-19" y="-86" text-anchor="middle" fill="#fff" style="font:800 14px 'Be Vietnam Pro',sans-serif">✈ SÂN BAY ${v.name}</text>
+<text x="-19" y="-68" text-anchor="middle" fill="#ffe7a6" style="font:600 12px 'Noto Sans','Noto Serif SC',sans-serif">${v.air[0]} · ${v.air[1]}</text></g>`}
+
+function nodeSvg(n,cur){const v=L[n.li],s=v.s[n.i],D=done.has(n.k),C=n.k===cur,bx=side(n)*58;
+ return `<g class="node" data-k="${n.k}" transform="translate(${f(n.x)},${n.y})" tabindex="0" role="button" aria-label="${v.name} chặng ${n.i+1}: ${esc(s[2])}${D?', đã qua':''}">
+<line x1="0" y1="0" x2="${bx}" y2="-6" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+<g transform="translate(${bx},-6)"><ellipse cy="22" rx="17" ry="4" fill="#0002"/><circle r="22" fill="#fff"/><image href="${TH(n.k)}" x="-19" y="-19" width="38" height="38" clip-path="url(#cc)" preserveAspectRatio="xMidYMid slice"/><circle r="20" fill="none" stroke="${v.c}" stroke-width="3"/></g>
+<ellipse cy="20" rx="21" ry="6" fill="#0003"/>
+${C?`<circle r="24" fill="none" stroke="#E0A82E" stroke-width="4">${RM?'':'<animate attributeName="r" values="24;38" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/>'}</circle>`:''}
+<circle class="core" r="22" fill="${D?v.c:C?'#7A1F3D':'#fff'}" stroke="${C?'#E0A82E':v.c}" stroke-width="4"/>
+<text class="num" fill="${D||C?'#fff':v.c}">${n.i+1}</text>
+${D?`<circle cx="17" cy="-17" r="10" fill="url(#gd)" stroke="#fff" stroke-width="2"/><text x="17" y="-16.5" text-anchor="middle" dominant-baseline="central" fill="#fff" style="font:800 12px sans-serif">★</text>`:''}
+${C?`<image href="anh/sen.png" x="${side(n)<0?24:-70}" y="-66" width="46" height="60" preserveAspectRatio="xMidYMax meet" pointer-events="none">${RM?'':'<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="2.4s" repeatCount="indefinite"/>'}</image>`:''}
+<text class="zh" y="42">${s[0]}</text></g>`}
+
+function render(){
+ const cur=curK(),ci=cur?pts.findIndex(n=>n.k===cur):pts.length-1;
+ const sx=S.x+40,sy=S.y-18,fl=`M${sx} ${sy} Q340 ${f((sy+airs[0].y)/2)} ${airs[0].x} ${airs[0].y-20}`;
+ let vn='';for(let a=0;a<6.3;a+=.2){const r=1+.08*Math.sin(3*a)+.05*Math.sin(5*a+1);vn+=`${f(S.x+98*r*Math.cos(a))},${f(S.y+8+52*r*Math.sin(a))} `}
+ const plane=`<g><path d="M-16 0 L10 -3 Q18 0 10 3 Z M-2 -2 L-9 -15 L-4 -15 L5 -2 Z M-2 2 L-9 15 L-4 15 L5 2 Z M-13 -1 L-17 -8 L-14 -8 L-9 -1 Z" fill="#fff" stroke="#7A1F3D" stroke-width="1.5"/>${RM?'':`<animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#fl"/></animateMotion>`}</g>`;
+ document.getElementById('map').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bản đồ hành trình HSK1 đến HSK3">
+<defs>
+<clipPath id="cc"><circle r="19"/></clipPath>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c74ad"/><stop offset=".5" stop-color="#36a3da"/><stop offset="1" stop-color="#2b8fc9"/></linearGradient>
+<linearGradient id="ld" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">
+<stop offset="${(airs[2].y-80)/H}" stop-color="#eef6f7"/><stop offset="${(airs[2].y+60)/H}" stop-color="#e6c98a"/>
+<stop offset="${(airs[1].y-80)/H}" stop-color="#d9bb75"/><stop offset="${(airs[1].y+60)/H}" stop-color="#8fd06b"/><stop offset="1" stop-color="#74bf58"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d66e"/><stop offset="1" stop-color="#c98a14"/></linearGradient>
+<pattern id="wv" width="70" height="40" patternUnits="userSpaceOnUse"><path d="M6 12 q7 -6 14 0 t14 0 M40 32 q7 -6 14 0 t14 0" stroke="#fff" stroke-opacity=".3" fill="none" stroke-width="2"/></pattern>
+<g id="tr"><ellipse cy="9" rx="10" ry="3" fill="#0002"/><rect x="-2" y="0" width="4" height="9" fill="#7a4b2a"/><circle cy="-6" r="10" fill="#3c9a48"/><circle cx="-3" cy="-9" r="5" fill="#6cc65a"/></g>
+<g id="pm"><ellipse cy="10" rx="9" ry="3" fill="#0002"/><path d="M0 10 Q-2 -2 3 -14" stroke="#8a5a2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>${[-30,15,60,150,200].map(r=>`<ellipse cx="9" cy="0" rx="10" ry="3.2" fill="#2f9a4c" transform="translate(3,-14) rotate(${r})"/>`).join('')}</g>
+<g id="mg"><path d="M-22 10 L-2 -20 L20 10Z" fill="#6aa56a"/><path d="M-2 -20 L20 10 L4 10Z" fill="#4c8550"/></g>
+<g id="mb"><path d="M-22 10 L-2 -20 L20 10Z" fill="#b98c55"/><path d="M-2 -20 L20 10 L4 10Z" fill="#94683a"/></g>
+<g id="ms"><path d="M-22 10 L-2 -20 L20 10Z" fill="#9db3c6"/><path d="M-2 -20 L20 10 L4 10Z" fill="#7790a6"/><path d="M-2 -20 L-8 -11 L-4 -13 L-1 -10 L2 -13 L4.6 -11Z" fill="#fff"/></g>
+<g id="pn"><ellipse cy="10" rx="8" ry="2.5" fill="#0002"/><rect x="-1.5" y="4" width="3" height="6" fill="#6b4226"/><path d="M0 -18 L9 -2 L4 -2 L11 6 L-11 6 L-4 -2 L-9 -2Z" fill="#2f6f4f"/><path d="M0 -18 L-3 -12 L3 -12Z" fill="#fff" opacity=".85"/></g>
+<g id="dn"><path d="M-22 8 Q-6 -10 22 8Z" fill="#d6ad5e"/><path d="M-6 -1 Q4 -2 22 8 L6 8Z" fill="#bf9446"/></g>
+</defs>
+<rect width="${W}" height="${H}" fill="url(#sea)"/><rect width="${W}" height="${H}" fill="url(#wv)"/>
+<polygon points="${land}" fill="none" stroke="#8fdcf3" stroke-opacity=".6" stroke-width="40" stroke-linejoin="round"/>
+<polygon points="${land}" fill="url(#ld)" stroke="#f3e2a6" stroke-width="12" stroke-linejoin="round"/>
+<polygon points="${vn}" fill="none" stroke="#8fdcf3" stroke-opacity=".6" stroke-width="34" stroke-linejoin="round"/>
+<polygon points="${vn}" fill="#7cc45c" stroke="#f3e2a6" stroke-width="10" stroke-linejoin="round"/>
+${decor}
+<path d="${cr(pts)}" fill="none" stroke="#b8925a" stroke-width="22" stroke-linecap="round"/>
+<path d="${cr(pts)}" fill="none" stroke="#f6e6bb" stroke-width="16" stroke-linecap="round"/>
+${ci>0?`<path d="${cr(pts.slice(0,ci+1))}" fill="none" stroke="#f2c14e" stroke-width="16" stroke-linecap="round"/>`:''}
+<path d="${cr(pts)}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 9"/>
+<path id="fl" d="${fl}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g transform="translate(${S.x},${S.y})"><rect x="-17" y="-40" width="34" height="23" rx="3" fill="#da251d" stroke="#fff" stroke-width="2"/><polygon points="${star(0,-28.5,8)}" fill="#ffde00"/>
+<text y="2" text-anchor="middle" fill="#7A1F3D" style="font:800 19px 'Be Vietnam Pro',sans-serif">Việt Nam</text>
+<text y="21" text-anchor="middle" fill="#2a1218" style="font:600 12px 'Be Vietnam Pro',sans-serif">Hà Nội · điểm xuất phát</text></g>
+${RM?`<g transform="translate(${f((sx+airs[0].x)/2+60)},${f((sy+airs[0].y)/2)}) rotate(-70)">${plane}</g>`:plane}
+${airs.map(airSvg).join('')}
+${stg.map(n=>nodeSvg(n,cur)).join('')}
+<g transform="translate(${E.x},${E.y})" class="air" data-a="end" tabindex="0" role="button" aria-label="Đích: hoàn thành HSK3">
+<ellipse cy="34" rx="40" ry="8" fill="#0003"/><circle r="38" fill="url(#gd)" stroke="#fff" stroke-width="4"/><text class="emo" style="font-size:36px">🏆</text>
+<rect x="-80" y="44" width="160" height="30" rx="15" fill="#7A1F3D" stroke="#fff" stroke-width="2"/><text y="64" text-anchor="middle" fill="#fff" style="font:800 14px 'Be Vietnam Pro',sans-serif">Chinh phục HSK3!</text></g>
+${clouds}
+</svg>`;
+ const tot=stg.length,dn=stg.filter(n=>done.has(n.k)).length;
+ document.getElementById('pg').style.width=(dn/tot*100)+'%';
+ const cn=stg.find(n=>n.k===cur);
+ document.getElementById('now').textContent=cn?`Bạn đang ở: ${L[cn.li].name} · Chặng ${cn.i+1} – ${L[cn.li].s[cn.i][2]} · đã qua ${dn}/${tot} chặng`:`Đã đi hết ${tot}/${tot} chặng – chinh phục HSK3!`;
+ document.getElementById('chips').innerHTML=L.map((v,li)=>`<button class="chip" data-j="${li}"><b>${v.name}</b>${v.s.filter((s,i)=>done.has(v.lv+'-'+(i+1))).length}/${v.s.length} chặng</button>`).join('');
+}
+
+const sc=document.getElementById('sc'),body=document.body,shEl=document.getElementById('sh');
+let lastFocus=null;
+const open=h=>{lastFocus=document.activeElement;sc.innerHTML=h;body.classList.add('open');shEl.scrollTop=0;document.getElementById('x').focus({preventScroll:true})};
+const close=()=>{body.classList.remove('open');if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}};
+const card=(lab,it)=>`<div class="cd"><div class="lab">${lab}</div><div class="kw"><span class="h">${it[0]}</span><span class="p">${it[1]}</span></div><p>${esc(it[2])}</p></div>`;
+const credit=k=>{const c=CR[k];return c?`<a class="cr" href="https://unsplash.com/@${encodeURIComponent(c[1])}?utm_source=co_thao_tieng_trung&utm_medium=referral" target="_blank" rel="noopener">Ảnh: ${esc(c[0])} / Unsplash</a>`:''};
+function openStage(k){const n=stg.find(n=>n.k===k),v=L[n.li],s=v.s[n.i],D=done.has(k);
+ const greet=n.i===0?`Chặng đầu tiên của ${v.name}! Chào mừng bạn đến`:D?'Bạn đã qua chặng này rồi, ghé lại xem nhé:':'Chào mừng bạn đến';
+ open(`<div class="hero"><img src="${IMG(k)}" alt="${esc(s[3])}">${credit(k)}<span class="cap">${esc(s[3])}</span></div>
+<div class="bd"><span class="tag" style="background:${v.c}">${v.name} · Chặng ${n.i+1}/${v.s.length} · Bài ${n.i+1}</span>
+<div class="ttl"><h2 id="shT" class="hz">${s[0]}</h2><span class="py">${s[1]}</span><span class="vi">${esc(s[2])}</span></div>
+<div class="say"><img src="anh/sen-mat.jpg" alt="Sen"><p>${greet} <b>${s[0]} ${esc(s[2])}</b>. Sen dẫn bạn xem cảnh đẹp, món ngon và nét văn hóa ở đây nhé!</p></div>
+<div class="cards">${card('🏞 Cảnh đẹp',s[4])}${card('🍜 Ẩm thực',s[5])}${card('🏮 Văn hóa',s[6])}</div>
+<div class="acts"><a class="btn pri" href="${LINK(v.lv,n.i+1)}">Vào ôn ngữ pháp ${v.name} · Bài ${n.i+1} →</a><button class="btn" data-t="${k}">${D?'↺ Bỏ đánh dấu chặng này':'✓ Đã qua chặng này'}</button></div></div>`)}
+function openAir(a){
+ if(a==='end'){const all=stg.every(n=>done.has(n.k));open(`<div class="bd" style="padding-top:22px"><span class="tag" style="background:#7A1F3D">Đích đến</span><div class="ttl"><h2 id="shT" class="hz">恭喜你！</h2><span class="py">Gōngxǐ nǐ!</span><span class="vi">Chúc mừng bạn!</span></div><div class="say"><img src="anh/sen-mat.jpg" alt="Sen"><p>${all?'Bạn đã đi hết 48 chặng, qua cả 3 sân bay HSK. Sen rất tự hào về bạn – sẵn sàng cho HSK4 rồi!':'Đi hết 48 chặng để cùng Sen nhận chiếc cúp này nhé!'}</p></div></div>`);return}
+ const v=L[a],c=v.s.filter((s,i)=>done.has(v.lv+'-'+(i+1))).length;
+ open(`<div class="bd" style="padding-top:22px"><span class="tag" style="background:${v.c}">✈ Sân bay ${v.name}</span>
+<div class="ttl"><h2 id="shT" class="hz">${v.air[0]}</h2><span class="py">${v.air[1]}</span><span class="vi">${v.air[2]}</span></div>
+<div class="say"><img src="anh/sen-mat.jpg" alt="Sen"><p>${esc(v.intro)}</p></div>
+<div class="cd"><div class="lab">Vùng đất ${v.name}: ${esc(v.area)}</div><p><b>${c}/${v.s.length}</b> chặng đã qua.</p></div>
+<div class="acts"><button class="btn pri" data-g="${v.lv}-1">Tới chặng 1 →</button></div></div>`)}
+const go=(sel,smooth)=>{const el=document.querySelector(sel);if(el)el.scrollIntoView({block:'center',behavior:smooth&&!RM?'smooth':'auto'})};
+
+/* hướng dẫn */
+const tour=document.getElementById('tour');let ts=0;
+const drawTour=()=>{document.getElementById('tT').textContent=TOUR[ts][0];document.getElementById('tP').textContent=TOUR[ts][1];
+ document.getElementById('dots').innerHTML=TOUR.map((_,i)=>`<i class="${i===ts?'a':''}"></i>`).join('');
+ document.getElementById('tNext').textContent=ts===TOUR.length-1?'Lên đường!':'Tiếp →'};
+const showTour=()=>{ts=0;drawTour();tour.classList.add('on');document.getElementById('tNext').focus()};
+const endTour=()=>{tour.classList.remove('on');try{localStorage.setItem(TK,'1')}catch(e){}};
+document.getElementById('tNext').addEventListener('click',()=>{if(ts<TOUR.length-1){ts++;drawTour()}else endTour()});
+document.getElementById('tSkip').addEventListener('click',endTour);
+document.getElementById('help').addEventListener('click',showTour);
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-k],[data-a],[data-t],[data-g],[data-j],#x,#bk');if(!t)return;
+ if(t.id==='x'||t.id==='bk')return close();
+ if(t.dataset.k)return openStage(t.dataset.k);
+ if(t.dataset.a)return openAir(t.dataset.a==='end'?'end':+t.dataset.a);
+ if(t.dataset.t){const k=t.dataset.t;done.has(k)?done.delete(k):done.add(k);save();const y=scrollY;render();scrollTo(0,y);
+   if(done.has(k)){close();const nk=curK();if(nk)setTimeout(()=>go(`[data-k="${nk}"]`,1),250)}else openStage(k);return}
+ if(t.dataset.g){close();go(`[data-k="${t.dataset.g}"]`,1);return}
+ if(t.dataset.j){go(`[data-a="${t.dataset.j}"]`,1)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(tour.classList.contains('on'))endTour();else close()}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.node,.air')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+render();
+requestAnimationFrame(()=>{const k=curK();go(k?`[data-k="${k}"]`:`[data-a="end"]`,0)});
+let seen=false;try{seen=localStorage.getItem(TK)==='1'}catch(e){}
+if(!seen)showTour();
+}
+</script>
+</body>
+</html>
