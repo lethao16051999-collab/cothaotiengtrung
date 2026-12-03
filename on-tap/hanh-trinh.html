@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Trang "Hành trình HSK" trong mục Ôn tập: bản đồ 48 chặng (HSK1 15 · HSK2 15 · HSK3 18).
+<!-- Trang "Hành trình HSK" trong mục Ôn tập: bản đồ 68 chặng (HSK1 15 · HSK2 15 · HSK3 18 · HSK4 Thượng 10 · HSK4 Hạ 10 – từ lóng giới trẻ; ready:false = chưa có trang ôn).
      Sửa nội dung một chặng: tìm tên tỉnh trong mảng L bên dưới.
      Ảnh: thư mục anh/ (ảnh lớn) và anh/t/ (ảnh nhỏ trên bản đồ), nguồn Unsplash, tên tác giả ở mảng CR. -->
 <title>Hành trình HSK</title>
@@ -66,6 +66,7 @@ svg{display:block;width:100%;height:auto}
 .acts{display:grid;gap:8px;margin-top:14px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:2px solid var(--plum);background:#fff;color:var(--plum);font:600 16px 'Be Vietnam Pro',sans-serif;text-decoration:none;cursor:pointer;padding:0 14px}
 .btn.pri{background:var(--plum);color:#fff}
+.btn.soon{border-style:dashed;border-color:#b9a7b0;color:#8a7680;background:#faf6f8;cursor:default}
 .btn:focus-visible,.chip:focus-visible,.x:focus-visible,.help:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .note{text-align:center;color:#fff;font-size:13px;opacity:.9;padding:10px 16px 28px}
 .note a{color:#fff}
@@ -87,7 +88,7 @@ svg{display:block;width:100%;height:auto}
 <header class="top"><div class="in">
   <div class="row"><a class="back" href="./">← Ôn tập</a><button class="help" id="help" aria-label="Xem lại hướng dẫn"><img src="anh/sen-mat.jpg" alt="">Hỏi Sen</button></div>
   <h1>Hành trình khám phá Trung Hoa</h1>
-  <p id="now">Ngữ pháp HSK1 – HSK2 – HSK3 · mỗi bài là một chặng</p>
+  <p id="now">HSK1 → HSK4 · mỗi bài là một chặng</p>
   <div class="bar"><i id="pg" style="width:0"></i></div>
   <div class="chips" id="chips"></div>
 </div></header>
@@ -104,7 +105,7 @@ svg{display:block;width:100%;height:auto}
 const LINK=(lv,n)=>`ngu-phap-hsk${lv}.html#bai-${n}`;
 const IMG=k=>`anh/${k}.jpg`,TH=k=>`anh/t/${k}.jpg`;
 /* tác giả ảnh: khóa chặng → [tên, username Unsplash] */
-const CR={"1-1": ["Willian Justen de Vasconcellos", "willianjusten"], "1-2": ["Lan Lin", "lanlinn"], "1-3": ["Dan Freeman", "danfreemanphoto"], "1-4": ["Siyun Tsang", "srt0"], "1-5": ["Weichao Deng", "juniperphoton"], "1-6": ["Sandra Mosconi", "sanmosconi"], "1-7": ["xiao huya", "xiaohuya"], "1-8": ["Lukas W.", "theluki"], "1-10": ["Robynne O", "roborobs"], "1-11": ["Bo Zhang", "bozh_ntu"], "1-12": ["kuangkuang xia", "xiakuangkuang"], "1-13": ["CY", "bearcy"], "1-14": ["jevens julian", "julian11"], "1-15": ["Yilei (Jerry) Bao", "yileijerrybao"], "2-1": ["Li Yang", "ly0ns"], "1-9": ["Jerry Wang", "jerry_318"], "2-2": ["MIGUEL BAIXAULI", "miguelbaixauli"], "2-4": ["Max Chen", "maxchen2k"], "2-5": ["Jun Ren", "renjunn"], "2-6": ["Aaron Greenwood", "onevibe"], "2-7": ["飞凌鱼京", "feilingyujing"], "2-3": ["Peijia Li", "peiijiaa"], "2-8": ["Xiaoyu Zhang", "timosee"], "2-9": ["ran liwen", "nikol_royce"], "2-10": ["Mauricio Manzato", "mauriciomanzato"], "2-11": ["Qingbao Meng", "ideasboom"], "2-12": ["Charles MingZ", "charlesmingz"], "2-13": ["Tristan", "esaenos"], "2-14": ["Terry", "blueskin"], "2-15": ["Xiaolin Zhang", "henry_zh"], "3-1": ["Rafik Wahba", "rafikwahba"], "3-2": ["lin zhaohai", "haydenlllam"], "3-3": ["Colby Thomas", "jrnxf"], "3-4": ["R HAI", "huakaiqingyou"], "3-5": ["Kitty A", "kittyphotography"], "3-7": ["Josef Wojcik", "yungchub"], "3-8": ["Gary", "gary9777"], "3-10": ["Say Wah Lee", "leesaywah"], "3-11": ["Fenghua", "fenghua1975"], "3-12": ["Chuck Eugene", "chuckhifi"], "3-13": ["Noppon Meenuch", "noppon_me"], "3-14": ["Shihan Yin", "zoe0916"], "3-6": ["Songyang", "00vsy"], "3-9": ["Amo Journey", "amojourney"], "3-16": ["Dendy", "dnd_sgn"], "3-17": ["Calvin Wong", "calvinnator"], "3-18": ["Henry Li", "henrylihao525"], "3-15": ["Mick Haupt", "rocinante_11"]};
+const CR={"1-1": ["Willian Justen de Vasconcellos", "willianjusten"], "1-2": ["Lan Lin", "lanlinn"], "1-3": ["Dan Freeman", "danfreemanphoto"], "1-4": ["Siyun Tsang", "srt0"], "1-5": ["Weichao Deng", "juniperphoton"], "1-6": ["Sandra Mosconi", "sanmosconi"], "1-7": ["xiao huya", "xiaohuya"], "1-8": ["Lukas W.", "theluki"], "1-10": ["Robynne O", "roborobs"], "1-11": ["Bo Zhang", "bozh_ntu"], "1-12": ["kuangkuang xia", "xiakuangkuang"], "1-13": ["CY", "bearcy"], "1-14": ["jevens julian", "julian11"], "1-15": ["Yilei (Jerry) Bao", "yileijerrybao"], "2-1": ["Li Yang", "ly0ns"], "1-9": ["Jerry Wang", "jerry_318"], "2-2": ["MIGUEL BAIXAULI", "miguelbaixauli"], "2-4": ["Max Chen", "maxchen2k"], "2-5": ["Jun Ren", "renjunn"], "2-6": ["Aaron Greenwood", "onevibe"], "2-7": ["飞凌鱼京", "feilingyujing"], "2-3": ["Peijia Li", "peiijiaa"], "2-8": ["Xiaoyu Zhang", "timosee"], "2-9": ["ran liwen", "nikol_royce"], "2-10": ["Mauricio Manzato", "mauriciomanzato"], "2-11": ["Qingbao Meng", "ideasboom"], "2-12": ["Charles MingZ", "charlesmingz"], "2-13": ["Tristan", "esaenos"], "2-14": ["Terry", "blueskin"], "2-15": ["Xiaolin Zhang", "henry_zh"], "3-1": ["Rafik Wahba", "rafikwahba"], "3-2": ["lin zhaohai", "haydenlllam"], "3-3": ["Colby Thomas", "jrnxf"], "3-4": ["R HAI", "huakaiqingyou"], "3-5": ["Kitty A", "kittyphotography"], "3-7": ["Josef Wojcik", "yungchub"], "3-8": ["Gary", "gary9777"], "3-10": ["Say Wah Lee", "leesaywah"], "3-11": ["Fenghua", "fenghua1975"], "3-12": ["Chuck Eugene", "chuckhifi"], "3-13": ["Noppon Meenuch", "noppon_me"], "3-14": ["Shihan Yin", "zoe0916"], "3-6": ["Songyang", "00vsy"], "3-9": ["Amo Journey", "amojourney"], "3-16": ["Dendy", "dnd_sgn"], "3-17": ["Calvin Wong", "calvinnator"], "3-18": ["Henry Li", "henrylihao525"], "3-15": ["Mick Haupt", "rocinante_11"], "4a-1": ["Francesco Bruno", "guhe94"], "4a-3": ["Coralt Zou", "cora1t"], "4a-4": ["Marek Mucha", "marcc"], "4a-5": ["Vladislav Anchuk", "benjirokaneki"], "4a-7": ["Robert Bye", "robertbye"], "4a-8": ["Fish SUN", "papersushi"], "4a-10": ["Yura Lytkin", "yuralytkin"], "4b-1": ["CHUTTERSNAP", "chuttersnap"], "4b-2": ["CHUTTERSNAP", "chuttersnap"], "4b-4": ["Owen Cannon", "llamastudios"], "4b-5": ["Marko Sun", "amgras"], "4b-6": ["Leo Yao", "yaoke"], "4b-7": ["Zhouxing Lu", "lorem_ipsuman"], "4b-8": ["yang miao", "yangmiao"], "4b-9": ["Aaron Douglas", "diggdomino"], "4a-2": ["Chuck Eugene", "chuckhifi"], "4a-9": ["Li Yang", "ly0ns"], "4b-3": ["Gary", "gary9777"], "4b-10": ["Weichao Deng", "juniperphoton"], "4a-6": ["Rafik Wahba", "rafikwahba"]};
 /* [chữ Hán, pinyin, tên Việt, chú thích ảnh, [Cảnh đẹp], [Ẩm thực], [Văn hóa]]  mỗi mục: [Hán, pinyin, lời giới thiệu] */
 const L=[
 {lv:1,name:'HSK1',c:'#2e8b57',air:['南宁','Nánníng','Nam Ninh'],area:'Hoa Nam – Tây Nam',
@@ -142,7 +143,7 @@ const L=[
 ['天津','Tiānjīn','Thiên Tân','Vòng quay "Mắt Thiên Tân"',['天津之眼','Tiānjīn zhī Yǎn','Vòng quay khổng lồ dựng ngay trên cây cầu bắc qua sông Hải Hà.'],['狗不理包子','Gǒubùlǐ bāozi','Bánh bao "Cẩu Bất Lý" trăm năm tuổi, mỗi chiếc có nhiều nếp gấp đều đặn.'],['相声','xiàngsheng','Tấu nói – hài đối đáp hai người; Thiên Tân có rất nhiều quán trà diễn tấu nói.']],
 ['辽宁','Liáoníng','Liêu Ninh','Cố cung Thẩm Dương',['沈阳故宫','Shěnyáng Gùgōng','Hoàng cung của nhà Thanh trước khi dời vào Bắc Kinh, nay là di sản thế giới.'],['饺子','jiǎozi','Người Đông Bắc rất mê sủi cảo, đặc biệt là đêm giao thừa – cả nhà cùng gói.'],['二人转','èrrénzhuàn','Nhị nhân chuyển: một nam một nữ vừa hát vừa múa, pha trò rất vui nhộn.']]]},
 {lv:3,name:'HSK3',c:'#2b62a8',air:['北京','Běijīng','Bắc Kinh'],area:'18 thành phố – danh thắng',
- intro:'Bắc Kinh đây rồi! Ở HSK3, chúng ta đi sâu vào 18 thành phố và danh thắng nổi tiếng khắp Trung Quốc. Qua chặng 18 là chinh phục trọn HSK3!',s:[
+ intro:'Bắc Kinh đây rồi! Ở HSK3, chúng ta đi sâu vào 18 thành phố và danh thắng nổi tiếng khắp Trung Quốc. Qua chặng 18 là chinh phục trọn HSK3 – rồi bay tiếp tới Sân bay HSK4 Thượng ở Trùng Khánh!',s:[
 ['北京','Běijīng','Bắc Kinh','Sư tử đồng trước điện Thái Hòa, Tử Cấm Thành',['故宫','Gùgōng','Tử Cấm Thành – hoàng cung của 24 vị vua hai triều Minh, Thanh.'],['北京烤鸭','Běijīng kǎoyā','Vịt quay Bắc Kinh: da giòn, cuốn với bánh tráng mỏng, hành và tương ngọt.'],['胡同','hútòng','Những con ngõ nhỏ với nhà tứ hợp viện 四合院 – nét sống cũ của người Bắc Kinh.']],
 ['哈尔滨','Hā\'ěrbīn','Cáp Nhĩ Tân · Hắc Long Giang','Lễ hội băng tuyết Cáp Nhĩ Tân',['冰雪大世界','Bīngxuě Dà Shìjiè','Thế giới băng tuyết với lâu đài băng khổng lồ; mùa đông có ngày xuống tới -30°C.'],['锅包肉','guōbāoròu','Thịt heo tẩm bột chiên giòn, rưới sốt chua ngọt – món ra đời ở Cáp Nhĩ Tân.'],['中央大街','Zhōngyāng Dàjiē','Phố cổ với nhiều tòa nhà kiểu châu Âu, gợi nhớ ảnh hưởng Nga ở thành phố này.']],
 ['长白山','Chángbái Shān','Trường Bạch Sơn · Cát Lâm','Rừng tuyết mùa đông (ảnh minh họa)',['天池','Tiānchí','Hồ Thiên Trì nằm trên miệng núi lửa, ở biên giới Trung Quốc – Triều Tiên.'],['冷面','lěngmiàn','Mì lạnh kiểu Triều Tiên của vùng Diên Biên, nước dùng chua ngọt mát lạnh.'],['朝鲜族','Cháoxiǎnzú','Người Triều Tiên ở Diên Biên; biển hiệu trên phố ghi cả chữ Hán và chữ Hàn.']],
@@ -160,12 +161,39 @@ const L=[
 ['武当山','Wǔdāng Shān','Võ Đang · Hồ Bắc','Đạo quán trên núi mờ sương (ảnh minh họa)',['金顶','Jīndǐng','Điện Vàng trên đỉnh Thiên Trụ; cả quần thể đạo quán Võ Đang là di sản thế giới.'],['素斋','sùzhāi','Cơm chay của đạo quán, thanh đạm, dùng rau núi và nấm.'],['太极拳','tàijíquán','Quê hương Thái cực quyền phái Võ Đang – mềm mà khỏe, chậm mà chắc.']],
 ['南京','Nánjīng','Nam Kinh · Giang Tô','Thuyền trên sông Tần Hoài',['秦淮河','Qínhuái Hé','Sông Tần Hoài và Phu Tử Miếu 夫子庙 – tối đến thuyền đèn lung linh.'],['盐水鸭','yánshuǐyā','Vịt muối Nam Kinh, thịt trắng mềm, vị mặn nhẹ thanh.'],['六朝古都','liù cháo gǔdū','"Cố đô sáu triều"; có lăng Minh Hiếu 明孝陵 của vua Chu Nguyên Chương.']],
 ['乌镇','Wūzhèn','Ô Trấn · Chiết Giang','Ô Trấn về đêm',['水乡','shuǐxiāng','Trấn sông nước Giang Nam: kênh nhỏ, cầu đá, thuyền chèo qua trước cửa nhà.'],['姑嫂饼','gūsǎobǐng','Bánh "chị dâu em chồng" hơn trăm năm tuổi: giòn xốp, vừa ngọt vừa hơi mặn.'],['蓝印花布','lán yìnhuābù','Vải in hoa xanh chàm truyền thống, phơi thành từng dải dài trong xưởng nhuộm.']],
-['厦门','Xiàmén','Hạ Môn · Phúc Kiến','Bãi biển đảo Cổ Lãng',['鼓浪屿','Gǔlàng Yǔ','Đảo không có ô tô, nhiều nhà có đàn piano nên gọi là "đảo đàn" – di sản thế giới.'],['沙茶面','shāchámiàn','Mì sa tế: nước dùng sa tế đậm, thêm hải sản, lòng, đậu phụ.'],['闽南语','Mǐnnányǔ','Tiếng Mân Nam – nhiều người Hoa ở Đông Nam Á có gốc từ vùng này.']]]}];
+['厦门','Xiàmén','Hạ Môn · Phúc Kiến','Bãi biển đảo Cổ Lãng',['鼓浪屿','Gǔlàng Yǔ','Đảo không có ô tô, nhiều nhà có đàn piano nên gọi là "đảo đàn" – di sản thế giới.'],['沙茶面','shāchámiàn','Mì sa tế: nước dùng sa tế đậm, thêm hải sản, lòng, đậu phụ.'],['闽南语','Mǐnnányǔ','Tiếng Mân Nam – nhiều người Hoa ở Đông Nam Á có gốc từ vùng này.']]]},
+{lv:4,k:'4a',name:'HSK4 Thượng',c:'#8a4fc4',air:['重庆','Chóngqìng','Trùng Khánh'],area:'10 thành phố "hot" trên mạng – 10 từ lóng giới trẻ',ready:false,
+ labs:['🔥 Từ hot','💬 Câu ví dụ','📍 Vì sao ở đây'],say:'Ở đây có một từ "hot" của giới trẻ Trung Quốc, Sen dạy bạn cách dùng nhé!',
+ bt:['我们来中国学习了','租到了合适的房子','手机扫一下','很高兴能帮到你','“不怕辣”和“怕不辣”','我陪你去看病','在工作中学习','该放松时就放松','遇见你，刚刚好','南方不懂北方的冷'],
+ intro:'Chào mừng tới Trùng Khánh – "thành phố 8D" nổi tiếng trên mạng! Ở HSK4, mỗi chặng là một thành phố đang "hot" và một từ lóng của giới trẻ Trung Quốc. 10 chặng ứng với 10 bài giáo trình HSK4 Thượng.',s:[
+['武汉','Wǔhàn','Vũ Hán','Nhà cao tầng ở Vũ Hán',['i人 / e人','I rén / E rén','Người hướng nội / người hướng ngoại. Lấy từ chữ I (Introvert) và E (Extrovert) trong trắc nghiệm tính cách MBTI. Giới trẻ hay hỏi nhau: "Bạn là i人 hay e人?"'],['我是i人，刚来中国的时候不敢跟同学说话。','Wǒ shì I rén, gāng lái Zhōngguó de shíhou bù gǎn gēn tóngxué shuōhuà.','Mình là người hướng nội, hồi mới sang Trung Quốc không dám nói chuyện với bạn cùng lớp.'],['大学城','dàxuéchéng','Vũ Hán là một trong những thành phố có nhiều sinh viên đại học nhất Trung Quốc (hơn 1 triệu người). Vào lớp mới, làm quen bạn mới, câu hỏi "i hay e" xuất hiện liên tục!']],
+['大理','Dàlǐ','Đại Lý · Vân Nam','Hồ Nhĩ Hải, Đại Lý',['数字游民','shùzì yóumín','"Dân du mục số": người làm việc qua mạng, không cần lên văn phòng, mang máy tính đi sống ở nhiều nơi. Là một trong những từ nổi bật của năm 2025.'],['很多数字游民在大理租房子，一边旅游一边工作。','Hěn duō shùzì yóumín zài Dàlǐ zū fángzi, yìbiān lǚyóu yìbiān gōngzuò.','Nhiều "dân du mục số" thuê nhà ở Đại Lý, vừa du lịch vừa làm việc.'],['租房子','zū fángzi','Đại Lý khí hậu mát quanh năm, tiền thuê nhà rẻ hơn thành phố lớn nên thành nơi nhiều bạn trẻ thuê nhà dài hạn để sống và làm việc từ xa – đúng chủ đề "thuê được nhà ưng ý" của Bài 2.']],
+['杭州','Hángzhōu','Hàng Châu · Chiết Giang','Mã QR có ở khắp nơi (ảnh minh họa)',['种草 / 拔草','zhòng cǎo / bá cǎo','种草 "trồng cỏ": được ai đó giới thiệu khiến mình muốn mua/muốn thử. 拔草 "nhổ cỏ": đi mua, đi thử cho bằng được (hoặc thử rồi thấy không muốn nữa).'],['朋友给我种草了一家咖啡店，周末我就去拔草了。','Péngyou gěi wǒ zhòngcǎo le yì jiā kāfēidiàn, zhōumò wǒ jiù qù bácǎo le.','Bạn mình "gieo" cho mình một quán cà phê, cuối tuần mình đi thử luôn.'],['扫一扫','sǎo yi sǎo','Hàng Châu là quê nhà của Alipay – "quét mã" để trả tiền bắt đầu phổ biến từ đây – và cũng là trung tâm livestream bán hàng. Ở đây ngày nào người ta cũng được "trồng cỏ"!']],
+['淄博','Zībó','Tri Bác · Sơn Đông','Đồ nướng xiên (ảnh minh họa)',['情绪价值','qíngxù jiàzhí','"Giá trị cảm xúc": việc một người/một nơi khiến mình thấy vui, được quan tâm, được thấu hiểu. "给情绪价值" = làm cho người khác vui lòng, thoải mái.'],['和你聊天很开心，你总是能给我情绪价值。','Hé nǐ liáotiān hěn kāixīn, nǐ zǒngshì néng gěi wǒ qíngxù jiàzhí.','Nói chuyện với cậu vui lắm, lúc nào cậu cũng làm mình thấy dễ chịu.'],['淄博烧烤','Zībó shāokǎo','Mùa xuân 2023, đồ nướng Tri Bác nổi khắp mạng. Người dân và chính quyền đón khách rất nhiệt tình, sẵn lòng giúp đỡ – du khách thấy được "giá trị cảm xúc" trọn vẹn, đúng tinh thần "rất vui vì giúp được bạn".']],
+['天水','Tiānshuǐ','Thiên Thủy · Cam Túc','Quán ma lạt thang (ảnh minh họa)',['顶流','dǐngliú','"Lưu lượng đỉnh": người/nơi đang nổi nhất, được chú ý nhiều nhất trên mạng. Ví dụ: 顶流明星 (ngôi sao hot nhất), 顶流城市 (thành phố hot nhất).'],['一碗麻辣烫让天水成了顶流城市。','Yì wǎn málàtàng ràng Tiānshuǐ chéngle dǐngliú chéngshì.','Một bát ma lạt thang đã biến Thiên Thủy thành thành phố hot nhất.'],['甘肃麻辣烫','Gānsù málàtàng','Tháng 3/2024, ma lạt thang Thiên Thủy rưới đầy dầu ớt nổi khắp mạng, khách từ khắp nơi đi tàu cao tốc tới chỉ để ăn một bát. Người "không sợ cay" hay "sợ không cay" đều phải thử!']],
+['北京','Běijīng','Bắc Kinh','Sư tử đồng trong Tử Cấm Thành',['搭子','dāzi','"Bạn đồng hành" cho một việc cụ thể, không cần quá thân: 饭搭子 (bạn ăn cơm), 旅游搭子 (bạn đi du lịch), 学习搭子 (bạn học cùng)…'],['他是我的饭搭子，我们每天中午一起吃饭。','Tā shì wǒ de fàn dāzi, wǒmen měi tiān zhōngwǔ yìqǐ chīfàn.','Cậu ấy là "bạn ăn trưa" của mình, trưa nào bọn mình cũng ăn cùng nhau.'],['陪诊','péizhěn','Bắc Kinh có rất nhiều bệnh viện lớn, người từ tỉnh khác lên khám rất đông. Nghề 陪诊 – người đi khám bệnh cùng – đã thành một nghề mới. Đúng câu của Bài 6: "Mình đi khám bệnh cùng bạn".']],
+['深圳','Shēnzhèn','Thâm Quyến · Quảng Đông','Nhà cao tầng Thâm Quyến',['打工人','dǎgōngrén','"Người đi làm thuê": cách giới trẻ tự gọi mình, vừa than mệt vừa tự cổ vũ. Câu chào nổi tiếng: "早安，打工人！" (Chào buổi sáng, người đi làm!)'],['早上好，打工人！今天也要努力工作哦。','Zǎoshang hǎo, dǎgōngrén! Jīntiān yě yào nǔlì gōngzuò o.','Chào buổi sáng, người đi làm! Hôm nay cũng phải cố gắng làm việc nhé.'],['深圳速度','Shēnzhèn sùdù','Thâm Quyến là thành phố trẻ của dân nhập cư, đầy công ty công nghệ, nhịp làm việc nhanh nổi tiếng – nơi đông "打工人" vừa làm vừa học nhất.']],
+['阿勒泰','Ālètài','A Lặc Thái · Tân Cương','Sông Kanas mùa thu, vùng A Lặc Thái',['松弛感','sōngchígǎn','"Cảm giác thư thái": sống chậm, không gồng, không lo lắng quá. Là một trong những từ nổi bật năm 2024.'],['周末别想工作了，要有松弛感。','Zhōumò bié xiǎng gōngzuò le, yào yǒu sōngchígǎn.','Cuối tuần đừng nghĩ đến công việc nữa, phải sống thư thả chứ.'],['《我的阿勒泰》','Wǒ de Ālètài','Năm 2024, bộ phim 8 tập "A Lặc Thái của tôi" gây sốt: đồng cỏ, rừng, sông xanh ngắt khiến dân văn phòng ao ước "松弛感". Đúng tinh thần Bài 8: lúc cần thư giãn thì thư giãn.']],
+['上海','Shànghǎi','Thượng Hải','Phố Đông nhìn từ Bến Thượng Hải',['city不city','city bu city','"Có city không?" – tức là có hiện đại, sành điệu, "Tây" không. Trả lời: "太city了！" (Quá city luôn!). Là một trong những từ hot nhất năm 2024.'],['上海的外滩，city不city？——太city了！','Shànghǎi de Wàitān, city bu city? — Tài city le!','Bến Thượng Hải có "city" không? – Quá city luôn!'],['保保熊','Bǎobǎo Xióng','Câu này nổi lên từ video của một blogger người Mỹ (biệt danh 保保熊) khi du lịch Trung Quốc năm 2024. Từ đó khách nước ngoài tới Thượng Hải ngày càng đông – gặp nhau "vừa đúng lúc".']],
+['哈尔滨','Hā\'ěrbīn','Cáp Nhĩ Tân · Hắc Long Giang','Nhà thờ Sophia, Cáp Nhĩ Tân',['南方小土豆','nánfāng xiǎo tǔdòu','"Củ khoai tây nhỏ phương Nam": cách người Cáp Nhĩ Tân trìu mến gọi du khách miền Nam – mặc đồ dày cộm, đội mũ, tròn vo như củ khoai. Thành phố còn được gọi yêu là "尔滨".'],['冬天去哈尔滨，南方小土豆一定要多穿点儿！','Dōngtiān qù Hā\'ěrbīn, nánfāng xiǎo tǔdòu yídìng yào duō chuān diǎnr!','Mùa đông đi Cáp Nhĩ Tân, "khoai tây phương Nam" nhất định phải mặc thật ấm!'],['冰雪大世界','Bīngxuě Dà Shìjiè','Từ cuối năm 2023, Thế giới Băng tuyết Cáp Nhĩ Tân hút khách miền Nam đổ về. Người miền Nam lần đầu biết cái lạnh âm 20–30 độ – đúng tên Bài 10: "Miền Nam không hiểu cái lạnh miền Bắc".']]]},
+{lv:4,k:'4b',name:'HSK4 Hạ',c:'#d0457f',air:['南京','Nánjīng','Nam Kinh'],area:'10 thành phố "hot" tiếp theo – 10 từ lóng giới trẻ',ready:false,
+ labs:['🔥 Từ hot','💬 Câu ví dụ','📍 Vì sao ở đây'],say:'Ở đây có một từ "hot" của giới trẻ Trung Quốc, Sen dạy bạn cách dùng nhé!',
+ intro:'Nam Kinh đây rồi – chặng bay cuối! Thêm 10 thành phố, 10 từ lóng nữa ứng với HSK4 Hạ. Đi hết là chinh phục trọn HSK4!',s:[
+['南通','Nántōng','Nam Thông · Giang Tô','Khán đài kín người (ảnh minh họa)',['苏超','Sū chāo','Viết tắt của 江苏省城市足球联赛 – giải bóng đá giữa 13 thành phố tỉnh Giang Tô (5–11/2025). Giải nghiệp dư nhưng sân nào cũng chật kín, cư dân mạng "cà khịa" nhau theo đặc sản từng thành phố.'],['这个周末苏超有比赛，我们一起去看吧！','Zhège zhōumò Sū chāo yǒu bǐsài, wǒmen yìqǐ qù kàn ba!','Cuối tuần này 苏超 có trận đấu, mình đi xem cùng nhau đi!'],['榜一大哥','bǎng yī dàgē','Đội Nam Thông dẫn đầu bảng suốt mùa giải 2025 nên được dân mạng gọi là "đại ca top 1". Giải còn giúp nhiều thành phố nhỏ của Giang Tô được cả nước biết tới.']],
+['榕江','Róngjiāng','Dung Giang · Quý Châu','Đám đông xem bóng đá (ảnh minh họa)',['村超','cūn chāo','"Siêu giải làng": giải bóng đá của các thôn bản ở huyện Dung Giang. Cầu thủ là người dân địa phương, giữa giờ có múa hát dân tộc, đặc sản làm giải thưởng.'],['村超的球员都是当地的普通人。','Cūn chāo de qiúyuán dōu shì dāngdì de pǔtōng rén.','Cầu thủ của 村超 đều là người dân bình thường ở địa phương.'],['贵州村超','Guìzhōu cūn chāo','Tháng 5/2023, "村超" Dung Giang bùng nổ trên mạng, hàng chục nghìn người đổ về xem. Nó còn là "đàn anh" truyền cảm hứng cho 苏超 sau này.']],
+['西安','Xī\'ān','Tây An · Thiểm Tây','Tháp Chuông Tây An về đêm',['特种兵式旅游','tèzhǒngbīng shì lǚyóu','"Du lịch kiểu lính đặc chủng": đi thật nhiều điểm trong thời gian ngắn, ít ngủ, tiết kiệm tối đa. Rất hot trong giới sinh viên năm 2023.'],['他用两天"特种兵式"玩遍了西安的景点。','Tā yòng liǎng tiān "tèzhǒngbīng shì" wánbiànle Xī\'ān de jǐngdiǎn.','Cậu ấy đi "kiểu đặc chủng", hai ngày chơi hết các điểm ở Tây An.'],['大唐不夜城','Dà Táng Bú Yè Chéng','Tây An có quá nhiều thứ để xem: Binh mã dũng, tường thành cổ, phố đêm Đại Đường Bất Dạ Thành… nên là điểm đến yêu thích của các "lính đặc chủng" sinh viên.']],
+['开封','Kāifēng','Khai Phong · Hà Nam','Phố đông người (ảnh minh họa)',['显眼包','xiǎnyǎnbāo','"Cái túi nổi bật": người thích thể hiện, hay làm trò khiến ai cũng chú ý – nghĩa vui, đáng yêu, không chê bai.'],['他在晚会上又唱又跳，真是个显眼包。','Tā zài wǎnhuì shang yòu chàng yòu tiào, zhēn shì ge xiǎnyǎnbāo.','Cậu ấy vừa hát vừa nhảy ở buổi tiệc, đúng là "cây hài" nổi bật.'],['王婆说媒','Wáng pó shuō méi','Năm 2024, tiết mục "Vương bà mai mối" ở Khai Phong nổi khắp mạng: người xem lên sân khấu "làm mai" cho nhau, ai cũng thành "显眼包".']],
+['泉州','Quánzhōu','Tuyền Châu · Phúc Kiến','Tháp cổ ở Tuyền Châu',['仪式感','yíshìgǎn','"Cảm giác nghi thức": làm một việc nhỏ một cách trang trọng để ngày đó thành đặc biệt – như mặc đẹp đi ăn sinh nhật, tặng hoa ngày kỷ niệm.'],['来泉州旅游，一定要簪花，这是一种仪式感。','Lái Quánzhōu lǚyóu, yídìng yào zānhuā, zhè shì yì zhǒng yíshìgǎn.','Đến Tuyền Châu du lịch nhất định phải cài hoa lên tóc, đó là một kiểu "nghi thức".'],['簪花围','zānhuā wéi','Phụ nữ làng chài 蟳埔 ở Tuyền Châu có tục cài vòng hoa tươi lên búi tóc (di sản phi vật thể quốc gia). Từ đầu năm 2023 tục này nổi khắp mạng, du khách tới đội hoa chụp ảnh đông nghịt.']],
+['洛阳','Luòyáng','Lạc Dương · Hà Nam','Cô gái mặc Hán phục (ảnh minh họa)',['出片','chū piàn','"Ra ảnh đẹp": nơi chụp ảnh lên hình rất đẹp, bấm là có ảnh ưng ý. Ví dụ: 这里很出片 (chỗ này chụp ảnh đẹp lắm).'],['穿汉服在洛阳拍照特别出片。','Chuān Hànfú zài Luòyáng pāizhào tèbié chū piàn.','Mặc Hán phục chụp ảnh ở Lạc Dương lên hình cực đẹp.'],['汉服','Hànfú','Lạc Dương là cố đô của nhiều triều đại. Giới trẻ thuê Hán phục, trang điểm cổ trang rồi dạo phố cổ chụp ảnh – Lạc Dương trở thành một "thánh địa" của trào lưu Hán phục.']],
+['成都','Chéngdū','Thành Đô · Tứ Xuyên','Quán trà ở Thành Đô',['内卷 / 躺平','nèijuǎn / tǎngpíng','内卷: cạnh tranh quá mức, ai cũng gồng để hơn người khác. 躺平 "nằm thẳng": không gồng nữa, chỉ cần đủ sống. Hai từ đối lập rất hay đi cùng nhau.'],['工作太卷了，我只想去成都躺平。','Gōngzuò tài juǎn le, wǒ zhǐ xiǎng qù Chéngdū tǎngpíng.','Công việc cạnh tranh mệt quá, mình chỉ muốn về Thành Đô "nằm thẳng".'],['喝茶、打麻将','hē chá, dǎ májiàng','Thành Đô nổi tiếng nhịp sống chậm: ngồi quán trà cả buổi, chơi mạt chược, ăn lẩu. Nhiều bạn trẻ gọi đây là thành phố "躺平" lý tưởng.']],
+['长沙','Chángshā','Trường Sa · Hồ Nam','Phố đêm Trường Sa',['上头','shàngtóu','"Lên đầu" – bị cuốn, mê mẩn, càng chơi càng muốn chơi, càng ăn càng muốn ăn. Ví dụ: 这首歌太上头了 (bài hát này nghe là nghiện).'],['长沙的夜市太好玩了，越逛越上头！','Chángshā de yèshì tài hǎowán le, yuè guàng yuè shàngtóu!','Chợ đêm Trường Sa vui quá, càng đi càng nghiện!'],['夜生活','yèshēnghuó','Trường Sa được gọi là "thủ đô giải trí" của Trung Quốc: phố đêm, quán ăn vặt, trà sữa mở tới khuya, người trẻ đi chơi đông như ban ngày.']],
+['广州','Guǎngzhōu','Quảng Châu · Quảng Đông','Huy hiệu anime (ảnh minh họa)',['谷子','gǔzi','Đọc gần giống chữ "goods": đồ lưu niệm của anime, game, truyện tranh như huy hiệu, móc khóa, thẻ hình. Mua goods gọi là 吃谷 (chī gǔ), một từ hot năm 2025.'],['她每个月都花很多钱买谷子。','Tā měi ge yuè dōu huā hěn duō qián mǎi gǔzi.','Tháng nào cô ấy cũng tiêu rất nhiều tiền mua goods.'],['动漫星城','Dòngmàn Xīngchéng','Quảng Châu có 动漫星城 – trung tâm thương mại chuyên đồ anime, một trong những nơi giới trẻ đến "吃谷" đông nhất.']],
+['三亚','Sānyà','Tam Á · Hải Nam','Biển Tam Á lúc hoàng hôn',['yyds','yǒngyuǎn de shén','Viết tắt pinyin của 永远的神 "vị thần mãi mãi": khen một thứ đỉnh nhất, không gì sánh bằng. Rất phổ biến từ năm 2021.'],['三亚的海太美了，yyds！','Sānyà de hǎi tài měi le, yyds!','Biển Tam Á đẹp quá, đỉnh của đỉnh!'],['东方夏威夷','Dōngfāng Xiàwēiyí','Tam Á được gọi là "Hawaii phương Đông" – mùa đông người miền Bắc bay xuống tắm biển, tránh rét. Chặng cuối nghỉ ngơi ở đây là "yyds" rồi!']]]}];
 
 const TOUR=[
- ['你好！Mình là Sen','Mình là hướng dẫn viên của bạn trong hành trình từ Việt Nam sang Trung Quốc. 48 bài ngữ pháp HSK1–HSK3 là 48 chặng đường.'],
- ['Bay qua 3 sân bay','Hạ cánh Sân bay HSK1 Nam Ninh → đi 15 chặng tới Sân bay HSK2 Thượng Hải → 15 chặng tới Sân bay HSK3 Bắc Kinh → 18 chặng về đích.'],
- ['Mỗi chặng là một vùng đất','Bấm vào chặng để xem ảnh thật, cảnh đẹp, món ngon và văn hóa của vùng đó – mỗi thứ kèm một từ tiếng Trung.'],
+ ['你好！Mình là Sen','Mình là hướng dẫn viên của bạn trong hành trình từ Việt Nam sang Trung Quốc. 68 chặng đường: 48 bài ngữ pháp HSK1–HSK3 và 20 bài HSK4 Thượng – Hạ.'],
+ ['Bay qua 5 sân bay','Nam Ninh (HSK1) → 15 chặng → Thượng Hải (HSK2) → 15 chặng → Bắc Kinh (HSK3) → 18 chặng → Trùng Khánh (HSK4 Thượng) → 10 chặng → Nam Kinh (HSK4 Hạ) → 10 chặng về đích.'],
+ ['Mỗi chặng là một vùng đất','Bấm vào chặng để xem ảnh thật, cảnh đẹp, món ngon và văn hóa của vùng đó – mỗi thứ kèm một từ tiếng Trung. Tới HSK4, mỗi chặng là một từ lóng "hot" của giới trẻ Trung Quốc!'],
  ['Ôn bài rồi đi tiếp','Trong thẻ có nút "Vào ôn ngữ pháp". Ôn xong, bấm "Đã qua chặng này" để con đường sáng lên. Sen sẽ đứng chờ ở chặng tiếp theo!'],
  ['Lên đường thôi!','Cần xem lại hướng dẫn, bấm nút "Hỏi Sen" ở góc trên. 一路顺风！Chúc bạn thượng lộ bình an!']];
 
@@ -176,7 +204,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e)
 
 const seq=[];let d=0;
 seq.push({t:'start',d});d+=300;
-L.forEach((v,li)=>{seq.push({t:'air',li,d});d+=150;v.s.forEach((s,i)=>{seq.push({t:'st',li,i,d,k:v.lv+'-'+(i+1)});if(i<v.s.length-1)d+=88});d+=150});
+L.forEach((v,li)=>{seq.push({t:'air',li,d});d+=150;v.s.forEach((s,i)=>{seq.push({t:'st',li,i,d,k:(v.k||v.lv)+'-'+(i+1)});if(i<v.s.length-1)d+=88});d+=150});
 seq.push({t:'end',d});
 const H=d+270;
 seq.forEach(n=>{n.y=H-120-n.d;n.x=n.t=='start'?118:n.t=='st'?W/2+112*Math.sin(n.i*.8+n.li*1.7+1.1):W/2});
@@ -190,9 +218,9 @@ let land='';for(let y=yTop;y<=yBot;y+=10)land+=`${f(xl(y))},${y} `;for(let y=yBo
 const star=(cx,cy,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.4:r;p+=`${f(cx+q*Math.cos(a))},${f(cy+q*Math.sin(a))} `}return p};
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const side=n=>n.x>W/2?-1:1;
-const decor=(()=>{let o='';const R=[['tr','pm','mg','tr','pm'],['mb','dn','tr','mb','dn'],['pn','ms','pn','ms']];
+const decor=(()=>{let o='';const R=[['tr','pm','mg','tr','pm'],['mb','dn','tr','mb','dn'],['pn','ms','pn','ms'],['bd','tr','bd','pn','bd'],['ck','bd','ck','pm','ck']];
  for(let y=yTop+50;y<yBot-30;y+=24){if(airs.some(a=>Math.abs(y-a.y)<105))continue;
-  const reg=y>airs[1].y?0:y>airs[2].y?1:2;
+  const reg=Math.max(0,airs.filter(a=>a.y>y).length-1);
   for(let k=0;k<2;k++){const x=xl(y)+18+rnd()*(xr(y)-xl(y)-36);
    if(Math.abs(x-pathX(y))<44)continue;
    if(stg.some(n=>Math.hypot(x-n.x,y-n.y)<50||Math.hypot(x-n.x-side(n)*58,y-n.y+6)<40||Math.hypot(x-n.x+side(n)*58,y-n.y+10)<46))continue;
@@ -208,8 +236,8 @@ function airSvg(n){const v=L[n.li];return `<g class="air" data-a="${n.li}" trans
 <path d="M-74 -34 Q0 -58 74 -34 Z" fill="#7A1F3D"/>
 ${[-46,-24,-2,20,42].map(x=>`<rect x="${x}" y="-24" width="16" height="18" rx="3" fill="#7cc3e8"/>`).join('')}
 <rect x="66" y="-84" width="14" height="88" fill="#e9dfcc" stroke="#7A1F3D" stroke-width="2"/><rect x="56" y="-100" width="34" height="18" rx="5" fill="#2f8fbf" stroke="#7A1F3D" stroke-width="2"/>
-<rect x="-92" y="-104" width="146" height="44" rx="12" fill="${v.c}" stroke="#fff" stroke-width="3"/>
-<text x="-19" y="-86" text-anchor="middle" fill="#fff" style="font:800 14px 'Be Vietnam Pro',sans-serif">✈ SÂN BAY ${v.name}</text>
+<rect x="${v.name.length>5?-114:-92}" y="-104" width="${v.name.length>5?190:146}" height="44" rx="12" fill="${v.c}" stroke="#fff" stroke-width="3"/>
+<text x="-19" y="-86" text-anchor="middle" fill="#fff" style="font:800 14px 'Be Vietnam Pro',sans-serif">✈ SÂN BAY ${v.name.toUpperCase()}</text>
 <text x="-19" y="-68" text-anchor="middle" fill="#ffe7a6" style="font:600 12px 'Noto Sans','Noto Serif SC',sans-serif">${v.air[0]} · ${v.air[1]}</text></g>`}
 
 function nodeSvg(n,cur){const v=L[n.li],s=v.s[n.i],D=done.has(n.k),C=n.k===cur,bx=side(n)*58;
@@ -224,18 +252,19 @@ ${D?`<circle cx="17" cy="-17" r="10" fill="url(#gd)" stroke="#fff" stroke-width=
 ${C?`<image href="anh/sen.png" x="${side(n)<0?24:-70}" y="-66" width="46" height="60" preserveAspectRatio="xMidYMax meet" pointer-events="none">${RM?'':'<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="2.4s" repeatCount="indefinite"/>'}</image>`:''}
 <text class="zh" y="42">${s[0]}</text></g>`}
 
+const RC=[['#8fd06b','#74bf58'],['#e6c98a','#d9bb75'],['#eef6f7','#e4eef2'],['#e6d8f6','#d9c6ef'],['#fbdbe8','#f3c6d9']];
+const GRAD=(()=>{let o=`<stop offset="0" stop-color="${RC[airs.length-1][0]}"/>`;for(let li=airs.length-1;li>0;li--)o+=`<stop offset="${(airs[li].y-80)/H}" stop-color="${RC[li][1]}"/><stop offset="${(airs[li].y+60)/H}" stop-color="${RC[li-1][0]}"/>`;return o+`<stop offset="1" stop-color="${RC[0][1]}"/>`})();
 function render(){
  const cur=curK(),ci=cur?pts.findIndex(n=>n.k===cur):pts.length-1;
  const sx=S.x+40,sy=S.y-18,fl=`M${sx} ${sy} Q340 ${f((sy+airs[0].y)/2)} ${airs[0].x} ${airs[0].y-20}`;
  let vn='';for(let a=0;a<6.3;a+=.2){const r=1+.08*Math.sin(3*a)+.05*Math.sin(5*a+1);vn+=`${f(S.x+98*r*Math.cos(a))},${f(S.y+8+52*r*Math.sin(a))} `}
  const plane=`<g><path d="M-16 0 L10 -3 Q18 0 10 3 Z M-2 -2 L-9 -15 L-4 -15 L5 -2 Z M-2 2 L-9 15 L-4 15 L5 2 Z M-13 -1 L-17 -8 L-14 -8 L-9 -1 Z" fill="#fff" stroke="#7A1F3D" stroke-width="1.5"/>${RM?'':`<animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#fl"/></animateMotion>`}</g>`;
- document.getElementById('map').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bản đồ hành trình HSK1 đến HSK3">
+ document.getElementById('map').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bản đồ hành trình HSK1 đến HSK4">
 <defs>
 <clipPath id="cc"><circle r="19"/></clipPath>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c74ad"/><stop offset=".5" stop-color="#36a3da"/><stop offset="1" stop-color="#2b8fc9"/></linearGradient>
 <linearGradient id="ld" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">
-<stop offset="${(airs[2].y-80)/H}" stop-color="#eef6f7"/><stop offset="${(airs[2].y+60)/H}" stop-color="#e6c98a"/>
-<stop offset="${(airs[1].y-80)/H}" stop-color="#d9bb75"/><stop offset="${(airs[1].y+60)/H}" stop-color="#8fd06b"/><stop offset="1" stop-color="#74bf58"/></linearGradient>
+${GRAD}</linearGradient>
 <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d66e"/><stop offset="1" stop-color="#c98a14"/></linearGradient>
 <pattern id="wv" width="70" height="40" patternUnits="userSpaceOnUse"><path d="M6 12 q7 -6 14 0 t14 0 M40 32 q7 -6 14 0 t14 0" stroke="#fff" stroke-opacity=".3" fill="none" stroke-width="2"/></pattern>
 <g id="tr"><ellipse cy="9" rx="10" ry="3" fill="#0002"/><rect x="-2" y="0" width="4" height="9" fill="#7a4b2a"/><circle cy="-6" r="10" fill="#3c9a48"/><circle cx="-3" cy="-9" r="5" fill="#6cc65a"/></g>
@@ -244,6 +273,8 @@ function render(){
 <g id="mb"><path d="M-22 10 L-2 -20 L20 10Z" fill="#b98c55"/><path d="M-2 -20 L20 10 L4 10Z" fill="#94683a"/></g>
 <g id="ms"><path d="M-22 10 L-2 -20 L20 10Z" fill="#9db3c6"/><path d="M-2 -20 L20 10 L4 10Z" fill="#7790a6"/><path d="M-2 -20 L-8 -11 L-4 -13 L-1 -10 L2 -13 L4.6 -11Z" fill="#fff"/></g>
 <g id="pn"><ellipse cy="10" rx="8" ry="2.5" fill="#0002"/><rect x="-1.5" y="4" width="3" height="6" fill="#6b4226"/><path d="M0 -18 L9 -2 L4 -2 L11 6 L-11 6 L-4 -2 L-9 -2Z" fill="#2f6f4f"/><path d="M0 -18 L-3 -12 L3 -12Z" fill="#fff" opacity=".85"/></g>
+<g id="bd"><ellipse cy="10" rx="13" ry="3" fill="#0002"/><rect x="-11" y="-20" width="12" height="30" rx="1.5" fill="#8f7cc9"/><rect x="2" y="-9" width="10" height="19" rx="1.5" fill="#b3a3e6"/>${[-15,-9,-3,3].map(y=>`<rect x="-8.5" y="${y}" width="2.6" height="3" fill="#fff7c2"/><rect x="-4.5" y="${y}" width="2.6" height="3" fill="#fff7c2"/>`).join('')}<rect x="5" y="-5" width="4" height="3" fill="#fff7c2"/><rect x="5" y="1" width="4" height="3" fill="#fff7c2"/></g>
+<g id="ck"><ellipse cy="9" rx="10" ry="3" fill="#0002"/><rect x="-1.8" y="0" width="3.6" height="9" fill="#7a4b2a"/><circle cy="-6" r="10" fill="#f39ac0"/><circle cx="-4" cy="-9" r="5" fill="#ffc6dc"/><circle cx="5" cy="-3" r="3" fill="#ffd9e7"/></g>
 <g id="dn"><path d="M-22 8 Q-6 -10 22 8Z" fill="#d6ad5e"/><path d="M-6 -1 Q4 -2 22 8 L6 8Z" fill="#bf9446"/></g>
 </defs>
 <rect width="${W}" height="${H}" fill="url(#sea)"/><rect width="${W}" height="${H}" fill="url(#wv)"/>
@@ -263,40 +294,40 @@ ${ci>0?`<path d="${cr(pts.slice(0,ci+1))}" fill="none" stroke="#f2c14e" stroke-w
 ${RM?`<g transform="translate(${f((sx+airs[0].x)/2+60)},${f((sy+airs[0].y)/2)}) rotate(-70)">${plane}</g>`:plane}
 ${airs.map(airSvg).join('')}
 ${stg.map(n=>nodeSvg(n,cur)).join('')}
-<g transform="translate(${E.x},${E.y})" class="air" data-a="end" tabindex="0" role="button" aria-label="Đích: hoàn thành HSK3">
+<g transform="translate(${E.x},${E.y})" class="air" data-a="end" tabindex="0" role="button" aria-label="Đích: hoàn thành HSK4">
 <ellipse cy="34" rx="40" ry="8" fill="#0003"/><circle r="38" fill="url(#gd)" stroke="#fff" stroke-width="4"/><text class="emo" style="font-size:36px">🏆</text>
-<rect x="-80" y="44" width="160" height="30" rx="15" fill="#7A1F3D" stroke="#fff" stroke-width="2"/><text y="64" text-anchor="middle" fill="#fff" style="font:800 14px 'Be Vietnam Pro',sans-serif">Chinh phục HSK3!</text></g>
+<rect x="-80" y="44" width="160" height="30" rx="15" fill="#7A1F3D" stroke="#fff" stroke-width="2"/><text y="64" text-anchor="middle" fill="#fff" style="font:800 14px 'Be Vietnam Pro',sans-serif">Chinh phục HSK4!</text></g>
 ${clouds}
 </svg>`;
  const tot=stg.length,dn=stg.filter(n=>done.has(n.k)).length;
  document.getElementById('pg').style.width=(dn/tot*100)+'%';
  const cn=stg.find(n=>n.k===cur);
- document.getElementById('now').textContent=cn?`Bạn đang ở: ${L[cn.li].name} · Chặng ${cn.i+1} – ${L[cn.li].s[cn.i][2]} · đã qua ${dn}/${tot} chặng`:`Đã đi hết ${tot}/${tot} chặng – chinh phục HSK3!`;
- document.getElementById('chips').innerHTML=L.map((v,li)=>`<button class="chip" data-j="${li}"><b>${v.name}</b>${v.s.filter((s,i)=>done.has(v.lv+'-'+(i+1))).length}/${v.s.length} chặng</button>`).join('');
+ document.getElementById('now').textContent=cn?`Bạn đang ở: ${L[cn.li].name} · Chặng ${cn.i+1} – ${L[cn.li].s[cn.i][2]} · đã qua ${dn}/${tot} chặng`:`Đã đi hết ${tot}/${tot} chặng – chinh phục HSK4!`;
+ document.getElementById('chips').innerHTML=L.map((v,li)=>`<button class="chip" data-j="${li}"><b>${v.name}</b>${v.s.filter((s,i)=>done.has((v.k||v.lv)+'-'+(i+1))).length}/${v.s.length} chặng</button>`).join('');
 }
 
 const sc=document.getElementById('sc'),body=document.body,shEl=document.getElementById('sh');
 let lastFocus=null;
 const open=h=>{lastFocus=document.activeElement;sc.innerHTML=h;body.classList.add('open');shEl.scrollTop=0;document.getElementById('x').focus({preventScroll:true})};
 const close=()=>{body.classList.remove('open');if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}};
-const card=(lab,it)=>`<div class="cd"><div class="lab">${lab}</div><div class="kw"><span class="h">${it[0]}</span><span class="p">${it[1]}</span></div><p>${esc(it[2])}</p></div>`;
+const card=(lab,it)=>`<div class="cd"><div class="lab">${lab}</div><div class="kw"><span class="h"${it[0].length>9?' style="font-size:21px;line-height:1.5"':''}>${it[0]}</span><span class="p">${it[1]}</span></div><p>${esc(it[2])}</p></div>`;
 const credit=k=>{const c=CR[k];return c?`<a class="cr" href="https://unsplash.com/@${encodeURIComponent(c[1])}?utm_source=co_thao_tieng_trung&utm_medium=referral" target="_blank" rel="noopener">Ảnh: ${esc(c[0])} / Unsplash</a>`:''};
 function openStage(k){const n=stg.find(n=>n.k===k),v=L[n.li],s=v.s[n.i],D=done.has(k);
  const greet=n.i===0?`Chặng đầu tiên của ${v.name}! Chào mừng bạn đến`:D?'Bạn đã qua chặng này rồi, ghé lại xem nhé:':'Chào mừng bạn đến';
  open(`<div class="hero"><img src="${IMG(k)}" alt="${esc(s[3])}">${credit(k)}<span class="cap">${esc(s[3])}</span></div>
-<div class="bd"><span class="tag" style="background:${v.c}">${v.name} · Chặng ${n.i+1}/${v.s.length} · Bài ${n.i+1}</span>
+<div class="bd"><span class="tag" style="background:${v.c}">${v.name} · Chặng ${n.i+1}/${v.s.length} · Bài ${n.i+1}${v.bt?' · '+v.bt[n.i]:''}</span>
 <div class="ttl"><h2 id="shT" class="hz">${s[0]}</h2><span class="py">${s[1]}</span><span class="vi">${esc(s[2])}</span></div>
-<div class="say"><img src="anh/sen-mat.jpg" alt="Sen"><p>${greet} <b>${s[0]} ${esc(s[2])}</b>. Sen dẫn bạn xem cảnh đẹp, món ngon và nét văn hóa ở đây nhé!</p></div>
-<div class="cards">${card('🏞 Cảnh đẹp',s[4])}${card('🍜 Ẩm thực',s[5])}${card('🏮 Văn hóa',s[6])}</div>
-<div class="acts"><a class="btn pri" href="${LINK(v.lv,n.i+1)}">Vào ôn ngữ pháp ${v.name} · Bài ${n.i+1} →</a><button class="btn" data-t="${k}">${D?'↺ Bỏ đánh dấu chặng này':'✓ Đã qua chặng này'}</button></div></div>`)}
+<div class="say"><img src="anh/sen-mat.jpg" alt="Sen"><p>${greet} <b>${s[0]} ${esc(s[2])}</b>. ${v.say||'Sen dẫn bạn xem cảnh đẹp, món ngon và nét văn hóa ở đây nhé!'}</p></div>
+<div class="cards">${(v.labs||['🏞 Cảnh đẹp','🍜 Ẩm thực','🏮 Văn hóa']).map((l,j)=>card(l,s[4+j])).join('')}</div>
+<div class="acts">${v.ready===false?`<span class="btn soon" aria-disabled="true">Bài ôn ${v.name} · Bài ${n.i+1} sắp có</span>`:`<a class="btn pri" href="${LINK(v.lv,n.i+1)}">Vào ôn ngữ pháp ${v.name} · Bài ${n.i+1} →</a>`}<button class="btn" data-t="${k}">${D?'↺ Bỏ đánh dấu chặng này':'✓ Đã qua chặng này'}</button></div></div>`)}
 function openAir(a){
- if(a==='end'){const all=stg.every(n=>done.has(n.k));open(`<div class="bd" style="padding-top:22px"><span class="tag" style="background:#7A1F3D">Đích đến</span><div class="ttl"><h2 id="shT" class="hz">恭喜你！</h2><span class="py">Gōngxǐ nǐ!</span><span class="vi">Chúc mừng bạn!</span></div><div class="say"><img src="anh/sen-mat.jpg" alt="Sen"><p>${all?'Bạn đã đi hết 48 chặng, qua cả 3 sân bay HSK. Sen rất tự hào về bạn – sẵn sàng cho HSK4 rồi!':'Đi hết 48 chặng để cùng Sen nhận chiếc cúp này nhé!'}</p></div></div>`);return}
- const v=L[a],c=v.s.filter((s,i)=>done.has(v.lv+'-'+(i+1))).length;
+ if(a==='end'){const all=stg.every(n=>done.has(n.k));open(`<div class="bd" style="padding-top:22px"><span class="tag" style="background:#7A1F3D">Đích đến</span><div class="ttl"><h2 id="shT" class="hz">恭喜你！</h2><span class="py">Gōngxǐ nǐ!</span><span class="vi">Chúc mừng bạn!</span></div><div class="say"><img src="anh/sen-mat.jpg" alt="Sen"><p>${all?'Bạn đã đi hết 68 chặng, qua cả 5 sân bay HSK. Sen rất tự hào về bạn – từ ngữ pháp tới từ lóng giới trẻ, bạn đều nắm rồi!':'Đi hết 68 chặng để cùng Sen nhận chiếc cúp này nhé!'}</p></div></div>`);return}
+ const v=L[a],c=v.s.filter((s,i)=>done.has((v.k||v.lv)+'-'+(i+1))).length;
  open(`<div class="bd" style="padding-top:22px"><span class="tag" style="background:${v.c}">✈ Sân bay ${v.name}</span>
 <div class="ttl"><h2 id="shT" class="hz">${v.air[0]}</h2><span class="py">${v.air[1]}</span><span class="vi">${v.air[2]}</span></div>
 <div class="say"><img src="anh/sen-mat.jpg" alt="Sen"><p>${esc(v.intro)}</p></div>
 <div class="cd"><div class="lab">Vùng đất ${v.name}: ${esc(v.area)}</div><p><b>${c}/${v.s.length}</b> chặng đã qua.</p></div>
-<div class="acts"><button class="btn pri" data-g="${v.lv}-1">Tới chặng 1 →</button></div></div>`)}
+<div class="acts"><button class="btn pri" data-g="${v.k||v.lv}-1">Tới chặng 1 →</button></div></div>`)}
 const go=(sel,smooth)=>{const el=document.querySelector(sel);if(el)el.scrollIntoView({block:'center',behavior:smooth&&!RM?'smooth':'auto'})};
 
 /* hướng dẫn */

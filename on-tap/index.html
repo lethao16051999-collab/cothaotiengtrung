@@ -44,7 +44,7 @@ h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.15;color:var(--plum)}
 <div class="wrap">
 <a class="back" href="../">← Trang chủ</a>
 <div class="head"><div class="seal">复</div><div><h1>Ôn tập</h1><p>Tài liệu ôn tập tổng hợp theo giáo trình New HSK 3.0</p></div></div>
-<a class="map-card" href="hanh-trinh.html" aria-label="Hành trình ngữ pháp HSK1 đến HSK3"><div class="mt"><small>✈ Ngữ pháp New HSK 3.0</small><b>Hành trình khám phá Trung Hoa</b><p>Bay từ Việt Nam qua 3 sân bay HSK. Mỗi bài ngữ pháp là một chặng, có hướng dẫn viên Sen dẫn đường.</p><div class="lv"><span>HSK1 · 15 chặng</span><span>HSK2 · 15 chặng</span><span>HSK3 · 18 chặng</span></div><div class="bar"><i id="mp" style="width:0"></i></div><span class="go" id="mg">Bắt đầu hành trình →</span></div><img src="anh/sen.png" alt=""></a>
+<a class="map-card" href="hanh-trinh.html" aria-label="Hành trình HSK1 đến HSK4"><div class="mt"><small>✈ Ngữ pháp New HSK 3.0</small><b>Hành trình khám phá Trung Hoa</b><p>Bay từ Việt Nam qua 5 sân bay HSK. Mỗi bài là một chặng – tới HSK4 còn có từ lóng "hot" của giới trẻ Trung Quốc. Hướng dẫn viên Sen dẫn đường.</p><div class="lv"><span>HSK1 · 15 chặng</span><span>HSK2 · 15 chặng</span><span>HSK3 · 18 chặng</span><span>HSK4 Thượng · 10</span><span>HSK4 Hạ · 10</span></div><div class="bar"><i id="mp" style="width:0"></i></div><span class="go" id="mg">Bắt đầu hành trình →</span></div><img src="anh/sen.png" alt=""></a>
 <div class="list" id="list"></div>
 </div>
 <script>
@@ -53,7 +53,7 @@ const OT=[
  {t:"Sổ lỗi sai",d:"Câu em làm sai tự lưu vào đây để ôn lại",h:"so-loi-sai.html",z:"错",sl:1}
 ];
 let n=0,dn=0;try{dn=JSON.parse(localStorage.getItem('cothao-hanhtrinh')||'[]').length}catch(e){}
-document.getElementById('mp').style.width=(dn/48*100)+'%';if(dn)document.getElementById('mg').textContent=`Đi tiếp (${dn}/48 chặng) →`;
+document.getElementById('mp').style.width=(dn/68*100)+'%';if(dn)document.getElementById('mg').textContent=`Đi tiếp (${dn}/68 chặng) →`;
 try{n=Object.keys(JSON.parse(localStorage.getItem('ct-so-loi')||'{}')).length}catch(e){}
 document.getElementById('list').innerHTML=OT.map(o=>`<a class="it${o.sl?' sl':''}" href="${o.h}"><span class="z">${o.z}</span><div><b>${o.t}${o.sl&&n?` <em class="bd">${n} câu</em>`:''}</b><span>${o.d}</span></div><span class="a">›</span></a>`).join('');
 }
