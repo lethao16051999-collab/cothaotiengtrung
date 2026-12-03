@@ -92,6 +92,7 @@ main{padding:clamp(18px,3vw,40px) clamp(16px,3.5vw,48px) 120px}
 .q{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:16px 0;border-bottom:1px solid var(--line)}
 .q:last-of-type{border-bottom:0}
 .qn{width:30px;height:30px;border-radius:50%;background:var(--plumsoft);color:var(--plum);font-weight:700;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.q .slw,.q .sl-note{grid-column:2}
 .q.done .qn{background:var(--green);color:#fff}
 .qv{font-size:17px;font-weight:500;margin-bottom:8px}
 .q textarea{grid-column:2;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:20px;line-height:1.5;resize:none;overflow:hidden;background:var(--bg);min-height:52px;font-family:"Noto Sans SC","Be Vietnam Pro",sans-serif}
@@ -128,6 +129,7 @@ main{padding:clamp(18px,3vw,40px) clamp(16px,3.5vw,48px) 120px}
 }
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
 </style>
+<script src="so-loi.js"></script>
 </head>
 <body>
 <header class="top">
@@ -584,11 +586,11 @@ function exercise(l){
  const saved=store.get('hsk3-bt-'+l.n,{});
  return `<section class="card who"><label for="hoten">Họ và tên học sinh</label>
   <input id="hoten" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh" value="${esc(store.get('hsk3-ten',''))}">
-  <p class="hint">Dịch các câu sau sang tiếng Trung (gõ chữ Hán). Làm xong bấm “Sao chép bài làm” rồi dán vào Zalo/Messenger gửi cô.</p></section>
- <section class="card" id="qs">${l.bt.map((q,i)=>`<div class="q ${saved[i]&&saved[i].trim()?'done':''}" data-i="${i}">
+  <p class="hint">Câu nào em chưa chắc, bấm “🔖 Đánh dấu vào sổ lỗi” để ôn lại sau. Dịch các câu sau sang tiếng Trung (gõ chữ Hán). Làm xong bấm “Sao chép bài làm” rồi dán vào Zalo/Messenger gửi cô.</p></section>
+ <section class="card" id="qs">${l.bt.map((q,i)=>`<div class="q ${saved[i]&&saved[i].trim()?'done':''}" data-i="${i}" data-slbox>
   <span class="qn">${i+1}</span><div class="qv">${esc(q[0])}</div>
   <textarea rows="1" data-i="${i}" aria-label="Câu ${i+1}: ${esc(q[0])}" placeholder="Gõ câu tiếng Trung…">${esc(saved[i]||'')}</textarea>
-  ${teacher?`<div class="ans zh">✓ ${esc(q[1])}</div>`:''}</div>`).join('')}
+  ${teacher?`<div class="ans zh">✓ ${esc(q[1])}</div>`:''}<div class="slw">${SoLoi.btn('h3-'+l.n+'-'+i)}</div></div>`).join('')}
  </section>
  <div class="bar"><span class="cnt" id="cnt"></span><button class="go" id="copy">Sao chép bài làm</button><p class="msg" id="msg" role="status"></p></div>
  <section class="card fb" id="fb"><div class="lbl">Máy không cho sao chép tự động — em bôi đen toàn bộ đoạn dưới rồi sao chép nhé</div><textarea id="fbt" readonly></textarea></section>
@@ -597,6 +599,8 @@ function exercise(l){
  </details>`;
 }
 
+window.SoLoiData=id=>{const m=/^h3-(\d+)-(\d+)$/.exec(id);if(!m)return null;const l=LESSONS.find(x=>x.n===+m[1]),q=l&&l.bt[+m[2]];if(!q)return null;
+ return{id,cap:'HSK3',bai:l.n,baiTen:l.zh,np:l.vi,loai:'dich',de:q[0],dapan:q[1],an:true,traLoi:(store.get('hsk3-bt-'+l.n,{})[m[2]]||'').trim(),link:'ngu-phap-hsk3.html#bai-'+l.n+'-bt'}};
 function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 function count(){
  const ts=[...document.querySelectorAll('#qs textarea')];
@@ -633,7 +637,7 @@ function render(){
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{location.hash='bai-'+cur+(b.dataset.v==='bt'?'-bt':'')});
  if(view==='np'){$('#toBt').onclick=()=>{location.hash='bai-'+cur+'-bt'};return}
  const ans=store.get('hsk3-bt-'+l.n,{});
- document.querySelectorAll('#qs textarea').forEach(t=>{grow(t);t.oninput=()=>{grow(t);ans[t.dataset.i]=t.value;store.set('hsk3-bt-'+l.n,ans);t.closest('.q').classList.toggle('done',!!t.value.trim());count()}});
+ document.querySelectorAll('#qs textarea').forEach(t=>{grow(t);t.oninput=()=>{grow(t);ans[t.dataset.i]=t.value;store.set('hsk3-bt-'+l.n,ans);t.closest('.q').classList.toggle('done',!!t.value.trim());count();const sid='h3-'+l.n+'-'+t.dataset.i;if(SoLoi.has(sid))SoLoi.update(sid,{traLoi:t.value.trim()})}});
  $('#hoten').oninput=e=>store.set('hsk3-ten',e.target.value);
  $('#copy').onclick=()=>doCopy(l);
  count();
@@ -654,7 +658,7 @@ menu.onclick=()=>{const o=!side.classList.contains('open');side.classList.toggle
 scrim.onclick=closeSide;
 addEventListener('hashchange',route);
 addEventListener('resize',()=>document.querySelectorAll('#qs textarea').forEach(grow));
-route();
+route();SoLoi.fab();
 }
 </script>
 </body>

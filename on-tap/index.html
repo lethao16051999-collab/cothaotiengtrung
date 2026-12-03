@@ -24,6 +24,9 @@ h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.15;color:var(--plum)}
 .it b{display:block;font-size:19px;color:var(--plum)}
 .it span{color:var(--muted);font-size:15px}
 .it .a{margin-left:auto;font-size:26px;color:var(--gold)}
+.it.sl{border-color:var(--gold);background:linear-gradient(90deg,var(--gold-soft),var(--surface) 60%)}
+.it.sl .z{background:var(--plum);color:#fff}
+.bd{font-style:normal;font-size:13px;background:#b3261e;color:#fff;border-radius:999px;padding:2px 10px;vertical-align:3px;margin-left:6px}
 @media(prefers-reduced-motion:reduce){.it{transition:none}.it:hover{transform:none}}
 </style></head><body>
 <div class="wrap">
@@ -34,11 +37,13 @@ h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.15;color:var(--plum)}
 <script>
 {
 const OT=[
- {t:"Ngữ pháp HSK1 3.0",d:"15 bài · 41 điểm ngữ pháp · 205 câu dịch Việt → Trung có đáp án",h:"ngu-phap-hsk1.html",z:"语"},
- {t:"Ngữ pháp HSK2 3.0",d:"15 bài · 45 điểm ngữ pháp · 225 câu dịch Việt → Trung · 135 câu sắp xếp máy tự chấm",h:"ngu-phap-hsk2.html",z:"法"},
- {t:"Ngữ pháp HSK3 3.0",d:"18 bài · 63 điểm ngữ pháp · 151 câu dịch Việt → Trung có đáp án",h:"ngu-phap-hsk3.html",z:"文"}
+ {t:"Ngữ pháp HSK1 3.0",d:"15 bài · 41 điểm ngữ pháp",h:"ngu-phap-hsk1.html",z:"语"},
+ {t:"Ngữ pháp HSK2 3.0",d:"15 bài · 45 điểm ngữ pháp",h:"ngu-phap-hsk2.html",z:"法"},
+ {t:"Ngữ pháp HSK3 3.0",d:"18 bài · 63 điểm ngữ pháp",h:"ngu-phap-hsk3.html",z:"文"},
+ {t:"Sổ lỗi sai",d:"Câu em làm sai tự lưu vào đây để ôn lại",h:"so-loi-sai.html",z:"错",sl:1}
 ];
-document.getElementById('list').innerHTML=OT.map(o=>`<a class="it" href="${o.h}"><span class="z">${o.z}</span><div><b>${o.t}</b><span>${o.d}</span></div><span class="a">›</span></a>`).join('');
+let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem('ct-so-loi')||'{}')).length}catch(e){}
+document.getElementById('list').innerHTML=OT.map(o=>`<a class="it${o.sl?' sl':''}" href="${o.h}"><span class="z">${o.z}</span><div><b>${o.t}${o.sl&&n?` <em class="bd">${n} câu</em>`:''}</b><span>${o.d}</span></div><span class="a">›</span></a>`).join('');
 }
 </script>
 </body></html>

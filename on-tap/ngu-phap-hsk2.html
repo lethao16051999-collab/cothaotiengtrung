@@ -113,6 +113,8 @@ h1{margin:4px 0 2px;font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--
 .score{display:inline-block;background:var(--goldbg);border:1px solid var(--gold);border-radius:10px;padding:6px 14px;margin:0 0 14px;font-size:15px}
 .score b{color:var(--plum);font-size:17px}
 .menu{display:none}
+.q .slw,.q .sl-note,.q .ok-note{grid-column:2}
+.ok-note{font-size:14px;color:light-dark(#237a3f,#7fd39a);font-weight:600}
 @media(max-width:860px){
  .app{grid-template-columns:1fr}
  aside{position:sticky;top:0;height:auto;z-index:5;padding:10px 12px;display:flex;align-items:center;gap:10px}
@@ -124,6 +126,7 @@ h1{margin:4px 0 2px;font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--
 @media(max-width:600px){.exs .c{font-size:20px}.pth h2{font-size:21px}.tabs{width:100%}.tabs button{flex:1;padding:9px 8px}}
 @media print{aside,.bar,.tog,.send,.manual{display:none!important}.app{display:block}.pt,.grp{break-inside:avoid;border-color:#ccc}.line{display:block}}
 </style>
+<script src="so-loi.js"></script>
 </head>
 <body>
 <div class="app">
@@ -170,6 +173,17 @@ function drawSo(q){const m=+q.dataset.m,o=soState(m);
  q.querySelector('.res').textContent=o.st==='right'?'✓ Đúng rồi!':o.st==='wrong'?'✗ Chưa đúng, bấm “Làm lại” để thử lại.':'';
 }
 function drawScore(){const el=$('score');if(!el)return;const n=soItems().length;let ok=0,done=0;for(let m=1;m<=n;m++){const st=soState(m).st;if(st==='right')ok++;if(st==='right'||st==='wrong')done++;}el.innerHTML=`Máy chấm: <b>${ok}/${n}</b> câu đúng · đã làm ${done}/${n}`;}
+window.SoLoiData=id=>{const r=/^h2-(\d+)-([AB])(\d+)$/.exec(id);if(!r)return null;const l=D.find(x=>x.n===+r[1]);if(!l)return null;const k=+r[3];let c=0,hit=null;
+ l.pts.forEach(p=>(r[2]==='A'?p.tr:p.so).forEach(x=>{c++;if(c===k)hit=[p,x]}));if(!hit)return null;const [p,x]=hit;
+ const base={id,cap:'HSK2',bai:l.n,baiTen:l.cn,np:p.v,link:'ngu-phap-hsk2.html#bai-'+l.n};
+ if(r[2]==='A')return Object.assign(base,{loai:'dich',de:x[0],dapan:x[1],traLoi:(ans['b'+l.n+'A'+k]||'').trim()});
+ const pk=(ans['b'+l.n+'B'+k]||'').split(',').filter(v=>v!=='').map(Number);
+ return Object.assign(base,{loai:'sx',c:x.c,ok:x.ok,dapan:x.a,traLoi:pk.length===x.c.length?pk.map(i=>x.c[i]).join(' '):''});};
+function cham(q){const ta=q.querySelector('textarea.inp');if(!ta)return;const v=ta.value.trim();if(!v){SoLoi.note(q,'');return}
+ const it=SoLoiData('h2-'+D[cur].n+'-A'+q.dataset.a);let o=q.querySelector('.ok-note');
+ if(SoLoi.same(v,it.dapan)){SoLoi.note(q,'');if(!o){o=document.createElement('div');o.className='ok-note';q.appendChild(o)}o.textContent='✓ Giống đáp án – giỏi lắm!';return}
+ if(o)o.remove();
+ if(SoLoi.add(it,true))SoLoi.note(q,'Câu em khác đáp án nên đã được đưa vào Sổ lỗi sai. Nếu em chắc câu mình cũng đúng, bấm “bỏ ra”.');}
 function buildText(){
  const l=D[cur];let done=0,tot=0;const L=[];
  L.push('Họ và tên: '+name.trim());
@@ -204,9 +218,9 @@ function grammar(l){
 function exercises(l){
  let n=0,m=0;
  const A=l.pts.map((p,k)=>`<div class="grp"><h3><span class="tag">NP ${k+1}</span><span class="gt"><b>${esc(p.v)}</b><small class="zh">${esc(p.t)}</small></span></h3>
-  ${p.tr.map(t=>{n++;return `<div class="q${showAll?' show':''}"><span class="qn">${n}.</span><span class="qt">${esc(t[0])}</span><textarea class="inp zh" rows="1" data-k="A${n}" placeholder="Gõ chữ Hán…" aria-label="Câu ${n}">${esc(val("A"+n))}</textarea><div class="ans"><button class="tog">${showAll?"Ẩn":"Đáp án"}</button><span class="a zh">${esc(t[1])}</span></div></div>`}).join('')}</div>`).join('');
+  ${p.tr.map(t=>{n++;return `<div class="q${showAll?' show':''}" data-slbox data-a="${n}"><span class="qn">${n}.</span><span class="qt">${esc(t[0])}</span><textarea class="inp zh" rows="1" data-k="A${n}" placeholder="Gõ chữ Hán…" aria-label="Câu ${n}">${esc(val("A"+n))}</textarea><div class="ans"><button class="tog">${showAll?"Ẩn":"Đáp án"}</button><span class="a zh">${esc(t[1])}</span></div><div class="slw">${SoLoi.btn('h2-'+l.n+'-A'+n)}</div></div>`}).join('')}</div>`).join('');
  const B=l.pts.map((p,k)=>`<div class="grp"><h3><span class="tag">NP ${k+1}</span><span class="gt"><b>${esc(p.v)}</b><small class="zh">${esc(p.t)}</small></span></h3>
-  ${p.so.map(s=>{m++;return `<div class="q so${showAll?' show':''}" data-m="${m}"><span class="qn">${m}.</span><div class="pool zh"></div><div class="tray zh" aria-label="Câu em sắp xếp"></div><div class="res"></div><div class="ans"><button class="redo">Làm lại</button><button class="tog">${showAll?"Ẩn":"Đáp án"}</button><span class="a zh">${esc(s.a)}</span></div></div>`}).join('')}</div>`).join('');
+  ${p.so.map(s=>{m++;return `<div class="q so${showAll?' show':''}" data-m="${m}" data-slbox><span class="qn">${m}.</span><div class="pool zh"></div><div class="tray zh" aria-label="Câu em sắp xếp"></div><div class="res"></div><div class="ans"><button class="redo">Làm lại</button><button class="tog">${showAll?"Ẩn":"Đáp án"}</button><span class="a zh">${esc(s.a)}</span></div><div class="slw">${SoLoi.btn('h2-'+l.n+'-B'+m)}</div></div>`}).join('')}</div>`).join('');
  return `<div class="who"><label for="hs">Họ và tên học sinh</label><input id="hs" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh" value="${esc(name)}"><p class="msg" id="msg" role="status"></p></div>
  <section class="sec"><h2>A. Dịch sang tiếng Trung</h2><p>Dịch các câu sau sang tiếng Trung, dùng đúng điểm ngữ pháp của nhóm (${n} câu).</p>${A}</section>
  <section class="sec"><h2>B. Sắp xếp thành câu đúng</h2><p>Bấm lần lượt các từ theo đúng thứ tự. Xếp đủ từ, máy sẽ tự chấm. Bấm vào từ đã chọn để bỏ ra.</p><div class="score" id="score"></div>${B}</section>
@@ -226,6 +240,7 @@ function render(){
  $('body').innerHTML=tab==='np'?grammar(l):exercises(l);
  document.querySelectorAll('#body .inp').forEach(grow);
  document.querySelectorAll('#body .so').forEach(drawSo);drawScore();
+ if(showAll)document.querySelectorAll('#body .q[data-a]').forEach(cham);
 }
 function go(i,push){cur=i;showAll=false;if(push&&location.hash!=='#bai-'+D[i].n)location.hash='bai-'+D[i].n;render();$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');window.scrollTo({top:0});}
 function fromHash(){const m=/^#bai-(\d+)$/.exec(location.hash);const i=m?Math.min(15,Math.max(1,+m[1]))-1:0;if(i!==cur||!$('body').innerHTML){cur=i;showAll=false;render();}}
@@ -234,16 +249,17 @@ $('t-np').onclick=()=>{tab='np';render();};
 $('t-bt').onclick=()=>{tab='bt';render();};
 $('o-py').onclick=()=>{usePy=!usePy;try{localStorage.setItem('hsk2np',JSON.stringify({py:usePy}))}catch(e){}render();};
 $('o-ans').onclick=()=>{showAll=!showAll;render();};
-$('body').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const q=b.closest('.q');q.classList.toggle('show');b.textContent=q.classList.contains('show')?'Ẩn':'Đáp án';});
+$('body').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const q=b.closest('.q');q.classList.toggle('show');b.textContent=q.classList.contains('show')?'Ẩn':'Đáp án';if(q.classList.contains('show')&&q.dataset.a)cham(q);});
 $('body').addEventListener('input',e=>{const x=e.target;if(x.classList.contains('inp')){ans[key(x.dataset.k)]=x.value;grow(x);saveAns();}else if(x.id==='hs'){name=x.value;try{localStorage.setItem('hsk2name',name)}catch(_){}if(name.trim()){$('msg').textContent='';$('msg').className='msg';}}});
 $('body').addEventListener('click',e=>{if(e.target.id==='cp'){copyWork();return;}
  const w=e.target.closest('.so .w,.so .redo');if(!w)return;const q=w.closest('.so'),m=+q.dataset.m;let pk=picked(m);
  if(w.classList.contains('redo'))pk=[];else if(w.classList.contains('in'))pk.splice(+w.dataset.j,1);else if(w.dataset.i!==undefined)pk.push(+w.dataset.i);
- ans[key('B'+m)]=pk.join(',');if(!pk.length)delete ans[key('B'+m)];saveAns();drawSo(q);drawScore();});
+ ans[key('B'+m)]=pk.join(',');if(!pk.length)delete ans[key('B'+m)];saveAns();drawSo(q);drawScore();
+ if(w.dataset.i!==undefined&&soState(m).st==='wrong'){if(SoLoi.add(SoLoiData('h2-'+D[cur].n+'-B'+m),true))SoLoi.note(q,'Câu này đã được đưa vào Sổ lỗi sai để em ôn lại.');}else if(w.classList.contains('redo'))SoLoi.note(q,'');});
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);};
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowDown'&&e.altKey&&cur<14)go(cur+1,true);if(e.key==='ArrowUp'&&e.altKey&&cur>0)go(cur-1,true);});
 window.addEventListener('hashchange',fromHash);
-fromHash();
+fromHash();SoLoi.fab();
 }
 </script>
 </body>
