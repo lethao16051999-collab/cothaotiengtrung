@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Thi thử full đề HSK 3.0 (mở từ on-thi/ → ③ Thi thử). Đường dẫn: de.html?d=hsk5-de1 → nạp dữ liệu hsk5-de1.js (window.DE).
+<!-- Thi thử full đề HSK 3.0 (mở từ on-thi/ → ③ Thi thử). Đường dẫn: de.html?d=hsk5-de1 → nạp dữ liệu hsk5-de1.js (window.DE). HSK4 (hsk4-de*.js) có bố cục riêng: các hàm *4 bên dưới.
      Chỉ học viên có mã (ct_trk_me). Lưu bài đang làm: ct_tt_<d>. Nộp bài: OTKQ.thi(cấp, "de<n>", %, câu sai) – ketqua.js.
      Luật: dưới 80% chưa mở đáp án, làm lại câu sai đến khi đạt; đạt thì mở đáp án + lời nghe + bài mẫu viết. -->
 <title>Thi thử HSK – Cô Thảo tiếng Trung</title>
@@ -98,10 +98,18 @@ details summary{cursor:pointer;color:var(--plum);font-weight:600;font-family:var
 .big.no{color:var(--no)}.big.ok{color:var(--ok)}
 .mau{font-family:var(--f-zh);font-size:16px;line-height:1.95}
 .mau p{margin:0 0 4px;text-indent:2em}
+.bank{display:flex;flex-wrap:wrap;gap:6px 14px;background:#FAF6F0;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-family:var(--f-zh);font-size:16px}
+.bank i{font:700 13px var(--f-body);font-style:normal;color:var(--plum);margin-right:4px}
+.opts.b6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.opts.b6 .o{justify-content:center;padding:6px 4px}
+.kw{display:inline-block;font-family:var(--f-zh);font-weight:700;color:var(--plum);background:var(--plum-soft);border-radius:6px;padding:0 8px}
+img.pic.sm{max-width:420px}
+textarea.one{min-height:70px}
+@media (max-width:560px){.opts.b6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.p{font-size:16px}.o{font-size:15px}}
 </style></head>
 <body><div class="wrap" id="app"><p class="note" style="margin-top:30px">Đang tải đề…</p></div>
-<script src="../data.js"></script>
+<script src="../data.js?v=4"></script>
 <script src="../ketqua.js"></script>
 <script>
 (function(){
@@ -110,11 +118,11 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const app=document.getElementById("app");
 const ME=J("ct_trk_me",null);
-if(!ME){location.replace("../#hsk5/thi");return}
 const id=(new URLSearchParams(location.search).get("d")||"").replace(/[^a-z0-9-]/g,"");
 const mm=/^hsk([1-6])-de(\d+)$/.exec(id);
 if(!mm){app.innerHTML=`<a class="back" href="../">← Ôn thi HSK</a><div class="box"><p>Không tìm thấy đề.</p></div>`;return}
 const LV=+mm[1],K="de"+mm[2],SK="ct_tt_"+id;
+if(!ME){location.replace(`../#hsk${LV}/thi`);return}
 const s=document.createElement("script");s.src=id+".js";s.onload=()=>start(window.DE);
 s.onerror=()=>{app.innerHTML=`<a class="back" href="../#hsk${LV}/thi">← Thi thử</a><div class="box"><p>Không tải được đề. Em kiểm tra mạng rồi tải lại trang.</p></div>`};
 document.head.appendChild(s);
@@ -122,10 +130,11 @@ document.head.appendChild(s);
 function start(D){
 const KEY=D.key.split(""),N=KEY.length,TONG=OT[LV].t;  // phút
 const AU=`hsk${LV}/de${D.n}-nghe.mp3`,IMG=`hsk${LV}/de${D.n}-71.jpg`;
-const SECS=[["nghe","Nghe","1–35"],["doc","Đọc","36–70"],["viet","Viết","71–72"]];
-let S=J(SK,null)||{ans:{},v71:"",v72:"",phase:"intro",sec:"nghe",lan:[]};
+const H4=LV==4,NN=H4?32:35,ND=N-NN;   // HSK4: 32 nghe + 32 đọc (máy chấm) · viết 65–70
+const SECS=H4?[["nghe","Nghe","1–32"],["doc","Đọc","33–64"],["viet","Viết","65–70"]]:[["nghe","Nghe","1–35"],["doc","Đọc","36–70"],["viet","Viết","71–72"]];
+let S=J(SK,null)||{ans:{},v71:"",v72:"",w:{},phase:"intro",sec:"nghe",lan:[]};if(!S.w)S.w={};
 const save=()=>put(SK,S);
-const secOf=n=>n<=35?"nghe":n<=70?"doc":"viet";
+const secOf=n=>n<=NN?"nghe":n<=N?"doc":"viet";
 const L="ABCDEF";
 let tick=null;
 
@@ -140,7 +149,7 @@ function head(){return `<a class="back" href="../#hsk${LV}/thi">← Thi thử HS
 <h1>Thi thử HSK${LV} 3.0 · Đề ${D.n}<small class="zh">中文水平考试 HSK 3.0（${"一二三四五六"[LV-1]}级）全真模拟试卷 ${D.n}</small></h1>`}
 function intro(){
   const lan=S.lan.length;
-  app.innerHTML=head()+`
+  app.innerHTML=head()+(H4?INTRO4:`
 <table><thead><tr><th>Phần</th><th>Câu</th><th>Dạng bài</th><th>Thời gian</th></tr></thead><tbody>
 <tr><td><b>Nghe</b></td><td>1–19</td><td>Hội thoại ngắn và dài, chọn đáp án A–D</td><td rowspan="2">~25 phút<br><small class="note">theo file nghe</small></td></tr>
 <tr><td></td><td>20–35</td><td>Nghe đoạn văn, trả lời 2–3 câu hỏi</td></tr>
@@ -149,14 +158,14 @@ function intro(){
 <tr><td></td><td>56–70</td><td>Đọc hiểu bài dài</td></tr>
 <tr><td><b>Viết</b></td><td>71</td><td>Nhìn 4 tranh viết câu chuyện ≥ 100 chữ</td><td rowspan="2">40 phút</td></tr>
 <tr><td></td><td>72</td><td>Viết bài ≥ 200 chữ theo đề</td></tr>
-</tbody></table>
+</tbody></table>`)+`
 <div class="box gold"><p><b>Cách làm:</b> đồng hồ chung <b>${TONG} phút</b>, hết giờ máy tự nộp. Phần Nghe: bấm phát file nghe và <b>nghe một lần như thi thật</b>, chọn đáp án ngay khi nghe. Bài làm tự lưu trên máy – lỡ tải lại trang vẫn còn.</p>
-<p><b>Chấm điểm:</b> máy chấm 70 câu Nghe + Đọc. Đạt từ <b>80%</b> mới mở đáp án, lời nghe và bài văn mẫu. Chưa đạt: em làm lại các câu sai (lần 2, 3…) đến khi đạt. Bài viết 71–72 em gửi cô chấm.</p>
+<p><b>Chấm điểm:</b> máy chấm ${N} câu Nghe + Đọc. Đạt từ <b>80%</b> mới mở đáp án, lời nghe và bài văn mẫu. Chưa đạt: em làm lại các câu sai (lần 2, 3…) đến khi đạt. Bài viết ${H4?"65–70":"71–72"} em gửi cô chấm.</p>
 <p class="note">Nên dùng tai nghe, làm trên máy tính hoặc điện thoại để ngang đều được.</p></div>
 <div class="row"><button class="btn" id="go">${S.start?"▶ Làm tiếp":"▶ Bắt đầu làm bài"}</button>${S.start?`<button class="btn o" id="reset">Làm lại từ đầu</button>`:""}</div>
 ${lan?`<p class="note">Em đã nộp đề này ${lan} lần · tốt nhất ${Math.max(...S.lan)}%.</p>`:""}`;
   app.querySelector("#go").onclick=()=>{if(!S.start)S.start=Date.now();S.phase="lam";save();draw();scrollTo(0,0)};
-  const r=app.querySelector("#reset");if(r)r.onclick=()=>{if(confirm("Xóa bài đang làm và làm lại từ đầu?")){S={ans:{},v71:"",v72:"",phase:"intro",sec:"nghe",lan:S.lan};save();draw()}};
+  const r=app.querySelector("#reset");if(r)r.onclick=()=>{if(confirm("Xóa bài đang làm và làm lại từ đầu?")){S={ans:{},v71:"",v72:"",w:{},phase:"intro",sec:"nghe",lan:S.lan};save();draw()}};
 }
 const redo=()=>!!S.redo;            // đang làm lại câu sai
 const isWrong=n=>S.redo&&S.redo.includes(n);
@@ -166,13 +175,87 @@ function optBtns(n,opts,wide){
 function qBlock(n,stem,opts,wide){
   if(redo()&&!isWrong(n))return "";
   return `<div class="q${isWrong(n)?" wr":""}" id="q${n}"><div class="qs"><b>${n}.</b>${stem||""}</div>${optBtns(n,opts,wide)}</div>`}
-const fill=t=>t.replace(/\{(\d+)\}/g,(m,n)=>{const a=S.ans[n];return `<span class="blank" id="b${n}">${n}${a?" · "+a:""}</span>`});
+const blankT=(n,a)=>{if(!a)return String(n);const b=H4&&bankOf(n);return `${n} · ${a}${b?" "+b[L.indexOf(a)]:""}`};
+const fill=t=>t.replace(/\{(\d+)\}/g,(m,n)=>`<span class="blank${S.ans[n]&&H4?" f":""}" id="b${n}">${blankT(n,S.ans[n])}</span>`);
+/* ===== HSK4 (32 nghe · 32 đọc · viết 65–70). Dữ liệu: D.nghe, D.d1 (chọn từ A–F), D.d2 (đọc hiểu), D.d3 (điền vế câu), D.v ===== */
+const bankOf=n=>{if(!H4)return null;const g=D.d1.find(g=>g.q.some(q=>q.n==n));return g?g.bank:(D.d3.find(g=>new RegExp("\\{"+n+"\\}").test(g.p.join("")))||{}).o};
+const IMG4=n=>`hsk${LV}/de${D.n}-${n}.jpg`;
+const INTRO4=`<table><thead><tr><th>Phần</th><th>Câu</th><th>Dạng bài</th><th>Thời gian</th></tr></thead><tbody>
+<tr><td><b>Nghe</b></td><td>1–14</td><td>Nghe hội thoại (2 câu / 4 câu), chọn A–D</td><td rowspan="2">~20 phút<br><small class="note">theo file nghe</small></td></tr>
+<tr><td></td><td>15–32</td><td>Nghe một đoạn, trả lời 1–3 câu hỏi</td></tr>
+<tr><td><b>Đọc</b></td><td>33–42</td><td>Chọn từ điền vào câu / hội thoại (A–F)</td><td rowspan="3">30 phút</td></tr>
+<tr><td></td><td>43–57</td><td>Đọc đoạn văn, trả lời câu ★</td></tr>
+<tr><td></td><td>58–64</td><td>Chọn vế câu điền vào đoạn văn</td></tr>
+<tr><td><b>Viết</b></td><td>65–69</td><td>Nhìn tranh, dùng từ cho sẵn đặt câu</td><td rowspan="2">25 phút</td></tr>
+<tr><td></td><td>70</td><td>Viết đoạn văn ≥ 80 chữ theo đề</td></tr>
+</tbody></table>`;
+const wide4=o=>o.some(x=>x.length>7);
+function secNghe4(){
+  let h=`<div class="audio"><b>🎧 File nghe Đề ${D.n} (32 câu)</b><audio id="au" controls preload="none" src="${AU}"></audio><p>Nghe một lần, chọn đáp án ngay. Hết phần Nghe em chuyển sang Đọc.</p></div>`;
+  const grp=(a,b,t)=>{const qs=D.nghe.filter(q=>q.n>=a&&q.n<=b).map(q=>qBlock(q.n,"",q.o,wide4(q.o))).join("");return qs?`<div class="grp"><div class="ghd">${t}</div>${qs}</div>`:""};
+  return h+`<h2>一、听力</h2>`+grp(1,7,"第一部分 · 第1—7题：请选出正确答案。")+grp(8,14,"第8—14题：请选出正确答案。")+grp(15,19,"第二部分 · 第15—19题：请选出正确答案。")+grp(20,32,"第20—32题：请选出正确答案。");
+}
+const bankRow=b=>`<div class="bank">${b.map((w,i)=>`<span><i>${L[i]}</i>${w}</span>`).join("")}</div>`;
+function secDoc4(){
+  let h=`<h2>二、阅读</h2>`;
+  const g1=D.d1.map(g=>{const qs=g.q.filter(q=>!(redo()&&!isWrong(q.n))).map(q=>`<div class="q${isWrong(q.n)?" wr":""}" id="q${q.n}"><div class="qs"><b>${q.n}.</b>${q.s.map(x=>fill(x)).join("<br>")}</div>${optBtns(q.n,g.bank,false).replace('class="opts"','class="opts b6"')}</div>`).join("");
+    if(!qs)return "";return `<div class="grp"><div class="ghd">第${g.r.replace("-","—")}题：选词填空。</div>${bankRow(g.bank)}<p class="note zh" style="margin:0">${g.ex}</p>${qs}</div>`}).join("");
+  if(g1)h+=`<div class="ghd">第一部分</div>`+g1;
+  const g2=D.d2.map(g=>{const qs=g.q.map(q=>qBlock(q.n,q.s,q.o,wide4(q.o))).join("");if(!qs)return "";
+    return `<div class="grp"><div class="ghd">${g.r.replace("-","—")}.</div>${g.p.map(p=>`<p class="p">${p}</p>`).join("")}${qs}</div>`}).join("");
+  if(g2)h+=`<div class="ghd">第二部分 · 第43—57题：请选出正确答案。</div>`+g2;
+  const g3=D.d3.map(g=>{const [a,b]=g.r.split("-").map(Number),ns=[];for(let i=a;i<=b;i++)ns.push(i);
+    const qs=ns.map(n=>qBlock(n,"",g.o,true)).join("");if(!qs)return "";
+    return `<div class="grp"><div class="ghd">${g.r.replace("-","—")}.</div>${g.p.map(p=>`<p class="p">${fill(p)}</p>`).join("")}${bankRow(g.o)}${qs}</div>`}).join("");
+  if(g3)h+=`<div class="ghd">第三部分 · 第58—64题：请选出正确答案。</div>`+g3;
+  return h}
+function secViet4(){
+  if(redo())return `<div class="box"><p>Lần làm lại chỉ gồm các câu Nghe, Đọc bị sai. Bài viết em đã nộp ở lần đầu.</p></div>`;
+  return `<h2>三、写作</h2><div class="ghd">第一部分 · 第65—69题：看图，用词造句。</div>
+${D.v.w.map(x=>`<div class="grp" id="q${x.n}"><div class="qs"><b>${x.n}.</b>Dùng từ <span class="kw">${x.w}</span> đặt 1 câu theo tranh.</div><img class="pic sm" src="${IMG4(x.n)}" alt="Tranh câu ${x.n}">
+<textarea class="one" data-w="${x.n}" placeholder="Viết câu có từ ${x.w}…">${esc(S.w[x.n]||"")}</textarea><div class="cnt" id="c${x.n}"></div></div>`).join("")}
+<div class="ghd">第二部分</div>
+<div class="grp" id="q70"><div class="qs"><b>70.</b>${esc(D.v.p70)}</div>
+<textarea data-w="70" placeholder="Viết đoạn văn câu 70 ở đây (≥ 80 chữ)…">${esc(S.w[70]||"")}</textarea><div class="cnt" id="c70"></div></div>`}
+function counts4(){
+  D.v.w.forEach(x=>{const c=document.getElementById("c"+x.n);if(c){const t=S.w[x.n]||"";c.innerHTML=t?(t.includes(x.w)?`✓ có từ <b>${x.w}</b>`:`Câu chưa có từ <b>${x.w}</b>`):""}});
+  const c=document.getElementById("c70");if(c){const n=dem(S.w[70]||"");c.innerHTML=`<b>${n}</b> chữ Hán · yêu cầu ≥ 80${n>=80?" ✓":""}`}}
+function vietBox4(){
+  const co=Object.values(S.w).some(x=>x);
+  return `<h2>Bài viết 65–70</h2><div class="box">${co?`<p>Câu 65–69: đã viết <b>${D.v.w.filter(x=>S.w[x.n]).length}/5</b> câu · Câu 70: <b>${dem(S.w[70]||"")}</b> chữ. Em sao chép bài và gửi Zalo để cô chấm.</p>
+<div class="row" style="margin-top:6px"><button class="btn" id="copy">📋 Sao chép bài viết</button><a class="btn o" href="https://zalo.me/0366534081" target="_blank" rel="noopener">Mở Zalo cô Thảo</a></div>`:`<p>Em chưa viết bài 65–70.</p>`}</div>
+${S.kq&&(S.kq.pct>=80||S.mo)?`<div class="row"><button class="btn o" id="again">Làm lại cả đề</button></div>`:""}`}
+function review4(){
+  const W=n=>S.kq.wr.includes(n);
+  const ro=(n,opts,wide,cls)=>`<div class="opts${wide?" w":""}${cls||""}">${opts.map((o,i)=>{const k=L[i],c=KEY[n-1]==k,me=S.ans[n]==k;return `<button class="o${c?" ok":me?" bad":""}" disabled><i>${k}</i><span>${o}</span></button>`}).join("")}</div>`;
+  const note=n=>W(n)?` <small class="note">(em chọn: ${S.ans[n]||"bỏ trống"})</small>`:"";
+  const rq=(n,stem,opts,wide,cls)=>`<div class="q${W(n)?" wr":""}"><div class="qs"><b>${n}.</b>${stem||""}${note(n)}</div>${ro(n,opts,wide,cls)}</div>`;
+  const ok=(t,o)=>t.replace(/\{(\d+)\}/g,(m,n)=>`<span class="blank f">${n}. ${o["ABCDEF".indexOf(KEY[n-1])]}</span>`);
+  let h=`<h2>一、听力 · Đáp án và lời nghe</h2><div class="audio"><b>🎧 Nghe lại</b><audio controls preload="none" src="${AU}"></audio></div>`;
+  D.tx.forEach(t=>{const [a,b]=t.r.split("-").map(Number),ns=[];for(let i=a;i<=(b||a);i++)ns.push(i);
+    h+=`<div class="grp"><div class="ghd">${b?`第${a}—${b}题`:`第${a}题`}</div>${ns.map(n=>rq(n,"",D.nghe[n-1].o,wide4(D.nghe[n-1].o))).join("")}
+    <details${ns.some(W)?" open":""}><summary>Lời nghe</summary><div class="tx">${t.t.map(l=>`<p>${esc(l)}</p>`).join("")}</div></details></div>`});
+  h+=`<h2>二、阅读 · Đáp án</h2>`;
+  D.d1.forEach(g=>{h+=`<div class="grp"><div class="ghd">第${g.r.replace("-","—")}题</div>${bankRow(g.bank)}${g.q.map(q=>rq(q.n,q.s.map(x=>ok(x,g.bank)).join("<br>"),g.bank,false," b6")).join("")}</div>`});
+  D.d2.forEach(g=>{h+=`<div class="grp"><div class="ghd">${g.r.replace("-","—")}.</div>${g.p.map(p=>`<p class="p">${p}</p>`).join("")}${g.q.map(q=>rq(q.n,q.s,q.o,wide4(q.o))).join("")}</div>`});
+  D.d3.forEach(g=>{const [a,b]=g.r.split("-").map(Number),ns=[];for(let i=a;i<=b;i++)ns.push(i);
+    h+=`<div class="grp"><div class="ghd">${g.r.replace("-","—")}.</div>${g.p.map(p=>`<p class="p">${ok(p,g.o)}</p>`).join("")}${ns.map(n=>rq(n,"",g.o,true)).join("")}</div>`});
+  h+=`<h2>三、写作 · Câu mẫu và bài mẫu</h2>
+${D.v.w.map(x=>`<div class="grp"><div class="qs"><b>${x.n}.</b><span class="kw">${x.w}</span></div><img class="pic sm" src="${IMG4(x.n)}" alt="Tranh câu ${x.n}">
+<div class="mau"><b style="font-family:var(--f-body);color:var(--ok)">Câu mẫu:</b> ${esc(x.s)}</div>${S.w[x.n]?`<div class="tx">Câu của em: ${esc(S.w[x.n])}</div>`:""}</div>`).join("")}
+<div class="grp"><div class="qs"><b>70.</b>${esc(D.v.p70)}</div>
+<div class="box gold"><p><b>Hướng làm:</b> ${D.v.g70}</p></div><b>参考范文</b><div class="mau"><p style="text-align:center;text-indent:0;font-weight:700">${esc(D.v.t70)}</p>${D.v.s70.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+${S.w[70]?`<details><summary>Bài của em</summary><div class="tx">${esc(S.w[70]).replace(/\n/g,"<br>")}</div></details>`:""}</div>`;
+  return h}
+
 function secNghe(){
+  if(H4)return secNghe4();
   let h=`<div class="audio"><b>🎧 File nghe Đề ${D.n} (35 câu)</b><audio id="au" controls preload="none" src="${AU}"></audio><p>Nghe một lần, chọn đáp án ngay. Hết phần Nghe em chuyển sang Đọc.</p></div>`;
   const grp=(a,b,t)=>{const qs=D.nghe.filter(q=>q.n>=a&&q.n<=b).map(q=>qBlock(q.n,"",q.o,q.o.some(x=>x.length>9))).join("");return qs?`<div class="grp"><div class="ghd">${t}</div>${qs}</div>`:""};
   h+=`<h2>一、听力</h2>`+grp(1,10,"第一部分 · 第1—10题：请选出正确答案。")+grp(11,19,"第11—19题：请选出正确答案。")+grp(20,35,"第二部分 · 第20—35题：请选出正确答案。");
   return h}
 function secDoc(){
+  if(H4)return secDoc4();
   let h=`<h2>二、阅读</h2>`;
   const g1=D.d1.map(g=>{const qs=g.q.map(q=>qBlock(q.n,"",q.o,q.o.some(x=>x.length>9))).join("");if(!qs)return "";
     return `<div class="grp"><div class="ghd">${g.r}.</div>${g.p.map(p=>`<p class="p">${fill(p)}</p>`).join("")}${qs}</div>`}).join("");
@@ -188,6 +271,7 @@ function secDoc(){
   return h}
 const dem=t=>(t.match(/[㐀-鿿]/g)||[]).length;
 function secViet(){
+  if(H4)return secViet4();
   if(redo())return `<div class="box"><p>Lần làm lại chỉ gồm các câu Nghe, Đọc bị sai. Bài viết em đã nộp ở lần đầu.</p></div>`;
   return `<h2>三、写作</h2>
 <div class="grp" id="q71"><div class="ghd">第一部分</div><div class="qs"><b>71.</b>${esc(D.v.p71)}</div><img class="pic" src="${IMG}" alt="4 tranh câu 71">
@@ -206,7 +290,7 @@ ${redo()?`<div class="box gold"><p>Em làm lại các câu còn sai (đánh dấ
 <div class="row" style="justify-content:space-between">${redo()?"":(sec!="nghe"?`<button class="btn o" data-sec="${sec=="viet"?"doc":"nghe"}">← ${sec=="viet"?"Đọc":"Nghe"}</button>`:"<span></span>")+(sec!="viet"?`<button class="btn o" data-sec="${sec=="nghe"?"doc":"viet"}">${sec=="nghe"?"Đọc":"Viết"} →</button>`:"")}</div>`;
   counts();clock();tick=setInterval(clock,1000);
 }
-function counts(){["71","72"].forEach(k=>{const c=document.getElementById("c"+k);if(c){const n=dem(S["v"+k]),min=k=="71"?100:200;c.innerHTML=`<b>${n}</b> chữ Hán · yêu cầu ≥ ${min}${n>=min?" ✓":""}`}})}
+function counts(){if(H4)return counts4();["71","72"].forEach(k=>{const c=document.getElementById("c"+k);if(c){const n=dem(S["v"+k]),min=k=="71"?100:200;c.innerHTML=`<b>${n}</b> chữ Hán · yêu cầu ≥ ${min}${n>=min?" ✓":""}`}})}
 function left(){if(S.redo)return null;return Math.max(0,S.start+TONG*60000-Date.now())}
 function clock(){const c=document.getElementById("clock");if(!c)return;const l=left();
   if(l==null){c.textContent="";return}
@@ -223,14 +307,14 @@ function nop(auto){
   const pct=Math.round(dung*100/N);
   wr.forEach(n=>sai.push({q:`Đề ${D.n} câu ${n}`,a:S.ans[n]||"",c:KEY[n-1]}));
   try{OTKQ.thi(LV,K,pct,sai)}catch(e){}
-  S.lan.push(pct);S.kq={dung,pct,wr,at:Date.now(),nghe:wr.filter(n=>n<=35).length,doc:wr.filter(n=>n>35).length};
+  S.lan.push(pct);S.kq={dung,pct,wr,at:Date.now(),nghe:wr.filter(n=>n<=NN).length,doc:wr.filter(n=>n>NN).length};
   S.redo=null;S.phase="kq";save();draw();scrollTo(0,0);
 }
 function ketqua(){
   const R=S.kq,ok=R.pct>=80,best=Math.max(...S.lan);
-  const ng=35-R.nghe,dc=35-R.doc;
+  const ng=NN-R.nghe,dc=ND-R.doc,daViet=H4?Object.values(S.w).some(x=>x):(S.v71||S.v72);
   let h=head()+`<div class="box" style="text-align:center"><div class="big ${ok?"ok":"no"}">${R.pct}%</div><p>${R.dung}/${N} câu đúng · lần nộp thứ ${S.lan.length}${S.lan.length>1?` · lần 1: ${S.lan[0]}%`:""}</p></div>
-<div class="kq"><div>Nghe<b>${ng}/35</b></div><div>Đọc<b>${dc}/35</b></div><div>Viết<b>${S.v71||S.v72?"Đã viết":"–"}</b><small class="note">cô chấm</small></div></div>`;
+<div class="kq"><div>Nghe<b>${ng}/${NN}</b></div><div>Đọc<b>${dc}/${ND}</b></div><div>Viết<b>${daViet?"Đã viết":"–"}</b><small class="note">cô chấm</small></div></div>`;
   if(!ok&&!S.mo){
     h+=`<div class="box gold"><p><b>Chưa đạt 80%.</b> Em còn sai <b>${R.wr.length} câu</b>: ${R.wr.join(", ")}. Cô chưa mở đáp án – em làm lại các câu này nhé.</p></div>
 <div class="row"><button class="btn" id="lamlai">↻ Làm lại ${R.wr.length} câu sai</button><a class="btn o" href="../#hsk${LV}/thi">Về Thi thử</a></div>`;
@@ -241,16 +325,18 @@ function ketqua(){
   h+=vietBox();
   app.innerHTML=h;
   const b=app.querySelector("#lamlai");if(b)b.onclick=()=>{S.redo=R.wr.slice();R.wr.forEach(n=>delete S.ans[n]);S.phase="lam";save();draw();scrollTo(0,0)};
-  const cp=app.querySelector("#copy");if(cp)cp.onclick=()=>{const t=`${ME.name}${ME.cls?" · "+ME.cls:""} – HSK${LV} Đề ${D.n}\n\n71.\n${S.v71}\n\n72.\n${S.v72}`;
+  const cp=app.querySelector("#copy");if(cp)cp.onclick=()=>{const t=`${ME.name}${ME.cls?" · "+ME.cls:""} – HSK${LV} Đề ${D.n}\n\n`+(H4?D.v.w.map(x=>`${x.n}. (${x.w}) ${S.w[x.n]||""}`).join("\n")+`\n\n70.\n${S.w[70]||""}`:`71.\n${S.v71}\n\n72.\n${S.v72}`);
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cp.textContent="✓ Đã sao chép – dán vào Zalo gửi cô"}).catch(()=>{prompt("Sao chép bài viết:",t)})};
-  const rs=app.querySelector("#again");if(rs)rs.onclick=()=>{if(confirm("Làm lại cả đề từ đầu? (Điểm các lần trước vẫn giữ)")){S={ans:{},v71:"",v72:"",phase:"intro",sec:"nghe",lan:S.lan,mo:S.mo};save();draw();scrollTo(0,0)}};
+  const rs=app.querySelector("#again");if(rs)rs.onclick=()=>{if(confirm("Làm lại cả đề từ đầu? (Điểm các lần trước vẫn giữ)")){S={ans:{},v71:"",v72:"",w:{},phase:"intro",sec:"nghe",lan:S.lan,mo:S.mo};save();draw();scrollTo(0,0)}};
 }
 function vietBox(){
+  if(H4)return vietBox4();
   return `<h2>Bài viết 71–72</h2><div class="box">${S.v71||S.v72?`<p>Câu 71: <b>${dem(S.v71)}</b> chữ · Câu 72: <b>${dem(S.v72)}</b> chữ. Em sao chép bài và gửi Zalo để cô chấm.</p>
 <div class="row" style="margin-top:6px"><button class="btn" id="copy">📋 Sao chép bài viết</button><a class="btn o" href="https://zalo.me/0366534081" target="_blank" rel="noopener">Mở Zalo cô Thảo</a></div>`:`<p>Em chưa viết bài 71–72.</p>`}</div>
 ${S.kq&&(S.kq.pct>=80||S.mo)?`<div class="row"><button class="btn o" id="again">Làm lại cả đề</button></div>`:""}`}
 function review(){
   S.mo=true;save();
+  if(H4)return review4();
   const W=n=>S.kq.wr.includes(n);
   const ro=(n,opts,wide)=>`<div class="opts${wide?" w":""}">${opts.map((o,i)=>{const k=L[i],c=KEY[n-1]==k,me=S.ans[n]==k;return `<button class="o${c?" ok":me?" bad":""}" disabled><i>${k}</i><span>${o}</span></button>`}).join("")}</div>`;
   const rq=(n,stem,opts,wide)=>`<div class="q${W(n)?" wr":""}"><div class="qs"><b>${n}.</b>${stem||""}${W(n)?` <small class="note">(em chọn: ${S.ans[n]||"bỏ trống"})</small>`:""}</div>${ro(n,opts,wide)}</div>`;
@@ -278,7 +364,7 @@ ${S.v72?`<details><summary>Bài của em</summary><div class="tx">${esc(S.v72).r
 app.addEventListener("click",e=>{
   const o=e.target.closest(".o[data-q]");if(o&&!o.disabled){const n=+o.dataset.q;S.ans[n]=o.dataset.a;save();
     o.parentNode.querySelectorAll(".o").forEach(x=>x.classList.toggle("on",x===o));
-    const bl=document.getElementById("b"+n);if(bl)bl.textContent=`${n} · ${o.dataset.a}`;
+    const bl=document.getElementById("b"+n);if(bl)bl.textContent=blankT(n,o.dataset.a);
     const p=document.querySelector(`#pal [data-go="${n}"]`);if(p)p.classList.add("d");return}
   const sc=e.target.closest("[data-sec]");if(sc){S.sec=sc.dataset.sec;save();draw();document.querySelector(".bar").scrollIntoView();scrollTo(0,0);return}
   const g=e.target.closest("[data-go]");if(g){e.preventDefault();let el=document.getElementById("q"+g.dataset.go);if(el&&el.closest(".sortrow"))el=el.closest(".grp");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
@@ -286,7 +372,7 @@ app.addEventListener("click",e=>{
 });
 app.addEventListener("change",e=>{const sl=e.target.closest("select[data-q]");if(sl){const n=+sl.dataset.q;if(sl.value)S.ans[n]=sl.value;else delete S.ans[n];save();
   const p=document.querySelector(`#pal [data-go="${n}"]`);if(p)p.classList.toggle("d",!!sl.value)}});
-app.addEventListener("input",e=>{const t=e.target.closest("textarea[data-v]");if(t){S[t.dataset.v]=t.value;save();counts()}});
+app.addEventListener("input",e=>{const t=e.target.closest("textarea[data-v],textarea[data-w],input[data-w]");if(t){if(t.dataset.w)S.w[t.dataset.w]=t.value;else S[t.dataset.v]=t.value;save();counts()}});
 draw();
 }
 })();

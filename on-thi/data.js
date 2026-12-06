@@ -109,10 +109,13 @@ OT[5].sec[2][2][0].x="Đang có bản tả 1 tranh (đề cũ); bản 4 tranh s�
 OT[3].noi.d.forEach((d,i)=>{d.href="hskk/hskk3-luyen-noi.html#p"+(i+1)});
 /* Thi thử full đề (tính giờ). Đề cũ dạng 2.0 ghi tag "Đề 2.0". k = khóa lưu điểm ct_ot_<cấp>_<k> (đề 3.0) */
 const THI={
- 1:[],2:[],4:[],
+ 1:[],2:[],
  3:[
   {t:"Thi thử HSK3 3.0 · Đề 1",d:"Full đề 70 câu theo cấu trúc mới: Nghe 30 (có file nghe, tranh) · Đọc 30 · Viết 10. Máy chấm 65 câu, đạt 80% mở đáp án + lời nghe + câu mẫu; câu 66–70 cô chấm.",href:"thi-thu/de3.html?d=hsk3-de1",tag:"3.0",k:"de1"},
   {t:"Thi thử HSK3 3.0 · Đề 2",d:"Full đề 70 câu theo cấu trúc mới: Nghe 30 (có file nghe, tranh) · Đọc 30 · Viết 10. Máy chấm 65 câu, đạt 80% mở đáp án + lời nghe + câu mẫu; câu 66–70 cô chấm.",href:"thi-thu/de3.html?d=hsk3-de2",tag:"3.0",k:"de2"}],
+ 4:[
+  {t:"Thi thử HSK4 3.0 · Đề 1",d:"Full đề 70 câu theo cấu trúc mới: Nghe 32 (có file nghe) · Đọc 32 · Viết 6. Đạt 80% mở đáp án, lời nghe, câu mẫu 65–69 và bài mẫu câu 70.",href:"thi-thu/de.html?d=hsk4-de1",tag:"3.0",k:"de1"},
+  {t:"Thi thử HSK4 3.0 · Đề 2",d:"Full đề 70 câu theo cấu trúc mới: Nghe 32 (có file nghe) · Đọc 32 · Viết 6. Đạt 80% mở đáp án, lời nghe, câu mẫu 65–69 và bài mẫu câu 70.",href:"thi-thu/de.html?d=hsk4-de2",tag:"3.0",k:"de2"}],
  5:[
   {t:"Thi thử HSK5 3.0 · Đề 1",d:"Full đề 72 câu theo cấu trúc mới: Nghe 35 (có file nghe) · Đọc 35 · Viết 2 bài. Đạt 80% mở đáp án, lời nghe, bài văn mẫu.",href:"thi-thu/de.html?d=hsk5-de1",tag:"3.0",k:"de1"},
   {t:"Thi thử HSK5 3.0 · Đề 2",d:"Full đề 72 câu theo cấu trúc mới: Nghe 35 (có file nghe) · Đọc 35 · Viết 2 bài. Đạt 80% mở đáp án, lời nghe, bài văn mẫu.",href:"thi-thu/de.html?d=hsk5-de2",tag:"3.0",k:"de2"},
@@ -142,3 +145,5 @@ const TIP={
  6:`<p><b>Điểm mới:</b> 82 câu, khoảng 125 phút. Bỏ dạng tìm câu sai (找病句). Viết thành 2 bài: <b>văn bản thực dụng ≥ 150 chữ</b> (thông báo, thư, tin đăng) và <b>nghị luận ≥ 300 chữ</b>.</p>
 <p><b>Mẹo:</b> phần Nghe dùng nhiều chủ đề thời sự Trung Quốc (thể thao, giáo dục, phim ảnh – du lịch) → nên đọc tin tức tiếng Trung hằng tuần để quen từ mới.</p>`
 };
+/* HSKK4 Phần 1 (听后复述): bài luyện nghe – kể lại từ 2 đề thi thử HSK4 */
+OT[4].noi.d[0].href="hskk/hskk4-nghe-ke-lai.html";
