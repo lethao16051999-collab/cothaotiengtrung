@@ -96,6 +96,12 @@ a.de:hover,a.de:focus-visible{border-color:var(--plum);transform:translateY(-2px
 .btn{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 22px}
 .btn.o{background:none;color:var(--plum);border:1px solid var(--plum)}
 .note{color:var(--muted);font-size:13px}
+.pt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.pt>summary{cursor:pointer;font-weight:700;color:var(--plum);padding:2px 0}
+.pt[open]>summary{margin-bottom:8px}
+.pt>p,.pt>ul,.pt>ol{margin:8px 0}.pt>table{margin:8px 0}
+.pt h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
+.pt li{margin:3px 0}
 .vd{display:block;font-family:var(--f-zh);font-size:13px;color:var(--fg);opacity:.8;margin-top:2px}
 .vd::before{content:"VD đề mẫu: ";font-family:var(--f-body);color:var(--muted);opacity:1}
 .dw{display:flex;flex-direction:column;gap:0}
@@ -197,6 +203,7 @@ function paneDe(lv,L){
   <table><thead><tr><th>Phần</th><th>Số câu</th><th>Dạng bài</th></tr></thead><tbody>${L.noi.d.map(d=>`<tr><td class="k">${esc(d.p)}</td><td class="c">${esc(d.c||"–")}</td><td>${esc(d.d)}${d.vd?`<span class="vd">${esc(d.vd)}</span>`:""}${d.x?`<span class="note" style="display:block">${esc(d.x)}</span>`:""}</td></tr>`).join("")}</tbody></table>${L.noi.x?`<p class="note" style="margin:0">${esc(L.noi.x)}</p>`:""}`}
   else h+=`<div class="box"><p>HSK${lv} không có bài thi Nói. Phần thi nói bắt đầu từ HSK3.</p></div>`;
   h+=`<h2><span class="num">💡</span>Mẹo làm bài của cô</h2>${TIP[lv]?`<div class="box gold">${TIP[lv]}</div>`:`<div class="box"><p class="note">Cô đang soạn mẹo cho từng phần của HSK${lv}.</p></div>`}`;
+  if(typeof PT!="undefined"&&PT[lv])h+=`<h2><span class="num">📋</span>Phân tích đề thi thử HSK${lv} 3.0</h2>${PT[lv]}`;
   return h;
 }
 /* ② Luyện theo dạng */

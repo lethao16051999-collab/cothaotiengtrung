@@ -154,3 +154,65 @@ const TIP={
 OT[4].noi.d[0].href="hskk/hskk4-nghe-ke-lai.html";
 /* HSK1 · Luyện theo dạng: 8 dạng mở trang thi-thu/hsk1.html?dang=<mã>, câu lấy từ 2 đề thi thử HSK1 3.0 (06/12/2026) */
 OT[1].sec.forEach(s=>s[2].forEach(d=>{d.href="thi-thu/hsk1.html?dang="+d.k}));
+/* ① Tìm hiểu đề · Phân tích đề thi thử (06/12/2026): rút từ 2 đề HSK3.0模拟 五级 + 答案解析. Hiện dưới "Mẹo làm bài của cô". */
+const PT={
+ 5:`<p class="hint">Cô rút ra từ 2 đề thi thử HSK5 3.0 (全真模拟试卷 1, 2) và đáp án giải thích kèm theo. Bấm từng mục để mở.</p>
+<details class="pt" open><summary>✍️ Viết: thang điểm và cách viết ăn điểm</summary>
+<table><thead><tr><th>Câu</th><th>Dạng bài</th><th>Yêu cầu</th><th>Bài mẫu dài</th></tr></thead><tbody>
+<tr><td class="k">71</td><td>Nhìn 4 tranh, viết bài kể chuyện</td><td class="c">≥ 100 chữ</td><td class="c">120–140 chữ</td></tr>
+<tr><td class="k">72</td><td>Bài nghị luận theo đề</td><td class="c">≥ 200 chữ</td><td class="c">290–300 chữ</td></tr></tbody></table>
+<p><b>Thang điểm.</b> Chưa có tiêu chí chấm chính thức riêng cho Viết HSK5 3.0. Gần nhất là tiêu chí chính thức của dạng nhìn tranh viết bài HSK5 bản 2.0, chia 3 mức. Bài được xếp mức trước rồi mới quy ra điểm, nên <b>không có kiểu "mỗi lỗi trừ mấy điểm"</b>.</p>
+<table><thead><tr><th>Mức</th><th>Bài như thế nào</th></tr></thead><tbody>
+<tr><td class="k">Cao</td><td>Đúng tranh/đề, <b>không sai chữ, không sai ngữ pháp</b>, ý phong phú, mạch lạc, hợp logic</td></tr>
+<tr><td class="k">Trung bình</td><td>Đúng đề, hợp logic nhưng có lỗi ngữ pháp, hoặc có ít chữ sai, hoặc <b>thiếu độ dài</b></td></tr>
+<tr><td class="k">Thấp</td><td>Ít liên quan đến đề, rời rạc, có lỗi ngữ pháp, hoặc sai nhiều chữ</td></tr>
+<tr><td class="k">0</td><td>Bỏ trống</td></tr></tbody></table>
+<p>Thứ tự ưu tiên khi viết: <b>đúng đề → đủ chữ → mạch lạc → ít lỗi → sau cùng mới đến từ hay</b>.</p>
+<h3>Câu 71 · 4 tranh → bài kể chuyện</h3>
+<ol><li><b>Tìm chủ đề chung của cả 4 tranh trước.</b> Đề 1: <span class="zh">参观博物馆</span>. Đề 2: <span class="zh">李明组织学术讲座</span>.</li>
+<li><b>Mỗi tranh lấy 3 thông tin:</b> địa điểm, việc làm, cảm xúc. VD tranh 1 Đề 1: trên xe, tắc đường, sốt ruột.</li>
+<li><b>Xếp thành chuỗi có đầu có cuối:</b> xuất phát → tham quan → mua quà → chụp ảnh lưu niệm; chuẩn bị → quảng bá → tổ chức → lưu niệm.</li>
+<li><b>Nối bằng từ chỉ thời gian:</b> <span class="zh">先……，然后……，接着……，最后……</span> hoặc <span class="zh">第二天、讲座当天、结束后</span>.</li>
+<li><b>Tự thêm chi tiết cụ thể:</b> đặt tên đề tài (<span class="zh">“人工智能与生活”</span>), phản ứng của mọi người (<span class="zh">坐满了人、热烈鼓掌</span>), cảm xúc nhân vật.</li>
+<li><b>Nhắm 130–150 chữ</b>, đừng viết vừa sát 100.</li></ol>
+<h3>Câu 72 · Bài nghị luận ≥ 200 chữ</h3>
+<p>Bố cục <b>总–分–总</b>, 4 đoạn. Có 2 dạng đề:</p>
+<table><thead><tr><th>Dạng đề</th><th>Khung bài</th></tr></thead><tbody>
+<tr><td>Cho <b>một câu nói</b><br><span class="zh">（绿水青山就是金山银山）</span></td><td>① Giải thích câu nói ② Mặt trái: phá môi trường được lợi trước mắt, hại lâu dài ③ Mặt phải: giữ môi trường → du lịch, đầu tư ④ Kêu gọi, nêu thái độ của mình</td></tr>
+<tr><td>Cho <b>2 quan điểm trái ngược</b><br><span class="zh">（对自己好一点儿 / 存钱才有安全感）</span></td><td>① Nêu hiện tượng, 2 quan điểm ② Lý lẽ bên A + ví dụ ③ Lý lẽ bên B + ví dụ ④ Quan điểm của em: <b>cân bằng</b>, không nghiêng hẳn một bên</td></tr></tbody></table>
+<p><b>Mỗi luận điểm cần một ví dụ cụ thể</b> (đi du lịch, đất bị ô nhiễm, vùng núi làm du lịch…). Không có ví dụ thì bài rỗng, khó vào mức cao. <b>Nhắm khoảng 250 chữ trở lên.</b></p>
+<h3>Lỗi hay gặp của học viên Việt</h3>
+<ul><li>Đặt trạng ngữ sau động từ: <span class="zh">✗ 我看书在图书馆 → ✓ 我在图书馆看书</span></li>
+<li>Nhầm <span class="zh">的 / 得 / 地</span>; thừa <span class="zh">了</span>; viết <span class="zh">✗ 他是很高兴</span></li>
+<li>Có <span class="zh">虽然</span> mà quên <span class="zh">但是</span>; dùng sai từ Hán-Việt giống nghĩa</li>
+<li>Viết sai chữ có hình gần giống nhau; thiếu dấu câu, cả bài một đoạn liền</li></ul>
+</details>
+<details class="pt"><summary>🎧📖 Nghe – Đọc: xoay quanh chủ đề nào?</summary>
+<table><thead><tr><th>Nhóm chủ đề</th><th>Ví dụ trong 2 đề</th></tr></thead><tbody>
+<tr><td class="k">Đời sống, công việc</td><td>quét mã thanh toán lỗi, đặt bàn, nạp tiền điện thoại, sửa nhà, phí chung cư, tàu cao tốc, mất ngủ, giảm cân, chọn nghề <small class="note">(chủ yếu câu 1–19)</small></td></tr>
+<tr><td class="k">Kinh tế – xã hội có số liệu</td><td>GDP quý 1/2025, tổng điều tra dân số, thất nghiệp thanh niên Mỹ 2025, giải bóng đá <span class="zh">苏超</span>, tỷ giá, giới trẻ mang bình nước</td></tr>
+<tr><td class="k">Khoa học – công nghệ</td><td>robot, AI trong giáo dục, xe điện, thí nghiệm pin, chống rung cho nhà hòa nhạc</td></tr>
+<tr><td class="k">Văn hóa – lịch sử TQ</td><td>Đỗ Phủ, Đường Bá Hổ, Tạ An, Trương Hành và địa động nghi, Từ Bi Hồng, cổ thành Bình Dao, sách <span class="zh">日用类书</span>, Tam Giang Tịnh Lưu, công viên quốc gia</td></tr>
+<tr><td class="k">Giáo dục – tâm lý</td><td>học âm nhạc theo Khổng Tử, cách học thuộc bài, chọn môn thi đại học, giáo dục cầu toàn, tâm lý ngại được chú ý, lời lịch sự và "thể diện", tự do tài chính</td></tr>
+<tr><td class="k">Truyện, ngụ ngôn, tản văn</td><td><span class="zh">亡羊补牢</span>, chuyện đầu bếp và con vịt một chân, bố con cãi nhau dịp Tết, sinh viên vùng núi</td></tr></tbody></table>
+<h3>Đặc điểm cần lưu ý</h3>
+<ul><li><b>Bài rất thời sự:</b> lấy tin tức năm 2025 rồi biên tập lại → phải quen từ báo chí: <span class="zh">同比、环比、占比、就业、投入、推广</span>.</li>
+<li><b>Bẫy số liệu:</b> một bài có 5–6 con số, phương án sai chính là các số khác trong bài (câu 25 Đề 1 có đủ 2,18 / 7,23 / 8,94 / 12,86 亿). Nghe đến đâu ghi số đến đó.</li>
+<li><b>Hỏi nghĩa thành ngữ / câu gạch chân</b> (2–3 câu mỗi đề): <span class="zh">囊中羞涩、一劳永逸、胸有成竹、水到渠成、头疼医头脚疼医脚</span>. Đoán nghĩa từ câu trước – câu sau, không dịch từng chữ.</li>
+<li><b>Câu hỏi ý chính</b> (<span class="zh">主要想告诉我们什么 / 最适合做标题</span>) có ở cuối hầu hết bài dài → câu trả lời thường nằm ở câu đầu hoặc câu cuối.</li>
+<li><b>Sắp xếp đoạn 46–55:</b> đoạn mở luôn giới thiệu nhân vật/khái niệm; lần theo từ nối và đại từ (<span class="zh">这样、从此、饭后、另外</span>).</li></ul>
+</details>
+<details class="pt"><summary>📚 Lấy nguồn ở đâu để luyện đọc?</summary>
+<p>Chọn theo đúng 6 nhóm chủ đề trên (văn phong giống đề, không phải đề lấy đúng từ nguồn này):</p>
+<table><thead><tr><th>Nguồn</th><th>Luyện cho dạng bài</th></tr></thead><tbody>
+<tr><td class="zh">人民日报、新华网、中国新闻网</td><td>Tin kinh tế – xã hội ngắn, có số liệu. Mỗi ngày 1 tin 300–500 chữ.</td></tr>
+<tr><td class="zh">科普中国、果壳</td><td>Khoa học, công nghệ, sức khỏe (robot, AI, lão khoa).</td></tr>
+<tr><td class="zh">中国国家地理</td><td>Địa lý, thiên nhiên (kiểu Tam Giang Tịnh Lưu, công viên quốc gia).</td></tr>
+<tr><td class="zh">中华上下五千年、成语故事</td><td>Danh nhân, điển cố, thành ngữ.</td></tr>
+<tr><td class="zh">读者、意林、青年文摘</td><td>Tản văn, truyện ngắn tình cảm – triết lý (gần nhất với bài bố con, sinh viên vùng núi).</td></tr>
+<tr><td class="zh">三联生活周刊、澎湃新闻</td><td>Phóng sự văn hóa – xã hội dài, cho học viên khá (kiểu bài <span class="zh">苏超</span>, nhà hòa nhạc).</td></tr>
+<tr><td>Bộ <span class="zh">《汉语风》</span> 1000–2500 từ</td><td>Sách đọc phân cấp, cho em chưa đọc nổi báo.</td></tr>
+<tr><td>Đề HSK5 bản 2.0</td><td>Phần Đọc vẫn dùng tốt để luyện tốc độ (dạng điền từ, đọc hiểu gần như giữ nguyên).</td></tr></tbody></table>
+<p><b>Mỗi bài đọc xong làm 3 việc:</b> ① tóm ý chính trong 1 câu ② chép 3 từ báo chí/thành ngữ mới ③ tự đặt 1 câu hỏi kiểu <span class="zh">画线部分的意思最可能是</span>.</p>
+</details>`
+};
