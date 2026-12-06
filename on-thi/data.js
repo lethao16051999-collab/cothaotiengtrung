@@ -109,7 +109,10 @@ OT[5].sec[2][2][0].x="Đang có bản tả 1 tranh (đề cũ); bản 4 tranh s�
 OT[3].noi.d.forEach((d,i)=>{d.href="hskk/hskk3-luyen-noi.html#p"+(i+1)});
 /* Thi thử full đề (tính giờ). Đề cũ dạng 2.0 ghi tag "Đề 2.0". k = khóa lưu điểm ct_ot_<cấp>_<k> (đề 3.0) */
 const THI={
- 1:[],2:[],
+ 1:[
+  {t:"Thi thử HSK1 3.0 · Đề 1",d:"Full đề 40 câu theo cấu trúc mới: Nghe 20 (có file nghe, tranh) · Đọc 20, có in pinyin như đề thật. Đạt 80% mở đáp án, lời nghe (pinyin + nghĩa) và nghe lại từng câu.",href:"thi-thu/hsk1.html?d=hsk1-de1",tag:"3.0",k:"de1"},
+  {t:"Thi thử HSK1 3.0 · Đề 2",d:"Full đề 40 câu: Nghe · Đọc có pinyin. Lưu ý: file nghe gốc thiếu câu 11–20 nên tạm khóa 10 câu này, máy chấm 30 câu.",href:"thi-thu/hsk1.html?d=hsk1-de2",tag:"3.0",k:"de2"}],
+ 2:[],
  3:[
   {t:"Thi thử HSK3 3.0 · Đề 1",d:"Full đề 70 câu theo cấu trúc mới: Nghe 30 (có file nghe, tranh) · Đọc 30 · Viết 10. Máy chấm 65 câu, đạt 80% mở đáp án + lời nghe + câu mẫu; câu 66–70 cô chấm.",href:"thi-thu/de3.html?d=hsk3-de1",tag:"3.0",k:"de1"},
   {t:"Thi thử HSK3 3.0 · Đề 2",d:"Full đề 70 câu theo cấu trúc mới: Nghe 30 (có file nghe, tranh) · Đọc 30 · Viết 10. Máy chấm 65 câu, đạt 80% mở đáp án + lời nghe + câu mẫu; câu 66–70 cô chấm.",href:"thi-thu/de3.html?d=hsk3-de2",tag:"3.0",k:"de2"}],
@@ -131,7 +134,9 @@ const THI={
 /* Điểm mới so với đề 2.0 + mẹo của cô cho từng cấp (hiện ở mục Tìm hiểu đề). Để trống thì không hiện. */
 const TIP={
  1:`<p><b>Điểm cần nhớ:</b> chỉ có Nghe và Đọc, 40 câu trong khoảng 40 phút. Câu đọc có in phiên âm.</p>
-<p><b>Mẹo:</b> phần nối tranh và nối câu (A–F) – làm câu chắc chắn trước, gạch đáp án đã dùng để loại trừ.</p>`,
+<p><b>Mẹo:</b> phần nối tranh và nối câu (A–F) – làm câu chắc chắn trước, gạch đáp án đã dùng để loại trừ. Ở Đọc phần 2 và 3, đáp án của câu ví dụ (F, D) đã dùng rồi – không chọn lại.</p>
+<p><b>Lỗi hay gặp của học viên Việt:</b> nghe nhầm 四 sì / 十 shí, 几 jǐ / 七 qī; nhìn chữ quen mặt mà không đọc hết câu (下雪了 → hỏi thời tiết là 冷, không phải 下雨).</p>
+<p><b>Luyện nói sớm:</b> từ HSK3 có bài thi Nói. Em có thể luyện trước với <a href="hskk/hskk-nen-tang-hsk1.html">bài nói nền tảng từ 2 đề HSK1</a> (nghe nhắc lại, nhìn tranh nói câu, trả lời câu hỏi).</p>`,
  2:`<p><b>Điểm mới:</b> HSK2 có thêm phần <b>Viết 10 câu</b>: ghép bộ kiện thành chữ Hán (51–55) và nhìn phiên âm viết chữ Hán (56–60).</p>
 <p><b>Mẹo:</b> ôn chữ Hán theo bộ thủ (亻、氵、口、讠…) và tập viết tay các từ hay gặp, không chỉ nhận mặt chữ.</p>`,
  3:`<p><b>Điểm mới:</b> 70 câu (Nghe 30 – Đọc 30 – Viết 10), khoảng 83 phút. Viết có <b>5 câu nhìn tranh đặt câu</b> (66–70) giống viết HSK4 cũ – khó nhất trong đề.</p>
@@ -147,3 +152,5 @@ const TIP={
 };
 /* HSKK4 Phần 1 (听后复述): bài luyện nghe – kể lại từ 2 đề thi thử HSK4 */
 OT[4].noi.d[0].href="hskk/hskk4-nghe-ke-lai.html";
+/* HSK1 · Luyện theo dạng: 8 dạng mở trang thi-thu/hsk1.html?dang=<mã>, câu lấy từ 2 đề thi thử HSK1 3.0 (06/12/2026) */
+OT[1].sec.forEach(s=>s[2].forEach(d=>{d.href="thi-thu/hsk1.html?dang="+d.k}));
