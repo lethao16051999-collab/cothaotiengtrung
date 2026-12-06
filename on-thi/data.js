@@ -109,6 +109,8 @@ OT[5].sec[2][2][0].x="Đang có bản tả 1 tranh (đề cũ); bản 4 tranh s�
 const THI={
  1:[],2:[],3:[],4:[],
  5:[
+  {t:"Thi thử HSK5 3.0 · Đề 1",d:"Full đề 72 câu theo cấu trúc mới: Nghe 35 (có file nghe) · Đọc 35 · Viết 2 bài. Đạt 80% mở đáp án, lời nghe, bài văn mẫu.",href:"thi-thu/de.html?d=hsk5-de1",tag:"3.0",k:"de1"},
+  {t:"Thi thử HSK5 3.0 · Đề 2",d:"Full đề 72 câu theo cấu trúc mới: Nghe 35 (có file nghe) · Đọc 35 · Viết 2 bài. Đạt 80% mở đáp án, lời nghe, bài văn mẫu.",href:"thi-thu/de.html?d=hsk5-de2",tag:"3.0",k:"de2"},
   {t:"Thử thách HSK5 · Đề 5 (bản trọng tâm)",d:"Từ vựng cốt lõi, cấu trúc trọng tâm, viết câu 99 và 100.",href:"../thu-thach-hsk5-de5.html",tag:"Đề 2.0"},
   {t:"Thử thách HSK5 · Đề 4",d:"Flashcard 4 chủ đề, sắp xếp câu, viết đoạn văn.",href:"../thu-thach-hsk5-de4.html",tag:"Đề 2.0"},
   {t:"Thử thách HSK5 · Đề 3",d:"Điền từ vào đoạn văn, chọn câu đúng, đọc hiểu.",href:"../thu-thach-hsk5-de3.html",tag:"Đề 2.0"},
