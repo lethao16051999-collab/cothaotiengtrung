@@ -94,7 +94,7 @@ const items=()=>Object.values(SoLoi.all()).sort((a,b)=>a.cap.localeCompare(b.cap
 
 function filters(){
  const all=items(),n=c=>all.filter(x=>x.cap===c).length;
- const caps=['HSK1','HSK2','HSK3'].filter(c=>n(c));
+ const caps=['HSK1','HSK2','HSK3','HSK4'].filter(c=>n(c));
  if(cap!=='all'&&!caps.includes(cap))cap='all';
  $('flt').innerHTML=all.length?[`<button class="chip" data-c="all" aria-pressed="${cap==='all'}">Tất cả (${all.length})</button>`].concat(caps.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${cap===c}">${c} (${n(c)})</button>`)).join(''):'';
 }
@@ -126,7 +126,7 @@ function card(it){
 function render(){
  filters();
  const all=items().filter(x=>cap==='all'||x.cap===cap);
- if(!all.length){$('list').innerHTML=`<div class="empty"><b>Sổ đang trống 🎉</b>Khi em làm bài ở <a href="ngu-phap-hsk1.html">Ngữ pháp HSK1</a>, <a href="ngu-phap-hsk2.html">HSK2</a>, <a href="ngu-phap-hsk3.html">HSK3</a>, câu nào khác đáp án sẽ tự vào đây. Em cũng có thể bấm “🔖 Đánh dấu vào sổ lỗi” ở câu mình chưa chắc.</div>`;return}
+ if(!all.length){$('list').innerHTML=`<div class="empty"><b>Sổ đang trống 🎉</b>Khi em làm bài ở <a href="ngu-phap-hsk1.html">Ngữ pháp HSK1</a>, <a href="ngu-phap-hsk2.html">HSK2</a>, <a href="ngu-phap-hsk3.html">HSK3</a>, <a href="ngu-phap-hsk4.html">HSK4 Thượng</a>, câu nào khác đáp án sẽ tự vào đây. Em cũng có thể bấm “🔖 Đánh dấu vào sổ lỗi” ở câu mình chưa chắc.</div>`;return}
  let last='',h='';
  all.forEach(it=>{const g=it.cap+'-'+it.bai;if(g!==last){last=g;h+=`<h2 class="grp">${esc(it.cap)} · Bài ${it.bai} <small class="zh">${esc(it.baiTen||'')}</small></h2>`}h+=card(it)});
  $('list').innerHTML=h;

@@ -1,8 +1,8 @@
-/* Sổ lỗi sai dùng chung cho các trang Ôn tập ngữ pháp (HSK1, HSK2, HSK3).
+/* Sổ lỗi sai dùng chung cho các trang Ôn tập ngữ pháp (HSK1, HSK2, HSK3, HSK4).
    Lưu trên máy học sinh (localStorage, khóa 'ct-so-loi'). Mỗi mục:
-   {id, cap:'HSK1'|'HSK2'|'HSK3', bai, baiTen, np, loai:'dich'|'sx', de, dapan, py, c, ok, an, traLoi, solan, ngay, link}
+   {id, cap:'HSK1'|'HSK2'|'HSK3'|'HSK4', bai, baiTen, np, loai:'dich'|'sx', de, dapan, py, c, ok, an, traLoi, solan, ngay, link}
    - de: câu tiếng Việt (dịch) hoặc mảng từ (sắp xếp, lưu trong c)
-   - an: true = không cho học sinh xem đáp án (HSK3 đáp án dành cho giáo viên)
+   - an: true = không cho học sinh xem đáp án (HSK3, HSK4 đáp án dành cho giáo viên)
    Trang bài tập gọi: SoLoi.add(item) · SoLoi.remove(id) · SoLoi.has(id) · SoLoi.btn(id) · SoLoi.same(a,b) · SoLoi.fab(href) */
 (function(){
 const K='ct-so-loi',KB='ct-so-loi-bo';

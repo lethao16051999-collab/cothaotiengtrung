@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngữ pháp HSK4 Thượng 3.0 – Cô Thảo tiếng Trung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sổ ôn tập của cô giáo — gọn, rõ, ấm áp, không rối
+   IDEA: cuốn vở ôn tập có mục lục dọc bên trái, mỗi bài một trang
+   PICTURE: thẻ ngữ pháp với khung công thức nổi bật, chữ Hán to
+   COLOUR and TYPE: đỏ mận thương hiệu + vàng gold + giấy trắng; Be Vietnam Pro + Noto Sans SC
+   LAYOUT: sidebar dọc 300px | trang bài; điện thoại: mục lục thành ngăn kéo */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ef,#151012);--paper:light-dark(#ffffff,#1f181b);--ink:light-dark(#22191c,#f1e9ec);
+--mute:light-dark(#6d5f64,#b5a6ab);--line:light-dark(#e8e0e2,#3a2e33);
+--plum:light-dark(#7d1d3f,#e07a9c);--plumbg:light-dark(#7d1d3f,#3a1424);--plumsoft:light-dark(#f7e9ee,#2b1820);
+--gold:light-dark(#b8860b,#e8c25a);--goldsoft:light-dark(#fbf3dc,#2b2414);
+--red:light-dark(#b42318,#ff8a80);--green:light-dark(#18794e,#6fd6a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.zh,.zhf{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.top{background:var(--plumbg);color:#fff;padding:14px max(3vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top b{font-size:18px;letter-spacing:.2px}
+.top span{opacity:.85;font-size:14px}
+.bk{color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px}
+.bk:hover{background:rgba(255,255,255,.14)}
+.menu{display:none;margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:8px 14px;min-height:44px}
+
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1360px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--paper);padding:14px 10px 30px}
+aside h2{font-size:13px;color:var(--mute);font-weight:600;margin:4px 10px 10px}
+.ls{list-style:none;margin:0;padding:0}
+.ls a{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;text-decoration:none;color:inherit;margin-bottom:2px}
+.ls a:hover{background:var(--plumsoft)}
+.ls a.on{background:var(--plum);color:#fff}
+.ls a.on .lv,.ls a.on .lc{color:#fff;opacity:.9}
+.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--plumsoft);color:var(--plum);font-size:15px}
+.ls a.on .num{background:#fff;color:var(--plum)}
+.lz{font-size:15.5px;font-weight:500;line-height:1.35}
+.lv{font-size:12.5px;color:var(--mute);line-height:1.35}
+.lc{font-size:12px;color:var(--gold);margin-top:2px}
+
+main{padding:clamp(18px,3vw,40px) clamp(16px,3.5vw,48px) 120px}
+.head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.big{flex:none;width:72px;height:72px;border-radius:18px;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700;line-height:1}
+.big>span{display:flex;flex-direction:column;align-items:center;gap:2px}.big small{font-size:11px;font-weight:500;opacity:.85;line-height:1}
+.head h1{margin:0;font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:700}
+.head p{margin:4px 0 0;color:var(--mute);font-size:17px}
+
+.tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);padding:5px;border-radius:14px;width:max-content;max-width:100%;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:10px 18px;border-radius:10px;font-weight:600;min-height:44px;color:var(--mute)}
+.tabs button.on{background:var(--plum);color:#fff}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px);margin-bottom:18px}
+.ct{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.ct .i{flex:none;width:32px;height:32px;border-radius:9px;background:var(--gold);color:#fff;font-weight:700;display:grid;place-items:center}
+.ct h3{margin:0;font-size:20px;line-height:1.35}
+.ct .tag{display:inline-block;margin-top:4px;font-size:14px;color:var(--plum);background:var(--plumsoft);padding:2px 10px;border-radius:999px}
+.lbl{font-size:13px;font-weight:700;color:var(--plum);margin:16px 0 6px}
+.f{background:var(--goldsoft);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:0 0 6px;font-weight:500;font-size:16.5px}
+.f .zhf{font-size:18px}
+.gt{margin:0}
+.ex{list-style:none;margin:0;padding:0;counter-reset:e}
+.ex li{counter-increment:e;display:grid;grid-template-columns:28px 1fr;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ex li:last-child{border-bottom:0}
+.ex li::before{content:counter(e);color:var(--mute);font-size:14px;padding-top:4px}
+.ex .zh{font-size:21px;line-height:1.5}
+.ex .v{color:var(--mute);font-size:15px}
+.note{margin-top:14px;border-radius:12px;background:var(--plumsoft);padding:12px 14px}
+.note .lbl{margin:0 0 6px}
+.pair{display:flex;flex-wrap:wrap;gap:4px 18px;padding:4px 0;align-items:baseline}
+.pair .zh{font-size:18px}
+.no{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+.ok{color:var(--green);font-weight:500}
+.mk{font-weight:700;margin-right:4px;text-decoration:none;display:inline-block}
+.why{flex-basis:100%;font-size:14px;color:var(--mute)}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:600;min-height:44px}
+
+.who{display:grid;gap:6px}
+.who label{font-weight:700;color:var(--plum)}
+.who input{border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;background:var(--bg);min-height:48px}
+.who input:focus{border-color:var(--plum);outline:0}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.q{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.q:last-of-type{border-bottom:0}
+.qn{width:30px;height:30px;border-radius:50%;background:var(--plumsoft);color:var(--plum);font-weight:700;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.q .slw,.q .sl-note{grid-column:2}
+.q.done .qn{background:var(--green);color:#fff}
+.qv{font-size:17px;font-weight:500;margin-bottom:8px}
+.q textarea{grid-column:2;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:20px;line-height:1.5;resize:none;overflow:hidden;background:var(--bg);min-height:52px;font-family:"Noto Sans SC","Be Vietnam Pro",sans-serif}
+.q textarea:focus{border-color:var(--plum);outline:0;background:var(--paper)}
+.ans{grid-column:2;margin-top:6px;font-size:18px;color:var(--green)}
+.bar{position:sticky;bottom:0;z-index:5;margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 -6px 24px rgba(0,0,0,.08)}
+.bar .cnt{font-weight:600}
+.bar .cnt b{color:var(--plum)}
+.bar .go{margin-left:auto}
+.msg{flex-basis:100%;margin:0;font-size:15px;font-weight:500}
+.msg.err{color:var(--red)}.msg.good{color:var(--green)}
+.fb{display:none}
+.fb.show{display:block}
+.fb textarea{width:100%;min-height:220px;border:2px solid var(--gold);border-radius:12px;padding:12px;font-size:15px;background:var(--goldsoft);font-family:"Be Vietnam Pro","Noto Sans SC",sans-serif}
+.teach{margin-top:30px;font-size:14px;color:var(--mute)}
+.teach summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.teach form{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.teach input{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);min-height:44px;width:180px}
+.teach button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;min-height:44px}
+.scrim{display:none}
+
+@media(max-width:900px){
+ .menu{display:inline-flex;align-items:center}
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;left:0;top:0;bottom:0;width:min(330px,88vw);height:auto;z-index:30;transform:translateX(-105%);transition:transform .25s;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+ aside.open{transform:none}
+ .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20}
+}
+@media(max-width:600px){
+ .big{width:58px;height:58px;font-size:28px}
+ .top span{display:none}
+ .ex .zh{font-size:19px}
+ .bar .go{margin-left:0;width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+.fold{display:none}
+@media(min-width:901px){
+ .fold{display:inline-flex;align-items:center;margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+ .fold:hover{background:rgba(255,255,255,.24)}
+ body.gap .wrap{grid-template-columns:minmax(0,1fr);max-width:1100px}
+ body.gap aside{display:none}
+}
+@media print{.fold{display:none!important}}
+</style>
+<script src="so-loi.js"></script>
+</head>
+<body>
+<header class="top">
+ <a class="bk" href="./">← Ôn tập</a>
+ <div><b>Ôn tập ngữ pháp HSK4 Thượng</b> <span>· Giáo trình 新HSK教程 4上 (3.0) · cô Thảo tiếng Trung</span></div>
+ <button class="fold" id="fold" type="button">«</button>
+ <button class="menu" id="menu" aria-controls="side" aria-expanded="false">☰ Danh sách bài</button>
+</header>
+<div class="wrap">
+ <aside id="side" aria-label="Danh sách bài">
+  <h2>10 bài · 40 điểm ngữ pháp</h2>
+  <ul class="ls" id="ls"></ul>
+ </aside>
+ <div class="scrim" id="scrim"></div>
+ <main id="main"><p>Đang tải bài…</p></main>
+</div>
+<script>
+// Dữ liệu: 10 bài – Giáo trình 新HSK教程 4 Thượng (3.0)
+// g: điểm ngữ pháp {t: tiêu đề tiếng Việt, zh: tên tiếng Trung, ct: cấu trúc[], gt: cách dùng, vd: [[zh, vi]], luu: [[sai, đúng, ghi chú]]}
+// bt: bài tập dịch [[tiếng Việt, đáp án tham khảo]]
+const LESSONS = [
+{n:1, zh:"我们来中国学习了", vi:"Chúng tôi đến Trung Quốc học tập rồi",
+g:[
+{t:"Đại từ chỉ thị “任何”", zh:"指示代词“任何”",
+ ct:["任何 + danh từ + 都 / 也 + …"],
+ gt:"任何 nghĩa là “bất kỳ, bất cứ”. Khi bổ nghĩa cho danh từ thì KHÔNG thêm 的; phía sau thường có 都 hoặc 也 đi kèm.",
+ vd:[["你们以后有任何问题都可以来找我。","Sau này các em có bất kỳ vấn đề gì cũng có thể đến tìm cô."],["明天我们8点出发，任何人也不能迟到。","Mai chúng ta xuất phát lúc 8 giờ, bất kỳ ai cũng không được đến muộn."],["学校有任何通知，我都会第一时间告诉你。","Trường có bất kỳ thông báo gì, tôi sẽ báo cho bạn ngay lập tức."]],
+ luu:[["任何的问题都可以问我。","任何问题都可以问我。","任何 + danh từ, không thêm 的."],["任何人不能迟到。","任何人都不能迟到。","Thường có 都/也 đi kèm phía sau."]]},
+{t:"Câu ghép giả thiết “要是……，就……”", zh:"假设复句“要是……，就……”",
+ ct:["要是 + giả thiết，(chủ ngữ) + 就 + kết quả"],
+ gt:"Vế trước nêu một giả thiết (“nếu…”), vế sau nói kết quả khi giả thiết đó thành hiện thực (“thì…”). 要是 có thể đứng trước hoặc sau chủ ngữ vế đầu; 就 luôn đứng sau chủ ngữ vế sau.",
+ vd:[["要是申请到奖学金，就能减轻不少经济压力。","Nếu xin được học bổng thì có thể giảm bớt nhiều áp lực kinh tế."],["你要是明天有时间，就跟我一起去爬山吧。","Nếu mai bạn rảnh thì đi leo núi với tôi nhé."],["要是她不愿意参加比赛，我们就再问问别人。","Nếu cô ấy không muốn tham gia cuộc thi thì chúng ta hỏi người khác."]],
+ luu:[["要是明天下雨，就我们不去了。","要是明天下雨，我们就不去了。","就 là phó từ, đứng SAU chủ ngữ vế sau."]]},
+{t:"Giới từ “随着”", zh:"介词“随着”",
+ ct:["随着 + cụm từ chỉ sự thay đổi，+ kết quả / sự thay đổi khác"],
+ gt:"Sau 随着 thường là cụm từ hoặc câu chỉ sự thay đổi (…的发展, …的提高, 越来越…). Sự thay đổi này là điều kiện kéo theo một việc khác: “cùng với…, theo đà…”.",
+ vd:[["随着中国的发展，越来越多的外国学生来到中国的大学学习。","Cùng với sự phát triển của Trung Quốc, ngày càng nhiều sinh viên nước ngoài đến các trường đại học Trung Quốc học."],["随着中文水平的提高，我现在能看懂中文报纸了。","Cùng với việc trình độ tiếng Trung được nâng cao, giờ tôi đã đọc hiểu báo tiếng Trung."],["随着小区的环境越来越好，来这里买房子的人也变多了。","Môi trường khu dân cư ngày càng tốt, người đến đây mua nhà cũng nhiều lên."]],
+ luu:[["和中国的发展一起，来中国留学的人越来越多。","随着中国的发展，来中国留学的人越来越多。","“Cùng với sự…” không dịch từng chữ thành 和/跟…一起."]]},
+{t:"Câu ghép đẳng lập “一方面……，另一方面……”", zh:"并列复句“一方面……，另一方面……”",
+ ct:["一方面 + mặt thứ nhất，另一方面 + (也) + mặt thứ hai"],
+ gt:"Dùng để nói hai mặt (hai lý do, hai tình huống…) cùng tồn tại: “một mặt…, mặt khác…”. Vế sau hay có 也.",
+ vd:[["来到中国留学，一方面是为了学习语言和知识，另一方面也是为将来的工作和生活做准备。","Đến Trung Quốc du học, một mặt là để học ngôn ngữ và kiến thức, mặt khác cũng là chuẩn bị cho công việc và cuộc sống sau này."],["他经常在网上买东西，一方面因为便宜，另一方面因为方便。","Anh ấy hay mua đồ trên mạng, một mặt vì rẻ, mặt khác vì tiện."],["多做运动一方面能让身体更健康，另一方面也能减轻压力。","Vận động nhiều một mặt giúp cơ thể khỏe hơn, mặt khác cũng giảm được áp lực."]],
+ luu:[["一方面……，另一个方面……","一方面……，另一方面……","Vế sau là 另一方面, không thêm 个."]]}
+],
+bt:[["Bạn có bất kỳ vấn đề gì cũng có thể đến tìm tôi.","你有任何问题都可以来找我。"],["Trường có bất kỳ thông báo gì, tôi sẽ báo cho bạn ngay.","学校有任何通知，我都会马上告诉你。"],["Bất kỳ ai cũng không được đến muộn.","任何人都不能迟到。"],["Nếu xin được học bổng, tôi sẽ sang Trung Quốc học thạc sĩ.","要是申请到奖学金，我就去中国读硕士。"],["Nếu cuối tuần trời đẹp, chúng ta đi Hồ Tây chơi nhé.","要是周末天气好，我们就去西湖玩吧。"],["Nếu bạn không muốn đi thì chúng tôi hỏi người khác.","你要是不想去，我们就问问别人。"],["Cùng với việc trình độ tiếng Trung được nâng cao, tôi đã xem hiểu phim Trung Quốc rồi.","随着中文水平的提高，我已经能看懂中国电影了。"],["Cùng với sự phát triển của Việt Nam, ngày càng nhiều người học tiếng Trung.","随着越南的发展，越来越多的人学习中文。"],["Tôi học tiếng Trung, một mặt là vì thích văn hóa Trung Quốc, mặt khác là để tìm được công việc tốt.","我学习中文，一方面是因为喜欢中国文化，另一方面是为了找到好工作。"],["Đi bộ mỗi ngày một mặt rèn luyện sức khỏe, mặt khác cũng giảm được áp lực.","每天走路一方面能锻炼身体，另一方面也能减轻压力。"]]},
+
+{n:2, zh:"租到了合适的房子", vi:"Đã thuê được căn nhà ưng ý",
+g:[
+{t:"Cấu trúc cố định “× 就是了”", zh:"固定格式“×就是了”",
+ ct:["Động từ / cụm động từ + 就是了 (cuối câu)"],
+ gt:"Dùng trong khẩu ngữ, đặt cuối câu để khẳng định, mang ý “cứ… là được, … thôi mà”, thường để trấn an hoặc hứa với người nghe.",
+ vd:[["如果决定租了，告诉我就是了。","Nếu quyết định thuê rồi thì cứ báo tôi là được."],["我一定能办到，您放心就是了。","Tôi nhất định làm được, ông cứ yên tâm."],["这次考得不好没关系，下次努力就是了。","Lần này thi không tốt không sao, lần sau cố gắng là được."]],
+ luu:[["你放心了就是。","你放心就是了。","就是了 đứng trọn ở cuối câu."]]},
+{t:"Câu ghép chuyển ý “……，不过……”", zh:"转折复句“……，不过……”",
+ ct:["Vế 1，不过 + vế 2 (ý chuyển)"],
+ gt:"不过 đứng đầu vế sau, biểu thị chuyển ý: “nhưng, có điều”. Ngữ khí nhẹ hơn 但是, hay dùng khi nói chuyện.",
+ vd:[["这个小区的环境真不错，不过我听说，附近有十几家公司，很多刚毕业的学生都租住在这里。","Môi trường khu này thật tốt, có điều tôi nghe nói gần đây có hơn chục công ty, nhiều sinh viên mới ra trường thuê ở đây."],["我们在动物园看见了很多动物，不过没看见大熊猫。","Chúng tôi thấy nhiều con vật ở sở thú, nhưng không thấy gấu trúc."],["我刚来北京时还不太习惯这里的天气，不过很快就适应了。","Lúc mới đến Bắc Kinh tôi chưa quen thời tiết ở đây, nhưng rất nhanh đã thích nghi."]],
+ luu:[["这个房子很好，不过但是有点儿贵。","这个房子很好，不过有点儿贵。","不过 đã là “nhưng”, không thêm 但是."]]},
+{t:"Liên từ / phó từ “并”", zh:"连词/副词“并”",
+ ct:["Liên từ: động từ / cụm động từ ₁ + 并 + động từ / cụm động từ ₂","Phó từ: 并 + 不 / 没(有) + …"],
+ gt:"(1) Liên từ: nối hai động từ (2 âm tiết), hai cụm động từ hoặc hai vế, nghĩa “và, đồng thời”, ý sau tiến thêm một bước. (2) Phó từ: đặt trước 不/没 để nhấn mạnh phủ định, nói sự thật không như người ta nghĩ: “hoàn toàn không, thật ra không”.",
+ vd:[["房东又向我介绍了一下房子里的东西，并告诉我这些东西怎么用。","Chủ nhà lại giới thiệu đồ đạc trong nhà, đồng thời chỉ tôi cách dùng."],["她考上了北京大学并申请到了奖学金。","Cô ấy đỗ Đại học Bắc Kinh và xin được học bổng."],["我并没有答应你就租这个房子，我还要再想想。","Tôi đâu có hứa với anh là sẽ thuê căn nhà này, tôi còn phải nghĩ thêm."]],
+ luu:[["我买了苹果并香蕉。","我买了苹果和香蕉。","并 không nối hai danh từ; nối danh từ dùng 和."],["他并是不知道。","他并不知道。","Phó từ 并 đứng ngay trước 不/没."]]},
+{t:"Liên từ / giới từ “由于”", zh:"连词/介词“由于”",
+ ct:["Liên từ: 由于 + nguyên nhân，所以 / 因此 + kết quả","Giới từ: 由于 + danh từ / cụm danh từ，+ kết quả"],
+ gt:"(1) Liên từ: đứng đầu vế trước chỉ nguyên nhân, vế sau thường mở đầu bằng 所以, 因此. (2) Giới từ: nêu nguyên nhân, lý do: “do, vì, nhờ”. 由于 trang trọng hơn 因为.",
+ vd:[["在中国，由于很多刚工作的年轻人工资还不太高，所以他们一开始也不买房，都选择租房。","Ở Trung Quốc, do lương của nhiều bạn trẻ mới đi làm chưa cao nên lúc đầu họ không mua nhà mà chọn thuê."],["由于一直下大雨，所以我们决定不爬山了。","Do mưa to suốt nên chúng tôi quyết định không leo núi nữa."],["由于大家的努力，这次运动会我们班获得了第一名。","Nhờ sự cố gắng của mọi người, đại hội thể thao lần này lớp tôi đạt giải nhất."]],
+ luu:[["由于下大雨，我们所以不去了。","由于下大雨，所以我们不去了。","所以/因此 đứng đầu vế sau, trước chủ ngữ."]]}
+],
+bt:[["Nếu bạn muốn thuê thì cứ báo với tôi là được.","你要是想租，告诉我就是了。"],["Lần này làm chưa tốt không sao, lần sau cố gắng là được.","这次没做好没关系，下次努力就是了。"],["Bạn đừng lo, tôi đi đón con là được.","你别担心，我去接孩子就是了。"],["Căn nhà này khá sạch, nhưng hơi xa công ty.","这个房子挺干净的，不过离公司有点儿远。"],["Lúc mới đến Hà Nội tôi chưa quen lắm, nhưng rất nhanh đã thích nghi.","我刚来河内的时候不太习惯，不过很快就适应了。"],["Chủ nhà giới thiệu căn phòng cho tôi và nói cho tôi biết tiền thuê nhà.","房东给我介绍了房间，并告诉了我房租。"],["Cô ấy thi đỗ đại học và xin được học bổng.","她考上了大学并申请到了奖学金。"],["Căn nhà này thật ra không hề đắt.","这个房子并不贵。"],["Do trời mưa to suốt nên chúng tôi quyết định không đi nữa.","由于一直下大雨，所以我们决定不去了。"],["Nhờ sự cố gắng của mọi người, lớp chúng tôi đạt giải nhất.","由于大家的努力，我们班获得了第一名。"]]},
+
+{n:3, zh:"手机扫一下", vi:"Quét điện thoại một cái",
+g:[
+{t:"Câu ghép chuyển ý “…… × 是 ×，就是 / 不过……”", zh:"转折复句“……×是×，就是/不过……”",
+ ct:["Chủ ngữ + A + 是 + A，就是 / 不过 + hạn chế"],
+ gt:"“A是A” lặp lại cùng một từ để thừa nhận một tình huống/đặc điểm (“A thì A thật”), vế sau dùng 就是, 不过 để chuyển ý, chỉ ra hạn chế: “…thì… thật, có điều…”.",
+ vd:[["北京大是大，不过这边的路基本上都是正南正北、正东正西的，很好找。","Bắc Kinh rộng thì rộng thật, có điều đường ở đây cơ bản đều thẳng hướng Nam–Bắc, Đông–Tây, rất dễ tìm."],["这个房子便宜是便宜，就是离我的公司太远了。","Căn nhà này rẻ thì rẻ thật, có điều cách công ty tôi xa quá."],["我们想是想了，就是没想出更好的办法。","Chúng tôi nghĩ thì có nghĩ rồi, có điều chưa nghĩ ra cách nào tốt hơn."]],
+ luu:[["这个房子很便宜是便宜，就是……","这个房子便宜是便宜，就是……","Hai từ lặp lại chỉ nối bằng 是, không thêm 很/的."]]},
+{t:"Câu ghép tăng tiến “不仅 / 不光……，还 / 而且……”", zh:"递进复句“不仅/不光……，还/而且……”",
+ ct:["Chủ ngữ + 不仅 / 不光 + …，还 / 而且 + …"],
+ gt:"Biểu thị quan hệ tăng tiến: vế sau bổ sung, mở rộng thêm ý vế trước: “không chỉ…, mà còn…”. Bài này học dạng hai vế cùng chủ ngữ — chủ ngữ đứng TRƯỚC 不仅/不光.",
+ vd:[["现在我不仅会扫码结账，还会用手机在网上购物了。","Bây giờ tôi không chỉ biết quét mã thanh toán mà còn biết dùng điện thoại mua sắm trên mạng."],["王老师不光教我们说中文，而且带我们了解中国文化。","Thầy Vương không chỉ dạy chúng tôi nói tiếng Trung mà còn dẫn chúng tôi tìm hiểu văn hóa Trung Quốc."],["现在很多书店不仅卖书，还卖咖啡和奶茶。","Bây giờ nhiều hiệu sách không chỉ bán sách mà còn bán cà phê và trà sữa."]],
+ luu:[["不仅我会说中文，还会说英语。","我不仅会说中文，还会说英语。","Cùng một chủ ngữ thì chủ ngữ đứng trước 不仅."]]},
+{t:"Liên từ “甚至”", zh:"连词“甚至”",
+ ct:["…，甚至 + (还 / 也) + tình huống nổi bật hơn"],
+ gt:"甚至 nhấn mạnh một tình huống nổi bật hơn, vượt quá mức bình thường người ta nghĩ: “thậm chí”. Phía sau hay có 还, 也.",
+ vd:[["在中国网购，不仅选择多、价格不高，而且送货很快，很多留学生甚至改变了自己的购物习惯。","Mua hàng online ở Trung Quốc không chỉ nhiều lựa chọn, giá không cao mà giao hàng còn nhanh, nhiều du học sinh thậm chí thay đổi cả thói quen mua sắm."],["高铁速度真快，甚至还没看清楚，它就已经开过去了。","Tàu cao tốc nhanh thật, thậm chí còn chưa nhìn rõ nó đã chạy qua rồi."],["这个小区真不错，有小花园、球场，甚至还有一个超市。","Khu dân cư này tốt thật, có vườn hoa nhỏ, sân bóng, thậm chí còn có một siêu thị."]],
+ luu:[["很多人喜欢这首歌，甚至孩子。","很多人喜欢这首歌，甚至孩子也会唱。","Sau 甚至 nên có cả một vế/cụm động từ, thường kèm 也/还."]]},
+{t:"Câu ghép nối tiếp “……，于是……”", zh:"承接复句“……，于是……”",
+ ct:["Sự việc / tình huống 1，于是 + hành động tiếp theo"],
+ gt:"Hai vế kể các hành động, sự việc nối tiếp nhau; 于是 đứng đầu vế sau: “thế là, vậy là”. Thường dùng kể việc đã xảy ra.",
+ vd:[["在提供这些信息时，我们也会担心：我的个人信息能否得到保护？于是，有人在网上说出了自己的担心。","Khi cung cấp những thông tin này chúng ta cũng lo: thông tin cá nhân của mình có được bảo vệ không? Thế là có người nói ra nỗi lo của mình trên mạng."],["她从小就想当医生，于是上大学时就选择了学医。","Từ nhỏ cô ấy đã muốn làm bác sĩ, vậy nên khi vào đại học đã chọn học y."],["最近总感冒，于是他决定病好后就开始锻炼身体。","Dạo này hay bị cảm, thế là anh ấy quyết định khỏi bệnh sẽ bắt đầu tập thể dục."]],
+ luu:[["明天要下雨，于是你要带伞。","明天要下雨，所以你要带伞。","于是 kể hành động ĐÃ xảy ra tiếp theo, không dùng cho lời khuyên/việc chưa xảy ra."]]}
+],
+bt:[["Chiếc điện thoại này đẹp thì đẹp thật, có điều hơi đắt.","这个手机好看是好看，就是有点儿贵。"],["Tiếng Trung khó thì khó thật, nhưng rất thú vị.","中文难是难，不过很有意思。"],["Bây giờ tôi không chỉ biết quét mã thanh toán mà còn biết mua sắm trên mạng.","现在我不仅会扫码结账，还会在网上购物。"],["Cô giáo Vương không chỉ dạy chúng tôi tiếng Trung mà còn giới thiệu văn hóa Trung Quốc.","王老师不光教我们中文，而且给我们介绍中国文化。"],["Quán cà phê này không chỉ bán cà phê mà còn bán bánh mì.","这家咖啡店不仅卖咖啡，还卖面包。"],["Anh ấy rất bận, thậm chí cuối tuần cũng phải làm thêm giờ.","他很忙，甚至周末也要加班。"],["Khu dân cư này rất tốt, có công viên, sân bóng, thậm chí còn có một trường học.","这个小区很好，有公园、球场，甚至还有一个学校。"],["Em trai tìm được việc mới nhưng xa nhà, thế là em ấy thuê một căn phòng gần công ty.","弟弟找到了新工作，但是离家远，于是他在公司附近租了一个房间。"],["Dạo này tôi hay bị cảm, thế là tôi quyết định bắt đầu tập thể dục.","最近我总感冒，于是我决定开始锻炼身体。"],["Đợi nửa tiếng mà anh ấy vẫn chưa đến, thế là tôi về nhà trước.","等了半个小时他还没来，于是我先回家了。"]]},
+
+{n:4, zh:"很高兴能帮到你", vi:"Rất vui vì giúp được bạn",
+g:[
+{t:"Bổ ngữ khả năng “động từ + 得 / 不 + 了”", zh:"可能补语“动词+得/不+了”",
+ ct:["Động từ + 得了 (liǎo)  → làm được","Động từ + 不了 (liǎo)  → không làm được"],
+ gt:"得了/不了 đặt sau động từ (hoặc chen vào giữa từ ly hợp) để nói hành động có thể hoàn thành / kết quả có thể đạt được hay không. 了 ở đây đọc liǎo. Câu hỏi: V得了吗？ hoặc V得了V不了？",
+ vd:[["手机没有信号，上不了网，买不了地铁票了。","Điện thoại không có sóng, không lên mạng được, không mua được vé tàu điện nữa."],["她刚才给我发信息，说她今天来不了了。","Lúc nãy cô ấy nhắn tin cho tôi, nói hôm nay không đến được."],["明天的足球比赛，你们班男生参加得了吗？","Trận bóng đá ngày mai, nam lớp các em tham gia được không?"]],
+ luu:[["我明天不了来。","我明天来不了。","得了/不了 đứng SAU động từ."],["这么多菜，我不能吃了。","这么多菜，我吃不了。","Nói “không có khả năng làm nổi” dùng V不了."]]},
+{t:"Liên từ “再说”", zh:"连词“再说”",
+ ct:["Lý do / tình huống 1，再说 + lý do / tình huống 2"],
+ gt:"Dùng sau khi đã nêu một lý do hoặc tình huống, để bổ sung thêm một lý do/tình huống nữa: “vả lại, hơn nữa”.",
+ vd:[["我提着这些东西就算锻炼身体了，再说邻居之间就是要互相帮助啊。","Tôi xách mấy thứ này coi như rèn luyện sức khỏe, vả lại hàng xóm với nhau thì phải giúp đỡ nhau chứ."],["今天太晚了，别去超市了，再说外面还在下雨呢。","Hôm nay muộn quá rồi, đừng đi siêu thị nữa, vả lại ngoài trời vẫn đang mưa."],["你就跟我们一起参加活动吧。你今天正好有时间，再说人多也更热闹。","Bạn tham gia hoạt động cùng chúng tôi đi. Hôm nay bạn đúng lúc rảnh, vả lại đông người cũng vui hơn."]],
+ luu:[["今天太晚了，再外面还在下雨呢。","今天太晚了，再说外面还在下雨呢。","“Vả lại” là 再说, không dùng một chữ 再."]]},
+{t:"Câu ghép đẳng lập “既……，又 / 也……”", zh:"并列复句“既……，又/也……”",
+ ct:["既 + tính từ / động từ / cụm₁，又 / 也 + tính từ / động từ / cụm₂"],
+ gt:"Nối tính từ, động từ hoặc cụm từ, biểu thị cùng lúc có hai (hoặc vài) tính chất, tình huống: “vừa… vừa…, vừa… lại…”.",
+ vd:[["她觉得这样既方便，又能锻炼身体，还能保护环境。","Cô ấy thấy như vậy vừa tiện, vừa rèn luyện được sức khỏe, lại còn bảo vệ môi trường."],["这家饭馆的菜既好吃，又便宜。","Món ăn của nhà hàng này vừa ngon vừa rẻ."],["我很喜欢这门课程，既能提高中文水平，也能学到历史知识。","Tôi rất thích môn học này, vừa nâng cao trình độ tiếng Trung, vừa học được kiến thức lịch sử."]],
+ luu:[["她既漂亮，还聪明。","她既漂亮又聪明。","Đi với 既 là 又/也."]]},
+{t:"Cụm từ cố định “来得及 / 来不及”", zh:"固定短语“来得及/来不及”",
+ ct:["(还) 来得及 + động từ  → vẫn kịp","来不及 + động từ  → không kịp","没来得及 + động từ  → đã không kịp (việc đã qua)"],
+ gt:"来得及: còn thời gian, vẫn kịp làm hoặc đuổi kịp. 来不及: thời gian không đủ, không kịp làm. Kể việc đã qua thường dùng 没来得及.",
+ vd:[["没来得及吃早饭的人在这里就能买到热包子和牛奶等。","Người không kịp ăn sáng có thể mua bánh bao nóng, sữa… ở đây."],["你现在才告诉我，我来不及通知大家了。","Bây giờ bạn mới nói với tôi, tôi không kịp báo cho mọi người nữa."],["中午12点的飞机，咱们9点出发来得及吗？","Máy bay 12 giờ trưa, chúng ta 9 giờ xuất phát có kịp không?"]],
+ luu:[["我来不及了吃早饭。","我没来得及吃早饭。","来不及/来得及 đứng TRƯỚC động từ; kể việc đã qua dùng 没来得及."]]}
+],
+bt:[["Điện thoại hết pin, không gọi điện được nữa.","手机没电了，打不了电话了。"],["Cô ấy nhắn tin cho tôi, nói hôm nay không đến được.","她给我发信息，说今天来不了了。"],["Trận bóng ngày mai bạn tham gia được không?","明天的足球比赛，你参加得了吗？"],["Muộn rồi, đừng đi siêu thị nữa, vả lại ngoài trời đang mưa.","太晚了，别去超市了，再说外面还在下雨呢。"],["Bạn đi cùng chúng tôi đi, hôm nay bạn rảnh, vả lại đông người cũng vui hơn.","你跟我们一起去吧，你今天有空，再说人多也更热闹。"],["Đi xe đạp vừa tiện vừa rèn luyện được sức khỏe.","骑自行车既方便，又能锻炼身体。"],["Món ăn nhà hàng này vừa ngon vừa rẻ.","这家饭馆的菜既好吃又便宜。"],["Còn mười lăm phút nữa, chúng ta vẫn kịp.","还有十五分钟，我们来得及。"],["Sáng nay tôi dậy muộn, không kịp ăn sáng.","今天早上我起晚了，没来得及吃早饭。"],["Bây giờ bạn mới nói, tôi không kịp báo cho mọi người nữa.","你现在才告诉我，我来不及通知大家了。"]]},
+
+{n:5, zh:"“不怕辣”和“怕不辣”", vi:"“Không sợ cay” và “sợ không cay”",
+g:[
+{t:"Phó từ phạm vi “至少”", zh:"范围副词“至少”",
+ ct:["至少 + (động từ) + số lượng / thời gian","至少 + vế câu"],
+ gt:"Biểu thị thời gian, số lượng, mức độ… không thấp hơn một mức tối thiểu: “ít nhất, tối thiểu”. 至少 đứng TRƯỚC động từ hoặc số lượng.",
+ vd:[["家月，你来中国至少两个月了，习惯吃中餐了吗？","Gia Nguyệt, em đến Trung Quốc ít nhất hai tháng rồi, quen ăn đồ Trung chưa?"],["每年至少有两百名留学生来我校学习中文专业。","Mỗi năm có ít nhất hai trăm du học sinh đến trường tôi học chuyên ngành tiếng Trung."],["我们虽然没有见过面，但至少在网上聊过很多次，也算比较熟悉了。","Tuy chúng tôi chưa gặp mặt nhưng ít ra cũng đã trò chuyện trên mạng nhiều lần, coi như khá quen rồi."]],
+ luu:[["我每天学习两个小时至少。","我每天至少学习两个小时。","Không đặt 至少 cuối câu như “… ít nhất” trong tiếng Việt."]]},
+{t:"Phó từ / động từ “够”", zh:"副词/动词“够”",
+ ct:["Phó từ: 够 + tính từ + 的  → khá là, … ghê","Động từ: 够 / 不够 (+ động từ)  → đủ / không đủ"],
+ gt:"(1) Phó từ: biểu thị mức độ cao, hay dùng trong mẫu “够……的”. (2) Động từ: về số lượng đáp ứng được nhu cầu, hoặc đạt tới một tiêu chuẩn, mức độ nào đó: “đủ”.",
+ vd:[["你的中文水平够高的，这都听懂了！","Trình độ tiếng Trung của bạn cao ghê, cái này cũng nghe hiểu!"],["明天请家月和李文来家里吃饭，四个菜够不够？","Mai mời Gia Nguyệt và Lý Văn đến nhà ăn cơm, bốn món có đủ không?"],["我尝了一下，还不够甜，再加一点儿糖吧。","Tôi nếm thử rồi, chưa đủ ngọt, cho thêm chút đường đi."]],
+ luu:[["菜很够了。","菜够了。","够 đã đủ nghĩa “đủ”, không thêm 很."]]},
+{t:"Cấu trúc cố định “各 × 各的”", zh:"固定格式“各×各的”",
+ ct:["各 + động từ + 各的 (+ danh từ)"],
+ gt:"Mỗi người tự làm cùng một loại hành động, không ảnh hưởng nhau: “ai… người nấy”. Hai bên 各 lặp lại cùng một động từ.",
+ vd:[["大家觉得还是各付各的更合适。","Mọi người thấy ai trả phần người nấy vẫn hợp hơn."],["到了办公室，大家就开始各忙各的了。","Đến văn phòng, mọi người bắt đầu ai lo việc nấy."],["在图书馆里，大家都很安静，各看各的书。","Trong thư viện, mọi người đều rất yên lặng, ai đọc sách người nấy."]],
+ luu:[["大家各付钱各的。","大家各付各的。","Lặp lại cùng một động từ: 各 + V + 各的."]]},
+{t:"Giới từ “等”", zh:"介词“等”",
+ ct:["等 + (chủ ngữ) + sự việc / thời gian (+ 以后 / 的时候)，(chủ ngữ) + 再 / 就 + …"],
+ gt:"Trong bài này 等 là giới từ, nghĩa “đợi đến (khi)”, dùng để dẫn ra thời gian hoặc điều kiện; vế sau thường có 再 hoặc 就.",
+ vd:[["如果聚餐时有老人，年轻人要等老人坐下后再坐。","Nếu bữa ăn có người già, người trẻ phải đợi người già ngồi xuống rồi mới ngồi."],["等我写完作业，再跟你出去玩。","Đợi tôi làm xong bài tập rồi mới đi chơi với bạn."],["等我们到火车站的时候，火车已经开走了。","Đến lúc chúng tôi tới ga thì tàu đã chạy mất rồi."]],
+ luu:[["我下班等以后就去找你。","等我下班以后就去找你。","等 đứng đầu cụm: 等 + người + việc."]]}
+],
+bt:[["Bạn đến Việt Nam ít nhất hai năm rồi nhỉ?","你来越南至少两年了吧？"],["Mỗi ngày tôi học tiếng Trung ít nhất một tiếng.","我每天至少学一个小时中文。"],["Tuy chưa gặp mặt nhưng ít ra chúng tôi đã nói chuyện trên mạng nhiều lần.","我们虽然没见过面，但是至少在网上聊过很多次。"],["Tiếng Trung của bạn giỏi ghê, cái này cũng nghe hiểu!","你的中文够好的，这都听懂了！"],["Năm người, ba món có đủ không?","五个人，三个菜够不够？"],["Món này chưa đủ ngọt, cho thêm chút đường đi.","这个菜还不够甜，再放一点儿糖吧。"],["Ăn xong, mọi người ai trả phần người nấy.","吃完饭，大家各付各的。"],["Đến văn phòng, mọi người ai làm việc nấy.","到了办公室，大家就各忙各的了。"],["Đợi tôi tan làm rồi đi tìm bạn.","等我下班以后就去找你。"],["Đến lúc chúng tôi tới ga thì tàu đã chạy rồi.","等我们到火车站的时候，火车已经开走了。"]]},
+
+{n:6, zh:"我陪你去看病", vi:"Mình đi khám bệnh cùng bạn",
+g:[
+{t:"Tính từ “厉害”", zh:"形容词“厉害”",
+ ct:["Động từ + 得 + (phó từ) + 厉害","Tính từ + 得 + 厉害"],
+ gt:"厉害 đặt sau động từ hoặc tính từ (qua 得) để biểu thị mức độ rất cao, thường là chuyện không dễ chịu: “… dữ lắm, … ghê lắm”.",
+ vd:[["我还发烧，一直咳嗽，咳得很厉害。","Tôi còn sốt, ho suốt, ho dữ lắm."],["我昨天跑步跑多了，今天腿疼得厉害。","Hôm qua tôi chạy bộ nhiều quá, hôm nay chân đau ghê lắm."],["这道菜辣得厉害，我吃了一口就不敢再吃了。","Món này cay khủng khiếp, tôi ăn một miếng là không dám ăn nữa."]],
+ luu:[["我头很疼厉害。","我头疼得厉害。","Phải có 得 trước 厉害."]]},
+{t:"Cấu trúc cố định “(没) 有什么 (好) × 的”", zh:"固定格式“（没）有什么（好）×的”",
+ ct:["有什么 (好) + động từ / tính từ + 的","没有什么 (好) + động từ / tính từ + 的"],
+ gt:"Biểu thị không cần phải làm việc gì, hoặc không cần có cảm giác, trạng thái nào đó: “có gì mà phải…, chẳng có gì đáng…”.",
+ vd:[["你跟我有什么好客气的。","Bạn với tôi thì có gì mà phải khách sáo."],["这种事在网上有很多，没有什么奇怪的。","Chuyện kiểu này trên mạng nhiều lắm, chẳng có gì lạ."],["我觉得这家商场里的东西都很一般，没有什么好买的。","Tôi thấy đồ trong trung tâm thương mại này rất bình thường, chẳng có gì đáng mua."]],
+ luu:[["你跟我有什么客气好的。","你跟我有什么好客气的。","Thứ tự: 有什么 + 好 + động từ/tính từ + 的."]]},
+{t:"Phó từ tần suất “偶尔”", zh:"频率副词“偶尔”",
+ ct:["Chủ ngữ + 偶尔 + (才 / 会) + động từ"],
+ gt:"Biểu thị hành động, tình huống rất ít khi xảy ra: “thỉnh thoảng, đôi khi (hiếm)”. Hay dùng sau một vế có 一般, 经常, 平时 để đối lập; thường đi với 才, 会.",
+ vd:[["她告诉医生，自己平时身体不错，偶尔才会生一次病。","Cô ấy nói với bác sĩ là bình thường sức khỏe khá tốt, thỉnh thoảng mới ốm một lần."],["他经常在家看电影，偶尔才去电影院看。","Anh ấy thường xem phim ở nhà, thỉnh thoảng mới ra rạp xem."],["我一般都在学校食堂吃饭，偶尔会跟朋友一起出去吃。","Tôi thường ăn ở căng-tin trường, thỉnh thoảng mới đi ăn ngoài với bạn."]],
+ luu:[["我偶尔都去看电影。","我偶尔去看电影。","偶尔 chỉ số lần ít, không đi với 都/常常."]]},
+{t:"Câu ghép mục đích “……，好……”", zh:"目的复句“……，好……”",
+ ct:["Hành động / tình huống，(chủ ngữ) + 好 + động từ (mục đích)"],
+ gt:"Vế trước nói một hành động hoặc tình huống, vế sau có 好 nói mục đích của nó: “để (dễ)…, để còn…”. Vế có 好 luôn đứng SAU.",
+ vd:[["医生有时还会做一些检查，好给出合适的治疗方法。","Có lúc bác sĩ còn làm vài xét nghiệm để đưa ra cách điều trị phù hợp."],["你们先了解一下情况，好做出决定。","Các bạn tìm hiểu tình hình trước để dễ đưa ra quyết định."],["我把电话号码告诉你，以后有什么事好联系我。","Tôi cho bạn số điện thoại, sau này có việc gì để còn liên lạc với tôi."]],
+ luu:[["好给出合适的方法，医生先做一些检查。","医生先做一些检查，好给出合适的方法。","Vế chỉ mục đích có 好 đứng sau."]]}
+],
+bt:[["Tôi bị sốt, ho dữ lắm.","我发烧了，咳嗽得很厉害。"],["Hôm qua chạy bộ nhiều quá, hôm nay chân đau ghê lắm.","我昨天跑步跑多了，今天腿疼得厉害。"],["Món này cay khủng khiếp, tôi không dám ăn nữa.","这个菜辣得厉害，我不敢再吃了。"],["Chúng ta là bạn bè, có gì mà phải khách sáo.","我们是朋友，有什么好客气的。"],["Đồ ở cửa hàng này rất bình thường, chẳng có gì đáng mua.","这家商店的东西很一般，没有什么好买的。"],["Chuyện này rất bình thường, chẳng có gì lạ cả.","这种事很正常，没有什么奇怪的。"],["Tôi thường ăn ở căng-tin, thỉnh thoảng mới đi ăn ngoài với bạn.","我一般在食堂吃饭，偶尔才跟朋友出去吃。"],["Bình thường tôi đi xe buýt đến công ty, thỉnh thoảng đi xe đạp.","我平时坐公交车去公司，偶尔骑自行车。"],["Bạn tìm hiểu tình hình trước để dễ đưa ra quyết định.","你先了解一下情况，好做出决定。"],["Tôi cho bạn số điện thoại, sau này có việc gì để còn liên lạc.","我把电话号码给你，以后有什么事好联系我。"]]},
+
+{n:7, zh:"在工作中学习", vi:"Học trong công việc",
+g:[
+{t:"Cấu trúc cố định “在……方面”", zh:"固定格式“在……方面”",
+ ct:["在 + lĩnh vực / khía cạnh + 方面，…"],
+ gt:"Dùng để giới hạn phạm vi, lĩnh vực đang bàn: “về mặt…, về phương diện…”. Từ chỉ lĩnh vực đặt GIỮA 在 và 方面.",
+ vd:[["在内容方面，您觉得有需要改的吗？","Về mặt nội dung, anh/chị thấy có chỗ nào cần sửa không?"],["在时间安排方面，你可以再想一想。","Về mặt sắp xếp thời gian, bạn có thể nghĩ thêm."],["他才来中国两个月，在生活方面，还不太习惯。","Anh ấy mới đến Trung Quốc hai tháng, về mặt cuộc sống vẫn chưa quen lắm."]],
+ luu:[["方面生活，他还不太习惯。","在生活方面，他还不太习惯。","Tiếng Việt “về mặt cuộc sống”, tiếng Trung đặt 方面 SAU từ chỉ lĩnh vực."]]},
+{t:"Câu ghép nhân quả “既然……，就……”", zh:"因果复句“既然……，就……”",
+ ct:["既然 + tiền đề (sự thật đã có)，(chủ ngữ) + 就 + kết luận"],
+ gt:"Vế trước nêu một tiền đề đã là sự thật, vế sau nêu kết luận suy ra từ tiền đề đó: “đã… thì…”. Vế sau thường là lời đề nghị, quyết định.",
+ vd:[["既然出差时间不长，就要安排好时间，多获得有用的信息。","Đã đi công tác không lâu thì phải sắp xếp thời gian cho tốt, thu được nhiều thông tin hữu ích."],["既然大家都同意，我们就这么做吧。","Đã mọi người đều đồng ý thì chúng ta cứ làm như vậy đi."],["既然你们已经决定了，就不要再改了。","Các bạn đã quyết định rồi thì đừng thay đổi nữa."]],
+ luu:[["既然你不舒服，所以回家休息吧。","既然你不舒服，就回家休息吧。","Đi với 既然 là 就, không dùng 所以."]]},
+{t:"Cấu trúc cố định “拿……来说”", zh:"固定格式“拿……来说”",
+ ct:["拿 + khía cạnh / ví dụ + 来说，…"],
+ gt:"Dùng để dẫn ra một khía cạnh hoặc một ví dụ cụ thể: “lấy… mà nói, như… chẳng hạn”. Thường đứng sau một câu nhận xét chung.",
+ vd:[["拿和客户交流来说，虽然她能把产品的优缺点说得很清楚，但实际效果并不理想。","Lấy việc giao tiếp với khách hàng mà nói, tuy cô ấy nói rõ được ưu nhược điểm của sản phẩm nhưng hiệu quả thực tế không hề lý tưởng."],["现在的生活很方便。拿购物来说，人们不出门就能买到想要的东西。","Cuộc sống bây giờ rất tiện. Lấy mua sắm mà nói, không ra khỏi nhà cũng mua được thứ mình muốn."],["在中国，南北方的生活习惯不同。拿吃饭来说，一般南方人更爱吃米饭。","Ở Trung Quốc, thói quen sinh hoạt miền Nam và miền Bắc khác nhau. Lấy ăn uống mà nói, người miền Nam thường thích ăn cơm hơn."]],
+ luu:[["来说拿购物，……","拿购物来说，……","拿 đứng trước, 来说 đứng sau ví dụ."]]},
+{t:"Câu kiêm ngữ “chủ ngữ + 使 + tân ngữ + cụm động từ”", zh:"兼语句“主语+使+宾语+动词短语”",
+ ct:["Chủ ngữ (tình huống / nguyên nhân) + 使 + người / vật + sự thay đổi / kết quả"],
+ gt:"Biểu thị một tình huống hoặc nguyên nhân khiến người/vật thay đổi hoặc sinh ra kết quả nào đó: “khiến, làm cho”. 使 mang tính văn viết hơn 让.",
+ vd:[["如果总是换工作，可能会使自己的发展受到影响。","Nếu cứ đổi việc mãi, có thể khiến sự phát triển của bản thân bị ảnh hưởng."],["这个新方法使工作变得更加简单了。","Phương pháp mới này khiến công việc trở nên đơn giản hơn."],["参加这些交流活动使留学生更快适应了大学生活。","Tham gia những hoạt động giao lưu này giúp du học sinh thích nghi với cuộc sống đại học nhanh hơn."]],
+ luu:[["这个方法使简单工作。","这个方法使工作变得简单了。","Sau 使 là người/vật, rồi mới đến sự thay đổi."]]}
+],
+bt:[["Về mặt nội dung, anh thấy có chỗ nào cần sửa không?","在内容方面，你觉得有需要改的吗？"],["Anh ấy mới đến Việt Nam hai tháng, về mặt cuộc sống vẫn chưa quen lắm.","他才来越南两个月，在生活方面还不太习惯。"],["Đã mọi người đều đồng ý thì chúng ta cứ làm như vậy đi.","既然大家都同意，我们就这么做吧。"],["Đã bạn không khỏe thì về nhà nghỉ ngơi đi.","既然你不舒服，就回家休息吧。"],["Đã quyết định rồi thì đừng thay đổi nữa.","既然已经决定了，就不要再改了。"],["Cuộc sống bây giờ rất tiện. Lấy mua sắm mà nói, không ra khỏi nhà cũng mua được đồ.","现在的生活很方便。拿购物来说，不出门也能买到东西。"],["Thói quen miền Bắc và miền Nam Việt Nam không giống nhau, lấy ăn uống mà nói, người miền Nam thích ăn ngọt hơn.","越南南北方的生活习惯不同，拿吃饭来说，南方人更爱吃甜的。"],["Phương pháp mới này khiến công việc trở nên đơn giản hơn.","这个新方法使工作变得更简单了。"],["Tham gia các hoạt động này giúp tôi nhanh chóng thích nghi với cuộc sống đại học.","参加这些活动使我很快适应了大学生活。"],["Cứ đổi việc mãi có thể khiến sự phát triển của bản thân bị ảnh hưởng.","总是换工作，可能会使自己的发展受到影响。"]]},
+
+{n:8, zh:"该放松时就放松", vi:"Lúc cần thư giãn thì thư giãn",
+g:[
+{t:"Câu ghép điều kiện “不管……，都 / 也……”", zh:"条件复句“不管……，都/也……”",
+ ct:["不管 + điều kiện (có từ nghi vấn / dạng 正反 / A还是B)，(chủ ngữ) + 都 / 也 + kết quả"],
+ gt:"Vế trước nêu mọi điều kiện, tình huống có thể xảy ra; vế sau nói kết quả vẫn không đổi: “bất kể…, đều/cũng…”. Sau 不管 phải là dạng câu hỏi: 什么, 哪儿, 多+tính từ, 去不去, A还是B…",
+ vd:[["不管去哪儿，能放松的地方都行。","Bất kể đi đâu, nơi nào thư giãn được đều được."],["不管有什么想法，你都要说出来，让我们知道。","Bất kể có suy nghĩ gì, bạn đều phải nói ra cho chúng tôi biết."],["不管遇到多大困难，我们也要坚持，最后一定能完成任务。","Bất kể gặp khó khăn lớn đến đâu, chúng ta cũng phải kiên trì, cuối cùng nhất định sẽ hoàn thành nhiệm vụ."]],
+ luu:[["不管明天下雨，我都去。","不管明天下不下雨，我都去。","Sau 不管 phải có dạng nghi vấn (下不下, 多…, 什么…)."]]},
+{t:"Câu ghép giả thiết “……，否则……”", zh:"假设复句“……，否则……”",
+ ct:["Yêu cầu / đề nghị / điều kiện，否则 + hậu quả"],
+ gt:"Vế trước đưa ra yêu cầu, lời khuyên hoặc điều kiện; vế sau nói hậu quả sẽ xảy ra nếu không làm như vế trước: “nếu không thì…”.",
+ vd:[["还是别给自己太大压力，否则，失去健康就不值得了。","Đừng tự tạo áp lực quá lớn cho mình, nếu không mất sức khỏe thì không đáng."],["今晚早点儿睡吧，否则明天早上起不来，又该迟到了。","Tối nay ngủ sớm đi, nếu không sáng mai dậy không nổi, lại đến muộn."],["吃不完的菜要放进冰箱，否则很容易坏。","Thức ăn không ăn hết phải cho vào tủ lạnh, nếu không rất dễ hỏng."]],
+ luu:[["要是你不早点儿睡，否则明天起不来。","你早点儿睡吧，否则明天起不来。","否则 đã có nghĩa “nếu không”, vế trước không dùng 要是/如果."]]},
+{t:"Câu so sánh “跟……相比”", zh:"比较句“跟……相比”",
+ ct:["跟 / 与 + A + 相比，B + (更) + …"],
+ gt:"Cấu trúc dùng để so sánh: “so với A, …”. 跟 dùng trong khẩu ngữ, tình huống thân mật; văn viết, trang trọng hay dùng 与. Vế sau thường có 更, 比较.",
+ vd:[["跟一直加班相比，休息好了再工作，效率更高。","So với cứ làm thêm giờ mãi, nghỉ ngơi đủ rồi làm việc hiệu quả cao hơn."],["跟读研究生相比，我更想直接工作。","So với học cao học, tôi muốn đi làm luôn hơn."],["跟用现金相比，手机支付更方便些。","So với dùng tiền mặt, thanh toán bằng điện thoại tiện hơn."]],
+ luu:[["相比跟用现金，手机支付更方便。","跟用现金相比，手机支付更方便。","Tiếng Việt “so với A”, tiếng Trung là 跟 + A + 相比."]]},
+{t:"Cụm từ cố định “有A有B”", zh:"固定短语“有A有B”",
+ ct:["有 + A + 有 + B (A, B thường là từ đơn âm)"],
+ gt:"A, B phần lớn là từ một âm tiết (ít khi hai âm tiết), nghĩa liên quan, gần nhau hoặc trái nhau. Dùng để miêu tả sự đầy đủ, phong phú: “có… có…”.",
+ vd:[["郊区有山有水，还有很多农家乐。","Ngoại ô có núi có sông, còn có nhiều homestay nhà vườn."],["超市里的苹果有大有小，有红有绿，看起来都非常好吃。","Táo trong siêu thị có to có nhỏ, có đỏ có xanh, trông đều rất ngon."],["春天，公园里到处都是人，有男有女，有大人有孩子，特别热闹。","Mùa xuân, công viên đâu đâu cũng là người, có nam có nữ, có người lớn có trẻ con, cực kỳ náo nhiệt."]],
+ luu:[["这里有山和有水。","这里有山有水。","Không thêm 和 giữa hai cụm."]]}
+],
+bt:[["Bất kể đi đâu, chỉ cần thư giãn được là được.","不管去哪儿，能放松就行。"],["Bất kể gặp khó khăn lớn đến đâu, chúng ta cũng phải kiên trì.","不管遇到多大的困难，我们也要坚持。"],["Bất kể ngày mai trời có mưa hay không, tôi đều phải đi làm.","不管明天下不下雨，我都要去上班。"],["Đừng tạo áp lực quá lớn cho bản thân, nếu không sẽ ảnh hưởng đến sức khỏe.","别给自己太大压力，否则会影响身体健康。"],["Thức ăn không ăn hết phải cho vào tủ lạnh, nếu không rất dễ hỏng.","吃不完的菜要放进冰箱，否则很容易坏。"],["Tối nay ngủ sớm đi, nếu không sáng mai lại dậy không nổi.","今晚早点儿睡吧，否则明天早上又起不来了。"],["So với dùng tiền mặt, thanh toán bằng điện thoại tiện hơn.","跟用现金相比，手机支付更方便。"],["So với học cao học, tôi muốn đi làm luôn hơn.","跟读研究生相比，我更想直接工作。"],["Ngoại ô Hà Nội có núi có sông, cuối tuần rất nhiều người đến chơi.","河内郊区有山有水，周末很多人去玩。"],["Táo trong siêu thị có to có nhỏ, có đỏ có xanh.","超市里的苹果有大有小，有红有绿。"]]},
+
+{n:9, zh:"遇见你，刚刚好", vi:"Gặp được bạn, vừa đúng lúc",
+g:[
+{t:"Câu ghép rút gọn “不……也……”", zh:"紧缩复句“不……也……”",
+ ct:["(Chủ ngữ) + 不 + động từ₁ + (chủ ngữ) + 也 + kết quả"],
+ gt:"Biểu thị dù ở điều kiện phủ định (không làm gì đó) thì kết quả phía sau vẫn chắc chắn xảy ra: “không… cũng…”. Câu ngắn gọn, không có dấu phẩy, hay dùng trong khẩu ngữ.",
+ vd:[["我不说你也懂我在想什么。","Tôi không nói bạn cũng hiểu tôi đang nghĩ gì."],["他不复习也能考出好成绩。","Cậu ấy không ôn bài cũng thi được điểm cao."],["我很清楚他为什么生气，不问我也知道。","Tôi biết rõ vì sao anh ấy giận, không hỏi tôi cũng biết."]],
+ luu:[["你不说我懂也。","你不说我也懂。","也 đứng TRƯỚC động từ của vế sau."]]},
+{t:"Câu ghép chuyển ý “尽管……，但是 / 可是……”", zh:"转折复句“尽管……，但是/可是……”",
+ ct:["尽管 + sự thật，但是 / 可是 + (还是) + tình huống trái ngược"],
+ gt:"尽管 nghĩa “mặc dù”, dẫn ra một tình huống có thật; 但是/可是 dẫn ra tình huống hoặc kết quả trái ngược. Vế sau hay có 还是.",
+ vd:[["他们尽管性格不同，但是有很多共同爱好。","Họ mặc dù tính cách khác nhau nhưng có nhiều sở thích chung."],["尽管时间紧张、压力很大，但是他们还是完成了任务。","Mặc dù thời gian gấp, áp lực lớn nhưng họ vẫn hoàn thành nhiệm vụ."],["尽管她已经很累了，可是还是很耐心地给女儿读睡前故事。","Mặc dù đã rất mệt nhưng cô ấy vẫn kiên nhẫn đọc truyện trước khi ngủ cho con gái."]],
+ luu:[["尽管天气好不好，我都去。","不管天气好不好，我都去。","尽管 = “mặc dù” (việc có thật); 不管 = “bất kể” (mọi điều kiện)."]]},
+{t:"Đại từ chỉ thị “此”", zh:"指示代词“此”",
+ ct:["此 + danh từ / lượng từ (此人、此次、此生…)","从此、因此、在此…"],
+ gt:"此 nghĩa là “này, cái này”, chủ yếu dùng trong văn viết hoặc trường hợp trang trọng. 此 đứng thẳng trước danh từ, không cần lượng từ 个.",
+ vd:[["此次出差，让两人熟悉了起来，从此成了好朋友。","Chuyến công tác lần này khiến hai người quen thân, từ đó trở thành bạn tốt."],["此人聪明、有能力，一定能顺利完成任务。","Người này thông minh, có năng lực, nhất định sẽ hoàn thành tốt nhiệm vụ."],["此材料很重要，必须直接交给他。","Tài liệu này rất quan trọng, phải giao trực tiếp cho anh ấy."]],
+ luu:[["此个人很聪明。","此人很聪明。","此 đứng thẳng trước danh từ, không thêm 个."]]},
+{t:"Phó từ thời gian “从来”", zh:"时间副词“从来”",
+ ct:["从来 + 不 + động từ  → xưa nay không (thói quen)","从来 + 没(有) + động từ + 过  → chưa từng"],
+ gt:"Chỉ từ trước tới nay luôn như vậy: “xưa nay, từ trước đến giờ”. Thường dùng trong câu phủ định, đôi khi dùng trong câu khẳng định (从来都是…).",
+ vd:[["爱，从来都是相互尊重、理解与支持，不是吗？","Tình yêu, xưa nay luôn là tôn trọng, thấu hiểu và ủng hộ lẫn nhau, phải không?"],["我从来没见过这个颜色的花，它叫什么名字啊？","Tôi chưa từng thấy hoa màu này, nó tên là gì vậy?"],["我从来不喜欢一个人旅游，每次都要和家人或朋友一起去。","Tôi xưa nay không thích du lịch một mình, lần nào cũng phải đi cùng gia đình hoặc bạn bè."]],
+ luu:[["我从来没去北京。","我从来没去过北京。","从来没 thường đi với 过."]]}
+],
+bt:[["Bạn không nói tôi cũng biết bạn đang nghĩ gì.","你不说我也知道你在想什么。"],["Cậu ấy không ôn bài cũng thi được điểm cao.","他不复习也能考出好成绩。"],["Con đường này tôi đi nhiều lần rồi, không xem bản đồ cũng tìm được.","这条路我走过很多次，不看地图也能找到。"],["Mặc dù tính cách khác nhau nhưng họ có nhiều sở thích chung.","尽管他们性格不同，但是有很多共同爱好。"],["Mặc dù công việc rất bận nhưng tối nào cô ấy cũng học tiếng Trung.","尽管工作很忙，可是她每天晚上还是学习中文。"],["Mặc dù thời gian gấp, áp lực lớn nhưng họ vẫn hoàn thành nhiệm vụ.","尽管时间紧张、压力很大，但是他们还是完成了任务。"],["Chuyến công tác lần này khiến hai người trở thành bạn tốt.","此次出差，让两个人成了好朋友。"],["Tài liệu này rất quan trọng, phải giao trực tiếp cho anh ấy.","此材料很重要，必须直接交给他。"],["Tôi chưa từng thấy hoa màu này.","我从来没见过这个颜色的花。"],["Anh ấy xưa nay không bao giờ đi muộn.","他从来不迟到。"]]},
+
+{n:10, zh:"南方不懂北方的冷", vi:"Miền Nam không hiểu cái lạnh miền Bắc",
+g:[
+{t:"Cấu trúc cố định “说什么 / 怎么 (着) 也得 ×”", zh:"固定格式“说什么/怎么（着）也得×”",
+ ct:["说什么 / 怎么(着) + 也得 (děi) + động từ"],
+ gt:"Biểu thị nhất định phải, bắt buộc phải làm: “dù thế nào cũng phải…, nói gì thì nói cũng phải…”. Dùng nhiều trong khẩu ngữ. 得 đọc là děi.",
+ vd:[["更重要的是，说什么也得穿上厚一点儿的衣服。","Quan trọng hơn là dù thế nào cũng phải mặc quần áo dày một chút."],["假期还有两天就结束了，我明天说什么也得把作业做完了。","Kỳ nghỉ còn hai ngày là hết, ngày mai dù thế nào tôi cũng phải làm xong bài tập."],["我很后悔上次没参加这个活动，这次怎么着也得去。","Tôi rất hối hận lần trước không tham gia hoạt động này, lần này dù sao cũng phải đi."]],
+ luu:[["我说什么也去得。","我说什么也得去。","得 (děi) đứng TRƯỚC động từ, nghĩa “phải”."]]},
+{t:"Cụm từ cố định “有的是”", zh:"固定短语“有的是”",
+ ct:["(Chủ ngữ) + 有的是 + danh từ"],
+ gt:"Dùng trong khẩu ngữ, nghĩa là “nhiều lắm, có khối, thiếu gì”, nhấn mạnh số lượng rất nhiều. Đừng nhầm với 有的 (“có cái/có người”).",
+ vd:[["没问题，受得了，我有的是厚衣服。","Không sao, chịu được, tôi có khối áo dày."],["过年时，家里有的是好吃的、好喝的，孩子们特别开心。","Dịp Tết trong nhà có khối đồ ăn ngon, đồ uống ngon, bọn trẻ vui lắm."],["这个市场特别大，有的是水果和菜，你想买什么菜都能买到。","Chợ này rất lớn, rau quả thì thiếu gì, muốn mua món gì cũng có."]],
+ luu:[["我有的是很多衣服。","我有的是衣服。","有的是 đã có nghĩa “rất nhiều”, không thêm 很多."]]},
+{t:"Liên từ “而”", zh:"连词“而”",
+ ct:["A，而 B  → đối lập (còn, nhưng)","tính từ₁ + 而 + tính từ₂  → nối tiếp (mà, và)","因为 / 由于 + nguyên nhân + 而 + kết quả  → nhân quả"],
+ gt:"而 nối động từ, tính từ, cụm từ hoặc vế câu, bài này học 3 cách dùng: (1) chuyển ý — hai bên có nghĩa trái ngược; (2) nối tiếp ý; (3) nhân quả — trước là nguyên nhân, sau là kết quả.",
+ vd:[["广州基本上没有冬天，而哈尔滨的冬天一般会从十月开始，到第二年的三四月才结束。","Quảng Châu gần như không có mùa đông, còn mùa đông Cáp Nhĩ Tân thường bắt đầu từ tháng 10, đến tháng 3, 4 năm sau mới kết thúc."],["在这个紧张而兴奋的日子里，我们都走出教室，为运动员们加油。","Trong ngày căng thẳng mà phấn khích này, chúng tôi đều ra khỏi lớp cổ vũ các vận động viên."],["冬天，这个城市因为天气暖和而吸引了很多游客。","Mùa đông, thành phố này thu hút nhiều du khách nhờ thời tiết ấm áp."]],
+ luu:[["哈尔滨很冷，而广州也很冷。","哈尔滨很冷，而广州很暖和。","而 (đối lập) nối hai vế có nghĩa trái ngược."]]},
+{t:"Phó từ tần suất “再次”", zh:"频率副词“再次”",
+ ct:["再次 + động từ"],
+ gt:"再次 đứng trước động từ, nghĩa là “lần thứ hai, một lần nữa”. Trang trọng hơn 再, hay dùng trong văn viết, phát biểu, lời cảm ơn.",
+ vd:[["今年的“世界环境日”，我们再次开展“绿色生活”活动。","Ngày Môi trường Thế giới năm nay, chúng tôi một lần nữa tổ chức hoạt động “Sống xanh”."],["我去年冬天去过一次哈尔滨，很喜欢那里的雪；今年冬天，我计划再次去哈尔滨看雪。","Mùa đông năm ngoái tôi đã đi Cáp Nhĩ Tân một lần, rất thích tuyết ở đó; mùa đông năm nay tôi định lại đi Cáp Nhĩ Tân ngắm tuyết."],["再次感谢您的支持与关心！","Một lần nữa xin cảm ơn sự ủng hộ và quan tâm của ông/bà!"]],
+ luu:[["我明年去再次哈尔滨。","我明年计划再次去哈尔滨。","再次 đứng TRƯỚC động từ."]]}
+],
+bt:[["Tôi đã mấy ngày không vận động rồi, hôm nay dù thế nào cũng phải đi chạy bộ.","我已经好几天没运动了，今天说什么也得去跑步。"],["Mùa đông đi Cáp Nhĩ Tân, dù thế nào cũng phải mặc áo dày một chút.","冬天去哈尔滨，说什么也得穿厚一点儿的衣服。"],["Lần trước tôi không tham gia, lần này dù sao cũng phải đi.","上次我没参加，这次怎么着也得去。"],["Không sao, tôi có khối thời gian.","没关系，我有的是时间。"],["Chợ này rất lớn, rau quả thì thiếu gì.","这个市场特别大，有的是水果和菜。"],["Tết ở nhà có khối đồ ăn ngon.","过年的时候，家里有的是好吃的。"],["Mùa đông Hà Nội khá lạnh, còn Thành phố Hồ Chí Minh gần như không có mùa đông.","河内的冬天挺冷的，而胡志明市基本上没有冬天。"],["Thành phố này thu hút nhiều du khách nhờ thời tiết ấm áp.","这个城市因为天气暖和而吸引了很多游客。"],["Năm sau tôi định lại đến Bắc Kinh một lần nữa.","明年我打算再次去北京。"],["Một lần nữa cảm ơn sự giúp đỡ của các bạn!","再次感谢你们的帮助！"]]}
+];
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cur=1,view='np',teacher=false;
+const TEACH_CODE='cothao';
+
+function renderList(){
+ $('#ls').innerHTML=LESSONS.map(l=>`<li><a href="#bai-${l.n}" data-n="${l.n}" class="${l.n===cur?'on':''}">
+  <span class="num">${l.n}</span><span><div class="lz zh">${esc(l.zh)}</div><div class="lv">${esc(l.vi)}</div><div class="lc">${l.g.length} điểm ngữ pháp · ${l.bt.length} câu dịch</div></span></a></li>`).join('');
+}
+// tách phần chữ Hán trong công thức để hiển thị đúng font
+const zhWrap=s=>esc(s).replace(/([㐀-鿿（-？（），。？！“”…]+)/g,'<span class="zhf">$1</span>');
+
+function grammar(l){
+ return l.g.map((p,i)=>`<section class="card">
+  <div class="ct"><span class="i">${i+1}</span><div><h3>${zhWrap(p.t)}</h3><span class="tag zh">${esc(p.zh)}</span></div></div>
+  <div class="lbl">Cấu trúc</div>${p.ct.map(c=>`<p class="f">${zhWrap(c)}</p>`).join('')}
+  <div class="lbl">Cách dùng</div><p class="gt">${zhWrap(p.gt)}</p>
+  <div class="lbl">Ví dụ</div><ol class="ex">${p.vd.map(v=>`<li><div><div class="zh">${esc(v[0])}</div><div class="v">${esc(v[1])}</div></div></li>`).join('')}</ol>
+  ${p.luu&&p.luu.length?`<div class="note"><div class="lbl">Lỗi hay gặp</div>${p.luu.map(x=>`<div class="pair"><span class="zh"><span class="mk" style="color:var(--red)">✗</span><span class="no">${esc(x[0])}</span></span><span class="zh ok"><span class="mk">✓</span>${esc(x[1])}</span>${x[2]?`<span class="why">${zhWrap(x[2])}</span>`:''}</div>`).join('')}</div>`:''}
+ </section>`).join('')+`<button class="go" id="toBt">Làm bài tập dịch Bài ${l.n} →</button>`;
+}
+
+function exercise(l){
+ const saved=store.get('hsk4-bt-'+l.n,{});
+ return `<section class="card who"><label for="hoten">Họ và tên học sinh</label>
+  <input id="hoten" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh" value="${esc(store.get('hsk4-ten',store.get('hsk3-ten','')))}">
+  <p class="hint">Câu nào em chưa chắc, bấm “🔖 Đánh dấu vào sổ lỗi” để ôn lại sau. Dịch các câu sau sang tiếng Trung (gõ chữ Hán). Làm xong bấm “Sao chép bài làm” rồi dán vào Zalo/Messenger gửi cô.</p></section>
+ <section class="card" id="qs">${l.bt.map((q,i)=>`<div class="q ${saved[i]&&saved[i].trim()?'done':''}" data-i="${i}" data-slbox>
+  <span class="qn">${i+1}</span><div class="qv">${esc(q[0])}</div>
+  <textarea rows="1" data-i="${i}" aria-label="Câu ${i+1}: ${esc(q[0])}" placeholder="Gõ câu tiếng Trung…">${esc(saved[i]||'')}</textarea>
+  ${teacher?`<div class="ans zh">✓ ${esc(q[1])}</div>`:''}<div class="slw">${SoLoi.btn('h4-'+l.n+'-'+i)}</div></div>`).join('')}
+ </section>
+ <div class="bar"><span class="cnt" id="cnt"></span><button class="go" id="copy">Sao chép bài làm</button><p class="msg" id="msg" role="status"></p></div>
+ <section class="card fb" id="fb"><div class="lbl">Máy không cho sao chép tự động — em bôi đen toàn bộ đoạn dưới rồi sao chép nhé</div><textarea id="fbt" readonly></textarea></section>
+ <details class="teach"><summary>Đáp án (dành cho giáo viên)</summary>
+  ${teacher?`<p>Đang hiện đáp án tham khảo dưới mỗi câu. <button type="button" id="hide">Ẩn đáp án</button></p>`:`<form id="tf"><input id="tc" type="password" placeholder="Mã giáo viên" aria-label="Mã giáo viên"><button>Mở đáp án</button></form><p class="msg err" id="tmsg"></p>`}
+ </details>`;
+}
+
+window.SoLoiData=id=>{const m=/^h4-(\d+)-(\d+)$/.exec(id);if(!m)return null;const l=LESSONS.find(x=>x.n===+m[1]),q=l&&l.bt[+m[2]];if(!q)return null;
+ return{id,cap:'HSK4',bai:l.n,baiTen:l.zh,np:l.vi,loai:'dich',de:q[0],dapan:q[1],an:true,traLoi:(store.get('hsk4-bt-'+l.n,{})[m[2]]||'').trim(),link:'ngu-phap-hsk4.html#bai-'+l.n+'-bt'}};
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+function count(){
+ const ts=[...document.querySelectorAll('#qs textarea')];
+ const d=ts.filter(t=>t.value.trim()).length;
+ const c=$('#cnt');if(c)c.innerHTML=`Đã làm <b>${d}</b>/${ts.length} câu`;
+ return d;
+}
+function buildText(l){
+ const ts=[...document.querySelectorAll('#qs textarea')];
+ const lines=[`Họ và tên: ${$('#hoten').value.trim()}`,`Bài ${l.n}: ${l.zh} – ${l.vi}`,`Bài tập dịch ngữ pháp HSK4 Thượng (3.0)`,''];
+ l.bt.forEach((q,i)=>{const a=ts[i].value.trim();lines.push(`${i+1}. ${q[0]}`,`→ ${a||'(chưa làm)'}`,'')});
+ lines.push(`Số câu đã làm: ${count()}/${l.bt.length}`);
+ return lines.join('\n');
+}
+async function doCopy(l){
+ const msg=$('#msg'),name=$('#hoten').value.trim();
+ msg.className='msg';
+ if(!name){msg.className='msg err';msg.textContent='Em điền họ và tên trước khi sao chép nhé.';$('#hoten').focus();return}
+ const txt=buildText(l);let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){try{const t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){ok=false}}
+ const fb=$('#fb');
+ if(ok){fb.classList.remove('show');msg.className='msg good';msg.textContent='Đã sao chép! Em mở Zalo/Messenger và dán (giữ ngón tay → Dán) để gửi cô.'}
+ else{$('#fbt').value=txt;fb.classList.add('show');msg.className='msg err';msg.textContent='Máy chưa cho sao chép tự động. Đoạn bài làm đã hiện bên dưới để em tự sao chép.';
+  const f=$('#fbt');f.focus();f.select();fb.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+
+function render(){
+ const l=LESSONS.find(x=>x.n===cur)||LESSONS[0];
+ renderList();
+ $('#main').innerHTML=`<div class="head"><div class="big"><span><small>Bài</small>${l.n}</span></div><div><h1 class="zh">${esc(l.zh)}</h1><p>${esc(l.vi)}</p></div></div>
+ <div class="tabs" role="tablist"><button role="tab" data-v="np" class="${view==='np'?'on':''}" aria-selected="${view==='np'}">Ngữ pháp (${l.g.length})</button><button role="tab" data-v="bt" class="${view==='bt'?'on':''}" aria-selected="${view==='bt'}">Bài tập dịch (${l.bt.length} câu)</button></div>
+ <div id="body">${view==='np'?grammar(l):exercise(l)}</div>`;
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{location.hash='bai-'+cur+(b.dataset.v==='bt'?'-bt':'')});
+ if(view==='np'){$('#toBt').onclick=()=>{location.hash='bai-'+cur+'-bt'};return}
+ const ans=store.get('hsk4-bt-'+l.n,{});
+ document.querySelectorAll('#qs textarea').forEach(t=>{grow(t);t.oninput=()=>{grow(t);ans[t.dataset.i]=t.value;store.set('hsk4-bt-'+l.n,ans);t.closest('.q').classList.toggle('done',!!t.value.trim());count();const sid='h4-'+l.n+'-'+t.dataset.i;if(SoLoi.has(sid))SoLoi.update(sid,{traLoi:t.value.trim()})}});
+ $('#hoten').oninput=e=>store.set('hsk4-ten',e.target.value);
+ $('#copy').onclick=()=>doCopy(l);
+ count();
+ const tf=$('#tf');if(tf)tf.onsubmit=e=>{e.preventDefault();if($('#tc').value.trim().toLowerCase()===TEACH_CODE){teacher=true;render();document.querySelector('.teach').open=true}else $('#tmsg').textContent='Mã chưa đúng.'};
+ const h=$('#hide');if(h)h.onclick=()=>{teacher=false;render()};
+}
+
+function route(){
+ const m=location.hash.match(/^#bai-(\d+)(-bt)?$/);
+ const n=m?+m[1]:store.get('hsk4-last',1);
+ cur=LESSONS.some(l=>l.n===n)?n:1;view=m&&m[2]?'bt':'np';
+ store.set('hsk4-last',cur);
+ render();closeSide();window.scrollTo(0,0);
+}
+const side=$('#side'),scrim=$('#scrim'),menu=$('#menu');
+function closeSide(){side.classList.remove('open');scrim.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>{const o=!side.classList.contains('open');side.classList.toggle('open',o);scrim.classList.toggle('open',o);menu.setAttribute('aria-expanded',String(o))};
+scrim.onclick=closeSide;
+addEventListener('hashchange',route);
+addEventListener('resize',()=>document.querySelectorAll('#qs textarea').forEach(grow));
+route();SoLoi.fab();
+}
+</script>
+<script>
+{const b=document.getElementById('fold'),sd=document.querySelector('aside');
+const set=g=>{document.body.classList.toggle('gap',g);b.innerHTML=g?'☰ Hiện danh sách bài':'« Ẩn danh sách bài';const t=g?'Mở danh sách bài':'Thu gọn danh sách bài';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',String(!g));try{localStorage.setItem('ontapgap',g?'1':'')}catch(e){}};
+let g=false;try{g=localStorage.getItem('ontapgap')==='1'}catch(e){}set(g);
+b.onclick=()=>set(!document.body.classList.contains('gap'));
+sd&&sd.addEventListener('click',e=>{if(document.body.classList.contains('gap')&&e.target===sd)set(false)});}
+</script>
+</body>
+</html>
