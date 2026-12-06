@@ -155,7 +155,8 @@ const prog=(lv,k)=>J(`ct_ot_${lv}_${k}`,null);
 const MODE=()=>`<div class="mode" role="tablist"><button data-mode="hsk" class="${st.mode=="hsk"?"on":""}">📝 Ôn thi HSK<small>HSK 1–6 · bài viết</small></button><button data-mode="hskk" class="${st.mode=="hskk"?"on":""}">🎤 Ôn thi HSKK<small>Thi nói · HSKK 3–6</small></button></div>`;
 /* Tài liệu HSKK theo cấp (16/11/2026). Thêm tài liệu: bổ sung vào mảng của cấp đó. */
 const HSKK={
- 3:[],
+ 3:[{t:"Luyện nói 3 phần · 听后重复 · 看图说话 · 回答问题",p:"16 câu nghe nhắc lại, 10 tranh nói câu, 4 đề trả lời câu hỏi – lấy từ 2 đề thi thử HSK3 3.0. Có đọc mẫu, đồng hồ chuẩn bị – nói, ghi âm, pinyin, dịch, bài nói mẫu.",href:"hskk/hskk3-luyen-noi.html",tag:"Phần 1–3"},
+    {t:"Thi thử HSK3 3.0 · Đề 1, Đề 2 (bài viết)",p:"Làm đề viết trước để quen từ và chủ đề, rồi luyện nói. Câu 66–70 (nhìn tranh đặt câu) dùng lại tranh của Phần 2.",href:"#hsk3/thi",tag:"Đề viết"}],
  4:[],
  5:[{t:"Phần 3 · 回答问题 — Kho đề thật theo chủ đề",p:"87 lần ra đề thật (01/2024 – 09/2026), 15 chủ đề, 7 nhóm đề. Mỗi đề: đồng hồ chuẩn bị – nói, cách giải, sơ đồ ý chính, bài nói mẫu 2′30″ (bật/tắt pinyin, dịch).",href:"hskk/hskk5-tra-loi-cau-hoi.html",tag:"Phần 3"}],
  6:[]};

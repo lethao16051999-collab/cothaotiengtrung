@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- HSKK3 (口语三级, khung 3.0) · Luyện nói 3 phần từ 2 đề thi thử HSK3 3.0 (北京语言大学出版社 2026).
+     Phần 1 听后重复: câu lấy từ lời nghe Đề 1, 2 · Phần 2 看图说话: 10 tranh câu 66–70 · Phần 3 回答问题: chủ đề lấy từ bài đọc/nghe của 2 đề, bài mẫu do cô soạn.
+     Đọc mẫu bằng giọng đọc tiếng Trung của trình duyệt (speechSynthesis zh-CN). Ghi âm bằng micro (MediaRecorder), chỉ lưu tạm trên trang.
+     Sửa nội dung: sửa const H bên dưới (tạo từ tools ngoài repo, có thể sửa tay). -->
+<title>HSKK3 · Luyện nói 3 phần – Cô Thảo tiếng Trung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#FBF7F1; --surface:#FFFFFF; --line:#E6D8C8;
+  --fg:#2B1A1F; --muted:#76656A; --plum:#7A1F3D; --plum-soft:#F3E3E8;
+  --gold:#B8862A; --gold-soft:#F7EBD2; --ok:#2F7A4F; --ok-soft:#E3F2E8; --no:#B23B3B;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px)) 80px;display:flex;flex-direction:column;gap:16px}
+.back{align-self:flex-start;color:var(--plum);font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;margin-top:18px}
+h1{margin:0;font-size:24px;color:var(--plum);line-height:1.3}
+h1 small{display:block;font-size:14px;color:var(--muted);font-weight:500}
+h2{margin:6px 0 0;font-size:19px;color:var(--plum)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box p{margin:4px 0}
+.box.gold{background:var(--gold-soft);border-color:#E9D4A6}
+.note{color:var(--muted);font-size:13px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 4px;font:600 14px var(--f-body);color:var(--plum);cursor:pointer;line-height:1.3}
+.tabs button small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.tabs button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg label{display:flex;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--plum);color:#fff;font:600 14px var(--f-body);border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none}
+.btn.o{background:var(--surface);color:var(--plum);border:1px solid var(--plum)}
+.btn.g{background:var(--gold);}
+.btn.rec{background:var(--no)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.card .hd{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.zh{font-family:var(--f-zh)}
+.big{font:500 24px/1.6 var(--f-zh)}
+.pyl{font:500 17px/1.5 var(--f-body);color:var(--plum)}
+.vi{color:var(--muted);font-size:14px}
+.hide{display:none!important}
+body:not(.py) .pyl{display:none}
+body:not(.vn) .vi{display:none}
+.mask{filter:blur(7px);user-select:none;cursor:pointer}
+.timer{font:700 22px var(--f-body);color:var(--plum);font-variant-numeric:tabular-nums;min-width:70px}
+.timer.go{color:var(--no)}
+.timer small{font:500 12px var(--f-body);color:var(--muted);display:block}
+audio{width:100%;max-width:360px;height:36px}
+.pic{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:14px;align-items:start}
+.pic img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.w{font:700 22px var(--f-zh);color:var(--plum)}
+.chip{display:inline-block;background:var(--plum-soft);color:var(--plum);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.dy{margin:0;padding-left:20px}
+.dy li{margin:2px 0}
+.mau p{margin:0 0 8px}
+.mau .z{font:18px/1.8 var(--f-zh)}
+.src{font-size:12px;color:var(--gold);font-weight:600}
+@media (max-width:600px){.pic{grid-template-columns:1fr}.big{font-size:22px}}
+</style></head>
+<body class="py">
+<div class="wrap">
+<a class="back" href="../#hskk3">← Ôn thi HSKK3</a>
+<h1>HSKK3 · Luyện nói 3 phần<small class="zh">中文水平考试 HSK（三级）口语 · 听后重复 · 看图说话 · 回答问题</small></h1>
+<div class="box gold">
+<p><b>Đề nói HSK3 (khung 3.0):</b> ~15 phút, gồm 6 phút chuẩn bị. Phần 1: nghe nhắc lại 8 câu (10 giây/câu) · Phần 2: nhìn tranh nói 1 câu (15 giây/tranh) · Phần 3: trả lời 2 câu hỏi (chuẩn bị 3 phút, nói 1 phút 30 giây/câu).</p>
+<p><b>Nội dung lấy từ 2 đề thi thử HSK3 3.0</b> em đang làm ở mục Thi thử: câu nghe, tranh viết câu 66–70 và chủ đề bài đọc. Làm đề viết xong rồi luyện nói phần này là nhớ từ gấp đôi.</p>
+<p class="note">Bấm 🔊 để nghe giọng đọc mẫu (giọng máy của trình duyệt). Bấm 🎙 để ghi âm – lần đầu máy hỏi quyền dùng micro, em chọn <b>Cho phép</b>. File ghi âm tốt em tải về gửi Zalo cô chấm.</p>
+</div>
+<div class="tabs" id="tabs"><button data-t="p1">Phần 1<small>听后重复 · 16 câu</small></button><button data-t="p2">Phần 2<small>看图说话 · 10 tranh</small></button><button data-t="p3">Phần 3<small>回答问题 · 4 đề</small></button></div>
+<div class="tg"><label><input type="checkbox" id="opy" checked> Hiện pinyin</label><label><input type="checkbox" id="ovn"> Hiện tiếng Việt</label></div>
+<div id="app"></div>
+</div>
+<script>
+const H={"p1": [{"bo": "Bộ 1 · từ Đề 1", "c": [{"z": "我想吃米饭和鱼。", "p": "Wǒ xiǎng chī mǐ fàn hé yú.", "v": "Tôi muốn ăn cơm và cá."}, {"z": "这本书很有意思，我想再读一遍。", "p": "Zhè běn shū hěn yǒu yì si, wǒ xiǎng zài dú yí biàn.", "v": "Cuốn sách này rất hay, tôi muốn đọc lại một lần nữa."}, {"z": "你觉得这条裙子怎么样？", "p": "Nǐ jué de zhè tiáo qún zi zěn me yàng?", "v": "Bạn thấy chiếc váy này thế nào?"}, {"z": "我丢了银行卡，现在心里很难过。", "p": "Wǒ diū le yín háng kǎ, xiàn zài xīn lǐ hěn nán guò.", "v": "Tôi bị mất thẻ ngân hàng, bây giờ trong lòng rất buồn."}, {"z": "我周末经常跟朋友一起打网球。", "p": "Wǒ zhōu mò jīng cháng gēn péng you yì qǐ dǎ wǎng qiú.", "v": "Cuối tuần tôi thường chơi tennis với bạn bè."}, {"z": "别担心，你已经复习得很好了。", "p": "Bié dān xīn, nǐ yǐ jīng fù xí de hěn hǎo le.", "v": "Đừng lo, bạn đã ôn tập rất tốt rồi."}, {"z": "现在的公司离我家很近。", "p": "Xiàn zài de gōng sī lí wǒ jiā hěn jìn.", "v": "Công ty hiện tại rất gần nhà tôi."}, {"z": "这个周末我们准备去动物园。", "p": "Zhè ge zhōu mò wǒ men zhǔn bèi qù dòng wù yuán.", "v": "Cuối tuần này chúng tôi định đi sở thú."}]}, {"bo": "Bộ 2 · từ Đề 2", "c": [{"z": "这个蛋糕是我妈妈给我做的。", "p": "Zhè ge dàn gāo shì wǒ mā ma gěi wǒ zuò de.", "v": "Cái bánh kem này là mẹ làm cho tôi."}, {"z": "别着急，现在七点半，还早呢。", "p": "Bié zháo jí, xiàn zài qī diǎn bàn, hái zǎo ne.", "v": "Đừng vội, bây giờ mới 7 giờ rưỡi, còn sớm mà."}, {"z": "我的铅笔忘带了。", "p": "Wǒ de qiān bǐ wàng dài le.", "v": "Tôi quên mang bút chì rồi."}, {"z": "我已经买好票了。", "p": "Wǒ yǐ jīng mǎi hǎo piào le.", "v": "Tôi đã mua vé xong rồi."}, {"z": "我最近在学做蛋糕。", "p": "Wǒ zuì jìn zài xué zuò dàn gāo.", "v": "Dạo này tôi đang học làm bánh kem."}, {"z": "我想去图书馆看书。", "p": "Wǒ xiǎng qù tú shū guǎn kàn shū.", "v": "Tôi muốn đến thư viện đọc sách."}, {"z": "我要去火车站接我妹妹。", "p": "Wǒ yào qù huǒ chē zhàn jiē wǒ mèi mei.", "v": "Tôi phải ra ga tàu đón em gái."}, {"z": "我爷爷每天下午都会看报纸。", "p": "Wǒ yé ye měi tiān xià wǔ dōu huì kàn bào zhǐ.", "v": "Chiều nào ông tôi cũng đọc báo."}]}], "p2": [{"img": "de1-66", "w": "电话", "a": "她在给妈妈打电话。", "v": "Cô ấy đang gọi điện cho mẹ.", "k": "她在……打电话", "p": "Tā zài gěi mā ma dǎ diàn huà."}, {"img": "de1-67", "w": "聊天儿", "a": "她正在和朋友聊天儿。", "v": "Cô ấy đang trò chuyện với bạn.", "k": "正在 + V", "p": "Tā zhèng zài hé péng you liáo tiānr."}, {"img": "de1-68", "w": "环境", "a": "这家咖啡店的环境很好。", "v": "Không gian quán cà phê này rất đẹp.", "k": "……的环境很好", "p": "Zhè jiā kā fēi diàn de huán jìng hěn hǎo."}, {"img": "de1-69", "w": "洗衣机", "a": "妈妈每个周末都用洗衣机洗衣服。", "v": "Cuối tuần nào mẹ cũng dùng máy giặt để giặt quần áo.", "k": "用 + đồ vật + V", "p": "Mā ma měi ge zhōu mò dōu yòng xǐ yī jī xǐ yī fu."}, {"img": "de1-70", "w": "放学", "a": "放学后，男孩儿自己回家。", "v": "Tan học, cậu bé tự về nhà.", "k": "放学后，……", "p": "Fàng xué hòu, nán háir zì jǐ huí jiā."}, {"img": "de2-66", "w": "检票", "a": "上火车前要先检票。", "v": "Trước khi lên tàu phải soát vé.", "k": "……前要先……", "p": "Shàng huǒ chē qián yào xiān jiǎn piào."}, {"img": "de2-67", "w": "假期", "a": "假期里，我和朋友去旅游。", "v": "Kỳ nghỉ, tôi đi du lịch cùng bạn bè.", "k": "假期里，……", "p": "Jià qī lǐ, wǒ hé péng you qù lǚ yóu."}, {"img": "de2-68", "w": "信用卡", "a": "我办了一张信用卡。", "v": "Tôi đã làm một chiếc thẻ tín dụng.", "k": "办 + 一张 + 卡", "p": "Wǒ bàn le yì zhāng xìn yòng kǎ."}, {"img": "de2-69", "w": "经过", "a": "我放学回家的时候会经过一家水果店。", "v": "Lúc tan học về nhà tôi sẽ đi qua một cửa hàng hoa quả.", "k": "……的时候会经过……", "p": "Wǒ fàng xué huí jiā de shí hou huì jīng guò yì jiā shuǐ guǒ diàn."}, {"img": "de2-70", "w": "干净", "a": "房间里打扫得很干净。", "v": "Căn phòng được dọn dẹp rất sạch sẽ.", "k": "V + 得 + 很干净", "p": "Fáng jiān lǐ dǎ sǎo de hěn gān jìng."}], "p3": [{"q": "你周末一般做什么？", "qv": "Cuối tuần bạn thường làm gì?", "tu": "Đề 1 · câu 21, 26 (đi thư viện, xem phim)", "dy": ["Câu trả lời thẳng: cuối tuần thường làm 2 việc gì", "Việc 1: thời gian – địa điểm – với ai – vì sao thích", "Việc 2: kể tương tự, dùng 有时候 / 如果…就…", "Kết: cảm nhận (很开心 / 很放松)"], "a": ["我周末一般做两件事。", "第一，星期六上午我喜欢去图书馆看书。那里很安静，也很方便，我常常在那儿看两三个小时。", "第二，星期天下午我会跟朋友一起去看电影或者打羽毛球。如果天气不好，我们就在家里聊天儿、喝茶。", "晚上我早点儿睡觉，准备下个星期的工作。", "我觉得这样的周末又有意思又轻松。"], "v": ["Cuối tuần tôi thường làm hai việc.", "Thứ nhất, sáng thứ Bảy tôi thích đến thư viện đọc sách. Ở đó rất yên tĩnh và tiện, tôi thường đọc hai ba tiếng.", "Thứ hai, chiều Chủ nhật tôi đi xem phim hoặc đánh cầu lông với bạn. Nếu thời tiết không tốt thì chúng tôi ở nhà trò chuyện, uống trà.", "Buổi tối tôi ngủ sớm một chút, chuẩn bị cho công việc tuần sau.", "Tôi thấy cuối tuần như vậy vừa thú vị vừa thoải mái."], "qp": "Nǐ zhōu mò yì bān zuò shén me?", "ap": ["Wǒ zhōu mò yì bān zuò liǎng jiàn shì.", "Dì yī, xīng qī liù shàng wǔ wǒ xǐ huan qù tú shū guǎn kàn shū. Nà lǐ hěn ān jìng, yě hěn fāng biàn, wǒ cháng cháng zài nàr kàn liǎng sān ge xiǎo shí.", "Dì èr, xīng qī tiān xià wǔ wǒ huì gēn péng you yì qǐ qù kàn diàn yǐng huò zhě dǎ yǔ máo qiú. Rú guǒ tiān qì bù hǎo, wǒ men jiù zài jiā lǐ liáo tiānr, hē chá.", "Wǎn shang wǒ zǎo diǎnr shuì jiào, zhǔn bèi xià ge xīng qī de gōng zuò.", "Wǒ jué de zhè yàng de zhōu mò yòu yǒu yì si yòu qīng sōng."]}, {"q": "你喜欢小动物吗？为什么？", "qv": "Bạn có thích động vật nhỏ không? Vì sao?", "tu": "Đề 2 · câu 57–58 (nuôi động vật nhỏ)", "dy": ["Trả lời: thích / không thích", "Lý do 1: nuôi con gì, nó thế nào (可爱、聪明)", "Lý do 2: chơi với nó giúp quên chuyện buồn", "Kết: nuôi cũng mất thời gian nhưng đáng"], "a": ["我很喜欢小动物，我家养了一只小猫。", "它很可爱，也很聪明。每天我下班回家，它都会跑过来找我。", "工作累的时候，我喜欢和它一起玩，玩一会儿就忘记了不开心的事情。", "当然，养小猫也要花很多时间，要给它洗澡、买吃的。", "但是我觉得很值得，因为它让我的生活变得更有意思了。"], "v": ["Tôi rất thích động vật nhỏ, nhà tôi nuôi một chú mèo con.", "Nó rất đáng yêu và thông minh. Ngày nào tôi tan làm về, nó cũng chạy ra tìm tôi.", "Lúc làm việc mệt, tôi thích chơi với nó, chơi một lúc là quên hết chuyện không vui.", "Tất nhiên nuôi mèo cũng tốn nhiều thời gian, phải tắm cho nó, mua đồ ăn.", "Nhưng tôi thấy rất xứng đáng, vì nó làm cuộc sống của tôi thú vị hơn."], "qp": "Nǐ xǐ huan xiǎo dòng wù ma? Wèi shén me?", "ap": ["Wǒ hěn xǐ huan xiǎo dòng wù, wǒ jiā yǎng le yì zhī xiǎo māo.", "Tā hěn kě ài, yě hěn cōng míng. Měi tiān wǒ xià bān huí jiā, tā dōu huì pǎo guò lái zhǎo wǒ.", "Gōng zuò lèi de shí hou, wǒ xǐ huan hé tā yì qǐ wán, wán yí huìr jiù wàng jì le bù kāi xīn de shì qing.", "Dāng rán, yǎng xiǎo māo yě yào huā hěn duō shí jiān, yào gěi tā xǐ zǎo, mǎi chī de.", "Dàn shì wǒ jué de hěn zhí de, yīn wèi tā ràng wǒ de shēng huó biàn de gèng yǒu yì si le."]}, {"q": "你每天用手机做什么？你觉得手机好不好？", "qv": "Mỗi ngày bạn dùng điện thoại làm gì? Bạn thấy điện thoại tốt hay không?", "tu": "Đề 2 · câu 59–60 (điện thoại ngày nay)", "dy": ["Dùng điện thoại làm gì: 2–3 việc cụ thể", "Mặt tốt: 方便 (gọi điện, đặt đồ ăn, xem bản đồ)", "Mặt chưa tốt: xem lâu, ít nói chuyện với gia đình", "Kết: dùng có giới hạn – nêu cách của mình"], "a": ["我每天都用手机，比如给家人打电话、看新闻、听音乐，有时候还用手机点外卖。", "我觉得手机让生活变得很方便，去不认识的地方，可以查手机地图。", "但是手机也有不好的地方。很多人看手机的时间太长了，跟家人、朋友说话的时间越来越少。", "所以我吃饭的时候不看手机，晚上十点以后也不玩手机。", "我觉得手机很好，但是不能用得太多。"], "v": ["Ngày nào tôi cũng dùng điện thoại, ví dụ gọi cho gia đình, đọc tin tức, nghe nhạc, đôi khi đặt đồ ăn.", "Tôi thấy điện thoại làm cuộc sống rất tiện, đến nơi lạ có thể xem bản đồ trên điện thoại.", "Nhưng điện thoại cũng có mặt không tốt. Nhiều người xem điện thoại quá lâu, thời gian nói chuyện với gia đình, bạn bè ngày càng ít.", "Vì vậy lúc ăn cơm tôi không xem điện thoại, sau 10 giờ tối cũng không chơi điện thoại.", "Tôi thấy điện thoại rất tốt, nhưng không nên dùng quá nhiều."], "qp": "Nǐ měi tiān yòng shǒu jī zuò shén me? Nǐ jué de shǒu jī hǎo bù hǎo?", "ap": ["Wǒ měi tiān dōu yòng shǒu jī, bǐ rú gěi jiā rén dǎ diàn huà, kàn xīn wén, tīng yīn yuè, yǒu shí hou hái yòng shǒu jī diǎn wài mài.", "Wǒ jué de shǒu jī ràng shēng huó biàn de hěn fāng biàn, qù bù rèn shi de dì fang, kě yǐ chá shǒu jī dì tú.", "Dàn shì shǒu jī yě yǒu bù hǎo de dì fang. Hěn duō rén kàn shǒu jī de shí jiān tài cháng le, gēn jiā rén, péng you shuō huà de shí jiān yuè lái yuè shǎo.", "Suǒ yǐ wǒ chī fàn de shí hou bù kàn shǒu jī, wǎn shang shí diǎn yǐ hòu yě bù wán shǒu jī.", "Wǒ jué de shǒu jī hěn hǎo, dàn shì bù néng yòng de tài duō."]}, {"q": "请介绍一下你的一个好习惯。", "qv": "Hãy giới thiệu một thói quen tốt của bạn.", "tu": "Đề 1 · câu 59–60 (thói quen sống lành mạnh)", "dy": ["Nêu thói quen: 我有一个好习惯，就是……", "Làm thế nào: mỗi ngày mấy giờ, ở đâu, bao lâu", "Bắt đầu từ khi nào / ai ảnh hưởng (爸爸、妈妈)", "Lợi ích: 身体更健康 / 学习更好"], "a": ["我有一个好习惯，就是每天早上跑步。", "我六点半起床，然后去家旁边的公园跑三十分钟。", "这个习惯是跟我爸爸学的，他已经跑了十多年了。", "刚开始的时候我觉得早起很难，但是坚持了一个月以后，就习惯了。", "现在我的身体比以前健康多了，上班的时候也更有精神。"], "v": ["Tôi có một thói quen tốt, đó là chạy bộ mỗi sáng.", "Tôi dậy lúc 6 rưỡi, rồi ra công viên cạnh nhà chạy 30 phút.", "Thói quen này tôi học từ bố, bố đã chạy hơn mười năm rồi.", "Lúc mới bắt đầu tôi thấy dậy sớm rất khó, nhưng kiên trì được một tháng thì quen.", "Bây giờ sức khỏe của tôi tốt hơn trước nhiều, lúc đi làm cũng tỉnh táo hơn."], "qp": "Qǐng jiè shào yí xià nǐ de yí ge hǎo xí guàn.", "ap": ["Wǒ yǒu yí ge hǎo xí guàn, jiù shì měi tiān zǎo shang pǎo bù.", "Wǒ liù diǎn bàn qǐ chuáng, rán hòu qù jiā páng biān de gōng yuán pǎo sān shí fēn zhōng.", "Zhè ge xí guàn shì gēn wǒ bà ba xué de, tā yǐ jīng pǎo le shí duō nián le.", "Gāng kāi shǐ de shí hou wǒ jué de zǎo qǐ hěn nán, dàn shì jiān chí le yí ge yuè yǐ hòu, jiù xí guàn le.", "Xiàn zài wǒ de shēn tǐ bǐ yǐ qián jiàn kāng duō le, shàng bān de shí hou yě gèng yǒu jīng shen."]}]};
+(function(){
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const J=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let UI=J("ct_hskk3_ui",{t:"p1",py:true,vn:false});
+const m=/^#(p[123])$/.exec(location.hash);if(m)UI.t=m[1];
+/* ---- đọc mẫu ---- */
+let VOICE=null;
+function pickVoice(){const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];VOICE=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate,done){if(!window.speechSynthesis){alert("Trình duyệt này không có giọng đọc. Em mở bằng Chrome hoặc Safari nhé.");return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[“”]/g,""));u.lang="zh-CN";if(VOICE)u.voice=VOICE;u.rate=rate||.85;if(done)u.onend=done;speechSynthesis.speak(u)}
+/* ---- ghi âm ---- */
+let REC=null;
+async function record(box,secs,label){
+  if(REC){REC.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){alert("Máy này chưa ghi âm được trên trình duyệt. Em dùng app ghi âm của điện thoại nhé.");return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert("Chưa có quyền dùng micro. Em bấm biểu tượng ổ khóa cạnh địa chỉ web → cho phép Micro.");return}
+  const r=new MediaRecorder(st),ch=[],btn=box.querySelector("[data-rec]"),tm=box.querySelector(".timer");REC=r;
+  let l=secs;const show=()=>{if(tm){tm.classList.add("go");tm.innerHTML=`${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}<small>đang nói</small>`}};show();
+  const iv=setInterval(()=>{l--;show();if(l<=0)r.stop()},1000);
+  btn.textContent="⏹ Dừng";btn.classList.add("rec");
+  r.ondataavailable=e=>ch.push(e.data);
+  r.onstop=()=>{clearInterval(iv);st.getTracks().forEach(t=>t.stop());REC=null;btn.textContent="🎙 Ghi âm lại";btn.classList.remove("rec");
+    if(tm){tm.classList.remove("go");tm.innerHTML=`✓<small>đã ghi</small>`}
+    const b=new Blob(ch,{type:r.mimeType||"audio/webm"}),u=URL.createObjectURL(b),ext=/mp4|aac/.test(b.type)?"m4a":/ogg/.test(b.type)?"ogg":"webm";
+    box.querySelector(".out").innerHTML=`<audio controls src="${u}"></audio><a class="btn o" href="${u}" download="HSKK3-${label}.${ext}">⬇ Tải về</a>`};
+  r.start();
+}
+function countdown(box,secs,then){const tm=box.querySelector(".timer");let l=secs;
+  const show=()=>{tm.innerHTML=`${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}<small>chuẩn bị</small>`};show();
+  const iv=setInterval(()=>{l--;show();if(l<=0){clearInterval(iv);then()}},1000);box._iv=iv}
+/* ---- Phần 1 ---- */
+function p1(){
+  let h=`<div class="box"><p><b>Phần 1 · 听后重复</b> – Nghe một câu, nhắc lại <b>nguyên câu</b> trong 10 giây.</p><p class="note">Cách luyện: che câu → 🔊 nghe (thi thật chỉ nghe 1 lần) → 🎙 nói ngay → bấm vào câu bị mờ để xem lại, so với câu mình nói. Mẹo: nhớ theo cụm ý (我丢了银行卡 / 现在心里很难过), đừng nhớ từng chữ.</p></div>`;
+  H.p1.forEach((b,bi)=>{h+=`<h2>${b.bo}</h2>`;
+    b.c.forEach((c,i)=>{const id=`1-${bi+1}-${i+1}`;
+      h+=`<div class="card" data-box="${id}"><div class="hd"><span class="num">${i+1}</span><div class="row"><button class="btn" data-say="${esc(c.z)}">🔊 Nghe</button><button class="btn o" data-rec="10" data-lb="${id}">🎙 Ghi âm 10″</button><span class="timer"></span></div></div>
+      <div class="mask" data-mask><div class="big">${c.z}</div><div class="pyl">${c.p}</div><div class="vi">${esc(c.v)}</div></div><div class="out row"></div></div>`})});
+  return h}
+/* ---- Phần 2 ---- */
+function p2(){
+  let h=`<div class="box"><p><b>Phần 2 · 看图说话</b> – Nhìn tranh, nói <b>1 câu</b> về tranh trong 15 giây.</p><p class="note">Công thức an toàn: <b>Ai + đang/ở đâu/khi nào + làm gì</b>. Dùng 在/正在 + động từ cho hành động đang diễn ra (她正在和朋友聊天儿). Từ gợi ý là từ của đề viết – nói được câu có từ này là đủ ý.</p></div>`;
+  H.p2.forEach((x,i)=>{const id=`2-${i+1}`;
+    h+=`<div class="card" data-box="${id}"><div class="pic"><img src="../thi-thu/hsk3/${x.img}.jpg" alt="Tranh ${i+1}" loading="lazy"><div style="display:flex;flex-direction:column;gap:10px">
+    <div class="hd"><span class="num">${i+1}</span><span class="note">Từ gợi ý:</span><span class="w">${x.w}</span></div>
+    <div class="row"><button class="btn o" data-rec="15" data-lb="${id}">🎙 Nói 15″</button><span class="timer"></span></div><div class="out row"></div>
+    <details><summary class="btn o" style="list-style:none">👁 Câu mẫu</summary><div style="margin-top:8px"><div class="big">${x.a}</div><div class="pyl">${x.p}</div><div class="vi">${esc(x.v)}</div>
+    <div class="row" style="margin-top:6px"><button class="btn g" data-say="${esc(x.a)}">🔊 Nghe câu mẫu</button><span class="chip">Khung: ${x.k}</span></div></div></details>
+    <p class="src">Tranh câu ${x.img.slice(-2)} · Đề ${x.img[2]} thi thử HSK3</p></div></div></div>`});
+  return h}
+/* ---- Phần 3 ---- */
+function p3(){
+  let h=`<div class="box"><p><b>Phần 3 · 回答问题</b> – Đề cho 2 câu hỏi (nghe + xem chữ). Chuẩn bị <b>3 phút</b>, mỗi câu trả lời <b>1 phút 30 giây</b>.</p>
+  <p class="note">Bố cục 4 bước: ① trả lời thẳng câu hỏi ② ý 1 + ví dụ ③ ý 2 + ví dụ ④ câu kết. Nói khoảng <b>5–7 câu</b> là đủ 1′30″. Lỗi hay gặp: đặt trạng ngữ thời gian/địa điểm sau động từ (✗ 我跑步在公园 → ✓ 我在公园跑步); trả lời 1 câu rồi im lặng – hết ý thì thêm 因为…所以…, 比如…</p></div>`;
+  H.p3.forEach((x,i)=>{const id=`3-${i+1}`;
+    h+=`<div class="card" data-box="${id}"><div class="hd"><span class="num">${i+1}</span><div><div class="big" style="font-weight:700">${x.q}</div><div class="pyl">${x.qp}</div><div class="vi">${esc(x.qv)}</div></div></div>
+    <p class="src" style="margin:0">Chủ đề lấy từ ${esc(x.tu)}</p>
+    <div class="row"><button class="btn o" data-say="${esc(x.q)}">🔊 Nghe câu hỏi</button><button class="btn" data-prep="180" data-lb="${id}">⏱ Chuẩn bị 3′ rồi nói 1′30″</button><button class="btn o" data-rec="90" data-lb="${id}">🎙 Nói ngay 1′30″</button><span class="timer"></span></div><div class="out row"></div>
+    <details><summary class="btn o" style="list-style:none">🧭 Dàn ý gợi ý</summary><ol class="dy">${x.dy.map(d=>`<li>${esc(d)}</li>`).join("")}</ol></details>
+    <details><summary class="btn o" style="list-style:none">📄 Bài nói mẫu</summary><div class="mau" style="margin-top:8px">${x.a.map((z,j)=>`<p><span class="z">${z}</span><br><span class="pyl">${x.ap[j]}</span><br><span class="vi">${esc(x.v[j])}</span></p>`).join("")}
+    <button class="btn g" data-say="${esc(x.a.join(""))}">🔊 Nghe bài mẫu</button></div></details></div>`});
+  h+=`<div class="box"><p><b>Tự chấm sau khi nghe lại bài của mình:</b> ☐ trả lời đúng câu hỏi ngay câu đầu ☐ nói đủ 1′30″, không ngừng quá 3 giây ☐ có ít nhất 2 từ nối (因为、所以、但是、如果、然后…) ☐ có ví dụ cụ thể (thời gian, địa điểm, người) ☐ thanh điệu rõ, đặc biệt thanh 3 và 不/一 biến điệu.</p></div>`;
+  return h}
+function draw(){
+  document.body.classList.toggle("py",UI.py);document.body.classList.toggle("vn",UI.vn);$("#opy").checked=UI.py;$("#ovn").checked=UI.vn;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==UI.t));
+  history.replaceState(null,"","#"+UI.t);put("ct_hskk3_ui",UI);
+  app.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">${({p1,p2,p3})[UI.t]()}</div>`}
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;if(REC)REC.stop();if(window.speechSynthesis)speechSynthesis.cancel();UI.t=b.dataset.t;draw();scrollTo(0,0)};
+$("#opy").onchange=e=>{UI.py=e.target.checked;draw()};$("#ovn").onchange=e=>{UI.vn=e.target.checked;draw()};
+app.addEventListener("click",e=>{
+  const sy=e.target.closest("[data-say]");if(sy){say(sy.dataset.say);return}
+  const mk=e.target.closest("[data-mask]");if(mk){mk.classList.toggle("mask");return}
+  const rc=e.target.closest("[data-rec]");if(rc){record(rc.closest("[data-box]"),+rc.dataset.rec,rc.dataset.lb);return}
+  const pp=e.target.closest("[data-prep]");if(pp){const box=pp.closest("[data-box]");clearInterval(box._iv);pp.disabled=true;
+    countdown(box,+pp.dataset.prep,()=>{pp.disabled=false;say("请开始回答",1,()=>record(box,90,pp.dataset.lb))});return}
+});
+draw();
+})();
+</script>
+</body></html>

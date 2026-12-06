@@ -105,9 +105,14 @@ const ONL={
 /* Bài luyện đã có: gắn href vào dạng tương ứng (đường dẫn tính từ on-thi/) */
 OT[5].sec[2][2][0].href="../on-hsk5/ta-tranh.html";
 OT[5].sec[2][2][0].x="Đang có bản tả 1 tranh (đề cũ); bản 4 tranh sắp ra mắt · Cô chấm";
+/* HSK3 · Nói: 3 dạng mở trang luyện nói HSKK3 (on-thi/hskk/hskk3-luyen-noi.html) */
+OT[3].noi.d.forEach((d,i)=>{d.href="hskk/hskk3-luyen-noi.html#p"+(i+1)});
 /* Thi thử full đề (tính giờ). Đề cũ dạng 2.0 ghi tag "Đề 2.0". k = khóa lưu điểm ct_ot_<cấp>_<k> (đề 3.0) */
 const THI={
- 1:[],2:[],3:[],4:[],
+ 1:[],2:[],4:[],
+ 3:[
+  {t:"Thi thử HSK3 3.0 · Đề 1",d:"Full đề 70 câu theo cấu trúc mới: Nghe 30 (có file nghe, tranh) · Đọc 30 · Viết 10. Máy chấm 65 câu, đạt 80% mở đáp án + lời nghe + câu mẫu; câu 66–70 cô chấm.",href:"thi-thu/de3.html?d=hsk3-de1",tag:"3.0",k:"de1"},
+  {t:"Thi thử HSK3 3.0 · Đề 2",d:"Full đề 70 câu theo cấu trúc mới: Nghe 30 (có file nghe, tranh) · Đọc 30 · Viết 10. Máy chấm 65 câu, đạt 80% mở đáp án + lời nghe + câu mẫu; câu 66–70 cô chấm.",href:"thi-thu/de3.html?d=hsk3-de2",tag:"3.0",k:"de2"}],
  5:[
   {t:"Thi thử HSK5 3.0 · Đề 1",d:"Full đề 72 câu theo cấu trúc mới: Nghe 35 (có file nghe) · Đọc 35 · Viết 2 bài. Đạt 80% mở đáp án, lời nghe, bài văn mẫu.",href:"thi-thu/de.html?d=hsk5-de1",tag:"3.0",k:"de1"},
   {t:"Thi thử HSK5 3.0 · Đề 2",d:"Full đề 72 câu theo cấu trúc mới: Nghe 35 (có file nghe) · Đọc 35 · Viết 2 bài. Đạt 80% mở đáp án, lời nghe, bài văn mẫu.",href:"thi-thu/de.html?d=hsk5-de2",tag:"3.0",k:"de2"},
