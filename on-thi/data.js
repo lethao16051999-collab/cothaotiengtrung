@@ -113,7 +113,10 @@ const THI={
   {t:"Thử thách HSK5 · Đề 4",d:"Flashcard 4 chủ đề, sắp xếp câu, viết đoạn văn.",href:"../thu-thach-hsk5-de4.html",tag:"Đề 2.0"},
   {t:"Thử thách HSK5 · Đề 3",d:"Điền từ vào đoạn văn, chọn câu đúng, đọc hiểu.",href:"../thu-thach-hsk5-de3.html",tag:"Đề 2.0"},
   {t:"Thử thách từ vựng HSK5 · Đề 1–2",d:"Cặp từ dễ nhầm, từ trọng tâm, test gõ phiên âm.",href:"../thu-thach-hsk5.html",tag:"Đề 2.0"}],
- 6:[]
+ 6:[
+  {t:"Lộ trình ôn thi HSK6 3.0 (đợt 14/3/2027)",d:"Lộ trình + 3 phần ôn luyện. Cần mật khẩu của cô.",href:"../on-thi-hsk6/on-tap.html",tag:"Ôn tập"},
+  {t:"Phòng thi HSK6 3.0 · Đề 1",d:"Thi thử full đề có đồng hồ. Cần mật khẩu của cô.",href:"../on-thi-hsk6/de-1.html",tag:"3.0"},
+  {t:"Phòng thi HSK6 3.0 · Đề 2",d:"Thi thử full đề có đồng hồ. Cần mật khẩu của cô.",href:"../on-thi-hsk6/de-2.html",tag:"3.0"}]
 };
 /* Điểm mới so với đề 2.0 + mẹo của cô cho từng cấp (hiện ở mục Tìm hiểu đề). Để trống thì không hiện. */
 const TIP={
