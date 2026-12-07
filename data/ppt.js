@@ -8,4 +8,4 @@ var PPT_LINK={
  hsk4:{1:"",2:"",3:"",4:"",5:"",6:"",7:"",8:"",9:"",10:"ppt/hsk4-b10.html",11:"",12:"",13:"",14:"",15:"",16:"",17:"",18:"",19:"",20:""}
 };
 /* Slide ôn tập (không thuộc một bài): hiện ngay sau bài số [khóa]. Mỗi mục: [đường dẫn, tên, nhãn ô]. Thêm 30/11/2026. */
-var PPT_EXTRA={hsk2:{9:[["ppt/hsk2-on789.html","复习课 · Ôn tập Bài 7–9: chữ Hán, cấu trúc, luyện nói, thuyết trình","Ôn 7–9"]]}};
+var PPT_EXTRA={hsk2:{9:[["ppt/hsk2-on789.html","复习课 · Ôn tập Bài 7–9: chữ Hán, cấu trúc, luyện nói, thuyết trình","Ôn 7–9"]]},hsk3:{12:[["ppt/hsk3-on8-12.html","复习课 · Ôn tập Bài 8–12: chữ Hán, trò chơi 2 đội, luyện nói tình huống","Ôn 8–12"]]}};
