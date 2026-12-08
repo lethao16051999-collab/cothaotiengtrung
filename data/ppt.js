@@ -4,7 +4,7 @@
 var PPT_LINK={
  hsk1:{1:"",2:"",3:"ppt/hsk1-b03.html",4:"ppt/hsk1-b04.html",5:"ppt/hsk1-b05.html",6:"ppt/hsk1-b06.html",7:"ppt/hsk1-b07.html",8:"",9:"",10:"",11:"",12:"",13:"",14:"",15:""},
  hsk2:{1:"ppt/hsk2-b01.html",2:"",3:"",4:"",5:"ppt/hsk2-b05.html",6:"ppt/hsk2-b06.html",7:"ppt/hsk2-b07.html",8:"ppt/hsk2-b08.html",9:"ppt/hsk2-b09.html",10:"",11:"",12:"",13:"",14:"",15:""},
- hsk3:{1:"ppt/hsk3-b01.html",2:"ppt/hsk3-b02.html",3:"ppt/hsk3-b03.html",4:"ppt/hsk3-b04.html",5:"ppt/hsk3-b05.html",6:"ppt/hsk3-b06.html",7:"",8:"",9:"",10:"",11:"ppt/hsk3-b11.html",12:"ppt/hsk3-b12.html",13:"",14:"",15:"",16:"",17:"",18:""},
+ hsk3:{1:"ppt/hsk3-b01.html",2:"ppt/hsk3-b02.html",3:"ppt/hsk3-b03.html",4:"ppt/hsk3-b04.html",5:"ppt/hsk3-b05.html",6:"ppt/hsk3-b06.html",7:"",8:"",9:"",10:"",11:"ppt/hsk3-b11.html",12:"ppt/hsk3-b12.html",13:"",14:"",15:"ppt/hsk3-b15.html",16:"",17:"",18:""},
  hsk4:{1:"",2:"",3:"",4:"",5:"",6:"",7:"",8:"",9:"",10:"ppt/hsk4-b10.html",11:"",12:"",13:"",14:"",15:"",16:"",17:"",18:"",19:"",20:""}
 };
 /* Slide ôn tập (không thuộc một bài): hiện ngay sau bài số [khóa]. Mỗi mục: [đường dẫn, tên, nhãn ô]. Thêm 30/11/2026. */
