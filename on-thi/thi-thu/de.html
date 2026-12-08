@@ -129,7 +129,7 @@ document.head.appendChild(s);
 
 function start(D){
 const KEY=D.key.split(""),N=KEY.length,TONG=OT[LV].t;  // phút
-const AU=`hsk${LV}/de${D.n}-nghe.mp3`,IMG=`hsk${LV}/de${D.n}-71.jpg`;
+const AU=`hsk${LV}/de${D.n}-nghe.mp3?v=20261208`,IMG=`hsk${LV}/de${D.n}-71.jpg`;
 const H4=LV==4,NN=H4?32:35,ND=N-NN;   // HSK4: 32 nghe + 32 đọc (máy chấm) · viết 65–70
 const SECS=H4?[["nghe","Nghe","1–32"],["doc","Đọc","33–64"],["viet","Viết","65–70"]]:[["nghe","Nghe","1–35"],["doc","Đọc","36–70"],["viet","Viết","71–72"]];
 let S=J(SK,null)||{ans:{},v71:"",v72:"",w:{},phase:"intro",sec:"nghe",lan:[]};if(!S.w)S.w={};
