@@ -102,8 +102,12 @@ const ONL={
  4:{t:"Giáo trình HSK4",href:"../#hoc/4"},
  5:{t:"Ôn HSK5",href:"../on-hsk5/"},
  6:{t:"Luyện viết HSK6",href:"../luyen-viet-hsk6/"}};
+/* Ôn luyện kiến thức nền (9/12/2026): ô thứ 5 ở bước chọn mục, chỉ hiện ở cấp có dữ liệu. Thêm cấp khác: NEN[cấp]=[...] */
+const NEN={6:[
+ {ma:"词汇",t:"Từ vựng · 1.800 từ mới cấp 6",d:"14 chủ đề: thẻ từ, trắc nghiệm nghĩa, chọn chữ, điền cụm từ, đoạn văn và bài tập.",href:"../on-thi-hsk6/on-tap.html#p1-tv"},
+ {ma:"语法",t:"Ngữ pháp trọng tâm cấp 6",d:"26 điểm ngữ pháp theo đại cương 2025, lỗi người Việt hay gặp, 24 câu bài tập.",href:"../on-thi-hsk6/on-tap.html#p1-np"}]};
 /* Tài liệu luyện thêm theo kỹ năng, hiện dưới nhóm dạng (khóa không trùng Nghe/Đọc/Viết, vd "Từ vựng" = nhóm riêng ở đầu) trong mục Luyện theo dạng (9/12/2026). */
-const THEM={6:{"Từ vựng":[{t:"Ôn luyện HSK6 · Từ vựng theo chủ đề (1.800 từ)",d:"Mở trang Ôn luyện HSK6 của cô: từ vựng theo chủ đề, cụm từ, đoạn văn, bài tập, luyện viết. Cần mật khẩu của cô.",href:"../on-thi-hsk6/#on-luyen"}],"Viết":[{t:"Luyện viết HSK6 (写作)",d:"Trang luyện viết HSK6 cô soạn trước đây. Cần mật khẩu của cô.",href:"../luyen-viet-hsk6/"}]}};
+const THEM={6:{"Viết":[{t:"Luyện viết HSK6 (写作)",d:"Trang luyện viết HSK6 cô soạn trước đây. Cần mật khẩu của cô.",href:"../luyen-viet-hsk6/"}]}};
 /* Bài luyện đã có: gắn href vào dạng tương ứng (đường dẫn tính từ on-thi/) */
 OT[5].sec[2][2][0].href="../on-hsk5/ta-tranh.html";
 OT[5].sec[2][2][0].x="Đang có bản tả 1 tranh (đề cũ); bản 4 tranh sắp ra mắt · Cô chấm";
