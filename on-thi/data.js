@@ -107,9 +107,11 @@ const NEN={6:[
  {ma:"词汇",t:"Từ vựng · 1.800 từ mới cấp 6",d:"14 chủ đề: thẻ từ, trắc nghiệm nghĩa, chọn chữ, điền cụm từ, đoạn văn và bài tập.",href:"../on-thi-hsk6/on-tap.html#p1-tv"},
  {ma:"语法",t:"Ngữ pháp trọng tâm cấp 6",d:"26 điểm ngữ pháp theo đại cương 2025, lỗi người Việt hay gặp, 24 câu bài tập.",href:"../on-thi-hsk6/on-tap.html#p1-np"}]};
 /* Tài liệu luyện thêm theo kỹ năng, hiện dưới nhóm dạng (khóa không trùng Nghe/Đọc/Viết, vd "Từ vựng" = nhóm riêng ở đầu) trong mục Luyện theo dạng (9/12/2026). */
-const THEM={6:{"Viết":[{t:"Luyện viết HSK6 (写作)",d:"Trang luyện viết HSK6 cô soạn trước đây. Cần mật khẩu của cô.",href:"../luyen-viet-hsk6/"}]}};
+const THEM={};
 /* Bài luyện đã có: gắn href vào dạng tương ứng (đường dẫn tính từ on-thi/) */
 OT[5].sec[2][2][0].href="../on-hsk5/ta-tranh.html";
+/* HSK6 Viết (câu 81 văn bản ứng dụng, câu 82 nghị luận): trang Luyện viết HSK6 (khóa mật khẩu) */
+OT[6].sec[2][2][0].href="../luyen-viet-hsk6/";OT[6].sec[2][2][1].href="../luyen-viet-hsk6/";
 OT[5].sec[2][2][0].x="Đang có bản tả 1 tranh (đề cũ); bản 4 tranh sắp ra mắt · Cô chấm";
 /* HSK3 · Nói: 3 dạng mở trang luyện nói HSKK3 (on-thi/hskk/hskk3-luyen-noi.html) */
 OT[3].noi.d.forEach((d,i)=>{d.href="hskk/hskk3-luyen-noi.html#p"+(i+1)});
