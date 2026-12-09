@@ -125,7 +125,7 @@ a.de:hover,a.de:focus-visible{border-color:var(--plum);transform:translateY(-2px
   <div id="app"></div>
   <p class="note">Ôn thi dành cho học viên đang học với cô Thảo. Kết quả lưu trên máy của em và gửi về sổ theo dõi của cô.</p>
 </main>
-<script src="data.js?v=7"></script>
+<script src="data.js?v=8"></script>
 <script src="ketqua.js?v=1"></script>
 <script>
 (function(){
@@ -226,7 +226,9 @@ const card=(d,lv)=>{const p=prog(lv,d.k),on=!!d.href,need=p&&p.best<80,o=need&&o
   <span class="go">${on?(need?"Làm lại →":"Luyện →"):"Sắp ra mắt"}</span></${on?"a":"div"}>${o?`<a class="onl" href="${esc(o.href)}"><span>Dưới 80% – ôn lại trước khi làm tiếp</span><span>📘 ${esc(o.t)} →</span></a>`:""}</div>`};
 function paneDang(lv,L){
   let h=`<p class="hint" style="margin:0">Mỗi dạng: <b>Mẹo nhận dạng → Luyện câu mẫu → 📝 Test nhanh → 📈 Xem tiến độ</b>. Đạt khi từ 80% trở lên; chưa đạt thì làm lại câu sai. Câu sai tự vào mục <b>Lỗi sai</b> và sổ theo dõi của cô; dạng dưới 80% có nút ôn lại bài liên quan.</p>`;
-  L.sec.forEach(s=>{h+=`<div class="grp">${{Nghe:"🎧",Đọc:"📖",Viết:"✍️"}[s[0]]} ${s[0]} <small>${s[2].length} dạng</small></div><div class="list">${s[2].map(d=>card({...d,sk:s[0]},lv)).join("")}${((typeof THEM!="undefined"&&THEM[lv]&&THEM[lv][s[0]])||[]).map(x=>`<a class="de" href="${esc(x.href)}"><span class="code">Luyện thêm<small>${esc(s[0])}</small></span><span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></span><span class="go">Mở →</span></a>`).join("")}</div>`});
+  const TM=(typeof THEM!="undefined"&&THEM[lv])||{},them=(x,g)=>`<a class="de" href="${esc(x.href)}"><span class="code">Luyện thêm<small>${esc(g)}</small></span><span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></span><span class="go">Mở →</span></a>`;
+  Object.keys(TM).filter(g=>!L.sec.some(s=>s[0]==g)).forEach(g=>{h+=`<div class="grp">📚 ${esc(g)}</div><div class="list">${TM[g].map(x=>them(x,g)).join("")}</div>`});
+  L.sec.forEach(s=>{h+=`<div class="grp">${{Nghe:"🎧",Đọc:"📖",Viết:"✍️"}[s[0]]} ${s[0]} <small>${s[2].length} dạng</small></div><div class="list">${s[2].map(d=>card({...d,sk:s[0]},lv)).join("")}${(TM[s[0]]||[]).map(x=>them(x,s[0])).join("")}</div>`});
   if(L.noi){h+=`<div class="grp">🎤 Nói <small>${L.noi.d.length} dạng</small></div>
   <div class="box gold flow"><span>Nghe / xem đề</span>→<span>Đồng hồ chuẩn bị</span>→<span>Ghi âm</span>→<span>Nộp cô chấm</span>→<span>Xem câu trả lời mẫu (bật/tắt pinyin)</span></div>
   <p class="note" style="margin:-6px 0 0">Bài ghi âm tốt cô gom vào <b>kho video luyện nói</b> của từng bạn.</p>
