@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Trang Ôn thi HSK 3.0 (mở từ nút "Ôn thi" ở trang chủ). Chỉ học viên đã nhập mã (ct_trk_me) mới vào được.
-     Mỗi cấp HSK1–6 có 4 mục: ① Tìm hiểu đề ② Luyện theo dạng ③ Thi thử ④ Xem tiến độ hiện tại.
+     Trang đi từng bước: HSK/HSKK → cấp → mục. Mỗi cấp HSK1–6 có 4 mục: ① Tìm hiểu đề ② Luyện theo dạng ③ Thi thử ④ Xem tiến độ hiện tại.
      HSK3–6 có thêm bài thi Nói (口语, thay cho HSKK cũ). Dữ liệu: data.js. Lưu kết quả: ketqua.js (OTKQ.dang / OTKQ.thi). Tiến độ từng dạng / đề thi thử: ct_ot_<cấp>_<mã> = {best,first,n,last}. -->
 <title>Ôn thi HSK – Cô Thảo tiếng Trung</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,30 +33,26 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15
 .head p{margin:4px 0 0;color:var(--muted)}
 .me{font-size:13px;color:var(--muted)}
 .me b{color:var(--plum)}
-/* chọn cấp */
-.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.mode button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;font:inherit;font-weight:700;color:var(--plum);cursor:pointer}
-.mode button.on{background:var(--plum);border-color:var(--plum);color:#fff}
-.mode small{display:block;font-weight:400;font-size:11px;opacity:.85}
-.lvs.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.lvs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.lv{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;font:inherit;color:inherit;line-height:1.25}
-.lv b{display:block;font-size:17px;color:var(--plum)}
-.lv small{font-size:11px;color:var(--muted)}
-.lv:hover,.lv:focus-visible{border-color:var(--plum);outline:none}
-.lv.on{background:var(--plum);border-color:var(--plum)}
-.lv.on b,.lv.on small{color:#fff}
-.lv .mic{display:inline-block;font-size:10px;font-weight:700;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:0 6px;margin-top:2px}
-.lv.on .mic{background:var(--gold);color:#fff}
+/* các bước chọn */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}
+.crumb a{color:var(--plum);font-weight:600;text-decoration:none;border-bottom:1px dashed transparent}
+.crumb a:hover,.crumb a:focus-visible{border-color:var(--plum);outline:none}
+.crumb span.sep{color:var(--muted)}
+.crumb b{color:var(--fg)}
+.step-q{margin:0;font-size:20px;color:var(--plum);text-align:center}
+.pick{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:22px 10px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s;min-height:120px}
+.pk:hover,.pk:focus-visible{border-color:var(--plum);transform:translateY(-2px);box-shadow:0 6px 16px rgba(122,31,61,.12);outline:none}
+.pk .ic{font-size:30px;line-height:1}
+.pk b{font-size:20px;color:var(--plum);line-height:1.25}
+.pk small{font-size:13px;color:var(--muted);line-height:1.4}
+.pk .mic{display:inline-block;font-size:11px;font-weight:700;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:0 8px}
+.pk.big{min-height:170px}.pk.big b{font-size:24px}.pk.big .ic{font-size:40px}
 /* tóm tắt cấp */
 .sum{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px}
 .chip b{color:var(--plum)}
-/* tab 4 mục */
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
-.tab{border:0;border-bottom:3px solid var(--line);background:none;font:600 14px var(--f-body);color:var(--muted);padding:8px 4px;cursor:pointer;text-align:center}
-.tab.on{color:var(--plum);border-color:var(--plum)}
-.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .pane{display:flex;flex-direction:column;gap:14px}
 h2{margin:6px 0 0;font-size:19px;color:var(--plum);display:flex;align-items:center;gap:10px}
 h2 .num{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:13px}
@@ -110,13 +106,13 @@ a.de:hover,a.de:focus-visible{border-color:var(--plum);transform:translateY(-2px
 .onl:hover,.onl:focus-visible{background:#F7E0E0;outline:none}
 .mini{display:inline-block;font-size:12px;font-weight:700;color:var(--plum);border:1px solid var(--plum);border-radius:999px;padding:1px 10px;text-decoration:none;margin-left:6px;white-space:nowrap}
 @media (max-width:620px){
- .lvs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pick.p3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pk{padding:16px 8px;min-height:100px}.pk b{font-size:18px}
  .de{grid-template-columns:auto minmax(0,1fr)}.go{grid-column:2}
  .head h1{font-size:22px}
- .tab{font-size:13px}
  th,td{padding:7px 8px}
 }
-@media (prefers-reduced-motion:reduce){.de{transition:none}a.de:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.de,.pk{transition:none}a.de:hover,.pk:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -149,16 +145,29 @@ if(!ME){
 }
 $("me").innerHTML=`👤 <b>${esc(ME.name)}</b>${ME.cls?" · "+esc(ME.cls):""}`;
 
-const TABS=[["de","① Tìm hiểu đề"],["dang","② Luyện theo dạng"],["thi","③ Thi thử"],["td","④ Xem tiến độ hiện tại"]];
-let st=J("ct_ot_ui",{lv:1,tab:"de"});if(!st.mode)st.mode="hsk";if(!st.klv)st.klv=5;
-const m=/^#hsk([1-6])(?:\/(de|dang|thi|td))?$/.exec(location.hash);
-if(m){st.mode="hsk";st.lv=+m[1];if(m[2])st.tab=m[2]}
-const mk=/^#hskk([3-6])$/.exec(location.hash);if(mk){st.mode="hskk";st.klv=+mk[1]}
-
+const TABS=[["de","📋","Tìm hiểu đề"],["dang","🧩","Luyện theo dạng"],["thi","⏱️","Thi thử"],["td","📈","Xem tiến độ"]];
+/* Trang đi từng bước (9/12/2026): ① chọn HSK / HSKK → ② chọn cấp → ③ chọn mục → ④ nội dung.
+   Mỗi bước là một địa chỉ #: (trống) · #hsk · #hsk6 · #hsk6/thi · #hskk · #hskk5 — nút Quay lại của trình duyệt dùng được. */
+let st={mode:"",lv:0,tab:"",klv:0};
+function route(){const h=location.hash;st={mode:"",lv:0,tab:"",klv:0};let r;
+  if(r=/^#hskk(?:([3-6]))?$/.exec(h)){st.mode="hskk";st.klv=r[1]?+r[1]:0}
+  else if(r=/^#hsk(?:([1-6])(?:\/(de|dang|thi|td))?)?$/.exec(h)){st.mode="hsk";st.lv=r[1]?+r[1]:0;st.tab=r[2]||""}}
 const allDang=L=>{const o=[];L.sec.forEach(s=>s[2].forEach(d=>o.push({...d,sk:s[0]})));if(L.noi)L.noi.d.forEach(d=>o.push({...d,sk:"Nói"}));return o};
 const prog=(lv,k)=>J(`ct_ot_${lv}_${k}`,null);
 
-const MODE=()=>`<div class="mode" role="tablist"><button data-mode="hsk" class="${st.mode=="hsk"?"on":""}">📝 Ôn thi HSK<small>HSK 1–6 · bài viết</small></button><button data-mode="hskk" class="${st.mode=="hskk"?"on":""}">🎤 Ôn thi HSKK<small>Thi nói · HSKK 3–6</small></button></div>`;
+const crumb=items=>`<nav class="crumb" aria-label="Đang ở">${items.map((x,i)=>i<items.length-1?`<a href="${x[1]}">${x[0]}</a><span class="sep">›</span>`:`<b>${x[0]}</b>`).join("")}</nav>`;
+function drawHome(){
+  app.innerHTML=`<p class="step-q">Em muốn ôn phần nào?</p><div class="pick">
+  <a class="pk big" href="#hsk"><span class="ic">📝</span><b>Ôn thi HSK</b><small>HSK 1–6 · bài viết</small></a>
+  <a class="pk big" href="#hskk"><span class="ic">🎤</span><b>Ôn thi HSKK</b><small>Thi nói · HSKK 3–6</small></a></div>`}
+function drawLv(){
+  app.innerHTML=crumb([["Ôn thi",'#'],["HSK"]])+`<p class="step-q">Em ôn cấp nào?</p><div class="pick p3">${[1,2,3,4,5,6].map(i=>`<a class="pk" href="#hsk${i}"><b>HSK${i}</b><small>${OT[i].ten}</small>${OT[i].noi?`<span class="mic">+ Nói</span>`:""}</a>`).join("")}</div>`}
+function drawMenu(){
+  const lv=st.lv,L=OT[lv],D=allDang(L),nt=(THI[lv]||[]).length;let lam=0;D.forEach(d=>{if(prog(lv,d.k))lam++});
+  const sub={de:"Cấu trúc đề · mẹo làm bài",dang:`${D.length} dạng · luyện từng phần`,thi:nt?`${nt} đề full · có đồng hồ`:"Cô đang soạn",td:`Đã luyện ${lam}/${D.length} dạng`};
+  app.innerHTML=crumb([["Ôn thi",'#'],["HSK",'#hsk'],["HSK"+lv]])+`<p class="step-q">HSK${lv} – em muốn làm gì?</p><div class="pick">${TABS.map(t=>`<a class="pk" href="#hsk${lv}/${t[0]}"><span class="ic">${t[1]}</span><b>${t[2]}</b><small>${sub[t[0]]}</small></a>`).join("")}</div>`}
+function drawKLv(){
+  app.innerHTML=crumb([["Ôn thi",'#'],["HSKK"]])+`<p class="step-q">Em ôn HSKK cấp nào?</p><div class="pick">${[3,4,5,6].map(i=>`<a class="pk" href="#hskk${i}"><b>HSKK${i}</b><small>口语${"三四五六"[i-3]}级 · ${(HSKK[i]||[]).length?(HSKK[i].length+" tài liệu"):"cô đang soạn"}</small></a>`).join("")}</div>`}
 /* Tài liệu HSKK theo cấp (16/11/2026; 06/12/2026 thêm bài nền tảng từ đề HSK1 vào HSKK3). Thêm tài liệu: bổ sung vào mảng của cấp đó. */
 const HSKK={
  3:[{t:"Khởi động · Luyện nói nền tảng từ 2 đề HSK1",p:"30 câu nghe nhắc lại (giọng đọc thật của đề HSK1 3.0), 22 tranh nói 1 câu, 10 câu hỏi trả lời nhanh. Hợp với học viên HSK1–2 làm quen bài thi Nói trước khi lên HSKK3.",href:"hskk/hskk-nen-tang-hsk1.html",tag:"Nền tảng"},
@@ -168,30 +177,28 @@ const HSKK={
  5:[{t:"Phần 3 · 回答问题 — Kho đề thật theo chủ đề",p:"87 lần ra đề thật (01/2024 – 09/2026), 15 chủ đề, 7 nhóm đề. Mỗi đề: đồng hồ chuẩn bị – nói, cách giải, sơ đồ ý chính, bài nói mẫu 2′30″ (bật/tắt pinyin, dịch).",href:"hskk/hskk5-tra-loi-cau-hoi.html",tag:"Phần 3"}],
  6:[]};
 function drawK(){
-  const lv=st.klv,L=OT[lv];put("ct_ot_ui",st);
-  history.replaceState(null,"",`#hskk${lv}`);
-  let h=MODE()+`<div class="lvs k4" role="tablist" aria-label="Chọn cấp HSKK">${[3,4,5,6].map(i=>`<button class="lv ${i==lv?"on":""}" role="tab" aria-selected="${i==lv}" data-klv="${i}"><b>HSKK${i}</b><small>口语${"三四五六"[i-3]}级</small></button>`).join("")}</div>`;
-  h+=`<div class="sum"><span class="chip">🎤 Thi nói ~${L.noi.t} phút</span><span class="chip">Gồm ${L.noi.cb} phút chuẩn bị</span><span class="chip">${L.noi.d.length} phần</span></div>`;
+  const lv=st.klv,L=OT[lv];
+  let h=crumb([["Ôn thi",'#'],["HSKK",'#hskk'],["HSKK"+lv]])+`<div class="sum"><span class="chip">🎤 Thi nói ~${L.noi.t} phút</span><span class="chip">Gồm ${L.noi.cb} phút chuẩn bị</span><span class="chip">${L.noi.d.length} phần</span></div>`;
   h+=`<h2><span class="num">1</span>Cấu trúc đề HSKK${lv} (khung 3.0)</h2><table><thead><tr><th>Phần</th><th>Số câu</th><th>Dạng bài</th></tr></thead><tbody>${L.noi.d.map(d=>`<tr><td class="k">${esc(d.p)}</td><td class="c">${esc(d.c||"–")}</td><td>${esc(d.d)}${d.x?`<small style="display:block;color:var(--muted);margin-top:2px">⏱ ${esc(d.x)}</small>`:""}</td></tr>`).join("")}</tbody></table>`;
   const T=HSKK[lv]||[];
   h+=`<h2><span class="num">2</span>Tài liệu luyện nói HSKK${lv}</h2><div class="list">${T.length?T.map(x=>`<a class="de" href="${esc(x.href)}"><span class="code">${esc(x.tag)}<small>HSKK${lv}</small></span><span><b>${esc(x.t)}</b><p>${esc(x.p)}</p></span><span class="go">Mở →</span></a>`).join(""):`<div class="de soon"><span class="code">HSKK${lv}</span><span><b>Tài liệu luyện nói HSKK${lv}</b><p>Cô đang soạn.</p></span><span class="go">Sắp ra mắt</span></div>`}</div>`;
   app.innerHTML=h;
 }
 function draw(){
-  if(st.mode=="hskk")return drawK();
-  const lv=st.lv,L=OT[lv];put("ct_ot_ui",st);
-  history.replaceState(null,"",`#hsk${lv}/${st.tab}`);
-  let h=MODE()+`<div class="lvs" role="tablist" aria-label="Chọn cấp">${[1,2,3,4,5,6].map(i=>`<button class="lv ${i==lv?"on":""}" role="tab" aria-selected="${i==lv}" data-lv="${i}"><b>HSK${i}</b><small>${OT[i].ten}</small>${OT[i].noi?`<br><span class="mic">+ Nói</span>`:""}</button>`).join("")}</div>`;
-  h+=`<div class="sum"><span class="chip">Bài viết: <b>${L.n} câu</b> · ${L.t} phút</span>${L.sec.map(s=>`<span class="chip">${s[0]} ${s[2].reduce((a,d)=>a+cnt(d.c),0)} câu · ${s[1]}'</span>`).join("")}${L.noi?`<span class="chip">🎤 Nói ~${L.noi.t} phút</span>`:""}<span class="chip">Từ vựng: <b>${L.tu.toLocaleString("vi")}</b> từ</span></div>`;
-  h+=`<div class="tabs" role="tablist">${TABS.map(t=>`<button class="tab ${t[0]==st.tab?"on":""}" role="tab" aria-selected="${t[0]==st.tab}" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div>`;
-  h+=`<div class="pane">${({de:paneDe,dang:paneDang,thi:paneThi,td:paneTd})[st.tab](lv,L)}</div>`;
-  app.innerHTML=h;
+  route();
+  if(st.mode=="hskk")return st.klv?drawK():drawKLv();
+  if(st.mode!="hsk")return drawHome();
+  if(!st.lv)return drawLv();
+  if(!st.tab)return drawMenu();
+  const lv=st.lv,L=OT[lv],T=TABS.find(t=>t[0]==st.tab);
+  app.innerHTML=crumb([["Ôn thi",'#'],["HSK",'#hsk'],["HSK"+lv,'#hsk'+lv],[T[2]]])+`<div class="pane">${({de:paneDe,dang:paneDang,thi:paneThi,td:paneTd})[st.tab](lv,L)}</div>`;
 }
 const cnt=c=>{const r=/^(\d+)–(\d+)$/.exec(c||"");return r?(+r[2]-+r[1]+1):(/^\d+$/.test(c||"")?1:0)};
 
 /* ① Tìm hiểu đề */
 function paneDe(lv,L){
-  let h=`<h2><span class="num">Viết</span>Bài thi viết (笔试) · ${L.n} câu · ~${L.t} phút</h2>
+  let h=`<div class="sum"><span class="chip">Bài viết: <b>${L.n} câu</b> · ${L.t} phút</span>${L.sec.map(s=>`<span class="chip">${s[0]} ${s[2].reduce((a,d)=>a+cnt(d.c),0)} câu · ${s[1]}'</span>`).join("")}${L.noi?`<span class="chip">🎤 Nói ~${L.noi.t} phút</span>`:""}<span class="chip">Từ vựng: <b>${L.tu.toLocaleString("vi")}</b> từ</span></div>
+  <h2><span class="num">Viết</span>Bài thi viết (笔试) · ${L.n} câu · ~${L.t} phút</h2>
   <table><thead><tr><th>Phần</th><th>Câu</th><th>Dạng bài</th></tr></thead><tbody>`;
   L.sec.forEach(s=>{h+=`<tr class="sk"><td colspan="3">${s[0]} · ${s[2].reduce((a,d)=>a+cnt(d.c),0)} câu · ${s[1]} phút</td></tr>`;
     s[2].forEach(d=>h+=`<tr><td class="k">${esc(d.p)}</td><td class="c">${esc(d.c)}</td><td>${esc(d.d)}${d.vd?`<span class="vd">${esc(d.vd)}</span>`:""}</td></tr>`)});
@@ -246,15 +253,10 @@ function paneTd(lv,L){
   <table><thead><tr><th>Dạng</th><th>Nội dung</th><th>Điểm tốt nhất</th></tr></thead><tbody>${rows}</tbody></table>
   <h2><span class="num">2</span>Điểm thi thử</h2>
   ${T.length?`<table><thead><tr><th>Đề</th><th>Điểm tốt nhất</th></tr></thead><tbody>${T.map(({x,p})=>`<tr><td>${esc(x.t)}</td><td>${p?`<span class="pct ${p.best>=80?"ok":"no"}">${p.best}%</span><small class="lan">${p.n} lần · lần 1: ${p.first}%</small>`:`<span class="pct na">Chưa làm</span>`}</td></tr>`).join("")}</tbody></table>`:`<div class="box"><p class="note">Đề thi thử HSK${lv} (3.0) cô đang soạn. Có đề là điểm hiện ở đây.</p></div>`}
-  ${lam?"":`<p class="note" style="margin:0">Em chưa luyện dạng nào của HSK${lv}. Vào ② Luyện theo dạng để bắt đầu.</p>`}`;
+  ${lam?"":`<p class="note" style="margin:0">Em chưa luyện dạng nào của HSK${lv}. Vào mục Luyện theo dạng để bắt đầu.</p>`}`;
 }
 
-app.addEventListener("click",e=>{const k=e.target.closest("[data-mode],[data-klv]");if(k){if(k.dataset.mode)st.mode=k.dataset.mode;else st.klv=+k.dataset.klv;draw();return}
-  const b=e.target.closest("[data-lv],[data-tab]");if(!b)return;
-  if(b.dataset.lv){st.lv=+b.dataset.lv}else st.tab=b.dataset.tab;draw();
-  if(b.dataset.tab)document.querySelector(".tabs").scrollIntoView({block:"nearest"})});
-window.addEventListener("hashchange",()=>{const k=/^#hskk([3-6])$/.exec(location.hash);if(k){st.mode="hskk";st.klv=+k[1];draw();return}
-  const m=/^#hsk([1-6])(?:\/(de|dang|thi|td))?$/.exec(location.hash);if(m){st.mode="hsk";st.lv=+m[1];if(m[2])st.tab=m[2];draw()}});
+window.addEventListener("hashchange",()=>{draw();window.scrollTo(0,0)});
 draw();
 })();
 </script>
