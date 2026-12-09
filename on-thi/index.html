@@ -117,7 +117,7 @@ a.de:hover,a.de:focus-visible{border-color:var(--plum);transform:translateY(-2px
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="../">← Trang cô Thảo tiếng Trung</a>
+  <a class="back" id="back" href="../">← Trang cô Thảo tiếng Trung</a>
   <div class="head">
     <div class="seal"><span class="zh">考试</span><small>HSK 3.0</small></div>
     <div><h1>Ôn thi HSK</h1><p>Ôn theo đề HSK mới (3.0) – thi từ 13/12/2026. HSK 3–6 có thêm bài thi Nói.</p><div class="me" id="me"></div></div>
@@ -125,7 +125,7 @@ a.de:hover,a.de:focus-visible{border-color:var(--plum);transform:translateY(-2px
   <div id="app"></div>
   <p class="note">Ôn thi dành cho học viên đang học với cô Thảo. Kết quả lưu trên máy của em và gửi về sổ theo dõi của cô.</p>
 </main>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script src="ketqua.js?v=1"></script>
 <script>
 (function(){
@@ -184,8 +184,12 @@ function drawK(){
   h+=`<h2><span class="num">2</span>Tài liệu luyện nói HSKK${lv}</h2><div class="list">${T.length?T.map(x=>`<a class="de" href="${esc(x.href)}"><span class="code">${esc(x.tag)}<small>HSKK${lv}</small></span><span><b>${esc(x.t)}</b><p>${esc(x.p)}</p></span><span class="go">Mở →</span></a>`).join(""):`<div class="de soon"><span class="code">HSKK${lv}</span><span><b>Tài liệu luyện nói HSKK${lv}</b><p>Cô đang soạn.</p></span><span class="go">Sắp ra mắt</span></div>`}</div>`;
   app.innerHTML=h;
 }
+/* Nút quay lại: lùi đúng 1 bước (nội dung → mục → cấp → chọn HSK/HSKK → trang chủ). */
+function parent(){if(st.mode=="hskk")return st.klv?["#hskk","HSKK"]:["#","Ôn thi"];
+  if(st.mode=="hsk")return st.tab?["#hsk"+st.lv,"HSK"+st.lv]:st.lv?["#hsk","HSK"]:["#","Ôn thi"];return null}
+function setBack(){const b=$("back"),p=parent();if(p){b.href=p[0];b.textContent="← Quay lại "+p[1]}else{b.href="../";b.textContent="← Trang cô Thảo tiếng Trung"}}
 function draw(){
-  route();
+  route();setBack();
   if(st.mode=="hskk")return st.klv?drawK():drawKLv();
   if(st.mode!="hsk")return drawHome();
   if(!st.lv)return drawLv();
@@ -257,6 +261,10 @@ function paneTd(lv,L){
 }
 
 window.addEventListener("hashchange",()=>{draw();window.scrollTo(0,0)});
+/* Mở thẳng link sâu (vd. #hsk6/thi): dựng sẵn các bước trước trong lịch sử để nút Back của trình duyệt cũng lùi từng bước. */
+(function(){route();const path=[];let p;
+  while((p=parent())){path.unshift(location.hash);history.replaceState(null,"",p[0]=="#"?location.pathname:p[0]);route()}
+  path.forEach(h=>history.pushState(null,"",h));})();
 draw();
 })();
 </script>
