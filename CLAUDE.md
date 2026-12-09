@@ -11,3 +11,10 @@ Các thư mục sau chỉ được chứa bản **đã mã hóa**: `on-thi-hsk6/
 ## PPT giáo trình (`ppt/`) — chỉ học viên có mã
 `ppt/` KHÔNG mã hóa. Mỗi file slide phải có đoạn script chặn ngay sau thẻ `<head>` (chép từ một file có sẵn trong `ppt/`): chưa có mã học viên (`ct_trk_me`) thì chuyển về `../#ma`. Nút PPT trên trang chủ (`js/ppt.js`) cũng đòi mã trước khi mở.
 - Muốn sửa một trang đã khóa: cần file gốc; nếu không có, giải mã bằng mật khẩu (thuật toán trong `tools/khoa-trang.py`: base64 → salt 16 byte, iv 12 byte, AES-256-GCM, PBKDF2-SHA256 250.000 vòng).
+
+## Trang mục lục (trang ôn có nhiều mục, từ 9/12/2026)
+Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NGANG đã duyệt, không tự nghĩ layout mới:
+- Chép `tools/mau-trang-tab.html`, chỉ điền `window.TRANG` (ten, dau, mo_ta, nen, muc[] → the[]). Giao diện nằm ở `css/trang-tab.css` + `js/trang-tab.js`.
+- Vào trang chỉ hiện các tab, chưa mở mục nào; bấm tab mới hiện ô bài; bấm lại thì đóng. Link `#ten-muc` mở sẵn tab đó.
+- Ảnh nền: `nen:"/cothaotiengtrung/img/nen-co-ba-la.jpg"` (hoặc ảnh khác cô gửi); để trống = nền kem.
+- Mẫu đang dùng thật: trang `on-thi-hsk6/` (bản khóa).
