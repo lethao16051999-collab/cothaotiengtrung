@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- MẪU TRANG MỤC LỤC DẠNG TAB NGANG
+     Làm trang mới: chép file này vào thư mục mới (vd. on-thi-hsk4/index.html),
+     chỉ sửa phần window.TRANG bên dưới. Không cần đụng CSS hay JS.
+     Mỗi mục = một tab; mỗi thẻ = một ô. href để trống "" = "Sắp ra mắt". -->
+<title>Tên trang – Cô Thảo tiếng Trung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap">
+<link rel="stylesheet" href="/cothaotiengtrung/css/trang-tab.css">
+</head>
+<body>
+<main id="trang"></main>
+<script>
+window.TRANG={
+  ve:{href:"../", chu:"Trang cô Thảo tiếng Trung"},
+  dau:{zh:"四级", nho:"HSK 4"},
+  ten:"Tên trang",
+  nen:"",   // ảnh nền, vd. "/cothaotiengtrung/img/nen-co-ba-la.jpg"; để "" = nền kem
+  mo_ta:"Một câu giới thiệu trang.",
+  muc:[
+    {ten:"Lộ trình", mo_ta:"", the:[
+      {code:"0", ma:"路线", t:"Lộ trình học", d:"Mô tả ngắn.", href:"lo-trinh.html"}
+    ]},
+    {ten:"Ôn luyện", mo_ta:"Câu giới thiệu mục.", the:[
+      {code:"1.1", ma:"词汇", t:"Từ vựng", d:"Mô tả ngắn.", href:"tu-vung.html", tag:"Mới"},
+      {code:"1.2", ma:"语法", t:"Ngữ pháp", d:"Mô tả ngắn.", href:""}
+    ]}
+  ],
+  ghi_chu:"Mỗi trang lưu tiến độ ngay trên máy của em."
+};
+</script>
+<script src="/cothaotiengtrung/js/trang-tab.js"></script>
+</body>
+</html>
