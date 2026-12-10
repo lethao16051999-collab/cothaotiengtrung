@@ -65,7 +65,7 @@ P.getItem=function(k){return g.call(this,m(k))};P.setItem=function(k,v){return s
 <script src="hsk1/data/hz-them.js?v=4"></script>
 <script src="data/hsk2/index.js?v=1"></script>
 <script>LV[1]=LT1.length;function lvN(l){return "HSK 1 · Giáo trình chuẩn"}function h4t(){}</script>
-<script src="js/app.js?v=32"></script>
+<script src="js/app.js?v=33"></script>
 <script src="js/say.js?v=2"></script>
 <script src="js/nav.js?v=5"></script>
 <script src="js/write.js?v=17"></script>
@@ -77,6 +77,7 @@ P.getItem=function(k){return g.call(this,m(k))};P.setItem=function(k,v){return s
 <script>/* gửi lại kết quả đã làm trên trang này trước khi có theo dõi (một lần trên mỗi máy) */
 try{if(trkIn()&&!localStorage.getItem("ct_trk_gtc")){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^ct_hsk6_b\d+$/.test(k))trkDirty(k)}CT_RAW.s.call(localStorage,"ct_trk_gtc","1")}}catch(e){}</script>
 <script src="js/le.js?v=3"></script>
+<script src="js/kq.js?v=1"></script>
 <script>
 /* Chỉ một giáo trình: bỏ kệ sách, mở thẳng danh sách bài; "Trang chủ" ở đường dẫn quay về trang chính */
 SHELF.splice(0,SHELF.length,{l:1,img:"img/bia-hsk1-chuan.webp",t:"HSK 1",s:"Giáo trình chuẩn"});
