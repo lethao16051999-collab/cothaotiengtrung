@@ -92,7 +92,7 @@ window.vdNext=function(){if(!S||S.ph=="end")return;S.i++;restart()};
 function stopAll(){if(!S)return;S=null;try{speechSynthesis.cancel()}catch(e){}wake(false)}
 window.vdStop=function(ui){const m=S&&S.multi;stopAll();if(ui&&m){if(typeof rr=="function")rr();return}if(ui){const L=LD[cur],b=q$("vd-box");if(b&&L){b.outerHTML=`<div id="vd-box">${setup(L)}</div>`;const lb=q$("lbody");if(lb&&!document.querySelector(".vd-list"))lb.insertAdjacentHTML("beforeend",list(L))}}};
 /* ---------- Vấn đáp tổng hợp: chọn nhiều bài (ô ở đầu danh sách bài, cạnh "Bài mở đầu") ---------- */
-/* nguồn câu theo cấp: VDS[cấp][bài] (HSK2: chỉ có ở Vấn đáp tổng hợp, không có tab từng bài) hoặc LD[bài].vd (HSK1) */
+/* nguồn câu theo cấp: VDS[cấp][bài] (HSK2, HSK3: chỉ có ở Vấn đáp tổng hợp, không có tab từng bài) hoặc LD[bài].vd (HSK1) */
 const VS=n=>{const V=window.VDS&&VDS[olLv];return V?V[n]:(LD[n]&&LD[n].vd)};
 const vdLs=()=>{const V=window.VDS&&VDS[olLv];return (V?Object.keys(V):Object.keys(LD)).map(Number).filter(n=>{const a=VS(n);return a&&a.length}).sort((a,b)=>a-b)};
 const selOk=()=>{const ok=vdLs();return (CFG.sel||[]).filter(n=>ok.includes(n))};
@@ -102,7 +102,7 @@ function mixSet(){const ls=vdLs(),sel=selOk(),P=pool(),N=CFG.cnt=="all"?P.length
  const qb=(lab,a,b)=>`<button class="tg" onclick="vdSelR(${a},${b})">${lab}</button>`;
  return `<div id="vd-mixset"><div class="card vd-set"><div class="vd-opt"><span>Chọn bài (bấm để chọn/bỏ):</span></div>
 <div class="vd-bais">${ls.map(n=>{const t=LTS[olLv]&&LTS[olLv][n-1]?LTS[olLv][n-1].split("|")[0]:"";return `<button class="vd-bai ${sel.includes(n)?"on":""}" onclick="vdSel(${n})"><b>Bài ${n}</b><span class="zh">${E(t)}</span><small>${VS(n).length} câu</small></button>`}).join("")}</div>
-<div class="vd-opt"><span>Chọn nhanh:</span>${qb("Tất cả",1,99)}${qb("Bài 1–5",1,5)}${qb("Bài 6–10",6,10)}${qb("Bài 11–15",11,15)}${qb("Bỏ chọn",0,0)}</div>
+<div class="vd-opt"><span>Chọn nhanh:</span>${qb("Tất cả",1,99)}${qb("Bài 1–5",1,5)}${qb("Bài 6–10",6,10)}${qb("Bài 11–15",11,15)}${ls.some(n=>n>15)?qb("Bài 16–18",16,18):""}${qb("Bỏ chọn",0,0)}</div>
 <div class="vd-opt"><span>Số câu:</span>${opt("cnt","all","Tất cả")}${[10,20,30].map(c=>opt("cnt",c,c+" câu ngẫu nhiên")).join("")}</div>
 ${opts()}
 <div class="vd-sum">${sel.length?`Đã chọn <b>${sel.length} bài</b> · sẽ hỏi <b>${N} câu</b> · khoảng <b>${estMin(P.slice(0,N))} phút</b>`:`Em chưa chọn bài nào.`}</div>
@@ -120,7 +120,7 @@ window.vdMixGo=function(){let P=pool();if(!P.length)return;
  const b=q$("vd-box");if(!b)return;b.className="card vd-box";b.innerHTML=`<div id="vd-stage">${card()}</div><div id="vd-ctl">${ctl()}</div>`;
  wake(true);b.scrollIntoView({block:"nearest"});run(tok)};
 window.VDH=window.VDH||{};
-[1,2].forEach(lv=>{VDH[lv]={card:()=>vdLs().length?`<div class="ls go vd-ls" onclick="vdMixOpen()"><b>🎙 Vấn đáp tổng hợp</b><span class="vd-mini">Chọn bài muốn ôn · nghe câu hỏi · trả lời to</span><small>${vdLs().reduce((a,n)=>a+VS(n).length,0)} câu · ${vdLs().length} bài · Vào luyện →</small></div>`:"",
+[1,2,3].forEach(lv=>{VDH[lv]={card:()=>vdLs().length?`<div class="ls go vd-ls" onclick="vdMixOpen()"><b>🎙 Vấn đáp tổng hợp</b><span class="vd-mini">Chọn bài muốn ôn · nghe câu hỏi · trả lời to</span><small>${vdLs().reduce((a,n)=>a+VS(n).length,0)} câu · ${vdLs().length} bài · Vào luyện →</small></div>`:"",
  view:()=>`<div class="row"><button class="btn o" onclick="vdMixClose()">← Danh sách bài</button></div>
 <div class="card note"><b>🎙 Vấn đáp tổng hợp HSK ${lv}</b><p>Em chọn một hoặc nhiều bài muốn ôn. Máy đọc câu hỏi 2 lần, em trả lời to thành tiếng trong thời gian đếm ngược. Hết giờ, đáp án mẫu hiện lên, rồi máy tự chuyển câu. Em không cần bấm gì, cứ nghe và nói.</p></div>
 <div id="vd-box">${mixSet()}</div>`}});
