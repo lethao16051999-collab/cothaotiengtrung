@@ -16,9 +16,12 @@ const SHELF=[
 /* Cuốn có href = trang ôn tập riêng (thư mục hsk1/, 24/10/2026); chỉ hiện ở Ôn luyện theo bài */
 const shN=l=>typeof lvN=="function"?lvN(l):"HSK "+l;
 function shCount(l){if(typeof napOk=="function"&&!napOk(l))return napBai(l).length;const D=LDS[l]||{};return Object.keys(D).filter(n=>D[n]).length}
-function shelfView(pk="olPick",hint="Bấm vào bìa sách để chọn giáo trình.",cnt=shCount,unit="bài đã có"){return `${pk=="olPick"?`<h2 class="shh">📖 Học theo giáo trình</h2>`:""}<p class="shint">${hint}</p><div class="shelf">${SHELF.filter(b=>b.href?pk=="olPick":(b.l<5||LDS[5])).map(b=>{if(b.href)return `<a class="shb" href="${b.href}"><div class="shimg">${b.img?`<img src="${b.img}" alt="Bìa ${b.t} ${b.s}" loading="lazy">`:`<div class="shcv" style="--cc:${b.c}"><span class="zh">${b.zh}</span><b>${b.t}</b><i>Cô Thảo tiếng Trung</i></div>`}</div><b class="sht">${b.t}</b><small>${b.s}</small><span class="pill ok">${b.n}/${b.tot} ${b.unit||unit}</span></a>`;const n=cnt(b.l),tot=LV[b.l]||0;
+function shelfView(pk="olPick",hint="Bấm vào bìa sách để chọn giáo trình.",cnt=shCount,unit="bài đã có"){return `${pk=="olPick"?`<h2 class="shh">📖 Học tiếng Trung</h2>`:""}<p class="shint">${hint}</p>${pk=="olPick"?slCard():""}<div class="shelf">${SHELF.filter(b=>b.href?pk=="olPick":(b.l<5||LDS[5])).map(b=>{if(b.href)return `<a class="shb" href="${b.href}"><div class="shimg">${b.img?`<img src="${b.img}" alt="Bìa ${b.t} ${b.s}" loading="lazy">`:`<div class="shcv" style="--cc:${b.c}"><span class="zh">${b.zh}</span><b>${b.t}</b><i>Cô Thảo tiếng Trung</i></div>`}</div><b class="sht">${b.t}</b><small>${b.s}</small><span class="pill ok">${b.n}/${b.tot} ${b.unit||unit}</span></a>`;const n=cnt(b.l),tot=LV[b.l]||0;
  const cov=b.img?`<img src="${b.img}" alt="Bìa giáo trình ${b.t}" loading="lazy">`:`<div class="shcv" style="--cc:${b.c}"><span class="zh">${b.zh}</span><b>${b.t}</b><i>Cô Thảo tiếng Trung</i></div>`;
  return `<button class="shb ${n?"":"soon"}" onclick="${pk}(${b.l})"><div class="shimg">${cov}</div><b class="sht">${b.t}</b><small>${b.s}</small><span class="pill ${n?"ok":""}">${n?`${n}/${tot} ${unit}`:"Sắp ra mắt"}</span></button>`}).join("")}</div>`}
+/* Sổ lỗi sai (on-tap/so-loi-sai.html): chỉ mở từ đây, 10/12/2026 */
+function slCard(){let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem("ct-so-loi")||"{}")).length}catch(e){}
+ return `<a class="slcard" href="on-tap/so-loi-sai.html"><span class="zh">错</span><b>📒 Sổ lỗi sai</b><small>${n?n+" câu cần ôn lại":"Câu em làm sai ở bài ngữ pháp tự lưu vào đây"}</small><i>›</i></a>`}
 function olPick(l){OLPICK=true;setLv(l);scrollTo(0,0)}
 function olShelf(){OLPICK=false;cur=null;rr();scrollTo(0,0)}
 const _shDrawOl=drawOl;drawOl=function(){

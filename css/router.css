@@ -26,3 +26,7 @@ footer a{color:inherit}
 .shh{margin:4px 0 2px;border:0}
 @media(max-width:620px){nav .gvnav{font-size:0!important;padding:4px 7px!important}nav .gvnav::before{content:"⚙";font-size:1rem}}
 @media(max-width:420px){header .logo{display:none}}
+.slcard{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:16px;background:var(--c);border:1px solid var(--g);color:var(--m);text-decoration:none;box-shadow:var(--sh)}
+.slcard .zh{flex:none;width:40px;height:40px;border-radius:10px;background:#7a1f3d;color:#f2c14e;display:grid;place-items:center;font-size:1.3rem}
+.slcard b{flex:none}.slcard small{flex:1;color:var(--sub)}.slcard i{margin-left:auto;font-style:normal;font-size:1.5rem;color:var(--g)}
+@media(max-width:520px){.slcard{flex-wrap:wrap}.slcard small{flex-basis:100%;order:3}}
