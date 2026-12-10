@@ -9,18 +9,23 @@
    Link cũ từ trang Ôn thi: #hoc/1 → #hoc/hsk1 · #bai/1/3 → #hoc/hsk1/3. Nạp CUỐI CÙNG. */
 (function(){
 const K2L={hsk1:1,hsk2:2,hsk3:3,hsk4:4,mr4:5},L2K={1:"hsk1",2:"hsk2",3:"hsk3",4:"hsk4",5:"mr4"};
-const SEC={"khoa-hoc":"courses","lien-he":"contact","gioi-thieu":"about","ngu-phap":"ngu-phap"},SECR={};Object.keys(SEC).forEach(k=>SECR[SEC[k]]=k);
+const SEC={"khoa-hoc":"courses","lien-he":"contact","gioi-thieu":"about","ngu-phap":"ngu-phap"},SECR={gv:"theodoi"};Object.keys(SEC).forEach(k=>SECR[SEC[k]]=k);
+/* trang do file khác mở: #theodoi = ⚙ Quản trị, #vaolop = ✋ Vào lớp */
+const OPEN={theodoi:()=>typeof gvOpen=="function"&&gvOpen(),vaolop:()=>typeof vlOpen=="function"&&vlOpen()};
 const THI=[["hsk14","HSK1–4","on-thi/#hsk",1],["hsk5","HSK5","on-hsk5/",0],["hsk6","HSK6","on-thi/#hsk6",1],["noi","Nói (HSKK)","on-thi/#hskk",1]];
 let ON=false,PEND=0,last=null,thiK="";
 
 /* menu trên: Trang chủ · Khóa học · Liên hệ (+ nút 🔑 Mã nằm ngoài nav) */
-$("nav").innerHTML=[["","Trang chủ","home"],["khoa-hoc","Khóa học","courses"],["lien-he","Liên hệ","contact"]].map(x=>`<button data-id="${x[2]}" onclick="location.hash='${x[0]}'">${x[1]}</button>`).join("")+`<div class="ni" id="nilearn" hidden><div class="dd" id="ddlearn"></div></div>`;
+/* giữ lại các nút do file khác gắn vào menu: ⚙ Quản trị (theodoi.js), ✋ Vào lớp (lop.js) */
+(function(){const nv=$("nav"),keep=[...nv.querySelectorAll('[data-id="gv"],[data-id="vaolop"]')];
+ nv.innerHTML=[["","Trang chủ","home"],["khoa-hoc","Khóa học","courses"],["lien-he","Liên hệ","contact"]].map(x=>`<button data-id="${x[2]}" onclick="location.hash='${x[0]}'">${x[1]}</button>`).join("")+`<div class="ni" id="nilearn" hidden><div class="dd" id="ddlearn"></div></div>`;
+ keep.forEach(b=>nv.appendChild(b))})();
 
 /* trạng thái hiện tại → địa chỉ # */
 function cur$(){const s=document.querySelector("main>section.on"),id=s?s.id:"home";
  if(id=="home")return "";
  if(id=="thi")return thiK?"thi/"+thiK:"thi";
- if(SECR[id])return SECR[id];
+ if(SECR[id])return SECR[id];if(id=="vaolop")return "vaolop";
  if(id=="learn"){if(SUBC!="ol")return "luyen/"+SUBC;
   if(!OLPICK&&!cur)return "hoc";const k="hoc/"+(L2K[olLv]||"hsk"+olLv);
   if(cur)return k+"/"+cur;if(window.NVOPEN||(typeof NVON!="undefined"&&NVON))return k+"/mo-dau";if(window.VDOPEN)return k+"/van-dap";return k}
@@ -28,7 +33,7 @@ function cur$(){const s=document.querySelector("main>section.on"),id=s?s.id:"hom
 function sync(){if(ON||PEND)return;const h=cur$();if(h===location.hash.slice(1))return;
  const d=(history.state&&history.state.d)||0;history.pushState({d:d+1},"",h?"#"+h:location.pathname+location.search);last=h;ui()}
 function ui(){const h=location.hash.slice(1);$("rbk").style.visibility=h&&h!="ma"?"visible":"hidden";
- document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",(b.dataset.id=="home"&&!h)||(h&&SEC[h]==b.dataset.id)))}
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",(b.dataset.id=="home"&&!h)||(h&&SEC[h]==b.dataset.id)||(h=="theodoi"&&b.dataset.id=="gv")))}
 window.rBack=function(){if(history.state&&history.state.d>0)return history.back();
  const h=location.hash.slice(1).split("/");h.pop();location.replace(h.length?"#"+h.join("/"):location.pathname+location.search)};
 
@@ -44,6 +49,7 @@ function apply(){let h=decodeURIComponent(location.hash.slice(1));if(h=="ma")ret
  if(h===last)return;last=h;ON=true;
  try{const p=h.split("/");
   if(!h)go("home");
+  else if(OPEN[h]){if(!document.querySelector("main>section.on#"+(h=="theodoi"?"gv":"vaolop")))OPEN[h]()}
   else if(p[0]=="thi"){thiK=THI.some(t=>t[0]==p[1])?p[1]:"";go("thi");drawThi()}
   else if(SEC[h])go(SEC[h]);
   else if(p[0]=="luyen"&&p[1]){goSub(p[1])}

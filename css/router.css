@@ -24,3 +24,5 @@ a.hm-b{text-decoration:none}
 .rgrid a{display:block;padding:20px 18px;border-radius:16px;background:var(--c);border:1px solid var(--g);color:var(--m);text-decoration:none;font-weight:700;font-size:1.1rem;box-shadow:var(--sh)}
 footer a{color:inherit}
 .shh{margin:4px 0 2px;border:0}
+@media(max-width:620px){nav .gvnav{font-size:0!important;padding:4px 7px!important}nav .gvnav::before{content:"⚙";font-size:1rem}}
+@media(max-width:420px){header .logo{display:none}}
