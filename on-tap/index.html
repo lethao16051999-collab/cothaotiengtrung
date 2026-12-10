@@ -50,7 +50,6 @@ h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.15;color:var(--plum)}
 <script>
 {
 const OT=[
- {t:"Sổ lỗi sai",d:"Câu em làm sai tự lưu vào đây để ôn lại",h:"so-loi-sai.html",z:"错",sl:1}
 ];
 let n=0,dn=0;try{dn=JSON.parse(localStorage.getItem('cothao-hanhtrinh')||'[]').length}catch(e){}
 document.getElementById('mp').style.width=(dn/68*100)+'%';if(dn)document.getElementById('mg').textContent=`Đi tiếp (${dn}/68 chặng) →`;

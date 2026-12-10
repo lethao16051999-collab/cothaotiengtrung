@@ -440,7 +440,7 @@ function exercise(l){
  const saved=store.get('hsk4-bt-'+l.n,{});
  return `<section class="card who"><label for="hoten">Họ và tên học sinh</label>
   <input id="hoten" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh" value="${esc(store.get('hsk4-ten',store.get('hsk3-ten','')))}">
-  <p class="hint">Câu nào em chưa chắc, bấm “🔖 Đánh dấu vào sổ lỗi” để ôn lại sau. Dịch các câu sau sang tiếng Trung (gõ chữ Hán). Làm xong bấm “Sao chép bài làm” rồi dán vào Zalo/Messenger gửi cô.</p></section>
+  <p class="hint">Dịch các câu sau sang tiếng Trung (gõ chữ Hán). Làm xong bấm “Sao chép bài làm” rồi dán vào Zalo/Messenger gửi cô.</p></section>
  <section class="card" id="qs">${l.bt.map((q,i)=>`<div class="q ${saved[i]&&saved[i].trim()?'done':''}" data-i="${i}" data-slbox>
   <span class="qn">${i+1}</span><div class="qv">${esc(q[0])}</div>
   <textarea rows="1" data-i="${i}" aria-label="Câu ${i+1}: ${esc(q[0])}" placeholder="Gõ câu tiếng Trung…">${esc(saved[i]||'')}</textarea>
