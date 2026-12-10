@@ -1,5 +1,5 @@
 /* ===== Test nhanh HSK3 gộp đề SBT (từ 10/12/2026) =====
-   Bài có SBT3[bài] (data/hsk3/sbt.js). Học sinh chọn cách làm:
+   Bài có trong SBT3N (data/hsk3/sbt.js); đề bài N ở data/hsk3/sbt/bNN.js, tải khi cần (sbNeed). Học sinh chọn cách làm:
    - 2 kỹ năng Nghe–Nói: Nghe (có nút bật pinyin) → Nói 10 câu. Không có phần Chữ Hán.
    - 4 kỹ năng: Chữ Hán → Nghe–Đọc–Viết (một trang, một đồng hồ) → Nói 5 câu. Không có pinyin.
    Mỗi phần có đồng hồ riêng như thi thật; hết giờ tự khóa phần đó và sang phần sau.
@@ -7,6 +7,13 @@
    Câu đặt câu 28–30 gửi về Bảng theo dõi › ✍ Chấm bài (như Miêu tả tranh), không tính điểm máy. */
 (function(){
 const SB=n=>olLv==3&&window.SBT3&&SBT3[n||tcur];
+/* đề từng bài nằm ở file riêng data/hsk3/sbt/bNN.js, chỉ tải khi mở bài / mở Test nhanh bài đó (10/12/2026, cho trang nhẹ) */
+const sbHas=n=>olLv==3&&window.SBT3N&&SBT3N.includes(+n);
+const SBP={};
+function sbNeed(n){if(!sbHas(n)||(window.SBT3&&SBT3[n]))return Promise.resolve();if(SBP[n])return SBP[n];
+ return SBP[n]=new Promise((ok,no)=>{const s=document.createElement("script");s.src="data/hsk3/sbt/b"+String(n).padStart(2,"0")+".js?v="+(window.SBT3V||1);
+  s.onload=ok;s.onerror=()=>{delete SBP[n];s.remove();no()};document.head.appendChild(s)})}
+window.sbNeed=sbNeed;
 const NM={vw:"Chữ Hán",ng:"Nghe",dc:"Đọc",vt:"Viết",nd:"Nghe – Đọc – Viết",sp:"Nói"};
 const PHS=md=>md=="2"?["ng","sp"]:["vw","nd","sp"];
 const SECS=md=>md=="2"?["ng"]:["ng","dc","vt"];
@@ -63,6 +70,7 @@ addEventListener("pagehide",()=>sbSave());
 function tick(){TIV=setInterval(()=>{if(!T||T.done)return tStop();T.left--;const e=$("tm");if(e){e.textContent=tClock();e.classList.toggle("low",T.left<=120)}if(T.left<=0)tSubmit(true)},1000)}
 window.sbPause=function(){if(!T)return;sbSave(1);tStop();T=null;rr();scrollTo(0,0)};
 window.sbResume=function(){const d=sbDraft();if(!d)return rr();T=d;T.done=false;if((cph()=="ng"||cph()=="nd")&&T.aud&&!T.aue)T.aup=1;tStop();tick();rr();scrollTo(0,0)};
+const _sbOL=openL;openL=function(n){_sbOL(n);if(sbHas(n))sbNeed(n).catch(()=>{})};
 window.sbMode=function(m){SBM=m;try{localStorage.setItem("ct_sbt_md",m)}catch(e){}rr()};
 
 /* ---- bài nghe: 1 lượt, lưu được chỗ đang nghe ---- */
@@ -80,10 +88,13 @@ function sbNext(){const L=LD[tcur];if(cph()=="vw")T.vok=true;if(cph()=="ng"||cph
  T.pi++;if(T.pi>=T.ph.length)return tSubmit(true,1);T.left=pMin(L,cph())*60;sbSave(1);rr();scrollTo(0,0)}
 window.sbGo=function(){ask(`Nộp phần ${NM[cph()]}? Nộp rồi không quay lại được.`,sbNext)};
 
-vTn=function(L,r){const h=o.vTn(L,r);if(!SB(cur))return h;const d=sbDraft(cur);
+vTn=function(L,r){const h=o.vTn(L,r);if(!SB(cur)){if(sbHas(cur))sbNeed(cur).then(()=>{if(ltab=="tn")rr()},()=>{});return h}const d=sbDraft(cur);
  return h.replace(/<p>Kiểm tra vận dụng toàn bài[\s\S]*?<\/p>/,`<p>Đề kiểm tra theo sách bài tập, tính giờ như thi thật: <b>2 kỹ năng Nghe–Nói</b> (${sMin(L,"2")} phút) hoặc <b>4 kỹ năng</b> (${sMin(L,"4")} phút). Làm dở được lưu lại.</p>`)
   .replace(/(<div class="row c">)(<button class="btn" onclick="sub\('ts'\);openTest)/,d?`$1<button class="btn" onclick="sub('ts');openTest(${cur});sbResume()">▶ Làm tiếp bài đang dở (phần ${NM[d.ph[d.pi]]})</button>$2`:"$1$2")};
-testView=function(){const L=LD[tcur];if(!SB())return o.testView();const md=T&&T.md||SBM;return '<i class="sbtest" hidden></i>'+o.testView().replace(`· ${tMin(L)} phút</div>`,md?`· ${sMin(L,md)} phút</div>`:"</div>")};
+testView=function(){const L=LD[tcur];
+ if(sbHas(tcur)&&!SB()){const n=tcur;sbNeed(n).then(()=>{if(tcur==n)rr()},()=>{const e=$("sbld");if(e)e.innerHTML=`Chưa tải được đề Bài ${n}. Em kiểm tra mạng rồi <button class="btn sm" onclick="rr()">Thử lại</button>`});
+  return `<button class="btn o sm" onclick="const q=()=>{tStop();tcur=null;T=null;rr()};(!T||T.done)?q():ask('Thoát sẽ hủy bài đang làm. Thoát?',q)">← Danh sách bài</button><div class="card napbox" id="sbld" role="status"><span class="napsp" aria-hidden="true"></span>Đang tải đề Bài ${n}…</div>`}
+ if(!SB())return o.testView();const md=T&&T.md||SBM;return '<i class="sbtest" hidden></i>'+o.testView().replace(`· ${tMin(L)} phút</div>`,md?`· ${sMin(L,md)} phút</div>`:"</div>")};
 tIntro=function(L){if(!SB())return o.tIntro(L);const S=SB(),hv=tHasV(L),md=SBM,d=sbDraft();let nm="";try{nm=localStorage.getItem("ct_name")||""}catch(e){}
  const ph=md?PHS(md).filter(p=>p!="vw"||hv):[];
  const ds={vw:`gõ phiên âm ${hv?tVPick(L).length:0} từ mới`,ng:"câu 1–10 sách bài tập, có nút bật pinyin",nd:"câu 1–30 sách bài tập",sp:`${NSP(md)} câu thu âm, không gợi ý`};
