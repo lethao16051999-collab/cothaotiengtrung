@@ -4,12 +4,12 @@
    #hoc/hsk1          Danh sách bài HSK1 (+ Bài mở đầu, Vấn đáp tổng hợp)
    #hoc/hsk1/3        Bài 3      · #hoc/hsk1/mo-dau  Giới thiệu nhân vật · #hoc/hsk1/van-dap  Vấn đáp tổng hợp
    #thi               (cũ) → mở thẳng trang on-thi/ (nút Ôn thi 3.0 trên trang chủ cũng mở thẳng, 10/12/2026)
-   #ngu-phap          Ngữ pháp tổng hợp
+   #ngu-phap          (cũ) → on-tap/hanh-trinh.html (nút Ngữ pháp tổng hợp mở thẳng trang này, 10/12/2026)
    #khoa-hoc · #lien-he · #gioi-thieu
    Link cũ từ trang Ôn thi: #hoc/1 → #hoc/hsk1 · #bai/1/3 → #hoc/hsk1/3. Nạp CUỐI CÙNG. */
 (function(){
 const K2L={hsk1:1,hsk2:2,hsk3:3,hsk4:4,mr4:5},L2K={1:"hsk1",2:"hsk2",3:"hsk3",4:"hsk4",5:"mr4"};
-const SEC={"khoa-hoc":"courses","lien-he":"contact","gioi-thieu":"about","ngu-phap":"ngu-phap"},SECR={gv:"theodoi"};Object.keys(SEC).forEach(k=>SECR[SEC[k]]=k);
+const SEC={"khoa-hoc":"courses","lien-he":"contact","gioi-thieu":"about" },SECR={gv:"theodoi"};Object.keys(SEC).forEach(k=>SECR[SEC[k]]=k);
 /* trang do file khác mở: #theodoi = ⚙ Quản trị, #vaolop = ✋ Vào lớp */
 const OPEN={theodoi:()=>typeof gvOpen=="function"&&gvOpen(),vaolop:()=>typeof vlOpen=="function"&&vlOpen()};
 const THI=[["hsk14","HSK1–4","on-thi/#hsk",1],["hsk5","HSK5","on-hsk5/",0],["hsk6","HSK6","on-thi/#hsk6",1],["noi","Nói (HSKK)","on-thi/#hskk",1]];
@@ -48,6 +48,7 @@ function apply(){let h=decodeURIComponent(location.hash.slice(1));if(h=="ma")ret
  if(h===last)return;last=h;ON=true;
  try{const p=h.split("/");
   if(!h)go("home");
+  else if(h=="ngu-phap"){location.replace("on-tap/hanh-trinh.html");return}
   else if(OPEN[h]){if(!document.querySelector("main>section.on#"+(h=="theodoi"?"gv":"vaolop")))OPEN[h]()}
   else if(p[0]=="thi"){history.replaceState(history.state,"",location.pathname+location.search);go("home");thiOpen()}
   else if(SEC[h])go(SEC[h]);
