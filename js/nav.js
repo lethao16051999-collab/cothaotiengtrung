@@ -37,7 +37,12 @@ const _navRR=rr;rr=function(){_navRR();navSync()};
 const _navGo=go;go=function(id){_navGo(id);navSync()};
 const _navSub=sub;sub=function(id){_navSub(id);navSync()};
 /* HSK1–3: bấm "Test nhanh" (mục lục, nút Tiếp) mở thẳng trang làm test #luyen/ts, không qua thẻ giới thiệu (10/12/2026) */
-const _navLt=lt;lt=function(t){if(t=="tn"&&!navH4()&&cur){NAVO=false;sub('ts');openTest(cur);return}_navLt(t);navTop()};
+let TNFROM=null;/* số bài mà Test nhanh được mở từ trong bài đó → nút "← Quay lại Bài n" về lại #hoc/hskX/n */
+const _navLt=lt;lt=function(t){if(t=="tn"&&!navH4()&&cur){NAVO=false;const n=cur;sub('ts');openTest(n);TNFROM=n;rr();return}_navLt(t);navTop()};
+const _navOT=openTest;openTest=function(n){TNFROM=null;_navOT(n)};
+window.navBackL=function(){const n=TNFROM;TNFROM=null;if(history.state&&history.state.d>0)history.back();else location.replace("#hoc/hsk"+olLv+"/"+n)};
+const _navTV=testView;testView=function(){const h=_navTV();if(!TNFROM||TNFROM!=tcur)return h;
+ return h.replace(">← Danh sách bài<",">← Quay lại Bài "+tcur+"<").replace("tcur=null;T=null;rr()","tcur=null;T=null;navBackL()")};
 const _navH4t=h4t;h4t=function(t){_navH4t(t);navTop()};
 const _navCl=closeL;closeL=function(){NAVO=false;_navCl();navSync();scrollTo(0,0)};
 addEventListener("resize",navHdr);addEventListener("load",navHdr);navHdr();
