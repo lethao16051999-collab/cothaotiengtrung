@@ -16,3 +16,7 @@ function run(e){const n=+e.dataset.n,s=n>1000?n-25:0,t0=performance.now();
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){run(x.target);io.unobserve(x.target)}}),{threshold:.6});ns.forEach(e=>io.observe(e))}
 })();
+/* bấm ảnh lớp / kết quả / tin nhắn → xem to */
+document.addEventListener("click",e=>{const f=e.target.closest(".gt-gal figure,.gt-kq figure,.gt-tn figure,.gt-cph");if(!f)return;
+ const lb=document.getElementById("gt-lb"),im=f.querySelector("img");if(!lb||!im)return;lb.querySelector("img").src=im.src;lb.querySelector("img").alt=im.alt;lb.hidden=false});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){const lb=document.getElementById("gt-lb");if(lb)lb.hidden=true}});
