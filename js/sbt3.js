@@ -23,23 +23,24 @@ const sbOk=x=>String(T.sb[x.n]||"").replace(/\s/g,"")===x.k;
 const cph=()=>T.ph[T.pi];
 
 const css=document.createElement("style");css.textContent=`
-.sbtb{border-collapse:collapse;margin:6px 0}.sbtb td,.sbtb th{font-size:.95rem;font-weight:400;color:inherit;padding:5px 12px;border-bottom:1px solid #e6d8bb;text-align:left}.sbtb th{font-weight:700}
-.sbmd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}.sbmd button{border:2px solid #e3d6bd;background:#fff;border-radius:12px;padding:12px;text-align:left;font:inherit}.sbmd button b{display:block;font-size:1.05rem}.sbmd button.on{border-color:var(--m,#8e2a4f);background:#f7e6ec}
-.sbls{margin:6px 0 8px;padding-left:1.4em;line-height:1.9}.sbgd{margin:8px 0;border:1px solid #e6d8bb;border-radius:10px;padding:8px 12px}.sbgd summary{cursor:pointer;font-weight:700}.sbstp{text-align:center;margin:0 0 6px;font-weight:700;color:var(--m,#8e2a4f)}
-.sbdr{border:2px solid #c9a227;background:#fff8e1;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.sbtb{border-collapse:collapse;margin:6px 0}.sbtb td,.sbtb th{border-color:var(--b);font-size:.95rem;font-weight:400;color:inherit;padding:5px 12px;border-bottom:1px solid #e6d8bb;text-align:left}.sbtb th{font-weight:700}
+.sbmd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}.sbmd button{border:2px solid var(--b);background:var(--c);color:var(--t);border-radius:12px;padding:12px;text-align:left;font:inherit}.sbmd button b{display:block;font-size:1.05rem}.sbmd button.on{border-color:var(--m);background:color-mix(in srgb,var(--m) 16%,var(--c))}
+.sbls{margin:6px 0 8px;padding-left:1.4em;line-height:1.9}.sbgd{margin:8px 0;border:1px solid var(--b);border-radius:10px;padding:8px 12px}.sbgd summary{cursor:pointer;font-weight:700}.sbstp{text-align:center;margin:0 0 6px;font-weight:700;color:var(--m)}
+body:has(.sbtest) #crumb,body:has(.sbtest) #lebn{display:none}
+.sbdr{border:2px solid var(--g);background:color-mix(in srgb,var(--g) 12%,var(--c));border-radius:12px;padding:12px 14px;margin:0 0 12px}
 .sbst{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.sbst span{padding:4px 12px;border-radius:99px;background:#f1e6d4;font-size:.9rem}.sbst .on{background:var(--m,#8e2a4f);color:#fff;font-weight:700}.sbst .ok{opacity:.5}
 .sbtl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px}
 .sbpic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.sbpic figure{margin:0;display:flex;gap:6px;align-items:center}.sbpic img{width:100%;max-height:150px;object-fit:contain;border-radius:6px}
-.sbbank{border:1px dashed #d9c9a8;border-radius:10px;padding:10px 14px;font-size:1.15rem;line-height:1.9;margin:6px 0}
-.sbp{background:#fbf3e4;border-radius:10px;padding:10px 14px;font-size:1.12rem;line-height:1.8;margin:6px 0}
+.sbbank{border:1px dashed var(--b);border-radius:10px;padding:10px 14px;font-size:1.15rem;line-height:1.9;margin:6px 0}
+.sbp{background:color-mix(in srgb,var(--g) 12%,var(--c));border-radius:10px;padding:10px 14px;font-size:1.12rem;line-height:1.8;margin:6px 0}
 .sbq{font-size:1.2rem}.sbo{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
-.sbo button{border:2px solid #e3d6bd;background:#fff;border-radius:10px;padding:8px 14px;min-height:44px;font-size:1.1rem}.sbo button.sel{border-color:var(--m,#8e2a4f);background:#f7e6ec;font-weight:700}
-.sbo button.right{border-color:#2e7d4f;background:#e5f4ea}.sbo button:disabled{cursor:default;color:inherit;opacity:1}.sbo button.x{opacity:.35}
-.sbpy ruby{ruby-position:over;margin:0 .1em}.sbpy rt{font:600 .74em "Be Vietnam Pro",sans-serif;color:#8e2a4f}.sbpy .sbq,.sbpy .sbo button{line-height:2.1}
-.sbin{font:1.2rem "Noto Sans SC",sans-serif;width:4.2em;text-align:center;border:2px solid #e3d6bd;border-radius:8px;padding:4px}
+.sbo button{border:2px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;padding:8px 14px;min-height:44px;font-size:1.1rem}.sbo button.sel{border-color:var(--m);background:color-mix(in srgb,var(--m) 22%,var(--c));font-weight:700}
+.sbo button.right{border-color:#2e9d5f;background:color-mix(in srgb,#2e9d5f 22%,var(--c))}.sbo button:disabled{cursor:default;color:var(--t);opacity:1}.sbo button.x{opacity:.35}
+.sbpy ruby{ruby-position:over;margin:0 .1em}.sbpy rt{font:600 .74em "Be Vietnam Pro",sans-serif;color:var(--m)}.sbpy .sbq,.sbpy .sbo button{line-height:2.1}
+.sbin{font:1.2rem "Noto Sans SC",sans-serif;width:4.2em;text-align:center;border:2px solid var(--b);background:var(--c);color:var(--t);border-radius:8px;padding:4px}
 .sbdat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}.sbdat img{width:150px;border-radius:6px}
-.sbdat input{width:100%;font:1.1rem "Noto Sans SC",sans-serif;border:2px solid #e3d6bd;border-radius:8px;padding:8px}
-.sbau{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sbbar{flex:1;min-width:120px;height:8px;background:#eadfcb;border-radius:9px;overflow:hidden}.sbbar i{display:block;height:100%;width:0;background:var(--m,#8e2a4f)}
+.sbdat input{width:100%;font:1.1rem "Noto Sans SC",sans-serif;border:2px solid var(--b);background:var(--c);color:var(--t);border-radius:8px;padding:8px}
+.sbau{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sbbar{flex:1;min-width:120px;height:8px;background:var(--b);border-radius:9px;overflow:hidden}.sbbar i{display:block;height:100%;width:0;background:var(--m)}
 @media(max-width:600px){.sbpic,.sbdat,.sbmd{grid-template-columns:minmax(0,1fr)}}`;document.head.appendChild(css);
 
 /* pinyin trên chữ Hán (chế độ 2 kỹ năng) */
@@ -82,7 +83,7 @@ window.sbGo=function(){ask(`Nộp phần ${NM[cph()]}? Nộp rồi không quay l
 vTn=function(L,r){const h=o.vTn(L,r);if(!SB(cur))return h;const d=sbDraft(cur);
  return h.replace(/<p>Kiểm tra vận dụng toàn bài[\s\S]*?<\/p>/,`<p>Đề kiểm tra theo sách bài tập, tính giờ như thi thật: <b>2 kỹ năng Nghe–Nói</b> (${sMin(L,"2")} phút) hoặc <b>4 kỹ năng</b> (${sMin(L,"4")} phút). Làm dở được lưu lại.</p>`)
   .replace(/(<div class="row c">)(<button class="btn" onclick="sub\('ts'\);openTest)/,d?`$1<button class="btn" onclick="sub('ts');openTest(${cur});sbResume()">▶ Làm tiếp bài đang dở (phần ${NM[d.ph[d.pi]]})</button>$2`:"$1$2")};
-testView=function(){const L=LD[tcur];if(!SB())return o.testView();const md=T&&T.md||SBM;return o.testView().replace(`· ${tMin(L)} phút</div>`,md?`· ${sMin(L,md)} phút</div>`:"</div>")};
+testView=function(){const L=LD[tcur];if(!SB())return o.testView();const md=T&&T.md||SBM;return '<i class="sbtest" hidden></i>'+o.testView().replace(`· ${tMin(L)} phút</div>`,md?`· ${sMin(L,md)} phút</div>`:"</div>")};
 tIntro=function(L){if(!SB())return o.tIntro(L);const S=SB(),hv=tHasV(L),md=SBM,d=sbDraft();let nm="";try{nm=localStorage.getItem("ct_name")||""}catch(e){}
  const ph=md?PHS(md).filter(p=>p!="vw"||hv):[];
  const ds={vw:`gõ phiên âm ${hv?tVPick(L).length:0} từ mới`,ng:"câu 1–10 sách bài tập, có nút bật pinyin",nd:"câu 1–30 sách bài tập",sp:`${NSP(md)} câu thu âm, không gợi ý`};
