@@ -27,7 +27,7 @@ function flip(){show=!show;draw()}function nx(d){const n=fcL().length;i=(i+d+n)%
 function mark(v){known[fcK(fcL()[i])]=v;try{localStorage.setItem("ct_known",JSON.stringify(known))}catch(e){}nx(1)}
 draw();
 const LV={1:15,2:15,3:18},PARTS=["Flashcard","Ngữ pháp trọng tâm","Nghe chép chính tả","Luyện nói"];let olLv=1;
-const SUBS=[["ol","Ôn luyện theo bài"],["ts","Test nhanh"],["fl","Flashcard"],["bt","Bộ thủ"],["py","Phiên âm"],["hk","HSKK nói"],["gm","Game"]];
+const SUBS=[["ol","Học theo giáo trình"],["ts","Test nhanh"],["fl","Flashcard"],["bt","Bộ thủ"],["py","Phiên âm"],["hk","HSKK nói"],["gm","Game"]];
 $("ddlearn").innerHTML=SUBS.map(s=>`<button data-sub="${s[0]}" onclick="event.stopPropagation();goSub('${s[0]}')">${s[1]}</button>`).join("");
 let SUBC="ol";
 function goSub(id){go("learn");sub(id);mMenu(false);const n=$("nilearn");n.classList.remove("open");n.style.pointerEvents="none";setTimeout(()=>n.style.pointerEvents="",300)}

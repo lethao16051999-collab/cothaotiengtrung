@@ -1,0 +1,26 @@
+/* Bố cục mới 10/12/2026 (js/router.js): nút ← trên header, menu gọn 3 mục + nút Mã, trang Ôn thi dạng tab, Ngữ pháp tổng hợp */
+#rbk{flex:none;background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;padding:2px 8px;cursor:pointer;visibility:hidden}
+#nilearn{display:none!important}
+#mbtn{display:none!important}
+@media(max-width:900px){
+ nav{display:flex!important;position:static!important;flex-direction:row!important;background:none!important;box-shadow:none!important;padding:0!important;max-height:none!important;flex:1;gap:0}
+ nav{justify-content:flex-start!important;min-width:0;overflow-x:auto;scrollbar-width:none}nav button{font-size:.85rem!important;padding:6px 7px!important;white-space:nowrap;flex:none}
+}
+@media(max-width:620px){header{gap:4px!important;padding-left:6px!important;padding-right:8px!important}#rbk{padding:2px 4px}.logo{font-size:0;gap:0}.logo img{width:34px;height:34px}nav button{padding:6px 5px!important;font-size:.8rem!important}}
+a.hm-b{text-decoration:none}
+/* Học theo giáo trình */
+#learn .crumb,#learn #lh2{display:none}
+#lp-ol .bookrow{display:none}
+.lvh{display:flex;gap:14px;align-items:center;margin:4px 0 14px}.lvh img{width:70px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.lvh h2{margin:0;border:0;padding:0}.lvh small{color:var(--sub)}
+/* Ôn thi */
+.rtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.rtabs button{flex:none;padding:9px 18px;border-radius:22px;border:1px solid var(--g);background:var(--c);font:inherit;font-weight:700;color:var(--m);cursor:pointer}
+.rtabs button.on{background:var(--g);color:#2a0a14}
+.rgo{display:inline-block;padding:12px 22px;border-radius:24px;background:#7a1f3d;color:#fff;text-decoration:none;font-weight:700}
+.rhint{color:var(--sub);font-size:.92rem}
+/* Ngữ pháp tổng hợp */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rgrid a{display:block;padding:20px 18px;border-radius:16px;background:var(--c);border:1px solid var(--g);color:var(--m);text-decoration:none;font-weight:700;font-size:1.1rem;box-shadow:var(--sh)}
+footer a{color:inherit}
+.shh{margin:4px 0 2px;border:0}

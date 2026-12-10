@@ -9,8 +9,6 @@ const SHELF=[
  {l:4,img:"img/bia-hsk4.webp",t:"HSK 4",s:"Trung cấp · du học"},
  {l:5,img:"img/bia-hsk4.webp",t:"Mở rộng H4",s:"Trung cấp · đời sống"},
  {href:"hsk1/",img:"img/bia-hsk1-chuan.webp",t:"HSK1",s:"Giáo trình chuẩn (标准教程)",n:14,tot:15},
- {href:"on-thi/#hsk6/td",img:"",t:"Ôn thi HSK6 3.0",s:"Ôn luyện · Luyện đề · Sổ tay",zh:"六级",c:"#7a1f3d",n:3,tot:3,unit:"phần"},
- {href:"on-hsk5/",img:"",t:"Ôn HSK 5",s:"Ôn đề · Luyện viết (看图写作)",zh:"五级",c:"#9b2c50",n:4,tot:5,unit:"đề đã có"},
  {href:"tocfl-b1/",img:"",t:"TOCFL B1",s:"Đương đại 3 · 當代中文課程3",zh:"華語",c:"#5c1730",n:9,tot:12}];
 /* tocfl-b1/ = trang luyện TOCFL B1 theo 當代中文課程3: bài khóa, từ vựng trình chiếu, ngữ pháp, đề 50 câu (05/11/2026); n = số bài đã có */
 /* on-hsk5/ = trang Ôn HSK 5, danh sách các trang luyện đề 1–2, 3, 4 (30/10/2026) */
@@ -18,7 +16,7 @@ const SHELF=[
 /* Cuốn có href = trang ôn tập riêng (thư mục hsk1/, 24/10/2026); chỉ hiện ở Ôn luyện theo bài */
 const shN=l=>typeof lvN=="function"?lvN(l):"HSK "+l;
 function shCount(l){if(typeof napOk=="function"&&!napOk(l))return napBai(l).length;const D=LDS[l]||{};return Object.keys(D).filter(n=>D[n]).length}
-function shelfView(pk="olPick",hint="Chọn giáo trình để xem các bài ôn luyện.",cnt=shCount,unit="bài đã có"){return `<p class="shint">${hint}</p><div class="shelf">${SHELF.filter(b=>b.href?pk=="olPick":(b.l<5||LDS[5])).map(b=>{if(b.href)return `<a class="shb" href="${b.href}"><div class="shimg">${b.img?`<img src="${b.img}" alt="Bìa ${b.t} ${b.s}" loading="lazy">`:`<div class="shcv" style="--cc:${b.c}"><span class="zh">${b.zh}</span><b>${b.t}</b><i>Cô Thảo tiếng Trung</i></div>`}</div><b class="sht">${b.t}</b><small>${b.s}</small><span class="pill ok">${b.n}/${b.tot} ${b.unit||unit}</span></a>`;const n=cnt(b.l),tot=LV[b.l]||0;
+function shelfView(pk="olPick",hint="Bấm vào bìa sách để chọn giáo trình.",cnt=shCount,unit="bài đã có"){return `${pk=="olPick"?`<h2 class="shh">📖 Học theo giáo trình</h2>`:""}<p class="shint">${hint}</p><div class="shelf">${SHELF.filter(b=>b.href?pk=="olPick":(b.l<5||LDS[5])).map(b=>{if(b.href)return `<a class="shb" href="${b.href}"><div class="shimg">${b.img?`<img src="${b.img}" alt="Bìa ${b.t} ${b.s}" loading="lazy">`:`<div class="shcv" style="--cc:${b.c}"><span class="zh">${b.zh}</span><b>${b.t}</b><i>Cô Thảo tiếng Trung</i></div>`}</div><b class="sht">${b.t}</b><small>${b.s}</small><span class="pill ok">${b.n}/${b.tot} ${b.unit||unit}</span></a>`;const n=cnt(b.l),tot=LV[b.l]||0;
  const cov=b.img?`<img src="${b.img}" alt="Bìa giáo trình ${b.t}" loading="lazy">`:`<div class="shcv" style="--cc:${b.c}"><span class="zh">${b.zh}</span><b>${b.t}</b><i>Cô Thảo tiếng Trung</i></div>`;
  return `<button class="shb ${n?"":"soon"}" onclick="${pk}(${b.l})"><div class="shimg">${cov}</div><b class="sht">${b.t}</b><small>${b.s}</small><span class="pill ${n?"ok":""}">${n?`${n}/${tot} ${unit}`:"Sắp ra mắt"}</span></button>`}).join("")}</div>`}
 function olPick(l){OLPICK=true;setLv(l);scrollTo(0,0)}
@@ -26,7 +24,7 @@ function olShelf(){OLPICK=false;cur=null;rr();scrollTo(0,0)}
 const _shDrawOl=drawOl;drawOl=function(){
  if(!cur&&!OLPICK){$("lp-ol").innerHTML=shelfView();return}
  if(cur)return _shDrawOl();
- const lb=lvBar;lvBar=()=>`<div class="row shback"><button class="btn o sm" onclick="olShelf()">← Tất cả giáo trình</button><b class="shcur">${shN(olLv)}</b></div>`;
+ const lb=lvBar;lvBar=()=>{const b=SHELF.find(x=>x.l==olLv)||{};return `<div class="lvh">${b.img?`<img src="${b.img}" alt="">`:""}<div><h2>${b.t||shN(olLv)}</h2><small>${b.s?b.s+" · ":""}${LV[olLv]||shCount(olLv)} bài</small></div></div>`};
  try{_shDrawOl()}finally{lvBar=lb}
  if(!shCount(olLv))$("lp-ol").insertAdjacentHTML("beforeend",`<div class="card note">Các bài ${shN(olLv)} đang được biên soạn. Em quay lại sau nhé!</div>`)};
 const _shCrumb=crumbDraw;crumbDraw=function(){_shCrumb();const c=$("crumb");if(!c||SUBC!="ol")return;
