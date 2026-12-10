@@ -12,7 +12,7 @@ const PHS=md=>md=="2"?["ng","sp"]:["vw","nd","sp"];
 const SECS=md=>md=="2"?["ng"]:["ng","dc","vt"];
 const NSP=md=>md=="2"?10:5;
 let SBM=(()=>{try{return localStorage.getItem("ct_sbt_md")||""}catch(e){return ""}})();
-const pMin=(L,p,md)=>{md=md||(T&&T.md)||SBM;const t=SB().t;return p=="vw"?Math.max(3,Math.ceil(tVPick(L).length/4)):p=="sp"?NSP(md):p=="nd"?t.ng+t.dc+t.vt:t[p]};
+const pMin=(L,p,md)=>{md=md||(T&&T.md)||SBM;const t=(SB()||SB(cur)).t;return p=="vw"?Math.max(3,Math.ceil(tVPick(L).length/4)):p=="sp"?NSP(md):p=="nd"?t.ng+t.dc+t.vt:t[p]};
 const sMin=(L,md)=>PHS(md).reduce((a,p)=>a+(p=="vw"&&!tHasV(L)?0:pMin(L,p,md)),0);
 const LX=L=>Object.assign({},L,{tsort:[],tlis:[]});
 const ABC="ABCDEF";
