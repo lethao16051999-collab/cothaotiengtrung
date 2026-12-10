@@ -7,22 +7,30 @@
 <link rel="stylesheet" href="css/hsk4.css?v=6">
 <link rel="stylesheet" href="css/nav.css?v=2">
 <link rel="stylesheet" href="css/cham.css?v=6">
-<link rel="stylesheet" href="css/home.css?v=8">
+<link rel="stylesheet" href="css/home.css?v=9">
 <link rel="stylesheet" href="css/np.css?v=2">
 <link rel="stylesheet" href="css/router.css?v=4">
 </head><body>
 <header><button id="rbk" aria-label="Quay lại" onclick="rBack()">←</button><div class="logo" onclick="location.hash=''" style="cursor:pointer"><img alt="Logo" src="img/logo.webp">Cô Thảo tiếng Trung</div><nav id="nav"></nav><button id="mbtn" aria-label="Mở menu" onclick="mMenu()">☰</button></header>
 <main>
 <section id="home" class="on">
-<div class="hero hm">
-<div class="hm-brand"><img alt="Logo Tiếng Trung Cô Thảo" src="img/logo.webp"><div class="zh">学好中文，用得上</div><h1>Cô Thảo tiếng Trung</h1>
-<p>Học đúng trọng tâm, dùng được ngay – từ người mới bắt đầu đến tiếng Trung công việc.</p></div>
-<div class="hm-col">
+<div class="hero hm2" id="hm2">
+<div class="h2-l">
+<div class="h2-zh zh">学好中文，用得上</div>
+<h1>Cô Thảo<br>tiếng Trung<svg class="h2-sun" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="32" cy="32" r="13"/><path d="M27 30h.01M37 30h.01M26.5 36q5.5 5 11 0"/><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M13.6 50.4l5-5M45.4 18.6l5-5"/></g></svg></h1>
+<p>Học đúng trọng tâm, dùng được ngay – từ người mới bắt đầu đến tiếng Trung công việc.</p>
+<button class="h2-go" id="h2go" onclick="hmGo(1)">Vào học <span aria-hidden="true">→</span></button>
+<div class="h2-menu" id="h2menu" hidden>
 <a class="hm-b" href="#hoc"><span class="hm-i">📖</span><span class="hm-t">Học tiếng Trung</span><span class="hm-a">›</span></a>
 <button class="hm-b" onclick="pptOpen()"><span class="hm-i">📊</span><span class="hm-t">PPT giáo trình</span><span class="hm-a">›</span></button>
 <button class="hm-b" onclick="thiOpen()"><span class="hm-i">🎯</span><span class="hm-t">Ôn thi 3.0</span><span class="hm-a">›</span></button>
 <a class="hm-b" href="on-tap/hanh-trinh.html"><span class="hm-i">📝</span><span class="hm-t">Ngữ pháp tổng hợp</span><span class="hm-a">›</span></a>
-</div></div>
+<button class="h2-close" onclick="hmGo(0)">‹ Thu gọn</button>
+</div>
+</div>
+<div class="h2-r"><span class="h2-ring" aria-hidden="true"></span><img alt="Cô Lê Phương Thảo cùng bộ giáo trình New HSK" src="img/co-thao-hero.webp?v=3" width="648" height="900"></div>
+<svg class="h2-cloud" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120q20-46 90-58 30-50 90-28 40-40 100-4 40-36 96-8 52-30 96 10 70-14 128 26v62z"/></svg>
+</div>
 </section>
 
 <section id="about">
@@ -124,7 +132,7 @@
 <script src="js/np1.js?v=3"></script>
 <script src="js/nhom.js?v=2"></script>
 <script src="js/lop.js?v=2"></script>
-<script src="js/home.js?v=5"></script>
+<script src="js/home.js?v=6"></script>
 <script src="data/ppt.js?v=10"></script>
 <script src="js/ppt.js?v=6"></script>
 <script src="js/nhac.js?v=2"></script>

@@ -55,3 +55,49 @@
 .hm-t small{display:block;font:600 .85rem var(--ui,Nunito,sans-serif);color:#8e2a4f}
 .ppt-l li.ppt-x2{background:#fff7e0;border-color:#c9a227}
 .ppt-xt{background:#fff7e0;border:2px solid #c9a227;border-radius:14px;padding:8px 10px 2px;margin:0 0 12px}.ppt-xt>b{color:#5c1730;display:block;margin:0 4px 6px}.ppt-xt .ppt-l{margin:0}.ppt-b .ppt-xs{display:block;color:#8a5a00;font-weight:700}
+/* ===== Trang chủ kiểu banner (10/12/2026): chữ trái, ảnh cô Thảo phải, nút "Vào học" mở 4 mục ===== */
+#lebn{display:none!important} /* bỏ dải lời chúc + Khám phá văn hóa */
+.hero.hm2{--dd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 30l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z'/%3E%3Ccircle cx='170' cy='40' r='14'/%3E%3Cpath d='M150 150q10-20 20 0t20 0M40 170h30M55 155v30M120 90l10 10M130 90l-10 10M95 200q8-12 16 0'/%3E%3Crect x='180' y='170' width='22' height='28' rx='8'/%3E%3Cpath d='M191 166v4M191 198v6'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.06' font-family='serif' font-size='30'%3E%3Ctext x='70' y='60'%3E中%3C/text%3E%3Ctext x='18' y='125'%3E学%3C/text%3E%3Ctext x='150' y='120'%3E文%3C/text%3E%3C/g%3E%3C/svg%3E");
+ display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;gap:0;text-align:left;padding:0;
+ width:min(1360px,calc(100vw - 24px));margin-left:50%;transform:translateX(-50%);min-height:min(600px,78vh);
+ background:var(--dd),radial-gradient(120% 90% at 80% 40%,#a2385f 0,transparent 60%),linear-gradient(135deg,#4f1229,#7a1f45 55%,#8e2a4f);border-radius:32px}
+.hero.hm2:before{right:2%;top:-30px;font-size:22rem;opacity:.06}
+.h2-l{position:relative;z-index:2;align-self:center;padding:56px 24px 64px clamp(24px,6vw,84px)}
+.h2-zh{display:inline-block;color:#f3d77a!important;font-size:1.25rem;letter-spacing:.18em;background:rgba(255,255,255,.08);border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:6px 16px}
+.hero.hm2 h1{position:relative;margin:18px 0 14px;font:900 clamp(2.4rem,5.2vw,4.3rem)/1.08 var(--ui,Nunito,sans-serif);color:#fff;letter-spacing:-.01em}
+.h2-sun{display:inline-block;width:.95em;height:.95em;margin-left:.15em;vertical-align:-.05em;color:#f3d77a;animation:h2spin 18s linear infinite}
+@keyframes h2spin{to{transform:rotate(360deg)}}
+.hero.hm2 p{margin:0 0 28px;max-width:470px;font-size:1.15rem;line-height:1.65;color:#f6e7ec}
+.h2-go{display:inline-flex;align-items:center;gap:12px;border:0;border-radius:16px;padding:16px 34px;background:#c9a227;color:#3a0f20;font:900 1.3rem var(--ui,Nunito,sans-serif);cursor:pointer;box-shadow:0 5px 0 #8a6a10,0 12px 24px rgba(0,0,0,.25);transition:transform .12s,box-shadow .12s,background .12s}
+.h2-go:hover{background:#ddb73a;transform:translateY(-2px)}
+.h2-go:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6a10}
+.h2-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.h2-go span{transition:transform .15s}.h2-go:hover span{transform:translateX(4px)}
+.h2-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;animation:h2in .3s ease-out}
+.h2-menu[hidden]{display:none}.h2-go[hidden]{display:none}
+.h2-menu .hm-b{min-height:62px;font-size:1.1rem;padding:10px 14px;gap:10px}
+.h2-close{grid-column:1/-1;justify-self:start;border:0;background:none;color:#f3d77a;font:700 .95rem var(--ui,Nunito,sans-serif);cursor:pointer;padding:4px 2px}
+.h2-close:hover{text-decoration:underline}
+@keyframes h2in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.h2-r{position:relative;display:flex;justify-content:center;align-items:flex-end;min-width:0}
+.h2-r img{position:relative;z-index:1;display:block;width:auto;height:auto;max-width:100%;max-height:min(560px,74vh);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.h2-ring{position:absolute;left:50%;bottom:12%;width:min(440px,82%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#c9a227 0,#b38a1c 62%,transparent 63%);box-shadow:0 0 0 14px rgba(201,162,39,.18),0 0 0 30px rgba(201,162,39,.08)}
+.h2-chip{position:absolute;z-index:2;background:#fbf5e6;color:#5c1730;border-radius:14px;padding:8px 14px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.25);animation:h2fl 4s ease-in-out infinite}
+.h2-chip1{top:16%;left:8%;font:700 1.5rem var(--han,"Noto Serif SC",serif);color:#7a1f45}
+.h2-chip2{bottom:22%;right:4%;font:800 .95rem var(--ui,Nunito,sans-serif);animation-delay:-2s}
+@keyframes h2fl{50%{transform:translateY(-8px)}}
+.h2-cloud{position:absolute;z-index:3;right:0;bottom:-1px;width:62%;height:70px;fill:#fbf5e6;opacity:.96;pointer-events:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .h2-cloud{fill:var(--k)}}
+@media(prefers-reduced-motion:reduce){.h2-sun,.h2-chip,.h2-menu{animation:none}}
+@media(max-width:860px){
+ .hero.hm2{grid-template-columns:1fr;min-height:0;border-radius:24px;width:calc(100vw - 20px)}
+ .h2-l{padding:30px 20px 8px;text-align:center}
+ .hero.hm2 p{margin:0 auto 22px;font-size:1rem}
+ .h2-menu{grid-template-columns:1fr;margin:0 auto;text-align:left}
+ .h2-close{justify-self:center}
+ .h2-r{height:340px;margin-top:10px}
+ .h2-r img{max-height:340px}
+ .h2-ring{width:270px;bottom:6%}
+ .h2-chip1{top:8%;left:8%;font-size:1.2rem}.h2-chip2{bottom:16%;right:4%;font-size:.8rem}
+ .h2-cloud{width:100%;height:46px}
+}
