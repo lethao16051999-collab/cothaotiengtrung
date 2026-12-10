@@ -416,7 +416,7 @@ function renderMap(){
     h+=lvlBtn(L,locked,right);
   });
   h+=`</div><p class="lead" style="margin-top:8px;font-size:13px">Xem hết flashcard để mở 3 trò ôn tập. Chơi đủ 3 trò để mở bài test.</p>
-  <div class="row" style="margin-top:16px"><button class="btn ghost" onclick="renderNotebook()">📒 Sổ lỗi sai (${S.mistakes.length})</button><span class="spacer"></span><button class="btn ghost" onclick="resetAll()">Chơi lại từ đầu</button></div>`;
+  <div class="row" style="margin-top:16px"><span class="spacer"></span><button class="btn ghost" onclick="resetAll()">Chơi lại từ đầu</button></div>`;
   app.innerHTML=h; window.scrollTo(0,0);
 }
 let _resetArmed=false;
@@ -545,7 +545,7 @@ function endLevel(id,c,n,gained,extra={}){
   save(); updateHeader();
   const nx=nextOf(id);
   const lvMist=S.mistakes.filter(m=>m.lv===id);
-  const msgs=["Cố lên, làm lại sẽ tốt hơn!","Khá rồi, ôn lại sổ lỗi sai nhé!","Giỏi lắm!","Xuất sắc!"];
+  const msgs=["Cố lên, làm lại sẽ tốt hơn!","Khá rồi, xem lại câu sai nhé!","Giỏi lắm!","Xuất sắc!"];
   app.innerHTML=`<div class="card" style="text-align:center">
     <div class="badge">${levelName(id)}</div>
     <div class="big-stars">${starsStr(st)}</div>

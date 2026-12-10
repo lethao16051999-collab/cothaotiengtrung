@@ -500,7 +500,7 @@ function renderMap(){
   h+=`<h3 class="sec">Phần 1 · 67 từ cốt lõi theo 4 mảng chủ đề của đề</h3><div class="levels">${LV2.map(lvlBtn).join("")}</div>
   <p class="lead" style="margin-top:8px;font-size:13px">Xem hết thẻ của một chủ đề để mở 3 trò ôn tập. Chơi đủ 3 trò để mở bài test.</p>`;
   h+=`<h3 class="sec">Phần 2 · Cấu trúc và Viết trọng tâm (câu 91–100)</h3><div class="levels">${LVW.map(lvlBtn).join("")}</div>
-  <div class="row" style="margin-top:16px"><button class="btn ghost" onclick="renderNotebook()">📒 Sổ lỗi sai (${S.mistakes.length})</button><span class="spacer"></span><button class="btn ghost" onclick="resetAll()">Chơi lại từ đầu</button></div>`;
+  <div class="row" style="margin-top:16px"><span class="spacer"></span><button class="btn ghost" onclick="resetAll()">Chơi lại từ đầu</button></div>`;
   app.innerHTML=h; window.scrollTo(0,0);
 }
 let _resetArmed=false;
@@ -685,7 +685,7 @@ function endLevel(id,c,n,gained,extra={}){
   save(); updateHeader();
   const nx=nextOf(id);
   const lvMist=S.mistakes.filter(m=>m.lv===id);
-  const msgs=["Cố lên, làm lại sẽ tốt hơn!","Khá rồi, ôn lại sổ lỗi sai nhé!","Giỏi lắm!","Xuất sắc!"];
+  const msgs=["Cố lên, làm lại sẽ tốt hơn!","Khá rồi, xem lại câu sai nhé!","Giỏi lắm!","Xuất sắc!"];
   const back=(id==="w2"||id==="w3")?`<button class="btn gold" onclick="renderWrite('${id}')">✍ Tự viết bài →</button>`:nx?`<button class="btn" onclick="go('${nx.id}')">${esc(nx.name)} →</button>`:`<button class="btn gold" onclick="renderMap()">Về bản đồ</button>`;
   app.innerHTML=`<div class="card" style="text-align:center">
     <div class="badge">${esc(levelName(id))}</div>
