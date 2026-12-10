@@ -1,121 +1,168 @@
 /* ===== Test nhanh HSK3 gộp đề SBT (từ 10/12/2026) =====
-   Bài có SBT3[bài] (data/hsk3/sbt.js): Chữ Hán → Nghe → Đọc → Viết (đề SBT) → Nói (5 lượt thu âm, máy chấm).
-   Mỗi phần có đồng hồ riêng như thi thật; hết giờ tự khóa phần đó và sang phần sau, không quay lại.
-   Kết quả 3 điểm /10: Chữ Hán · Nghe–Đọc–Viết · Nói. Câu đặt câu 28–30 gửi cô chấm, không tính điểm máy. */
+   Bài có SBT3[bài] (data/hsk3/sbt.js). Học sinh chọn cách làm:
+   - 2 kỹ năng Nghe–Nói: Chữ Hán (được bỏ qua) → Nghe (có nút bật pinyin) → Nói.
+   - 4 kỹ năng Nghe–Nói–Đọc–Viết: Chữ Hán → Nghe → Đọc → Viết → Nói (không có pinyin).
+   Mỗi phần có đồng hồ riêng như thi thật; hết giờ tự khóa phần đó và sang phần sau.
+   Bài làm tự lưu trên máy mỗi 5 giây; nút "Lưu bài" dừng đồng hồ, lưu cả lên tiến trình (học viên có mã thì làm tiếp được trên máy khác).
+   Câu đặt câu 28–30 gửi về cô chấm (mục lỗi/bài làm của học viên), không tính điểm máy. */
 (function(){
-const SB=()=>olLv==3&&window.SBT3&&tcur&&SBT3[tcur];
-const PH=[["vw","Chữ Hán"],["ng","Nghe"],["dc","Đọc"],["vt","Viết"],["sp","Nói"]];
+const SB=n=>olLv==3&&window.SBT3&&SBT3[n||tcur];
+const NM={vw:"Chữ Hán",ng:"Nghe",dc:"Đọc",vt:"Viết",sp:"Nói"};
+const PHS=md=>md=="2"?["vw","ng","sp"]:["vw","ng","dc","vt","sp"];
+let SBM=(()=>{try{return localStorage.getItem("ct_sbt_md")||""}catch(e){return ""}})();
 const pMin=(L,p)=>p=="vw"?Math.max(3,Math.ceil(tVPick(L).length/4)):p=="sp"?5:SB().t[p];
-const sMin=L=>PH.reduce((a,[p])=>a+(p=="vw"&&!tHasV(L)?0:pMin(L,p)),0);
+const sMin=(L,md)=>PHS(md).reduce((a,p)=>a+(p=="vw"&&!tHasV(L)?0:pMin(L,p)),0);
 const LX=L=>Object.assign({},L,{tsort:[],tlis:[]});
 const ABC="ABCDEF";
 let SBA=null;
-const o={testView,tIntro,tStart,tBody,tSubmit,tStop,tVDone};
-/* danh sách câu tự chấm của đề */
-const sbQ=S=>{const a=[];["ng","dc"].forEach(s=>S[s].forEach(p=>p.q.forEach(q=>a.push({s,n:q[0],k:q[3],q,p}))));S.vt.forEach(q=>a.push({s:"vt",n:q[0],k:q[4],q}));return a};
-const sbOk=(x)=>{const v=String(T.sb[x.n]||"").replace(/\s/g,"");return v===x.k};
+const o={testView,tIntro,tStart,tBody,tSubmit,tStop,tVDone,vTn};
+const sbQ=(S,ph)=>{const a=[];["ng","dc"].forEach(s=>S[s].forEach(p=>p.q.forEach(q=>a.push({s,n:q[0],k:q[3],q,p}))));S.vt.forEach(q=>a.push({s:"vt",n:q[0],k:q[4],q}));return ph?a.filter(x=>ph.includes(x.s)):a};
+const sbOk=x=>String(T.sb[x.n]||"").replace(/\s/g,"")===x.k;
+const cph=()=>T.ph[T.pi];
 
 const css=document.createElement("style");css.textContent=`
 .sbtb{border-collapse:collapse;margin:6px 0}.sbtb td,.sbtb th{font-size:.95rem;font-weight:400;color:inherit;padding:5px 12px;border-bottom:1px solid #e6d8bb;text-align:left}.sbtb th{font-weight:700}
-.sbst{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.sbst span{padding:4px 12px;border-radius:99px;background:#f1e6d4;font-size:.9rem}.sbst .on{background:var(--m,#8e2a4f);color:#fff;font-weight:700}.sbst .ok{opacity:.5}
+.sbmd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}.sbmd button{border:2px solid #e3d6bd;background:#fff;border-radius:12px;padding:12px;text-align:left;font:inherit}.sbmd button b{display:block;font-size:1.05rem}.sbmd button.on{border-color:var(--m,#8e2a4f);background:#f7e6ec}
+.sbdr{border:2px solid #c9a227;background:#fff8e1;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.sbst{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.sbst span{padding:4px 12px;border-radius:99px;background:#f1e6d4;font-size:.9rem}.sbst .on{background:var(--m,#8e2a4f);color:#fff;font-weight:700}.sbst .ok{opacity:.5}
+.sbtl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px}
 .sbpic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.sbpic figure{margin:0;display:flex;gap:6px;align-items:center}.sbpic img{width:100%;max-height:150px;object-fit:contain;border-radius:6px}
 .sbbank{border:1px dashed #d9c9a8;border-radius:10px;padding:10px 14px;font-size:1.15rem;line-height:1.9;margin:6px 0}
 .sbp{background:#fbf3e4;border-radius:10px;padding:10px 14px;font-size:1.12rem;line-height:1.8;margin:6px 0}
 .sbq{font-size:1.2rem}.sbo{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
 .sbo button{border:2px solid #e3d6bd;background:#fff;border-radius:10px;padding:8px 14px;min-height:44px;font-size:1.1rem}.sbo button.sel{border-color:var(--m,#8e2a4f);background:#f7e6ec;font-weight:700}
 .sbo button.right{border-color:#2e7d4f;background:#e5f4ea}.sbo button:disabled{cursor:default;color:inherit;opacity:1}.sbo button.x{opacity:.35}
+.sbpy ruby{ruby-position:over;margin:0 .1em}.sbpy rt{font:600 .74em "Be Vietnam Pro",sans-serif;color:#8e2a4f}.sbpy .sbq,.sbpy .sbo button{line-height:2.1}
 .sbin{font:1.2rem "Noto Sans SC",sans-serif;width:4.2em;text-align:center;border:2px solid #e3d6bd;border-radius:8px;padding:4px}
 .sbdat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}.sbdat img{width:150px;border-radius:6px}
 .sbdat input{width:100%;font:1.1rem "Noto Sans SC",sans-serif;border:2px solid #e3d6bd;border-radius:8px;padding:8px}
 .sbau{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sbbar{flex:1;min-width:120px;height:8px;background:#eadfcb;border-radius:9px;overflow:hidden}.sbbar i{display:block;height:100%;width:0;background:var(--m,#8e2a4f)}
-@media(max-width:600px){.sbpic,.sbdat{grid-template-columns:minmax(0,1fr)}}`;document.head.appendChild(css);
+@media(max-width:600px){.sbpic,.sbdat,.sbmd{grid-template-columns:minmax(0,1fr)}}`;document.head.appendChild(css);
 
-function auStop(){if(SBA){try{SBA.pause()}catch(e){}}}
-window.sbPlay=function(){const S=SB();if(!S||!T||T.aud)return;SBA=new Audio(S.au);
- SBA.ontimeupdate=()=>{const b=$("sbpb");if(b&&SBA.duration)b.style.width=(SBA.currentTime/SBA.duration*100)+"%"};
- SBA.onended=()=>{const t=$("sbat");if(t)t.textContent="Đã nghe xong. Em kiểm tra lại đáp án."};
- SBA.play().then(()=>{T.aud=1;rr()}).catch(()=>{const t=$("sbat");if(t)t.textContent="Chưa phát được, em bấm lại."})};
+/* pinyin trên chữ Hán (chế độ 2 kỹ năng) */
+function rb(s){const S=SB();if(!T||!T.py||!S||!S.py)return s;
+ return s.replace(/[一-鿿]+/g,r=>{const p=(S.py[r]||"").split(" ");return p.length==r.length?[...r].map((c,i)=>`<ruby>${c}<rt>${p[i]}</rt></ruby>`).join(""):r})}
+window.sbPy=function(){if(T){T.py=!T.py;rr()}};
+
+/* ---- lưu bài làm dở ---- */
+const DK=n=>"ct_sbtd_"+olLv+"_"+(n||tcur);
+const jp=s=>{try{return JSON.parse(s)}catch(e){return null}};
+function sbSave(sync){if(!T||!T.sbt||T.done)return;if(SBA&&!SBA.paused)T.aut=SBA.currentTime;const s=JSON.stringify(T),ts=Date.now();
+ try{localStorage.setItem(DK(),JSON.stringify({ts,s}))}catch(e){}
+ if(sync){const r=ldN(tcur);r.sbd={ts,end:(r.sbd&&r.sbd.end)||0,s};svN(tcur,r)}}
+function sbDraft(n){let loc=null;try{loc=jp(localStorage.getItem(DK(n)))}catch(e){}const c=ldN(n||tcur).sbd,end=(c&&c.end)||0;
+ const a=loc&&loc.s&&loc.ts>end?loc:null,b=c&&c.s&&c.ts>end?c:null,d=a&&b?(a.ts>=b.ts?a:b):(a||b);return d?jp(d.s):null}
+function sbClear(){try{localStorage.removeItem(DK())}catch(e){}const r=ldN(tcur);if(r.sbd){r.sbd={ts:r.sbd.ts,end:Date.now(),s:""};svN(tcur,r)}}
+setInterval(()=>sbSave(),5000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)sbSave()});
+addEventListener("pagehide",()=>sbSave());
+function tick(){TIV=setInterval(()=>{if(!T||T.done)return tStop();T.left--;const e=$("tm");if(e){e.textContent=tClock();e.classList.toggle("low",T.left<=120)}if(T.left<=0)tSubmit(true)},1000)}
+window.sbPause=function(){if(!T)return;sbSave(1);tStop();T=null;rr();scrollTo(0,0)};
+window.sbResume=function(){const d=sbDraft();if(!d)return rr();T=d;T.done=false;if(cph()=="ng"&&T.aud&&!T.aue)T.aup=1;tStop();tick();rr();scrollTo(0,0)};
+window.sbMode=function(m){SBM=m;try{localStorage.setItem("ct_sbt_md",m)}catch(e){}rr()};
+
+/* ---- bài nghe: 1 lượt, lưu được chỗ đang nghe ---- */
+function auStop(){if(SBA){try{if(T&&!SBA.paused)T.aut=SBA.currentTime;SBA.pause()}catch(e){}}}
+window.sbPlay=function(){const S=SB();if(!S||!T||(T.aud&&!T.aup))return;const st=T.aup?Math.max(0,(T.aut||0)-2):0;
+ SBA=new Audio(S.au+(st?"#t="+st.toFixed(1):""));
+ SBA.ontimeupdate=()=>{if(T)T.aut=SBA.currentTime;const b=$("sbpb");if(b&&SBA.duration)b.style.width=(SBA.currentTime/SBA.duration*100)+"%"};
+ SBA.onended=()=>{if(T)T.aue=1;const t=$("sbat");if(t)t.textContent="Đã nghe xong. Em kiểm tra lại đáp án."};
+ SBA.play().then(()=>{T.aud=1;T.aup=0;rr()}).catch(()=>{const t=$("sbat");if(t)t.textContent="Chưa phát được, em bấm lại."})};
 window.sbPick=function(n,v){if(!T||T.done)return;T.sb[n]=v;rr()};
 window.sbIn=function(n,el){if(T&&!T.done)T.sb[n]=el.value};
 
-/* chuyển phần: khóa phần đang làm, đặt lại đồng hồ */
-function sbNext(){const L=LD[tcur];if(PH[T.pi][0]=="vw")T.vok=true;if(PH[T.pi][0]=="ng")auStop();
- T.pi++;if(T.pi>=PH.length)return tSubmit(true,1);T.left=pMin(L,PH[T.pi][0])*60;rr();scrollTo(0,0)}
-window.sbGo=function(){const nm=PH[T.pi][1];ask(`Nộp phần ${nm}? Nộp rồi không quay lại được.`,sbNext)};
+/* ---- chuyển phần ---- */
+function sbNext(){const L=LD[tcur];if(cph()=="vw")T.vok=true;if(cph()=="ng")auStop();
+ T.pi++;if(T.pi>=T.ph.length)return tSubmit(true,1);T.left=pMin(L,cph())*60;sbSave(1);rr();scrollTo(0,0)}
+window.sbGo=function(){ask(`Nộp phần ${NM[cph()]}? Nộp rồi không quay lại được.`,sbNext)};
+window.sbSkip=function(){ask("Bỏ qua phần Chữ Hán? Phần này sẽ không tính điểm.",()=>{T.vw=[];T.vin=[];T.vsk=1;sbNext()})};
 
-testView=function(){const L=LD[tcur];if(!SB())return o.testView();return o.testView().replace(`· ${tMin(L)} phút</div>`,`· ${sMin(L)} phút</div>`)};
-tIntro=function(L){if(!SB())return o.tIntro(L);const S=SB(),hv=tHasV(L),nv=hv?tVPick(L).length:0;
- return o.tIntro(L).replace(/<b>Bài kiểm tra[\s\S]*?Hết giờ bài tự nộp\.<\/p>/,`<b>Bài kiểm tra Bài ${tcur} · ${sMin(L)} phút</b>
-<p>Làm lần lượt 5 phần, mỗi phần có đồng hồ riêng như thi thật. Hết giờ phần nào thì tự chuyển sang phần sau, <b>không quay lại được</b>.</p>
-<table class="sbtb"><tr><th>Phần</th><th>Nội dung</th><th>Thời gian</th></tr>
-${hv?`<tr><td>Chữ Hán</td><td>Nhìn chữ Hán, gõ phiên âm ${nv} từ mới</td><td>${pMin(L,"vw")} phút</td></tr>`:""}
-<tr><td>Nghe</td><td>Câu 1–10 (đề sách bài tập, nghe 1 lượt)</td><td>${S.t.ng} phút</td></tr>
-<tr><td>Đọc</td><td>Câu 11–24</td><td>${S.t.dc} phút</td></tr>
-<tr><td>Viết</td><td>Câu 25–30</td><td>${S.t.vt} phút</td></tr>
-<tr><td>Nói</td><td>5 lượt, không gợi ý, mỗi lượt nói tối đa 2 lần</td><td>5 phút</td></tr></table>
-<p>Chấm 3 điểm /10: <b>Chữ Hán · Nghe–Đọc–Viết · Nói</b>, mỗi phần đạt từ 8/10. Câu 28–30 (đặt câu) cô chấm riêng.</p>`).replace(/<p><b>Em chọn cách làm bài:[\s\S]*?<\/div>/,"")};
-tStart=function(){o.tStart();if(!SB()||!T||T.done)return;const L=LD[tcur];
- Object.assign(T,{sbt:1,sb:{},pi:tHasV(L)?0:1,so:[],li:[],aud:0});T.left=pMin(L,PH[T.pi][0])*60;rr()};
+vTn=function(L,r){const h=o.vTn(L,r);if(!SB(cur))return h;const d=sbDraft(cur);
+ return h.replace(/<p>Kiểm tra vận dụng toàn bài[\s\S]*?<\/p>/,`<p>Đề kiểm tra theo sách bài tập, có đồng hồ từng phần như thi thật. Chọn <b>2 kỹ năng Nghe–Nói</b> (${sMin(L,"2")} phút) hoặc <b>4 kỹ năng Nghe–Nói–Đọc–Viết</b> (${sMin(L,"4")} phút). Làm dở được lưu lại.</p>`)
+  .replace(/(<div class="row c">)(<button class="btn" onclick="sub\('ts'\);openTest)/,d?`$1<button class="btn" onclick="sub('ts');openTest(${cur});sbResume()">▶ Làm tiếp bài đang dở (phần ${NM[d.ph[d.pi]]})</button>$2`:"$1$2")};
+testView=function(){const L=LD[tcur];if(!SB())return o.testView();const md=T&&T.md||SBM||"4";return o.testView().replace(`· ${tMin(L)} phút</div>`,`· ${sMin(L,md)} phút</div>`)};
+tIntro=function(L){if(!SB())return o.tIntro(L);const S=SB(),hv=tHasV(L),nv=hv?tVPick(L).length:0,md=SBM,d=sbDraft();
+ const row=(p,t,m)=>`<tr><td>${NM[p]}</td><td>${t}</td><td>${m} phút</td></tr>`;
+ const tb=md?`<table class="sbtb"><tr><th>Phần</th><th>Nội dung</th><th>Thời gian</th></tr>
+${hv?row("vw",`Nhìn chữ Hán, gõ phiên âm ${nv} từ mới${md=="2"?" <b>(được bỏ qua)</b>":""}`,pMin(L,"vw")):""}
+${row("ng","Câu 1–10 sách bài tập, nghe 1 lượt"+(md=="2"?", <b>có nút bật pinyin</b>":""),S.t.ng)}
+${md=="4"?row("dc","Câu 11–24",S.t.dc)+row("vt","Câu 25–30 (câu 28–30 đặt câu, cô chấm)",S.t.vt):""}
+${row("sp","5 lượt thu âm, không gợi ý, mỗi lượt nói tối đa 2 lần",5)}</table>
+<p>Tổng <b>${sMin(L,md)} phút</b>. Chấm theo từng phần, mỗi phần đạt từ 8/10.${md=="2"?" Em có thể <b>bỏ qua phần Chữ Hán</b> nếu chỉ học phiên âm.":""}</p>
+<p>💾 Bài tự lưu trên máy. Muốn nghỉ thì bấm <b>Lưu bài, làm tiếp sau</b>: đồng hồ dừng lại, lần sau vào làm tiếp đúng chỗ đó.${md=="4"?" Gợi ý chia 2 lần: <b>lần 1</b> Chữ Hán + Nghe, <b>lần 2</b> Đọc + Viết + Nói.":""}</p>`:`<p class="bad">Em chọn cách học ở trên để xem các phần của bài.</p>`;
+ return o.tIntro(L).replace(/<b>Bài kiểm tra[\s\S]*?Hết giờ bài tự nộp\.<\/p>/,`${d?`<div class="sbdr"><b>Em đang làm dở bài này</b> · đang ở phần ${NM[d.ph[d.pi]]}, còn ${Math.floor(d.left/60)} phút ${d.left%60} giây.<div class="row" style="margin-top:8px"><button class="btn" onclick="sbResume()">▶ Làm tiếp</button></div><small>Hoặc bấm "Bắt đầu làm bài" ở dưới để làm lại từ đầu.</small></div>`:""}
+<b>Bài kiểm tra Bài ${tcur}</b>
+<p>Em chọn cách học:</p><div class="sbmd"><button class="${md=="2"?"on":""}" onclick="sbMode('2')"><b>🎧 Tôi học 2 kỹ năng</b>Nghe – Nói (học phiên âm)</button><button class="${md=="4"?"on":""}" onclick="sbMode('4')"><b>📚 Tôi học 4 kỹ năng</b>Nghe – Nói – Đọc – Viết (học chữ Hán)</button></div>${tb}`)
+  .replace(/<p><b>Em chọn cách làm bài:[\s\S]*?<\/div>/,"")};
+tStart=function(){if(SB()&&!SBM){alert0();return}o.tStart();if(!SB()||!T||T.done)return;const L=LD[tcur];
+ try{localStorage.removeItem(DK())}catch(e){}const r=ldN(tcur);if(r.sbd){r.sbd.end=Date.now();r.sbd.s="";svN(tcur,r)}
+ const ph=PHS(SBM).filter(p=>p!="vw"||tHasV(L));
+ Object.assign(T,{sbt:1,md:SBM,ph,pi:0,sb:{},so:[],li:[],aud:0,py:0});T.left=pMin(L,ph[0])*60;sbSave(1);rr()};
+function alert0(){ask("Em chọn cách học trước: 2 kỹ năng (Nghe–Nói) hay 4 kỹ năng (Nghe–Nói–Đọc–Viết).",()=>{})}
 tStop=function(){o.tStop();auStop()};
 tVDone=function(){if(T&&T.sbt)return sbGo();return o.tVDone()};
 tSubmit=function(auto,f){if(!T||!T.sbt||T.done)return o.tSubmit(auto,f);
- if(auto&&!f&&T.pi<PH.length-1)return sbNext();
+ if(auto&&!f&&T.pi<T.ph.length-1)return sbNext();
  if(!auto&&!f){const miss=T.sp.filter((_,k)=>T.spk[k]==null).length;if(miss)return ask(`Còn ${miss} lượt nói chưa làm. Vẫn nộp bài?`,()=>tSubmit(false,1))}
- tStop();if(curRec){try{curRec.stop()}catch(e){}}const L=LD[tcur],S=SB(),Q=sbQ(S);
+ tStop();if(curRec){try{curRec.stop()}catch(e){}}const L=LD[tcur],S=SB(),Q=sbQ(S,T.ph);
  T.vsc=T.vw.map((wi,k)=>pyScore(L.words[wi][1],T.vin[k],L.words[wi][0]));const v=T.vsc.reduce((x,y)=>x+y,0)/2;
  const ok=Q.filter(sbOk).length,c=T.sp.filter((_,k)=>T.spk[k]===true).length;
- T.res={a:0,b:0,c,v,auto,sb:ok,sbn:Q.length};T.done=true;T.at=new Date();
+ T.res={a:0,b:0,c,v,auto,sb:ok,sbn:Q.length};T.done=true;T.at=new Date();sbClear();
  const r=ldN(tcur);r.test=Math.round((ok+c)/(Q.length+5)*100);r.tsb=Math.round(ok/Q.length*100);if(T.vw.length)r.tvw=Math.round(v/T.vw.length*100);svN(tcur,r);
  try{if(typeof trkIn=="function"&&trkIn()){const b=tcur,all=nsAll(L);
   T.vw.forEach((wi,k)=>{if(T.vsc[k]<2){const w=L.words[wi];trkErr("Test · Gõ phiên âm",w[0],T.vin[k]||"(bỏ trống)",w[1]+" · "+w[3],b)}});
-  Q.forEach(x=>{if(!sbOk(x))trkErr("Test · SBT "+({ng:"Nghe",dc:"Đọc",vt:"Viết"})[x.s],"Câu "+x.n+(x.q[1]?": "+x.q[1].replace(/<[^>]+>/g," "):""),T.sb[x.n]||"(bỏ trống)",x.k,b)});
-  S.dat.forEach(d=>trkErr("Test · Đặt câu (cô chấm)","Câu "+d[0]+" · dùng từ "+d[1],T.sb[d[0]]||"(bỏ trống)","Câu mẫu: "+d[3],b));
+  Q.forEach(x=>{if(!sbOk(x))trkErr("Test · SBT "+NM[x.s],"Câu "+x.n+(x.q[1]?": "+x.q[1].replace(/<[^>]+>/g," "):""),T.sb[x.n]||"(bỏ trống)",x.k,b)});
+  if(T.ph.includes("vt"))S.dat.forEach(d=>trkErr("Test · Đặt câu (cô chấm)","Câu "+d[0]+" · dùng từ "+d[1],T.sb[d[0]]||"(bỏ trống)","Câu mẫu: "+d[3],b));
   T.sp.forEach((ix,k)=>{if(T.spk[k]!==true){const t=all[ix].t;trkErr("Test · Nói",t.vi,T.spr[k]?(TRKHEARD["t"+k]||""):"(chưa nói)",t.r[0],b)}});
   const f1=n=>String(Math.round(n*10)/10).replace(".",",");
-  trkEv({t:"Nộp test",lv:trkLv(),b,s:(T.vw.length?`Chữ Hán ${f1(v/T.vw.length*10)}/10 · `:"")+`NĐV ${f1(ok/Q.length*10)}/10 · Nói ${f1(c*2)}/10`})}}catch(e){}
+  trkEv({t:"Nộp test",lv:trkLv(),b,s:(T.md=="2"?"[2 kỹ năng] ":"[4 kỹ năng] ")+(T.vw.length?`Chữ Hán ${f1(v/T.vw.length*10)}/10 · `:T.vsk?"Bỏ qua Chữ Hán · ":"")+`${T.md=="2"?"Nghe":"NĐV"} ${f1(ok/Q.length*10)}/10 · Nói ${f1(c*2)}/10`})}}catch(e){}
  T.trkDone=1;rr();scrollTo(0,0)};
 
-/* đề SBT: vẽ một phần (ng/dc/vt) */
+/* ---- vẽ một phần đề SBT (ng/dc/vt) ---- */
 function sbSec(s,d){const S=SB();let h="";
- if(s=="ng"&&!d)h+=`<div class="card sbau"><button class="btn" ${T.aud?"disabled":""} onclick="sbPlay()">${T.aud?"🔊 Đang phát…":"▶ Bắt đầu nghe"}</button><div class="sbbar"><i id="sbpb"></i></div><span class="ctx" id="sbat">Bài nghe chỉ phát 1 lượt, mỗi câu đọc 2 lần.</span></div>`;
+ if(s=="ng"&&!d)h+=`<div class="card sbau"><button class="btn" ${T.aud&&!T.aup?"disabled":""} onclick="sbPlay()">${T.aud&&!T.aup?(T.aue?"✓ Đã nghe xong":"🔊 Đang phát…"):T.aup?"▶ Nghe tiếp":"▶ Bắt đầu nghe"}</button><div class="sbbar"><i id="sbpb"></i></div><span class="ctx" id="sbat">Bài nghe chỉ phát 1 lượt, mỗi câu đọc 2 lần.</span></div>`;
  if(s=="vt"){h+=`<h3 class="ab-h">第一部分 · Câu 25–27</h3><p class="ctx">Viết chữ Hán theo pinyin (dùng bàn phím tiếng Trung).</p>`;
   S.vt.forEach(([n,a,py,b,k])=>{const v=T.sb[n]||"",ok=v.replace(/\s/g,"")===k;
    h+=`<div class="card q ${d?(ok?"ok":"no"):""}"><span class="sbq zh">${n}. ${a}<input class="sbin" ${d?"disabled":""} value="${esc(v)}" placeholder="${py}" oninput="sbIn(${n},this)">${b}</span>${d?`<div class="${ok?"okt":"bad"}">${ok?"✓ Đúng":"✗ Đáp án: "+k}</div>`:""}</div>`});
-  h+=`<h3 class="ab-h">第二部分 · Câu 28–30</h3><p class="ctx">Nhìn tranh, dùng từ cho sẵn đặt câu. Phần này cô chấm.</p>`;
+  h+=`<h3 class="ab-h">第二部分 · Câu 28–30</h3><p class="ctx">Nhìn tranh, dùng từ cho sẵn đặt câu. Bài làm gửi về cô chấm.</p>`;
   S.dat.forEach(([n,w,img,mau])=>{h+=`<div class="card q sbdat"><img src="${img}" alt="Tranh câu ${n}" loading="lazy"><div><div class="sbq">${n}. <b class="zh">${w}</b></div>${d?`<div class="zh">${esc(T.sb[n]||"(bỏ trống)")}</div><small class="ex">Câu mẫu: <span class="zh">${mau}</span></small>`:`<input class="zh" value="${esc(T.sb[n]||"")}" placeholder="Viết câu có từ ${w}" oninput="sbIn(${n},this)">`}</div></div>`});
   return h}
  S[s].forEach(p=>{h+=`<h3 class="ab-h">${p.h}</h3><p class="ctx">${p.i}</p>`;
   if(p.pic)h+=`<div class="sbpic">${p.pic.map((u,i)=>`<figure><b>${ABC[i]}</b><img src="${u}" alt="Tranh ${ABC[i]}"></figure>`).join("")}</div>`;
-  if(p.bank)h+=`<div class="sbbank zh">${p.bank}</div>`;
-  p.q.forEach(([n,t,op,k,x])=>{const v=T.sb[n],ok=v===k,L=typeof op=="string"?[...op].map(c=>[c,c]):op.map((z,i)=>[ABC[i],ABC[i]+" "+z]);
-   h+=`<div class="card q ${d?(ok?"ok":"no"):""}"><div class="sbq zh">${n}. ${t}</div><div class="sbo">${L.map(([c,lb])=>`<button class="${v===c?"sel":""} ${d&&c===k?"right":""} ${c===x?"x":""}" ${d||c===x?"disabled":""} onclick="sbPick(${n},'${c}')"><span class="zh">${lb}</span></button>`).join("")}</div>${d?`<div class="${ok?"okt":"bad"}">${ok?"✓ Đúng":`✗ ${v?"Em chọn "+v+" · ":"Bỏ trống · "}đáp án ${k}`}</div>`:""}</div>`})});
- return h}
+  if(p.bank)h+=`<div class="sbbank zh">${rb(p.bank)}</div>`;
+  p.q.forEach(([n,t,op,k,x])=>{const v=T.sb[n],ok=v===k,L=typeof op=="string"?[...op].map(c=>[c,c]):op.map((z,i)=>[ABC[i],ABC[i]+" "+rb(z)]);
+   h+=`<div class="card q ${d?(ok?"ok":"no"):""}"><div class="sbq zh">${n}. ${rb(t)}</div><div class="sbo">${L.map(([c,lb])=>`<button class="${v===c?"sel":""} ${d&&c===k?"right":""} ${c===x?"x":""}" ${d||c===x?"disabled":""} onclick="sbPick(${n},'${c}')"><span class="zh">${lb}</span></button>`).join("")}</div>${d?`<div class="${ok?"okt":"bad"}">${ok?"✓ Đúng":`✗ ${v?"Em chọn "+v+" · ":"Bỏ trống · "}đáp án ${k}`}</div>`:""}</div>`})});
+ return `<div class="${T.py?"sbpy":""}">${h}</div>`}
 const strip=h=>h.replace(/<h3 class="ab-h">Phần 1[AB][^<]*<\/h3><p class="ctx">[\s\S]*?<\/p>/g,"").replace("Phần 2 · Nói theo tình huống","Phần Nói");
+const pyBtn=()=>T.md=="2"?`<button class="btn sm ${T.py?"":"o"}" onclick="sbPy()">${T.py?"✓ Đang bật pinyin":"Bật pinyin"}</button>`:"";
 
 tBody=function(L){if(!T||!T.sbt)return o.tBody(L);const d=T.done,Lx=LX(L);
- if(d){const h=strip(o.tBody(Lx));
-  return h.replace('<h3 class="ab-h">Phần Nói',`<h2 class="ab-h">Đề sách bài tập</h2><h3 class="ab-h">一、听力 Nghe</h3>${sbSec("ng",1)}<h3 class="ab-h">二、阅读 Đọc</h3>${sbSec("dc",1)}<h3 class="ab-h">三、书写 Viết</h3>${sbSec("vt",1)}<h3 class="ab-h">Phần Nói`)}
- const ph=PH[T.pi][0],step=`<div class="sbst">${PH.filter(([p])=>p!="vw"||T.vw.length).map(([p,n])=>{const i=PH.findIndex(z=>z[0]==p);return `<span class="${i==T.pi?"on":i<T.pi?"ok":""}">${n}</span>`}).join("")}</div>`;
- if(ph=="vw")return o.tBody(L).replace('<div class="timer"',step+'<div class="timer"');
- if(ph=="sp"){const vw=T.vw;T.vw=[];const h=strip(o.tBody(Lx));T.vw=vw;return h.replace('<div class="timer" id="tm">',step+'<div class="timer" id="tm">')}
+ if(d){const h=strip(o.tBody(Lx)),big={ng:"一、听力 Nghe",dc:"二、阅读 Đọc",vt:"三、书写 Viết"};
+  const rv=T.ph.filter(p=>big[p]).map(p=>`<h3 class="ab-h">${big[p]}</h3>${sbSec(p,1)}`).join("");
+  return h.replace('<h3 class="ab-h">Phần Nói',`<h2 class="ab-h">Đề sách bài tập</h2>${T.md=="2"?`<div class="sbtl">${pyBtn()}</div>`:""}${rv}<h3 class="ab-h">Phần Nói`)}
+ const ph=cph(),step=`<div class="sbst">${T.ph.map((p,i)=>`<span class="${i==T.pi?"on":i<T.pi?"ok":""}">${NM[p]}</span>`).join("")}</div>`;
+ const tl=`<div class="sbtl">${ph=="ng"?pyBtn():""}${ph=="vw"&&T.md=="2"?`<button class="btn sm o" onclick="sbSkip()">Bỏ qua phần Chữ Hán →</button>`:""}<button class="btn sm o" onclick="sbPause()">💾 Lưu bài, làm tiếp sau</button></div>`;
+ const head=step+tl;
+ if(ph=="vw")return o.tBody(L).replace('<div class="timer"',(T.md=="2"?`<p class="ctx" style="text-align:center">Em học phiên âm thì có thể bỏ qua phần này.</p>`:"")+head+'<div class="timer"');
+ if(ph=="sp"){const vw=T.vw;T.vw=[];const h=strip(o.tBody(Lx));T.vw=vw;return h.replace('<div class="timer" id="tm">',head+'<div class="timer" id="tm">')}
  const nm={ng:"一、听力 · Nghe",dc:"二、阅读 · Đọc",vt:"三、书写 · Viết"}[ph];
- return `${step}<div class="timer" id="tm">${tClock()}</div><h2 class="ab-h">${nm}</h2>${sbSec(ph,0)}<div class="row c"><button class="btn" onclick="sbGo()">Nộp phần ${PH[T.pi][1]} → làm tiếp</button></div>`};
+ return `${head}<div class="timer" id="tm">${tClock()}</div><h2 class="ab-h">${nm}</h2>${sbSec(ph,0)}<div class="row c"><button class="btn" onclick="sbGo()">Nộp phần ${NM[ph]} → làm tiếp</button></div>`};
 
-/* kết quả: 3 điểm Chữ Hán · Nghe–Đọc–Viết · Nói */
+/* ---- kết quả ---- */
 const _tr=tResult;
-tResult=function(L){if(!T||!T.sbt)return _tr(L);const {c,v,auto,sb,sbn}=T.res,nv=T.vw.length,S=SB(),Q=sbQ(S);
+tResult=function(L){if(!T||!T.sbt)return _tr(L);const {c,v,auto,sb,sbn}=T.res,nv=T.vw.length,S=SB(),Q=sbQ(S,T.ph),four=T.md!="2";
  const sH=nv?t10(v,nv):null,sN=t10(sb,sbn),sS=t10(c,5),pass=sN>=8&&sS>=8&&(sH==null||sH>=8);
- const at=T.at||new Date(),p2=x=>String(x).padStart(2,"0"),when=`${p2(at.getHours())}:${p2(at.getMinutes())} ${p2(at.getDate())}/${p2(at.getMonth()+1)}/${at.getFullYear()}`;
+ const at=new Date(T.at||Date.now()),p2=x=>String(x).padStart(2,"0"),when=`${p2(at.getHours())}:${p2(at.getMinutes())} ${p2(at.getDate())}/${p2(at.getMonth()+1)}/${at.getFullYear()}`;
  const tile=(s,n)=>`<div class="tr-t ${s>=8?"g":"r"}"><b>${nfmt(s)} <small>điểm/10</small></b><span>${n}</span></div>`;
  const cnt=k=>{const z=Q.filter(x=>x.s==k);return [z.filter(sbOk).length,z.length]};
  const part=(n,[a,m])=>`<div class="tr-p"><b>${n}</b><span><span class="okt">${a} đúng</span> · <span class="bad">${m-a} sai/trống</span> / ${m}</span></div>`;
- const vOk=T.vsc.filter(x=>x==2).length;
- const weak=[];if(nv&&sH<8)weak.push(["fc","Chữ Hán → ôn Flashcard"]);if(sN<8)weak.push(["bk","Nghe–Đọc–Viết → ôn Bài khóa"]);if(sS<8)weak.push(["ns","Nói → ôn Luyện nói"]);
+ const vOk=T.vsc.filter(x=>x==2).length,nl=four?"Nghe – Đọc – Viết":"Nghe";
+ const weak=[];if(nv&&sH<8)weak.push(["fc","Chữ Hán → ôn Flashcard"]);if(sN<8)weak.push(["bk",nl+" → ôn Bài khóa"]);if(sS<8)weak.push(["ns","Nói → ôn Luyện nói"]);
  return `<div class="card res trs">${auto?`<p class="bad" style="margin:0 0 6px">⏰ Hết giờ, bài đã tự nộp.</p>`:""}
-<h3 class="tr-h">Kết quả của ${esc(T.name)} · HSK 3 - Bài ${tcur}</h3><div class="tr-when">${when}</div>
-<div class="tr-st">${nv?tile(sH,"Chữ Hán"):""}${tile(sN,"Nghe – Đọc – Viết")}${tile(sS,"Nói")}</div>
-<div class="tr-ps">${nv?part("Chữ Hán",[vOk,nv]):""}${part("Nghe",cnt("ng"))}${part("Đọc",cnt("dc"))}${part("Viết (25–27)",cnt("vt"))}${part("Nói",[c,5])}</div>
-<p class="tr-note">Câu 28–30 (đặt câu) đã gửi cô chấm, không tính vào điểm máy.</p>
+<h3 class="tr-h">Kết quả của ${esc(T.name)} · HSK 3 - Bài ${tcur} · ${four?"4 kỹ năng":"2 kỹ năng Nghe–Nói"}</h3><div class="tr-when">${when}</div>
+<div class="tr-st">${nv?tile(sH,"Chữ Hán"):""}${tile(sN,nl)}${tile(sS,"Nói")}</div>
+<div class="tr-ps">${nv?part("Chữ Hán",[vOk,nv]):""}${part("Nghe",cnt("ng"))}${four?part("Đọc",cnt("dc"))+part("Viết (25–27)",cnt("vt")):""}${part("Nói",[c,5])}</div>
+${T.vsk?`<p class="tr-note">Em đã bỏ qua phần Chữ Hán.</p>`:""}${four?`<p class="tr-note">Câu 28–30 (đặt câu) đã gửi về cô chấm, không tính vào điểm máy.</p>`:""}
 <div class="tr-zl">📸 Em chụp lại ảnh kết quả này gửi cô qua <a href="https://zalo.me/0366534081" target="_blank">Zalo</a>.</div>
 <div class="tr-sum"><p><b>${pass?(Math.min(sN,sS,sH==null?10:sH)>=9.5?"Xuất sắc! 🎉":"Đạt. Kéo xuống xem các câu sai nhé."):"Chưa đạt 8/10 ở một phần. Em ôn lại rồi làm lại bài nhé."}</b></p></div>
 ${weak.length?`<div class="row c">${weak.map(w=>`<button class="btn o sm" onclick="tStop();T=null;sub('ol');openL(${tcur});lt('${w[0]}')">${w[1]}</button>`).join("")}</div>`:""}
