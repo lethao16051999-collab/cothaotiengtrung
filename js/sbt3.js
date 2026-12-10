@@ -4,7 +4,7 @@
    - 4 kỹ năng: Chữ Hán → Nghe–Đọc–Viết (một trang, một đồng hồ) → Nói 5 câu. Không có pinyin.
    Mỗi phần có đồng hồ riêng như thi thật; hết giờ tự khóa phần đó và sang phần sau.
    Bài làm tự lưu trên máy mỗi 5 giây; nút "Lưu bài" dừng đồng hồ, lưu cả lên tiến trình (học viên có mã thì làm tiếp được trên máy khác).
-   Câu đặt câu 28–30 gửi về cô chấm (mục lỗi/bài làm của học viên), không tính điểm máy. */
+   Câu đặt câu 28–30 gửi về Bảng theo dõi › ✍ Chấm bài (như Miêu tả tranh), không tính điểm máy. */
 (function(){
 const SB=n=>olLv==3&&window.SBT3&&SBT3[n||tcur];
 const NM={vw:"Chữ Hán",ng:"Nghe",dc:"Đọc",vt:"Viết",nd:"Nghe – Đọc – Viết",sp:"Nói"};
@@ -116,10 +116,31 @@ tSubmit=function(auto,f){if(!T||!T.sbt||T.done)return o.tSubmit(auto,f);
   T.vw.forEach((wi,k)=>{if(T.vsc[k]<2){const w=L.words[wi];trkErr("Test · Gõ phiên âm",w[0],T.vin[k]||"(bỏ trống)",w[1]+" · "+w[3],b)}});
   Q.forEach(x=>{if(!sbOk(x))trkErr("Test · SBT "+NM[x.s],"Câu "+x.n+(x.q[1]?": "+x.q[1].replace(/<[^>]+>/g," "):""),T.sb[x.n]||"(bỏ trống)",x.k,b)});
   if(T.secs.includes("vt"))S.dat.forEach(d=>trkErr("Test · Đặt câu (cô chấm)","Câu "+d[0]+" · dùng từ "+d[1],T.sb[d[0]]||"(bỏ trống)","Câu mẫu: "+d[3],b));
+  if(T.secs.includes("vt"))sbNopAdd(b,S);
   T.sp.forEach((ix,k)=>{if(T.spk[k]!==true){const t=all[ix].t;trkErr("Test · Nói",t.vi,T.spr[k]?(TRKHEARD["t"+k]||""):"(chưa nói)",t.r[0],b)}});
   const f1=n=>String(Math.round(n*10)/10).replace(".",",");
   trkEv({t:"Nộp test",lv:trkLv(),b,s:(T.md=="2"?"[2 kỹ năng] ":"[4 kỹ năng] ")+(T.vw.length?`Chữ Hán ${f1(v/T.vw.length*10)}/10 · `:"")+`${T.md=="2"?"Nghe":"NĐV"} ${f1(ok/Q.length*10)}/10 · Nói ${f1(c/T.sp.length*10)}/10`})}}catch(e){}
  T.trkDone=1;rr();scrollTo(0,0)};
+
+/* ---- câu 28–30 (đặt câu với tranh) → gửi vào Bảng theo dõi › ✍ Chấm bài (sửa 10/12/2026) ----
+   Trước đây chỉ ghi vào sổ lỗi nên cô không thấy. Giờ nộp như bài Miêu tả tranh (mã câu p27–p29 = Tranh 28–30),
+   gộp chung với bài Ngữ pháp cùng bài. Gửi không được thì xếp hàng, mở trang lần sau tự gửi lại. */
+const NQ="ct_sbt_nop";
+const nqLd=()=>{try{return JSON.parse(localStorage.getItem(NQ)||"[]")}catch(e){return []}};
+const nqSv=q=>{try{localStorage.setItem(NQ,JSON.stringify(q))}catch(e){}};
+function sbNopAdd(b,S){try{const lv=typeof trkLv=="function"?trkLv():olLv,g=v=>typeof gH=="function"?gH(v):String(v).replace(/\s/g,"");
+ const it=S.dat.filter(d=>String(T.sb[d[0]]||"").trim()).map(([n,w,img,mau])=>{const v=String(T.sb[n]).trim();
+  return {k:"p"+(n-1),d:"pc",de:`Test nhanh · Câu ${n}: nhìn tranh, dùng từ ${w} đặt câu`,ref:mau,rp:"",img,v,key:typeof chKey=="function"?chKey(v):g(v),st:g(v)===g(mau)?"ok":"cho"}});
+ if(!it.length)return;let ten="";try{const t=LTS[olLv]&&LTS[olLv][b-1];ten=t?t.split("|")[0]:""}catch(e){}
+ const q=nqLd();q.push({sid:"T"+trkId(),lv,b,ten,it});nqSv(q);setTimeout(sbNopFlush,300)}catch(e){}}
+let NQB=false;
+async function sbNopFlush(){if(NQB||typeof TRK_API=="undefined"||!TRK_API||!(typeof trkIn=="function"&&trkIn()))return;const q=nqLd();if(!q.length)return;NQB=true;
+ for(const x of q){try{const r=await fetch(TRK_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},redirect:"follow",
+   body:JSON.stringify({a:"vnop",code:TRKME.code,sid:x.sid,lv:x.lv,b:x.b,ten:x.ten,so:{ok:0,n:0,all:0},it:x.it})}).then(r=>r.json());
+  if(r&&r.ok){x.sent=1;if(typeof trkEv=="function")trkEv({t:"Nộp đặt câu (Test nhanh)",lv:x.lv,b:x.b,s:`gửi ${x.it.length} câu cho cô chấm`})}}catch(e){}}
+ nqSv(nqLd().filter(y=>!q.some(x=>x.sent&&x.sid==y.sid)));NQB=false}
+window.sbNopFlush=sbNopFlush;
+setTimeout(sbNopFlush,8000);
 
 /* ---- vẽ một phần đề SBT (ng/dc/vt) ---- */
 function sbSec(s,d){const S=SB();let h="";
