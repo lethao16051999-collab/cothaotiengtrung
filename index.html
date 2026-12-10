@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/home.css?v=9">
 <link rel="stylesheet" href="css/np.css?v=2">
 <link rel="stylesheet" href="css/router.css?v=4">
+<link rel="stylesheet" href="css/gioithieu.css?v=1">
 </head><body>
 <header><button id="rbk" aria-label="Quay lại" onclick="rBack()">←</button><div class="logo" onclick="location.hash=''" style="cursor:pointer"><img alt="Logo" src="img/logo.webp">Cô Thảo tiếng Trung</div><nav id="nav"></nav><button id="mbtn" aria-label="Mở menu" onclick="mMenu()">☰</button></header>
 <main>
@@ -33,41 +34,99 @@
 </div>
 </section>
 
-<section id="about">
-<div class="ab-hero"><div class="ab-photo"><span class="zh wm">师</span><img alt="Cô Lê Phương Thảo" src="img/co-thao.webp"></div>
-<div class="ab-info"><div class="zh" style="color:var(--g);font-size:1.1rem">老师</div><h2 style="border:0;margin:0;font-size:1.9rem">Lê Phương Thảo</h2>
-<p class="ab-role">Giảng viên tiếng Trung / Biên–phiên dịch doanh nghiệp</p>
+<section id="about" class="gt">
+<div class="gt-ban"><span class="gt-bz zh" aria-hidden="true">师</span><div class="gt-crumb"><a href="#">Trang chủ</a> › Giới thiệu</div><div class="zh gt-bzh">关于老师</div><h1>Giới thiệu cô Thảo</h1><svg class="gt-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30q100-30 200 0t200 0 200 0 200 0 200 0 200 0v30z"/></svg></div>
+
+<div class="gt-story">
+<div class="gt-st">
+<span class="gt-eye">Câu chuyện của cô</span>
+<h2>Chào bạn, mình là <em>Lê Phương Thảo</em></h2>
+<p class="gt-role">Giảng viên tiếng Trung · Biên–phiên dịch doanh nghiệp</p>
 <p>Cử nhân Tiếng Trung loại Giỏi, tốt nghiệp Đại học Mở Hà Nội năm 2022. Đi dạy từ năm 2022, bốn năm đứng lớp và làm việc trực tiếp với lãnh đạo Trung Quốc, Đài Loan, nên bài học luôn bám sát tình huống thật.</p>
-<p class="ab-lv">Trình độ hiện tại <b>HSK 6 · HSKK Cao cấp</b></p>
-<a class="btn" href="https://zalo.me/0366534081">Liên hệ cô Thảo để tư vấn →</a></div></div>
-<div class="stats"><div class="stat"><b>HSK 6</b><span>HSKK Cao cấp</span></div><div class="stat"><b>4 năm</b><span>giảng dạy</span></div><div class="stat"><b>40–50</b><span>học viên đang theo học</span></div><div class="stat"><b>2021</b><span>bắt đầu biên–phiên dịch</span></div></div>
-<h3 class="ab-h">Hành trình</h3>
-<div class="tl">
+<div class="gt-two">
+<div><b>🌱 Hành trình</b><p>Bắt đầu từ phiên dịch doanh nghiệp năm 2021, đến nay cô tự mở lớp riêng với 40–50 học viên đang theo học trực tiếp.</p></div>
+<div><b>🎯 Cách cô dạy</b><p>Đặt mục tiêu rõ cho từng học viên, giải thích từ góc độ chuyên môn để bạn hiểu vì sao cần làm, rồi để bạn chủ động sắp xếp thời gian hoàn thành bài.</p></div>
+</div>
+<a class="gt-btn" href="https://zalo.me/0366534081">Nhắn cô Thảo tư vấn →</a>
+</div>
+<div class="gt-ph"><span class="gt-blob" aria-hidden="true"></span><span class="gt-dots" aria-hidden="true"></span><img alt="Cô Lê Phương Thảo" src="img/co-thao.webp"><span class="gt-tag"><b>HSK 6</b>HSKK Cao cấp</span></div>
+</div>
+
+<div class="gt-vals">
+<div><i style="--c:#f6d9e2">🎯</i><b>Học đúng trọng tâm</b><p>Bám sát chuẩn HSK 3.0, học cái gì dùng cái đó.</p></div>
+<div><i style="--c:#fbeab8">💬</i><b>Dùng được ngay</b><p>Ví dụ từ đời sống, công sở, nhà xưởng của người Việt.</p></div>
+<div><i style="--c:#dcefd9">🗺️</i><b>Lộ trình rõ ràng</b><p>Mục tiêu cụ thể cho từng giai đoạn, từng buổi học.</p></div>
+<div><i style="--c:#dbe7f6">🤝</i><b>Đồng hành sát sao</b><p>Nhắc nhở vừa đủ, theo dõi tiến độ, sửa lỗi kịp thời.</p></div>
+</div>
+
+<div class="gt-sec">
+<span class="gt-eye">Vì sao chọn cô Thảo</span><h2>Lý do học viên tin tưởng</h2>
+<p class="gt-lead">Không chỉ dạy theo sách: cô mang vào lớp kinh nghiệm phiên dịch thực tế và phương pháp đối ngoại Hán ngữ hiện đại.</p>
+<div class="gt-alt"><div class="gt-art" style="--a:#7a1f3d"><span class="zh">学</span></div><div><h3>Nền tảng học thuật vững</h3><p>Cử nhân Tiếng Trung loại Giỏi (ĐH Mở Hà Nội, 2022), HSK 6, HSKK Cao cấp, tiếng Anh B2, chứng chỉ nghiệp vụ sư phạm.</p></div></div>
+<div class="gt-alt r"><div class="gt-art" style="--a:#b8860b"><span class="zh">译</span></div><div><h3>Kinh nghiệm doanh nghiệp thật</h3><p>Biên–phiên dịch từ năm 2021, tham gia đàm phán và làm việc với lãnh đạo Trung Quốc, Đài Loan; từng phiên dịch hiện trường cho giám đốc kinh doanh XCMG.</p></div></div>
+<div class="gt-alt"><div class="gt-art im"><img alt="Cô Thảo với bộ giáo trình New HSK" src="img/co-thao-hero.webp?v=3"></div><div><h3>Giáo trình chuẩn HSK 3.0</h3><p>Dạy theo bộ New HSK 3.0, kết hợp tài liệu cô biên soạn riêng, slide bài giảng và trang web ôn tập cho học viên luyện thêm ở nhà.</p></div></div>
+<div class="gt-alt r"><div class="gt-art" style="--a:#2f6b4f"><span class="zh">师</span></div><div><h3>Bồi dưỡng sư phạm quốc tế</h3><p>Hoàn thành khóa CTCSOL (中文联盟, 2025) và bồi dưỡng nghiệp vụ sư phạm tại Vân Nam (2026), đạt danh hiệu Học viên ưu tú.</p></div></div>
+</div>
+
+<div class="gt-band">
+<div><b><span data-n="6">6</span></b><span>HSK cấp 6 · HSKK Cao cấp</span></div>
+<div><b><span data-n="4">4</span> năm</b><span>đứng lớp giảng dạy</span></div>
+<div><b>40–<span data-n="50">50</span></b><span>học viên đang theo học</span></div>
+<div><b><span data-n="2021">2021</span></b><span>bắt đầu biên–phiên dịch</span></div>
+</div>
+
+<div class="gt-sec">
+<span class="gt-eye">Từng bước một</span><h2>Hành trình của cô</h2>
+<div class="gt-tl">
 <div><i>2021</i><b>Trợ lý giám đốc, phiên dịch khẩu ngữ</b><span>Chuyên ngành gia dụng</span></div>
 <div><i>2022</i><b>Tốt nghiệp Đại học Mở Hà Nội</b><span>Chuyên ngành Tiếng Trung, định hướng giáo viên</span></div>
 <div><i>2022</i><b>Bắt đầu đi dạy tiếng Trung</b><span>Giáo viên tiếng Trung</span></div>
-<div><i>2022</i><b>Trợ lý phiên dịch hiện trường</b><span>Phiên dịch cho giám đốc kinh doanh XCMG (lĩnh vực cần cẩu tải)</span></div>
-
+<div><i>2022</i><b>Trợ lý phiên dịch hiện trường</b><span>Phiên dịch cho giám đốc kinh doanh XCMG (cần cẩu tải)</span></div>
 <div><i>2024</i><b>Mở lớp cá nhân</b><span>Hiện có 40–50 học viên theo học trực tiếp</span></div>
 <div><i>2025</i><b>Khóa bồi dưỡng CTCSOL</b><span>Giáo viên tiếng Trung quốc tế do 中文联盟 tổ chức</span></div>
-<div><i>2026</i><b>Bồi dưỡng nghiệp vụ sư phạm tại Vân Nam</b><span>Đạt danh hiệu Học viên ưu tú</span></div>
+<div><i>2026</i><b>Bồi dưỡng sư phạm tại Vân Nam</b><span>Đạt danh hiệu Học viên ưu tú</span></div>
 </div>
-<h3 class="ab-h">Năng lực giảng viên</h3>
-<div class="cap">
-<div class="card"><span>🎓</span><div><b>Học vấn</b><p>Cử nhân Tiếng Trung loại Giỏi, Đại học Mở Hà Nội (2022)<br>HSK 6, HSKK Cao cấp, tiếng Anh B2<br>Chứng chỉ nghiệp vụ sư phạm, đào tạo CTCSOL</p></div></div>
-<div class="card"><span>👩‍🏫</span><div><b>Giảng dạy</b><p>4 năm kinh nghiệm, trực tiếp vận hành các lớp tiếng Trung với 40–50 học viên đang theo học.</p></div></div>
-<div class="card"><span>🏅</span><div><b>Đào tạo</b><p>Bồi dưỡng chuyên môn tại Vân Nam, Trung Quốc (2026), đạt danh hiệu Học viên ưu tú; đào tạo giáo viên, trợ giảng và xây dựng video đào tạo tiếng Trung cho doanh nghiệp.</p></div></div>
-<div class="card"><span>💼</span><div><b>Kinh nghiệm doanh nghiệp</b><p>Biên–phiên dịch từ năm 2021, tham gia đàm phán và làm việc với lãnh đạo Trung Quốc, Đài Loan trong nhiều lĩnh vực.</p></div></div>
-<div class="card"><span>🎬</span><div><b>Phát triển nội dung</b><p>Xây dựng kênh TikTok Thảo Tiếng Trung, chia sẻ kiến thức và phương pháp học tiếng Trung thực tế.</p></div></div>
 </div>
-<div class="ab-foot card"><b>Liên hệ</b> · Zalo 0366 534 081 · TikTok: Thảo Tiếng Trung</div>
+
+<div class="gt-comm">
+<div><span class="gt-eye">Cộng đồng</span><h2>Học tiếng Trung mỗi ngày cùng cô</h2><p>Cô chia sẻ mẹo học, hội thoại công sở và lỗi sai thường gặp của người Việt trên kênh TikTok <b>Thảo Tiếng Trung</b>. Theo dõi để ôn thêm vài phút mỗi ngày.</p>
+<div class="gt-soc"><a href="https://www.tiktok.com/@thaotiengtrung2" target="_blank" rel="noopener">🎵 TikTok</a><a href="https://zalo.me/0366534081" target="_blank" rel="noopener">💬 Zalo</a></div></div>
+<div class="gt-chars zh" aria-hidden="true"><span>你</span><span>好</span><span>中</span><span>文</span></div>
+</div>
+
+<div class="gt-cta"><div><h2>Bắt đầu học cùng cô Thảo hôm nay!</h2><p>Nhắn cô để được tư vấn lộ trình phù hợp với mục tiêu của bạn.</p></div><div class="gt-cta-b"><a class="gt-btn" href="https://zalo.me/0366534081">Nhắn Zalo 0366 534 081</a><a class="gt-btn o" href="#khoa-hoc">Xem khóa học →</a></div></div>
 </section>
 
-<section id="courses"><h2>Khóa học (khung mới HSK 3.0)</h2>
-<h3 class="ab-h">Thẻ khóa học</h3><div class="grid" id="cl"></div>
-<h2>Giáo trình · Tổng quan New HSK (3.0) cấp độ 1, 2, 3</h2><p>Bộ giáo trình mới biên soạn bám sát chuẩn HSK 3.0, bài học dùng hội thoại tình huống đời sống, kèm tài liệu số (audio, video, bài giảng). Cô kết hợp thêm tài liệu biên soạn riêng.</p><div class="grid"><div class="card"><h3>🟢 New HSK 1 (Sơ cấp 1)</h3><img class="bk" alt="Giáo trình New HSK 1" src="img/bia-hsk1.webp"><p><span class="pill">15 bài học (mỗi bài 3–4 bài khóa tình huống)</span><span class="pill">~300 từ vựng cốt lõi</span><span class="pill">~40 điểm ngữ pháp trọng tâm</span></p><ul><li>Bảng âm Pinyin và quy tắc viết chữ Hán cơ bản.</li><li>Giao tiếp nhập môn: chào hỏi, giới thiệu bản thân, quốc tịch, hỏi tuổi, ngày tháng, thời gian.</li><li>Sinh hoạt hàng ngày: mua sắm, ăn uống, gọi món, đi lại, bắt xe, miêu tả thời tiết và sức khỏe đơn giản.</li></ul></div><div class="card"><h3>🟡 New HSK 2 (Sơ cấp 2)</h3><img class="bk" alt="Giáo trình New HSK 2" src="img/bia-hsk2.webp"><p><span class="pill">15 bài học</span><span class="pill">~200 từ mới (tích lũy 500 từ)</span><span class="pill">~45 điểm ngữ pháp nâng cao</span></p><ul><li>Mở rộng ngữ cảnh giao tiếp công sở và đời sống xã hội.</li><li>Cấu trúc ngữ pháp cốt lõi: câu so sánh (比), câu chữ 把, câu bị động (被), bổ ngữ kết quả, thời lượng, tần suất.</li><li>Chủ đề ứng dụng: đặt lịch hẹn, trải nghiệm du lịch, miêu tả thói quen, trao đổi công việc, đi khám bệnh.</li></ul></div><div class="card"><h3>🔴 New HSK 3 (Trung cấp 1)</h3><img class="bk" alt="Giáo trình New HSK 3" src="img/bia-hsk3.webp"><p><span class="pill">18 bài học</span><span class="pill">~500 từ mới (tích lũy 1.000 từ)</span><span class="pill">~63 điểm ngữ pháp phức hợp</span></p><ul><li>Giao tiếp đa ngữ cảnh trong đời sống, học tập và làm việc tại Trung Quốc.</li><li>Câu phức nâng cao: nguyên nhân – kết quả (因为…所以…), giả định (如果…就…), điều kiện (只要…就…), tăng tiến (不但…而且…).</li><li>Chủ đề ứng dụng: thảo luận công việc, phỏng vấn, thuê nhà, sự cố sân bay/du lịch, biểu đạt quan điểm và giải quyết vấn đề.</li></ul></div></div><h3 class="ab-h">Hình thức học</h3><div class="fmt"><div class="card"><b>👥 Lớp nhóm</b>6–12 người</div><div class="card"><b>🧑‍🏫 Khóa cá nhân 1-1</b>Nhắn trực tiếp để được tư vấn</div><div class="card"><b>💻 Online kết hợp trực tiếp</b>Linh hoạt theo lịch của học viên</div></div>
-<h2>Lớp học · Đánh giá · Chứng chỉ</h2>
-<div class="grid"><div class="ph">📷 Ảnh lớp học thực tế</div><div class="ph">💬 Đánh giá của học viên</div><div class="ph">🏅 Chứng chỉ HSK của học viên</div></div>
+<section id="courses" class="gt">
+<div class="gt-ban"><span class="gt-bz zh" aria-hidden="true">课</span><div class="gt-crumb"><a href="#">Trang chủ</a> › Khóa học</div><div class="zh gt-bzh">课程</div><h1>Khóa học</h1><svg class="gt-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30q100-30 200 0t200 0 200 0 200 0 200 0 200 0v30z"/></svg></div>
+
+<div class="gt-sec gt-c">
+<span class="gt-eye">Khung mới HSK 3.0</span><h2>Chọn khóa học phù hợp với bạn</h2>
+<p class="gt-lead">Bộ giáo trình New HSK 3.0 dùng hội thoại tình huống đời sống, kèm audio, video, bài giảng. Cô kết hợp thêm tài liệu biên soạn riêng và trang web ôn tập.</p>
+<div class="gt-cards" id="cl"></div>
+</div>
+
+<div class="gt-sec gt-c">
+<span class="gt-eye">Lộ trình</span><h2>Đi từ con số 0 đến HSK 3</h2>
+<div class="gt-road">
+<div style="--a:#2f8a5b"><i>1</i><b>New HSK 1</b><small>Sơ cấp 1</small><span>15 bài · ~300 từ · ~40 ngữ pháp</span></div>
+<div style="--a:#c9a227"><i>2</i><b>New HSK 2</b><small>Sơ cấp 2</small><span>15 bài · tích lũy 500 từ · ~45 ngữ pháp</span></div>
+<div style="--a:#b3364f"><i>3</i><b>New HSK 3</b><small>Trung cấp 1</small><span>18 bài · tích lũy 1.000 từ · ~63 ngữ pháp</span></div>
+</div>
+</div>
+
+<div class="gt-vals gt-fmt">
+<div><i style="--c:#f6d9e2">👥</i><b>Lớp nhóm</b><p>6–12 người, học cùng bạn bè, luyện nói nhiều.</p></div>
+<div><i style="--c:#fbeab8">🧑‍🏫</i><b>Kèm 1-1</b><p>Lộ trình riêng, nhắn trực tiếp để được tư vấn.</p></div>
+<div><i style="--c:#dbe7f6">💻</i><b>Online kết hợp trực tiếp</b><p>Linh hoạt theo lịch của học viên.</p></div>
+</div>
+
+<div class="gt-sec gt-c">
+<span class="gt-eye">Lớp học thật</span><h2>Lớp học · Đánh giá · Chứng chỉ</h2>
+<div class="gt-ph3"><div>📷<b>Ảnh lớp học thực tế</b><small>Đang cập nhật</small></div><div>💬<b>Đánh giá của học viên</b><small>Đang cập nhật</small></div><div>🏅<b>Chứng chỉ HSK của học viên</b><small>Đang cập nhật</small></div></div>
+</div>
+
+<div class="gt-cta"><div><h2>Chưa biết bắt đầu từ đâu?</h2><p>Nhắn cô Thảo, cô sẽ kiểm tra trình độ và gợi ý khóa học phù hợp.</p></div><div class="gt-cta-b"><a class="gt-btn" href="https://zalo.me/0366534081">Đăng ký tư vấn qua Zalo</a><a class="gt-btn o" href="#gioi-thieu">Về cô Thảo →</a></div></div>
 </section>
 
 <section id="learn"><div class="crumb" id="crumb"></div><h2 id="lh2">Học tiếng Trung</h2>
@@ -141,6 +200,7 @@
 <script src="js/danhgia.js?v=1"></script>
 <script src="js/le.js?v=3"></script>
 <script src="js/kq.js?v=1"></script>
-<script src="js/router.js?v=5"></script>
+<script src="js/gioithieu.js?v=1"></script>
+<script src="js/router.js?v=6"></script>
 </body></html>
 

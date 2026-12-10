@@ -15,10 +15,10 @@ const OPEN={theodoi:()=>typeof gvOpen=="function"&&gvOpen(),vaolop:()=>typeof vl
 const THI=[["hsk14","HSK1–4","on-thi/#hsk",1],["hsk5","HSK5","on-hsk5/",0],["hsk6","HSK6","on-thi/#hsk6",1],["noi","Nói (HSKK)","on-thi/#hskk",1]];
 let ON=false,PEND=0,last=null,thiK="";
 
-/* menu trên: Trang chủ · Khóa học · Liên hệ (+ nút 🔑 Mã nằm ngoài nav) */
+/* menu trên: Trang chủ · Giới thiệu · Khóa học · Liên hệ (Giới thiệu gắn lại 10/12/2026) (+ nút 🔑 Mã nằm ngoài nav) */
 /* giữ lại các nút do file khác gắn vào menu: ⚙ Quản trị (theodoi.js), ✋ Vào lớp (lop.js) */
 (function(){const nv=$("nav"),keep=[...nv.querySelectorAll('[data-id="gv"],[data-id="vaolop"]')];
- nv.innerHTML=[["","Trang chủ","home"],["khoa-hoc","Khóa học","courses"],["lien-he","Liên hệ","contact"]].map(x=>`<button data-id="${x[2]}" onclick="location.hash='${x[0]}'">${x[1]}</button>`).join("")+`<div class="ni" id="nilearn" hidden><div class="dd" id="ddlearn"></div></div>`;
+ nv.innerHTML=[["","Trang chủ","home"],["gioi-thieu","Giới thiệu","about"],["khoa-hoc","Khóa học","courses"],["lien-he","Liên hệ","contact"]].map(x=>`<button data-id="${x[2]}" onclick="location.hash='${x[0]}'">${x[1]}</button>`).join("")+`<div class="ni" id="nilearn" hidden><div class="dd" id="ddlearn"></div></div>`;
  keep.forEach(b=>nv.appendChild(b))})();
 
 /* trạng thái hiện tại → địa chỉ # */
