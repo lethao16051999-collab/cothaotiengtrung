@@ -3,7 +3,7 @@
    #hoc               Bìa các giáo trình
    #hoc/hsk1          Danh sách bài HSK1 (+ Bài mở đầu, Vấn đáp tổng hợp)
    #hoc/hsk1/3        Bài 3      · #hoc/hsk1/mo-dau  Giới thiệu nhân vật · #hoc/hsk1/van-dap  Vấn đáp tổng hợp
-   #thi, #thi/hsk5    Ôn thi (hàng tab, bấm tab mới hiện nút vào)
+   #thi               (cũ) → mở thẳng trang on-thi/ (nút Ôn thi 3.0 trên trang chủ cũng mở thẳng, 10/12/2026)
    #ngu-phap          Ngữ pháp tổng hợp
    #khoa-hoc · #lien-he · #gioi-thieu
    Link cũ từ trang Ôn thi: #hoc/1 → #hoc/hsk1 · #bai/1/3 → #hoc/hsk1/3. Nạp CUỐI CÙNG. */
@@ -24,7 +24,6 @@ let ON=false,PEND=0,last=null,thiK="";
 /* trạng thái hiện tại → địa chỉ # */
 function cur$(){const s=document.querySelector("main>section.on"),id=s?s.id:"home";
  if(id=="home")return "";
- if(id=="thi")return thiK?"thi/"+thiK:"thi";
  if(SECR[id])return SECR[id];if(id=="vaolop")return "vaolop";
  if(id=="learn"){if(SUBC!="ol")return "luyen/"+SUBC;
   if(!OLPICK&&!cur)return "hoc";const k="hoc/"+(L2K[olLv]||"hsk"+olLv);
@@ -50,7 +49,7 @@ function apply(){let h=decodeURIComponent(location.hash.slice(1));if(h=="ma")ret
  try{const p=h.split("/");
   if(!h)go("home");
   else if(OPEN[h]){if(!document.querySelector("main>section.on#"+(h=="theodoi"?"gv":"vaolop")))OPEN[h]()}
-  else if(p[0]=="thi"){thiK=THI.some(t=>t[0]==p[1])?p[1]:"";go("thi");drawThi()}
+  else if(p[0]=="thi"){history.replaceState(history.state,"",location.pathname+location.search);go("home");thiOpen()}
   else if(SEC[h])go(SEC[h]);
   else if(p[0]=="luyen"&&p[1]){goSub(p[1])}
   else if(p[0]=="hoc"){const l=K2L[p[1]];
