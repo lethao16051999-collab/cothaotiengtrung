@@ -106,6 +106,9 @@ const ONL={
 const NEN={6:[
  {ma:"词汇",t:"Từ vựng · 1.800 từ mới cấp 6",d:"14 chủ đề: thẻ từ, trắc nghiệm nghĩa, chọn chữ, điền cụm từ, đoạn văn và bài tập.",href:"../on-thi-hsk6/on-tap.html#p1-tv"},
  {ma:"语法",t:"Ngữ pháp trọng tâm cấp 6",d:"26 điểm ngữ pháp theo đại cương 2025, lỗi người Việt hay gặp, 24 câu bài tập.",href:"../on-thi-hsk6/on-tap.html#p1-np"}]};
+/* Tài liệu luyện đọc (11/12/2026): mục riêng ở bước chọn mục, chỉ hiện ở cấp có dữ liệu. Thêm cấp khác: DOC[cấp]=[...] */
+const DOC={5:[
+ {ma:"阅读",t:"Mandarin Bean · Bài đọc HSK5–6",d:"Bài đọc ngắn theo chủ đề: kinh tế, văn hóa, đời sống, tin tức; có tiêu đề giản thể/phồn thể và audio. Trang tiếng Anh, mở ở tab mới.",href:"https://mandarinbean.com/all-lessons/?jsf=epro-loop-builder&tax=category:5;post_tag:9"}]};
 /* Tài liệu luyện thêm theo kỹ năng, hiện dưới nhóm dạng (khóa không trùng Nghe/Đọc/Viết, vd "Từ vựng" = nhóm riêng ở đầu) trong mục Luyện theo dạng (9/12/2026). */
 const THEM={};
 /* Bài luyện đã có: gắn href vào dạng tương ứng (đường dẫn tính từ on-thi/) */

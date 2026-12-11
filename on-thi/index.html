@@ -146,13 +146,13 @@ if(!ME){
 }
 $("me").innerHTML=`👤 <b>${esc(ME.name)}</b>${ME.cls?" · "+esc(ME.cls):""}`;
 
-const TABS=[["nen","📚","Ôn luyện kiến thức nền"],["de","📋","Tìm hiểu đề"],["dang","🧩","Luyện theo dạng"],["thi","⏱️","Thi thử"],["td","📈","Xem tiến độ"]];
+const TABS=[["nen","📚","Ôn luyện kiến thức nền"],["de","📋","Tìm hiểu đề"],["dang","🧩","Luyện theo dạng"],["thi","⏱️","Thi thử"],["doc","📖","Tài liệu luyện đọc"],["td","📈","Xem tiến độ"]];
 /* Trang đi từng bước (9/12/2026): ① chọn HSK / HSKK → ② chọn cấp → ③ chọn mục → ④ nội dung.
    Mỗi bước là một địa chỉ #: (trống) · #hsk · #hsk6 · #hsk6/thi · #hskk · #hskk5 — nút Quay lại của trình duyệt dùng được. */
 let st={mode:"",lv:0,tab:"",klv:0};
 function route(){const h=location.hash;st={mode:"",lv:0,tab:"",klv:0};let r;
   if(r=/^#hskk(?:([3-6]))?$/.exec(h)){st.mode="hskk";st.klv=r[1]?+r[1]:0}
-  else if(r=/^#hsk(?:([1-6])(?:\/(nen|de|dang|thi|td))?)?$/.exec(h)){st.mode="hsk";st.lv=r[1]?+r[1]:0;st.tab=r[2]||""}}
+  else if(r=/^#hsk(?:([1-6])(?:\/(nen|de|dang|thi|doc|td))?)?$/.exec(h)){st.mode="hsk";st.lv=r[1]?+r[1]:0;st.tab=r[2]||""}}
 const allDang=L=>{const o=[];L.sec.forEach(s=>s[2].forEach(d=>o.push({...d,sk:s[0]})));if(L.noi)L.noi.d.forEach(d=>o.push({...d,sk:"Nói"}));return o};
 const prog=(lv,k)=>J(`ct_ot_${lv}_${k}`,null);
 
@@ -165,8 +165,8 @@ function drawLv(){
   app.innerHTML=crumb([["Ôn thi",'#'],["HSK"]])+`<p class="step-q">Em ôn cấp nào?</p><div class="pick p3">${[1,2,3,4,5,6].map(i=>`<a class="pk" href="#hsk${i}"><b>HSK${i}</b><small>${OT[i].ten}</small>${OT[i].noi?`<span class="mic">+ Nói</span>`:""}</a>`).join("")}</div>`}
 function drawMenu(){
   const lv=st.lv,L=OT[lv],D=allDang(L),nt=(THI[lv]||[]).length;let lam=0;D.forEach(d=>{if(prog(lv,d.k))lam++});
-  const sub={nen:"Từ vựng · ngữ pháp",de:"Cấu trúc đề · mẹo làm bài",dang:`${D.length} dạng · luyện từng phần`,thi:nt?`${nt} đề full · có đồng hồ`:"Cô đang soạn",td:`Đã luyện ${lam}/${D.length} dạng`};
-  app.innerHTML=crumb([["Ôn thi",'#'],["HSK",'#hsk'],["HSK"+lv]])+`<p class="step-q">HSK${lv} – em muốn làm gì?</p><div class="pick">${TABS.filter(t=>t[0]!="nen"||NEN[lv]).map(t=>`<a class="pk${t[0]=="nen"?" wide":""}" href="#hsk${lv}/${t[0]}"><span class="ic">${t[1]}</span><b>${t[2]}</b><small>${sub[t[0]]}</small></a>`).join("")}</div>`}
+  const sub={nen:"Từ vựng · ngữ pháp",de:"Cấu trúc đề · mẹo làm bài",dang:`${D.length} dạng · luyện từng phần`,thi:nt?`${nt} đề full · có đồng hồ`:"Cô đang soạn",doc:"Bài đọc theo chủ đề · có audio",td:`Đã luyện ${lam}/${D.length} dạng`};
+  app.innerHTML=crumb([["Ôn thi",'#'],["HSK",'#hsk'],["HSK"+lv]])+`<p class="step-q">HSK${lv} – em muốn làm gì?</p><div class="pick">${TABS.filter(t=>(t[0]!="nen"||NEN[lv])&&(t[0]!="doc"||(typeof DOC!="undefined"&&DOC[lv]))).map(t=>`<a class="pk${t[0]=="nen"||t[0]=="doc"?" wide":""}" href="#hsk${lv}/${t[0]}"><span class="ic">${t[1]}</span><b>${t[2]}</b><small>${sub[t[0]]}</small></a>`).join("")}</div>`}
 function drawKLv(){
   app.innerHTML=crumb([["Ôn thi",'#'],["HSKK"]])+`<p class="step-q">Em ôn HSKK cấp nào?</p><div class="pick">${[3,4,5,6].map(i=>`<a class="pk" href="#hskk${i}"><b>HSKK${i}</b><small>口语${"三四五六"[i-3]}级 · ${(HSKK[i]||[]).length?(HSKK[i].length+" tài liệu"):"cô đang soạn"}</small></a>`).join("")}</div>`}
 /* Tài liệu HSKK theo cấp (16/11/2026; 06/12/2026 thêm bài nền tảng từ đề HSK1 vào HSKK3). Thêm tài liệu: bổ sung vào mảng của cấp đó. */
@@ -196,13 +196,16 @@ function draw(){
   if(!st.lv)return drawLv();
   if(!st.tab)return drawMenu();
   const lv=st.lv,L=OT[lv],T=TABS.find(t=>t[0]==st.tab);
-  app.innerHTML=crumb([["Ôn thi",'#'],["HSK",'#hsk'],["HSK"+lv,'#hsk'+lv],[T[2]]])+`<div class="pane">${({nen:paneNen,de:paneDe,dang:paneDang,thi:paneThi,td:paneTd})[st.tab](lv,L)}</div>`;
+  app.innerHTML=crumb([["Ôn thi",'#'],["HSK",'#hsk'],["HSK"+lv,'#hsk'+lv],[T[2]]])+`<div class="pane">${({nen:paneNen,de:paneDe,dang:paneDang,thi:paneThi,doc:paneDoc,td:paneTd})[st.tab](lv,L)}</div>`;
 }
 const cnt=c=>{const r=/^(\d+)–(\d+)$/.exec(c||"");return r?(+r[2]-+r[1]+1):(/^\d+$/.test(c||"")?1:0)};
 
 /* Ôn luyện kiến thức nền */
 function paneNen(lv){const N=NEN[lv]||[];
   return `<p class="hint" style="margin:0">Nắm chắc từ vựng và ngữ pháp trước, rồi mới luyện theo dạng và thi thử.</p><div class="list">${N.map(x=>`<a class="de" href="${esc(x.href)}"><span class="code zh">${esc(x.ma)}<small>HSK${lv}</small></span><span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></span><span class="go">Mở →</span></a>`).join("")}</div><p class="note" style="margin:0">Cần mật khẩu của cô.</p>`}
+/* Tài liệu luyện đọc (11/12/2026): link ngoài, mở tab mới. Dữ liệu DOC trong data.js */
+function paneDoc(lv){const N=(typeof DOC!="undefined"&&DOC[lv])||[];
+  return `<p class="hint" style="margin:0">Đọc thêm bài báo, bài văn ngắn theo chủ đề để quen tốc độ đọc và vốn từ phần Đọc hiểu.</p><div class="list">${N.map(x=>`<a class="de" href="${esc(x.href)}" target="_blank" rel="noopener"><span class="code">${esc(x.ma||"阅读")}<small>HSK${lv}</small></span><span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></span><span class="go">Mở ↗</span></a>`).join("")}</div>`}
 /* ① Tìm hiểu đề */
 function paneDe(lv,L){
   let h=`<div class="sum"><span class="chip">Bài viết: <b>${L.n} câu</b> · ${L.t} phút</span>${L.sec.map(s=>`<span class="chip">${s[0]} ${s[2].reduce((a,d)=>a+cnt(d.c),0)} câu · ${s[1]}'</span>`).join("")}${L.noi?`<span class="chip">🎤 Nói ~${L.noi.t} phút</span>`:""}<span class="chip">Từ vựng: <b>${L.tu.toLocaleString("vi")}</b> từ</span></div>
