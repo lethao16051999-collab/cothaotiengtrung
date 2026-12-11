@@ -7,4 +7,4 @@
    Câu viết: [số, phần trước, pinyin, phần sau, đáp án]; đặt câu: [số, từ, ảnh, câu mẫu] (cô chấm, không tính điểm máy)
    py: pinyin cho các cụm chữ Hán ở phần Nghe (chế độ 2 kỹ năng bật pinyin), mỗi chữ một âm tiết, 儿 = "r". */
 var SBT3=window.SBT3||{};
-var SBT3N=[1,2,3,4],SBT3V=2;
+var SBT3N=[1,2,3,4,5,6,7,8],SBT3V=3;
