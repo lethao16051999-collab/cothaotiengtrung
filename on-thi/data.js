@@ -109,7 +109,8 @@ const NEN={6:[
 /* Tài liệu luyện đọc (11/12/2026): mục riêng ở bước chọn mục, chỉ hiện ở cấp có dữ liệu. Thêm cấp khác: DOC[cấp]=[...] */
 const DOC={5:[
  {ma:"阅读",t:"Mandarin Bean · Bài đọc HSK5–6",d:"Bài đọc ngắn theo chủ đề: kinh tế, văn hóa, đời sống, tin tức; có tiêu đề giản thể/phồn thể và audio. Trang tiếng Anh, mở ở tab mới.",href:"https://mandarinbean.com/all-lessons/?jsf=epro-loop-builder&tax=category:5;post_tag:9"},
- {ma:"新闻",t:"Todaii Chinese · Đọc báo tiếng Trung",d:"Báo tiếng Trung dễ đọc cho người học, có pinyin, tra từ điển ngay khi đọc, thêm video; giao diện tiếng Việt. Mở ở tab mới.",href:"https://chinese.todaiinews.com/home?hl=vi"}]};
+ {ma:"新闻",t:"Todaii Chinese · Đọc báo tiếng Trung",d:"Báo tiếng Trung dễ đọc cho người học, có pinyin, tra từ điển ngay khi đọc, thêm video; giao diện tiếng Việt. Mở ở tab mới.",href:"https://chinese.todaiinews.com/home?hl=vi"},
+ {ma:"知乎",t:"知乎日报 · Zhihu Daily",d:"Bài viết tiếng Trung của người bản xứ, cập nhật hằng ngày về đời sống, khoa học, xã hội. Không có pinyin hay dịch – hợp với bạn đã vững HSK5, muốn tập đọc tài liệu thật. Mở ở tab mới.",href:"https://daily.zhihu.com/"}]};
 /* Tài liệu luyện thêm theo kỹ năng, hiện dưới nhóm dạng (khóa không trùng Nghe/Đọc/Viết, vd "Từ vựng" = nhóm riêng ở đầu) trong mục Luyện theo dạng (9/12/2026). */
 const THEM={};
 /* Bài luyện đã có: gắn href vào dạng tương ứng (đường dẫn tính từ on-thi/) */
