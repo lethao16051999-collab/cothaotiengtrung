@@ -85,21 +85,46 @@ header p{margin:6px 0 0;opacity:.9;font-size:15px}
 .side .pics{flex-direction:column;flex-wrap:nowrap;align-items:stretch;margin:0}
 .side .pics button{text-align:left;border-radius:10px;padding:8px 12px}
 @media (max-width:820px){.side .pics{flex-direction:row;flex-wrap:wrap}.side .pics button{border-radius:999px}}
-header{position:relative}.back{position:absolute;left:16px;top:14px;color:#f3d77a;font-weight:700;text-decoration:none;font-size:14px}@media(max-width:600px){.back{position:static;display:block;text-align:left;margin-bottom:6px}}
+header{position:relative}header a.back{transform:none;background:none;position:absolute;left:16px;top:14px;color:#f3d77a;font-weight:700;text-decoration:none;font-size:14px}@media(max-width:600px){.back{position:static;display:block;text-align:left;margin-bottom:6px}}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 10px 32px}
+/* viết theo tranh */
+.how{background:#fff;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px rgba(92,21,48,.08);overflow:hidden}
+.how summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--plum);list-style:none}
+.how summary::before{content:"▸ ";color:var(--gold)}.how[open] summary::before{content:"▾ "}
+.how .in{padding:0 16px 14px;font-size:15px;line-height:1.6}
+.how ol{margin:6px 0 10px;padding-left:22px}.how li{margin-bottom:4px}
+.wbox{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:0 3px 12px rgba(92,21,48,.08)}
+.tgl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 14px}
+.tgl button{font:inherit;font-size:14.5px;font-weight:600;border:1.5px solid var(--gold);background:var(--cream);color:var(--plum);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tgl button.on{background:var(--gold);color:var(--ink)}
+.pane{display:none}.pane.show{display:block}
+.otab td:first-child{white-space:nowrap;font-weight:700;color:var(--plum);background:var(--cream2);width:1%}
+.otab .zh{font-size:18px}
+.vtab td.h{font-size:20px;font-weight:700;white-space:nowrap}.vtab td.p{color:#9a7b1a;white-space:nowrap}
+.essay{font-size:21px;line-height:1.85;color:var(--ink)}
+.essay p{margin:0 0 6px;text-indent:2em}
+.essay mark{background:#fbe7a6;color:var(--plum);font-weight:700;border-radius:4px;padding:0 2px}
+.evi{font-size:15px;color:var(--muted);line-height:1.6;margin-top:8px;border-top:1px dashed #dcc9a4;padding-top:8px}
+.lbl{display:inline-block;font-size:13px;font-weight:700;background:var(--plum);color:#fff;border-radius:999px;padding:2px 10px;margin:4px 0 8px}
+.lbl.g{background:var(--gold);color:var(--ink)}
+.errs li{margin-bottom:6px;font-size:15px}.errs b{color:#b3261e}
+#wtext{width:100%;font:20px/1.7 "Noto Sans SC",sans-serif;padding:10px;border:1.5px solid #dcc9a4;border-radius:10px;background:var(--cream);min-height:170px;resize:vertical}
+.formula{background:var(--cream2);border-radius:10px;padding:10px 12px;margin:10px 0}.formula .mtab{margin:6px 0 8px;font-size:15px}.ana td:nth-child(2){font-size:18px}
+.wimg2{display:block;max-width:100%;margin:0 auto 10px;border-radius:12px}
 </style>
 </head>
 <body>
 <header>
   <a class="back" href="../on-thi/#hsk5/dang">← Dạng đề HSK 5</a>
   <h1 class="zh">看图写作 · 核心动作</h1>
-  <p>HSK5 câu 100 – 15 nhóm · 110 cụm · 🔥 nhóm ưu tiên · ★★★/★★/★ mức độ từ · cô Thảo tiếng Trung</p>
+  <p>HSK5 câu 100 + HSKK – 15 nhóm · 110 cụm · 8 bài viết theo 4 tranh + 2 đề chuẩn · cô Thảo tiếng Trung</p>
 </header>
 <div class="wrap layout">
  <div class="main">
   <div class="modes">
     <button id="mFlash" class="on">🃏 Flashcard</button>
     <button id="mTrans">✍️ Luyện dịch</button>
+    <button id="mWrite">📝 Viết theo tranh</button>
   </div>
 
   <section id="flash">
@@ -124,8 +149,52 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 10px 32p
     <div class="note">Dịch sang tiếng Trung, viết vào ô rồi bấm <b>Xem đáp án</b>. Mỗi câu ghép <b>1 cụm hành động</b> + <b>1 cấu trúc tả tranh</b> đã học (正在 / 看起来 / 一边…一边 / 可能 / 地点+V着 / 从…可以看出).</div>
     <div id="tlist"></div>
   </section>
+
+  <section id="write" hidden>
+    <details class="how">
+      <summary>📌 Cách viết đoạn văn theo 4 tranh (đọc trước khi làm)</summary>
+      <div class="in">
+        <b>Bước 1 – Xem tranh, trả lời 6 câu hỏi:</b> 人物 (ai?) · 时间 (khi nào?) · 地点 (ở đâu?) · 事件 (chuyện gì?) · 经过 (diễn biến từng tranh) · 结果 (kết quả, bài học).
+        <ol>
+          <li><b>Mở bài (tranh 1):</b> thời gian + nhân vật + địa điểm + sự việc. VD: <span class="zh">小明放学后……</span> / <span class="zh">春天来了，李明……</span></li>
+          <li><b>Diễn biến (tranh 2–3):</b> mỗi tranh 1–2 câu, tả <u>động tác</u> + <u>tâm trạng</u>. Dùng từ nối: <span class="zh">刚开始……/ 就在这时…… / 没想到…… / 后来……</span></li>
+          <li><b>Kết (tranh 4):</b> kết quả + cảm nhận/bài học: <span class="zh">最后…… / 通过这件事，他明白了：只要……就……</span></li>
+        </ol>
+        <b>Độ dài:</b> yêu cầu <b>trên 100 chữ</b>, nên viết <b>120–140 chữ, 5 câu</b> (đếm cả dấu câu). Các bài mẫu trên trang đều theo chuẩn này.<br>
+        <b>Đặt tên nhân vật</b> (小明, 小雨…) và giữ nguyên tên suốt bài; kể ở <b>thì quá khứ</b> → nhớ 了 / 过 / 后来 / 最后.<br>
+        <div class="formula">
+          <b>🏆 Công thức rút ra từ đề thi chuẩn (5 câu, 120–140 chữ)</b>
+          <table class="mtab otab">
+            <tr><td>Câu 1 · Mở</td><td><span class="zh">时间 + 人物 + 情绪地 / 准备为… + 动作</span><br><span class="zh">周末，张华<u>兴奋地</u>前往博物馆…</span></td></tr>
+            <tr><td>Câu 2 · Tranh 1–2</td><td><span class="zh">先 / 终于 + 动作 + <u>chữ, số đọc được trong tranh</u></span><br><span class="zh">先给王教授打电话，确定好“人工智能与生活”的题目…</span></td></tr>
+            <tr><td>Câu 3 · Tranh 2–3</td><td><span class="zh">接着 / 第二天 + 动作 + 结果（吸引了… / 收获很多）</span></td></tr>
+            <tr><td>Câu 4 · Tranh 3–4</td><td><span class="zh">…当天 / 然后 + 场面（坐满了人 / 热烈鼓掌）</span></td></tr>
+            <tr><td>Câu 5 · Kết</td><td><span class="zh">最后 + 动作 + 情绪 / 意义</span><br><span class="zh">拍了一张满意的照片 / 记录下这有意义的时刻，大家都开心地笑了</span></td></tr>
+          </table>
+          <b>Mẹo ăn điểm:</b> ① mỗi tranh ≥ 1 câu, đúng thứ tự, không bịa ngoài tranh; ② mỗi cảnh 1 từ cảm xúc (兴奋 → 着急 → 期待 → 满意 → 开心); ③ chép đúng tên người, chữ trên poster, ngày giờ trong đề; ④ cài 2–3 cụm đẹp: <span class="zh">充满期待、丰富多彩、热烈鼓掌、吸引了…的关注、记录下…的时刻</span>; ⑤ dùng bổ ngữ kết quả: <span class="zh">确定好、贴出、坐满、记录下</span>; ⑥ kết bằng hành động + cảm xúc, <u>không cần</u> viết bài học đạo lý dài.
+        </div>
+        <b>Luyện HSKK:</b> dùng chính dàn ý này để <b>nói 1,5–2 phút</b> – nói theo thứ tự tranh 1 → 4, mỗi tranh 2 câu.
+      </div>
+    </details>
+    <div class="ptitle" id="wtitle"></div>
+    <img class="wimg" id="wimg" alt="Tranh">
+    <div class="tgl" id="wtgl">
+      <button data-p="po">🧭 Dàn ý gợi ý</button>
+      <button data-p="pv">📚 Từ vựng</button>
+      <button data-p="pw">✏️ Tự viết</button>
+      <button data-p="pm">✅ Bài mẫu</button>
+    </div>
+    <div class="pane wbox" id="po"></div>
+    <div class="pane wbox" id="pv"></div>
+    <div class="pane wbox" id="pw">
+      <span class="lbl g">Viết trên 100 chữ (nên 120–140) rồi mở “Bài mẫu” để so</span>
+      <textarea id="wtext" class="zh" placeholder="Viết đoạn văn tiếng Trung ở đây…"></textarea>
+      <div class="cnt" id="wcnt">0 chữ</div>
+    </div>
+    <div class="pane wbox" id="pm"></div>
+  </section>
  </div>
- <aside class="side"><div id="sideTopics"><div class="sidetitle">Chủ đề</div><div class="groups" id="groups"></div></div></aside>
+ <aside class="side"><div id="sideTopics"><div class="sidetitle">Chủ đề</div><div class="groups" id="groups"></div></div><div id="sidePics" hidden><div class="sidetitle">Bài viết theo tranh</div><div class="pics" id="pics"></div></div></aside>
 </div>
 <footer>Cô Thảo tiếng Trung · 0366534081 · Khu đô thị Thanh Hà, Hà Đông, Hà Nội</footer>
 
@@ -350,9 +419,40 @@ function renderTrans(){
     });
   });
 }
-function mode(m){["flash","trans"].forEach(x=>$(x).hidden=x!==m);$("mFlash").className=m==="flash"?"on":"";$("mTrans").className=m==="trans"?"on":"";}
-$("mFlash").onclick=()=>mode("flash");$("mTrans").onclick=()=>mode("trans");
-buildGroups(); loadDeck(); renderTrans();
+/* ===== VIẾT THEO 4 TRANH (tài liệu HSK5 + HSKK văn tả tranh) ===== */
+const W=[
+ {"id": "xm", "name": "📖 Mẫu 1 · 写作业还是打游戏", "img": "01-xiaoming.webp", "outline": [["人物", "小男孩（小明）、妈妈"], ["时间地点", "放学后；家里，小明的房间"], ["图1", "坐在书桌前，看看作业，看看电脑 → 犹豫"], ["图2", "开心地打游戏，全神贯注，忘了时间"], ["图3", "妈妈走进来提醒：已经一个小时了 → 惭愧"], ["图4", "关上电脑，专注地写作业 → 轻松"]], "vocab": [["犹豫", "yóuyù", "do dự, phân vân"], ["没想到", "méi xiǎngdào", "không ngờ"], ["全神贯注", "quán shén guàn zhù", "tập trung cao độ"], ["忘记", "wàngjì", "quên"], ["严肃", "yánsù", "nghiêm túc, nghiêm khắc"], ["提醒", "tíxǐng", "nhắc nhở"], ["惭愧", "cánkuì", "xấu hổ, hổ thẹn"], ["赶紧", "gǎnjǐn", "vội vàng"], ["干扰", "gānrǎo", "làm phiền, gây nhiễu"], ["专注", "zhuānzhù", "tập trung"], ["轻松", "qīngsōng", "nhẹ nhàng, thoải mái"]], "model": ["放学回家后，小明犹豫是先写作业，还是先打一会儿游戏，最后决定只玩十分钟。没想到，他一打开电脑就全神贯注地玩了起来，忘记了时间。一个小时以后，妈妈走进房间严肃地提醒他，小明心里很惭愧。他赶紧关上电脑，请妈妈把电脑拿走。没有了游戏的干扰，小明专注地写起了作业，觉得轻松多了。"], "vi": "Tan học về nhà, Tiểu Minh phân vân nên làm bài tập trước hay chơi game một lúc trước, cuối cùng quyết định chỉ chơi mười phút. Không ngờ vừa mở máy tính, cậu đã say sưa chơi, quên cả thời gian. Một tiếng sau, mẹ vào phòng nghiêm khắc nhắc nhở, Tiểu Minh thấy rất xấu hổ. Cậu vội tắt máy, nhờ mẹ mang máy tính đi. Không còn trò chơi làm phiền, Tiểu Minh tập trung làm bài và thấy nhẹ nhàng hơn nhiều."},
+ {"id": "zs", "name": "📖 Mẫu 2 · 一起种树", "img": "02-zhongshu.webp", "img2": "02-zhongshu-tu.webp", "outline": [["人物", "李明、麦克、玛丽（三个伙伴）"], ["时间", "春天 → 几年后"], ["地点", "郊外，河边的草地"], ["图1", "拿着铁锹、水桶，兴高采烈地去种树"], ["图2", "分工合作：弯着腰挖坑、扶着树苗、提着水桶浇水"], ["图3", "种完树，用手机自拍合影"], ["图4", "几年后小树苗长成枝繁叶茂的大树 → 欣赏、骄傲、感叹大自然伟大"]], "vocab": [["铁锹", "tiěqiāo", "cái xẻng"], ["水桶", "shuǐtǒng", "xô nước"], ["兴高采烈", "xìng gāo cǎi liè", "hớn hở, phấn khởi"], ["郊外", "jiāowài", "ngoại ô"], ["草地", "cǎodì", "bãi cỏ"], ["分工合作", "fēngōng hézuò", "phân công hợp tác"], ["弯着腰", "wānzhe yāo", "cúi lưng, khom lưng"], ["挖坑", "wā kēng", "đào hố"], ["扶", "fú", "đỡ, giữ"], ["树苗", "shùmiáo", "cây non"], ["浇水", "jiāoshuǐ", "tưới nước"], ["自拍", "zìpāi", "chụp tự sướng (selfie)"], ["合影", "héyǐng", "ảnh chụp chung"], ["长成", "zhǎngchéng", "lớn thành"], ["枝繁叶茂", "zhī fán yè mào", "cành lá sum suê"], ["欣赏", "xīnshǎng", "ngắm nhìn, thưởng thức"], ["骄傲", "jiāo'ào", "tự hào"], ["感叹", "gǎntàn", "cảm thán"], ["大自然", "dàzìrán", "thiên nhiên"], ["伟大", "wěidà", "vĩ đại"]], "model": ["春天来了，李明和两个伙伴拿着铁锹和水桶，兴高采烈地去郊外种树。到了河边的草地，他们分工合作：李明弯着腰挖坑，麦克扶着树苗，玛丽提着水桶浇水。种完树，大家跟小树苗一起自拍了一张合影。几年后，小树苗已经长成了枝繁叶茂的大树。大家欣赏着大树，心里骄傲极了，都感叹大自然真伟大！"], "vi": "Mùa xuân đến, Lý Minh và hai người bạn cầm xẻng, xô nước, hớn hở ra ngoại ô trồng cây. Đến bãi cỏ bên sông, họ phân công nhau: Lý Minh khom lưng đào hố, Mike giữ cây non, Mary xách xô tưới nước. Trồng xong, mọi người chụp một tấm selfie chung với cây non. Vài năm sau, cây non đã lớn thành cây to cành lá sum suê. Mọi người ngắm cây, vô cùng tự hào, ai cũng cảm thán thiên nhiên thật vĩ đại!"},
+ {"id": "de1", "name": "🏆 Đề chuẩn 71 · 参观博物馆", "img": "09-bowuguan.webp", "outline": [["人物", "张华"], ["时间", "周末"], ["图1", "坐在出租车里，窗外车很多（堵车）→ 有点儿着急，但充满期待"], ["图2", "展厅里挂着国画和书法作品，她认真欣赏"], ["图3", "在纪念品商店，拿着明信片 / 书，笑着给家人挑选礼物"], ["图4", "在博物馆门口（门上写着“博物馆”）自拍，笑得很开心"]], "ana": [["1 · Mở + tranh 1", "周末，张华兴奋地前往博物馆，虽然在路上遇到了堵车，她在车里有些着急，但依然充满期待。", "Đủ <b>thời gian + nhân vật + nơi đến</b> ngay câu đầu. Cảm xúc đổi 2 lần trong 1 câu: <span class='zh'>兴奋 → 着急 → 充满期待</span>, nối bằng <span class='zh'>虽然…但依然</span> (cấu trúc HSK5)."], ["2 · Tranh 2", "终于到了博物馆，她先去看了最受欢迎的国画和书法作品。", "<span class='zh'>终于</span> nối với chuyện tắc đường ở câu trước; <span class='zh'>先</span> mở chuỗi thứ tự. Gọi đúng tên vật trong tranh: <span class='zh'>国画、书法作品</span>."], ["3 · Đánh giá", "这里的作品主题丰富多彩，风格多样，她认真欣赏、收获很多。", "Câu “ăn điểm”: không kể thêm hành động mà <b>nhận xét + cảm nhận</b>, dùng cụm 4 chữ <span class='zh'>丰富多彩、风格多样</span>."], ["4 · Tranh 3", "接着，张华来到了纪念品商店，给家人挑选礼物。", "<span class='zh'>接着</span> chuyển cảnh. Câu ngắn, rõ: nơi chốn + làm gì + cho ai (<span class='zh'>给家人</span> đặt trước động từ)."], ["5 · Kết", "最后，她离开时，在博物馆外拍了一张满意的照片。", "<span class='zh'>最后</span> đóng chuỗi 先 → 接着 → 最后. Kết bằng hành động + cảm xúc (<span class='zh'>满意</span>), <b>không</b> viết bài học đạo lý."], ["Gợi ý sát tranh hơn", "最后，她在博物馆门口开心地自拍了一张照片。", "Tranh 4 là ảnh <b>tự chụp</b> trước cổng có chữ “博物馆” → dùng <span class='zh'>自拍</span> sẽ sát tranh hơn “拍了一张满意的照片”."]], "vocab": [["前往", "qiánwǎng", "đi đến (trang trọng)"], ["遇到", "yùdào", "gặp phải"], ["堵车", "dǔchē", "tắc đường"], ["依然", "yīrán", "vẫn, vẫn như cũ"], ["充满期待", "chōngmǎn qīdài", "đầy mong chờ"], ["最受欢迎", "zuì shòu huānyíng", "được yêu thích nhất"], ["国画", "guóhuà", "tranh quốc họa"], ["书法", "shūfǎ", "thư pháp"], ["作品", "zuòpǐn", "tác phẩm"], ["主题", "zhǔtí", "chủ đề"], ["丰富多彩", "fēngfù duōcǎi", "phong phú đa dạng"], ["风格多样", "fēnggé duōyàng", "phong cách đa dạng"], ["欣赏", "xīnshǎng", "thưởng thức"], ["收获", "shōuhuò", "thu hoạch, học được"], ["纪念品", "jìniànpǐn", "đồ lưu niệm"], ["挑选", "tiāoxuǎn", "chọn lựa"], ["满意", "mǎnyì", "hài lòng"]], "model": ["周末，张华兴奋地前往博物馆，虽然在路上遇到了堵车，她在车里有些着急，但依然充满期待。终于到了博物馆，她先去看了最受欢迎的国画和书法作品。这里的作品主题丰富多彩，风格多样，她认真欣赏、收获很多。接着，张华来到了纪念品商店，给家人挑选礼物。最后，她离开时，在博物馆外拍了一张满意的照片。"], "vi": "Cuối tuần, Trương Hoa hào hứng đến bảo tàng. Tuy trên đường gặp tắc xe, ngồi trong xe cô hơi sốt ruột, nhưng vẫn đầy mong chờ. Cuối cùng cũng đến bảo tàng, cô đi xem trước những tác phẩm quốc họa và thư pháp được yêu thích nhất. Các tác phẩm ở đây chủ đề phong phú, phong cách đa dạng; cô chăm chú thưởng thức, học được rất nhiều. Tiếp đó, Trương Hoa đến cửa hàng lưu niệm chọn quà cho gia đình. Cuối cùng, lúc ra về, cô chụp một tấm ảnh ưng ý bên ngoài bảo tàng."},
+ {"id": "de2", "name": "🏆 Đề chuẩn · 组织学术讲座", "img": "10-jiangzuo.webp", "outline": [["人物", "李明、王教授、同学们"], ["事件", "为学校组织学术讲座"], ["图1", "李明在宿舍、王教授在办公室，两人打电话商量讲座"], ["图2", "在校园宣传栏贴海报“人工智能与生活”，很多同学围过来看"], ["图3", "礼堂坐满了人，屏幕上写着题目；李明拿着话筒当主持人，介绍站在旁边的王教授"], ["图4", "讲座结束，李明拿着相机给王教授和同学们拍照，大家都笑了"]], "ana": [["1 · Mở + tranh 1", "李明准备为学校组织一场学术讲座，他先给王教授打电话，确定好“人工智能与生活”的题目和下周五的讲座时间。", "Câu đầu nêu ngay <b>mục đích cả chuỗi tranh</b> (<span class='zh'>准备为…组织…</span>), sau đó mới vào tranh 1. Chép đúng <b>chữ trong tranh</b>: tên đề tài, ngày giờ → chứng tỏ đọc hiểu tranh. <span class='zh'>确定好</span> = bổ ngữ kết quả."], ["2 · Tranh 2", "第二天，李明在学校宣传栏贴出讲座海报，吸引了不少同学关注和询问。", "Từ nối thời gian <span class='zh'>第二天</span>. Mẫu <b>hành động → kết quả</b>: <span class='zh'>贴出海报 → 吸引了…关注</span>."], ["3 · Tranh 3", "讲座当天，现场坐满了人，李明作为主持人介绍王教授。", "Tả <b>toàn cảnh trước, người chính sau</b>: <span class='zh'>坐满了人</span> (V+满). <span class='zh'>作为 + vai trò</span> là cấu trúc HSK5."], ["4 · Phản ứng", "大家热烈鼓掌，讲座很精彩。", "Câu ngắn chỉ <b>phản ứng + đánh giá</b>, làm nhịp bài nhanh, dễ hiểu; <span class='zh'>热烈鼓掌</span> là cụm cố định."], ["5 · Kết", "李明邀请王教授和同学们一起拍照，记录下这有意义的时刻，大家都开心地笑了。", "Kết = hành động cuối + <b>ý nghĩa</b> (<span class='zh'>记录下…有意义的时刻</span>) + <b>cảm xúc</b> (<span class='zh'>开心地笑了</span>)."], ["Gợi ý sát tranh hơn", "李明拿起相机，为王教授和同学们拍了一张合影。", "Tranh 4 Lý Minh <b>cầm máy chụp cho</b> mọi người (không đứng trong ảnh). Tranh 3 có thể thêm <span class='zh'>拿着话筒</span>."]], "vocab": [["组织", "zǔzhī", "tổ chức"], ["学术讲座", "xuéshù jiǎngzuò", "buổi tọa đàm học thuật"], ["教授", "jiàoshòu", "giáo sư"], ["确定", "quèdìng", "xác định, chốt"], ["题目", "tímù", "đề tài"], ["人工智能", "réngōng zhìnéng", "trí tuệ nhân tạo"], ["宣传栏", "xuānchuánlán", "bảng tin"], ["海报", "hǎibào", "áp phích, poster"], ["吸引", "xīyǐn", "thu hút"], ["关注", "guānzhù", "quan tâm, chú ý"], ["询问", "xúnwèn", "hỏi thăm"], ["现场", "xiànchǎng", "hiện trường, tại chỗ"], ["坐满", "zuòmǎn", "ngồi kín"], ["作为", "zuòwéi", "với tư cách là"], ["主持人", "zhǔchírén", "người dẫn chương trình"], ["热烈鼓掌", "rèliè gǔzhǎng", "vỗ tay nhiệt liệt"], ["精彩", "jīngcǎi", "đặc sắc, hay"], ["邀请", "yāoqǐng", "mời"], ["记录", "jìlù", "ghi lại"], ["有意义", "yǒu yìyì", "có ý nghĩa"], ["时刻", "shíkè", "khoảnh khắc"]], "model": ["李明准备为学校组织一场学术讲座，他先给王教授打电话，确定好“人工智能与生活”的题目和下周五的讲座时间。第二天，李明在学校宣传栏贴出讲座海报，吸引了不少同学关注和询问。讲座当天，现场坐满了人，李明作为主持人介绍王教授。大家热烈鼓掌，讲座很精彩。李明邀请王教授和同学们一起拍照，记录下这有意义的时刻，大家都开心地笑了。"], "vi": "Lý Minh chuẩn bị tổ chức một buổi tọa đàm học thuật cho trường. Trước tiên cậu gọi điện cho giáo sư Vương, chốt đề tài “Trí tuệ nhân tạo và cuộc sống” và thời gian là thứ Sáu tuần sau. Hôm sau, Lý Minh dán poster buổi tọa đàm lên bảng tin của trường, thu hút không ít bạn quan tâm và hỏi han. Hôm diễn ra tọa đàm, hội trường kín chỗ, Lý Minh làm người dẫn chương trình giới thiệu giáo sư Vương. Mọi người vỗ tay nhiệt liệt, buổi tọa đàm rất hay. Lý Minh mời giáo sư Vương và các bạn cùng chụp ảnh, ghi lại khoảnh khắc ý nghĩa này, ai cũng cười vui vẻ."},
+ {"id": "ms", "name": "Bài 1 · 面试成功", "img": "03-mianshi.webp", "outline": [["人物", "小雨（大学刚毕业）、面试经理"], ["时间地点", "上个星期；外贸公司"], ["图1", "在家用电脑找工作，看到招聘信息，投简历"], ["图2", "面试那天穿得很正式，提前半个小时到公司"], ["图3", "刚开始很紧张 → 经理微笑着聊天，慢慢放松；认真回答问题"], ["图4", "几天后接到电话，通过面试，高兴极了"], ["结尾", "激动地握紧拳头，开心极了（动作 + 情绪，不写长道理）"]], "vocab": [["招聘", "zhāopìn", "tuyển dụng"], ["简历", "jiǎnlì", "CV, sơ yếu lý lịch"], ["面试", "miànshì", "phỏng vấn"], ["正式", "zhèngshì", "trang trọng, chỉnh tề"], ["西装", "xīzhuāng", "bộ vest"], ["提前", "tíqián", "đến sớm, trước thời hạn"], ["紧张", "jǐnzhāng", "hồi hộp, căng thẳng"], ["放松", "fàngsōng", "thả lỏng"], ["自信", "zìxìn", "tự tin"], ["通知", "tōngzhī", "thông báo"], ["通过", "tōngguò", "vượt qua"], ["激动", "jīdòng", "xúc động, phấn khích"], ["握紧拳头", "wòjǐn quántou", "nắm chặt tay"]], "model": ["大学毕业后，小雨在网上看到一家外贸公司在招聘，就投了简历。面试那天，她穿着正式的西装，提前半个小时来到公司，心里有些紧张。面试时，经理一直微笑着跟她聊天，她慢慢放松下来，自信地回答了每一个问题。几天后，小雨接到公司的电话，通知她通过了面试。她激动地握紧拳头，开心极了。"], "vi": "Tốt nghiệp đại học, Tiểu Vũ thấy trên mạng một công ty ngoại thương đang tuyển người, liền nộp CV. Hôm phỏng vấn, cô mặc vest chỉnh tề, đến công ty sớm nửa tiếng, trong lòng hơi hồi hộp. Lúc phỏng vấn, quản lý luôn mỉm cười trò chuyện, cô dần thả lỏng và tự tin trả lời từng câu hỏi. Vài ngày sau, Tiểu Vũ nhận được điện thoại của công ty báo cô đã đỗ phỏng vấn. Cô phấn khích nắm chặt tay, vui vô cùng."},
+ {"id": "yn", "name": "Bài 2 · 一个人去云南", "img": "04-yunnan.webp", "outline": [["人物", "小林、火车站工作人员"], ["时间地点", "大学毕业后；火车站 → 火车上"], ["图1", "收拾行李，第一次独自出远门：既兴奋又紧张"], ["图2", "在火车站发现钱包不见了，一下子慌了"], ["图3", "工作人员主动帮忙，陪她去服务中心补办手续"], ["图4", "顺利坐上火车，看着窗外的风景"], ["结尾", "坐上火车欣赏风景，感受到陌生人的善意（动作 + 情绪，不写长道理）"]], "vocab": [["收拾行李", "shōushi xíngli", "thu dọn hành lý"], ["想象", "xiǎngxiàng", "tưởng tượng"], ["既……又……", "jì…yòu…", "vừa… vừa…"], ["兴奋", "xīngfèn", "phấn khích"], ["期待", "qīdài", "mong đợi"], ["慌", "huāng", "hoảng"], ["主动", "zhǔdòng", "chủ động"], ["耐心", "nàixīn", "kiên nhẫn"], ["补办", "bǔbàn", "làm lại (giấy tờ)"], ["手续", "shǒuxù", "thủ tục"], ["顺利", "shùnlì", "thuận lợi"], ["青山绿水", "qīngshān lǜshuǐ", "non xanh nước biếc"], ["陌生人", "mòshēngrén", "người lạ"], ["善意", "shànyì", "thiện ý, lòng tốt"]], "model": ["大学毕业后，小林决定一个人去云南旅行，她一边收拾行李，一边想象着旅途的风景，既兴奋又期待。没想到，刚到火车站，她就发现钱包不见了，一下子慌了。这时，一位工作人员主动走过来，耐心地陪她去补办了手续。最后，小林顺利地坐上了火车。她欣赏着窗外的青山绿水，感受到了陌生人的善意。"], "vi": "Tốt nghiệp đại học, Tiểu Lâm quyết định đi Vân Nam một mình; cô vừa thu dọn hành lý vừa tưởng tượng cảnh đẹp trên đường, vừa phấn khích vừa mong chờ. Không ngờ vừa đến ga tàu, cô phát hiện ví tiền không thấy đâu, lập tức hoảng lên. Lúc ấy, một nhân viên chủ động đến gần, kiên nhẫn đưa cô đi làm lại thủ tục. Cuối cùng, Tiểu Lâm lên tàu thuận lợi. Cô ngắm non xanh nước biếc ngoài cửa sổ, cảm nhận được lòng tốt của người lạ."},
+ {"id": "yj", "name": "Bài 3 · 演讲比赛", "img": "05-yanjiang.webp", "outline": [["人物", "小王、台下的老师和同学"], ["时间地点", "比赛前一个月 → 比赛当天；学校礼堂"], ["图1", "每天晚上练习到很晚"], ["图2", "上台太紧张，说错词，忘了内容（摸着头）"], ["图3", "台下的人鼓掌鼓励 → 冷静下来，顺利完成"], ["图4", "没拿第一名，看着成绩单，但不后悔，更自信"], ["结尾", "不后悔，觉得自己更自信了（动作 + 情绪，不写长道理）"]], "vocab": [["演讲比赛", "yǎnjiǎng bǐsài", "cuộc thi hùng biện"], ["台灯", "táidēng", "đèn bàn"], ["准备", "zhǔnbèi", "chuẩn bị"], ["紧张", "jǐnzhāng", "căng thẳng"], ["甚至", "shènzhì", "thậm chí"], ["不好意思", "bù hǎoyìsi", "ngại ngùng"], ["热烈", "rèliè", "nhiệt liệt"], ["鼓掌", "gǔzhǎng", "vỗ tay"], ["冷静", "lěngjìng", "bình tĩnh"], ["顺利", "shùnlì", "suôn sẻ"], ["后悔", "hòuhuǐ", "hối hận"], ["自信", "zìxìn", "tự tin"]], "model": ["为了参加学校的演讲比赛，小王每天晚上都在台灯下认真准备。比赛那天，他一上台就紧张得说错了好几个词，甚至忘记了后面的内容，不好意思地摸着头。这时，台下的老师和同学们热烈地为他鼓掌，他慢慢冷静下来，顺利完成了演讲。虽然最后没有得到第一名，但是小王并不后悔。他觉得自己变得更自信了。"], "vi": "Để tham gia cuộc thi hùng biện của trường, tối nào Tiểu Vương cũng chăm chỉ chuẩn bị dưới ánh đèn bàn. Hôm thi, vừa lên sân khấu cậu đã căng thẳng đến mức nói sai mấy từ, thậm chí quên cả phần sau, ngượng ngùng gãi đầu. Lúc ấy, thầy cô và các bạn bên dưới vỗ tay nhiệt liệt, cậu dần bình tĩnh lại và hoàn thành bài hùng biện suôn sẻ. Tuy cuối cùng không giành giải nhất nhưng Tiểu Vương không hề hối hận. Cậu thấy mình đã tự tin hơn."},
+ {"id": "sj", "name": "Bài 4 · 丢手机", "img": "06-shouji.webp", "outline": [["人物", "小李（上班族）、地铁工作人员、一位大学生"], ["时间地点", "上个星期下班后；地铁 → 家 → 地铁站 → 饭馆"], ["图1", "下班坐地铁回家，一边坐车一边看手机"], ["图2", "回到家才发现手机不见了，特别着急"], ["图3", "马上回地铁站找，联系工作人员"], ["图4", "大学生捡到手机，小李请他吃饭表示感谢"], ["结尾", "请大学生吃饭表示感谢，开心极了（动作 + 情绪，不写长道理）"]], "vocab": [["下班", "xiàbān", "tan làm"], ["低头", "dītóu", "cúi đầu"], ["翻遍", "fānbiàn", "lục tung"], ["着急", "zháojí", "sốt ruột"], ["挠头", "náotóu", "gãi đầu"], ["说明情况", "shuōmíng qíngkuàng", "trình bày sự việc"], ["寻找", "xúnzhǎo", "tìm kiếm"], ["没想到", "méi xiǎngdào", "không ngờ"], ["捡到", "jiǎndào", "nhặt được"], ["感动", "gǎndòng", "cảm động"], ["表示感谢", "biǎoshì gǎnxiè", "bày tỏ lòng cảm ơn"]], "model": ["上个星期，小李下班后坐地铁回家，一路上都在低头看手机。回到家后，他翻遍了包，才发现手机不见了，着急得直挠头。他马上回到地铁站，向工作人员说明情况，请他们帮忙寻找。没想到第二天，一位大学生打电话说捡到了他的手机。小李非常感动，特意请他吃了一顿饭表示感谢，两人聊得很开心。"], "vi": "Tuần trước, Tiểu Lý tan làm đi tàu điện ngầm về nhà, suốt đường cúi đầu xem điện thoại. Về đến nhà, anh lục tung cặp mới phát hiện điện thoại không thấy đâu, sốt ruột gãi đầu liên tục. Anh lập tức quay lại ga tàu, trình bày sự việc với nhân viên, nhờ họ tìm giúp. Không ngờ hôm sau, một bạn sinh viên gọi điện nói đã nhặt được điện thoại của anh. Tiểu Lý vô cùng cảm động, mời bạn ấy ăn một bữa để cảm ơn, hai người trò chuyện rất vui."},
+ {"id": "py", "name": "Bài 5 · 朋友之间的误会", "img": "07-pengyou.webp", "outline": [["人物", "小张、小陈（多年的好朋友）"], ["时间地点", "最近；家里 → 咖啡馆"], ["图1", "小陈看着手机，以为小张故意不回消息，很不高兴"], ["图2", "小张主动约小陈出来见面"], ["图3", "小张解释：工作太忙、手机经常没电"], ["图4", "误会解开，两人搂着肩膀开心地笑"], ["结尾", "搂着肩膀开心地聊天，关系更好了（动作 + 情绪，不写长道理）"]], "vocab": [["消息", "xiāoxi", "tin nhắn"], ["回复", "huífù", "trả lời"], ["抱着胳膊", "bàozhe gēbo", "khoanh tay"], ["以为", "yǐwéi", "tưởng là (nhưng sai)"], ["故意", "gùyì", "cố ý"], ["主动", "zhǔdòng", "chủ động"], ["耐心", "nàixīn", "kiên nhẫn"], ["解释", "jiěshì", "giải thích"], ["误会", "wùhuì", "hiểu lầm"], ["不好意思", "bù hǎoyìsi", "ngại ngùng"], ["搂着肩膀", "lǒuzhe jiānbǎng", "khoác vai"]], "model": ["小张和小陈是多年的好朋友，可是最近小陈发的消息，小张一直没有回复。小陈抱着胳膊看着手机，以为小张故意不理自己，很不高兴。后来，小张主动约小陈到咖啡馆见面，耐心地解释说自己工作太忙，手机经常没电。小陈才发现是自己误会了朋友，不好意思地笑了。两个人搂着肩膀开心地聊天，关系更好了。"], "vi": "Tiểu Trương và Tiểu Trần là bạn thân nhiều năm, nhưng dạo gần đây tin nhắn Tiểu Trần gửi, Tiểu Trương mãi không trả lời. Tiểu Trần khoanh tay nhìn điện thoại, tưởng Tiểu Trương cố ý lờ mình đi nên rất không vui. Sau đó, Tiểu Trương chủ động hẹn Tiểu Trần ra quán cà phê, kiên nhẫn giải thích rằng công việc quá bận, điện thoại hay hết pin. Tiểu Trần mới nhận ra mình đã hiểu lầm bạn, ngượng ngùng bật cười. Hai người khoác vai trò chuyện vui vẻ, tình bạn càng thân hơn."},
+ {"id": "zj", "name": "Bài 6 · 山区支教", "img": "08-zhijiao.webp", "outline": [["人物", "小美（志愿者）、山区的孩子们"], ["时间地点", "去年暑假；山区的学校"], ["图1", "背着包来到山区，以为是简单的旅行"], ["图2", "发现条件艰苦，孩子们学习却特别认真"], ["图3", "耐心地教孩子们读书、写字，陪他们做游戏"], ["图4", "活动结束，孩子们抱着她，舍不得她离开"], ["结尾", "深受感动，觉得自己成长了很多（动作 + 情绪，不写长道理）"]], "vocab": [["暑假", "shǔjià", "nghỉ hè"], ["山区", "shānqū", "vùng núi"], ["支教", "zhījiào", "dạy học tình nguyện"], ["志愿者", "zhìyuànzhě", "tình nguyện viên"], ["条件", "tiáojiàn", "điều kiện"], ["艰苦", "jiānkǔ", "gian khổ"], ["耐心", "nàixīn", "kiên nhẫn"], ["紧紧地", "jǐnjǐn de", "thật chặt"], ["舍不得", "shěbude", "không nỡ"], ["深受感动", "shēn shòu gǎndòng", "vô cùng cảm động"], ["成长", "chéngzhǎng", "trưởng thành"]], "model": ["去年暑假，小美背着书包来到山区，参加了支教的志愿者活动。到了学校，她才发现这里的条件非常艰苦，可是孩子们学习都特别认真。每天，小美都耐心地教孩子们读书、写字，下课后还陪他们做游戏。活动结束那天，孩子们紧紧地抱着她，舍不得她离开。小美深受感动，觉得自己成长了很多。"], "vi": "Hè năm ngoái, Tiểu Mỹ đeo ba lô lên vùng núi, tham gia hoạt động tình nguyện dạy học. Đến trường, cô mới thấy điều kiện ở đây rất gian khổ, nhưng các em học đều rất chăm. Ngày nào Tiểu Mỹ cũng kiên nhẫn dạy các em đọc, viết, tan học còn chơi trò chơi cùng các em. Ngày hoạt động kết thúc, các em ôm chặt lấy cô, không nỡ để cô đi. Tiểu Mỹ vô cùng cảm động, thấy mình đã trưởng thành rất nhiều."}
+];
+let wcur=0, wopen={};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function hl(t,v){const ws=v.map(x=>x[0]).filter(w=>!w.includes("…")).sort((a,b)=>b.length-a.length);if(!ws.length)return t;return t.replace(new RegExp(ws.map(esc).join("|"),"g"),m=>`<mark>${m}</mark>`)}
+const nchar=s=>s.replace(/\s/g,"").length;
+function buildPics(){const p=$("pics");p.innerHTML="";W.forEach((w,i)=>{const b=document.createElement("button");b.textContent=w.name;if(i===wcur)b.className="on";b.onclick=()=>{wcur=i;wopen={};buildPics();renderW();window.scrollTo({top:0,behavior:"smooth"})};p.appendChild(b)})}
+function renderW(){
+  const w=W[wcur]; $("wtitle").textContent=w.name; $("wimg").style.display=w.img?"":"none"; if(w.img)$("wimg").src="img/ta-tranh/"+w.img;
+  $("po").innerHTML=`${w.ana?`<span class="lbl">Phân tích từng câu bài mẫu</span><div class="tblwrap"><table class="mtab otab ana"><tr><th>Câu</th><th>Bài mẫu</th><th>Cách viết – vì sao ăn điểm</th></tr>${w.ana.map(r=>`<tr><td>${r[0]}</td><td class="zh">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>`:""}<span class="lbl">Dàn ý theo 4 tranh</span><div class="tblwrap"><table class="mtab otab">${w.outline.map(r=>`<tr><td>${r[0]}</td><td class="zh">${r[1]}</td></tr>`).join("")}</table></div><div class="cnt">Nói theo dàn ý này 1,5–2 phút = luyện HSKK.</div>`;
+  $("pv").innerHTML=(w.img2?`<img class="wimg2" src="img/ta-tranh/${w.img2}" alt="Sơ đồ từ vựng">`:"")+`<span class="lbl">Từ vựng trọng tâm (${w.vocab.length} từ)</span><div class="tblwrap"><table class="mtab vtab">${w.vocab.map(r=>`<tr><td class="h zh">${r[0]}</td><td class="p">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>`;
+  const full=w.model.join(""), nc=(full.match(/[。！？]/g)||[]).length;
+  const h=`<span class="lbl">${w.ana?"Bài mẫu đề thi chuẩn":"Bài mẫu theo chuẩn đề thi"} (${nchar(full)} chữ · ${nc} câu)</span><div class="essay zh">${w.model.map(p=>`<p>${hl(p,w.vocab)}</p>`).join("")}</div><div class="evi"><b>Dịch:</b> ${w.vi}</div>`;
+  $("pm").innerHTML=h;
+  $("wtext").value=""; $("wcnt").textContent="0 chữ";
+  document.querySelectorAll("#wtgl button").forEach(b=>{const on=!!wopen[b.dataset.p];b.classList.toggle("on",on);$(b.dataset.p).classList.toggle("show",on)});
+}
+document.querySelectorAll("#wtgl button").forEach(b=>b.onclick=()=>{wopen[b.dataset.p]=!wopen[b.dataset.p];renderW()});
+$("wtext").oninput=e=>{const n=nchar(e.target.value);$("wcnt").textContent=n+" chữ"+(n>=120&&n<=140?" ✓ độ dài đẹp":n>140?" – hơi dài, nên rút gọn":n>100?" – đạt yêu cầu, nên viết thêm tới 120–140":"")};
+function mode(m){["flash","trans","write"].forEach(x=>$(x).hidden=x!==m);$("mFlash").className=m==="flash"?"on":"";$("mTrans").className=m==="trans"?"on":"";$("mWrite").className=m==="write"?"on":"";$("sideTopics").hidden=m==="write";$("sidePics").hidden=m!=="write";}
+$("mFlash").onclick=()=>mode("flash");$("mTrans").onclick=()=>mode("trans");$("mWrite").onclick=()=>{mode("write");history.replaceState(null,"","#viet")};
+buildGroups(); loadDeck(); renderTrans(); buildPics(); renderW();
+if(location.hash==="#viet")mode("write");
 </script>
 </body>
 </html>
