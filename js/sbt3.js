@@ -4,7 +4,8 @@
    - 4 kỹ năng: Chữ Hán → Nghe–Đọc–Viết (một trang, một đồng hồ) → Nói 5 câu. Không có pinyin.
    Mỗi phần có đồng hồ riêng như thi thật; hết giờ tự khóa phần đó và sang phần sau.
    Bài làm tự lưu trên máy mỗi 5 giây; nút "Lưu bài" dừng đồng hồ, lưu cả lên tiến trình (học viên có mã thì làm tiếp được trên máy khác).
-   Câu đặt câu 28–30 gửi về Bảng theo dõi › ✍ Chấm bài (như Miêu tả tranh), không tính điểm máy. */
+   Câu đặt câu 28–30 gửi về Bảng theo dõi › ✍ Chấm bài (như Miêu tả tranh), không tính điểm máy.
+   Câu mẫu (dat[3]) CHỈ để cô tham khảo khi chấm — không hiện cho học sinh (11/12/2026). */
 (function(){
 const SB=n=>olLv==3&&window.SBT3&&SBT3[n||tcur];
 /* đề từng bài nằm ở file riêng data/hsk3/sbt/bNN.js, chỉ tải khi mở bài / mở Test nhanh bài đó (10/12/2026, cho trang nhẹ) */
@@ -160,7 +161,7 @@ function sbSec(s,d){const S=SB();let h="";
   S.vt.forEach(([n,a,py,b,k])=>{const v=T.sb[n]||"",ok=v.replace(/\s/g,"")===k;
    h+=`<div class="card q ${d?(ok?"ok":"no"):""}"><span class="sbq zh">${n}. ${a}<input class="sbin" ${d?"disabled":""} value="${esc(v)}" placeholder="${py}" oninput="sbIn(${n},this)">${b}</span>${d?`<div class="${ok?"okt":"bad"}">${ok?"✓ Đúng":"✗ Đáp án: "+k}</div>`:""}</div>`});
   h+=`<h3 class="ab-h">第二部分 · Câu 28–30</h3><p class="ctx">Nhìn tranh, dùng từ cho sẵn đặt câu. Bài làm gửi về cô chấm.</p>`;
-  S.dat.forEach(([n,w,img,mau])=>{h+=`<div class="card q sbdat"><img src="${img}" alt="Tranh câu ${n}" loading="lazy"><div><div class="sbq">${n}. <b class="zh">${w}</b></div>${d?`<div class="zh">${esc(T.sb[n]||"(bỏ trống)")}</div><small class="ex">Câu mẫu: <span class="zh">${mau}</span></small>`:`<input class="zh" value="${esc(T.sb[n]||"")}" placeholder="Viết câu có từ ${w}" oninput="sbIn(${n},this)">`}</div></div>`});
+  S.dat.forEach(([n,w,img,mau])=>{h+=`<div class="card q sbdat"><img src="${img}" alt="Tranh câu ${n}" loading="lazy"><div><div class="sbq">${n}. <b class="zh">${w}</b></div>${d?`<div class="zh">${esc(T.sb[n]||"(bỏ trống)")}</div><small class="ex">✍ Cô sẽ chấm câu này.</small>`:`<input class="zh" value="${esc(T.sb[n]||"")}" placeholder="Viết câu có từ ${w}" oninput="sbIn(${n},this)">`}</div></div>`});
   return h}
  S[s].forEach(p=>{h+=`<h3 class="ab-h">${p.h}</h3><p class="ctx">${p.i}</p>`;
   if(p.pic)h+=`<div class="sbpic">${p.pic.map((u,i)=>`<figure><b>${ABC[i]}</b><img src="${u}" alt="Tranh ${ABC[i]}"></figure>`).join("")}</div>`;
