@@ -115,6 +115,8 @@ const DOC={5:[
 const THEM={};
 /* Bài luyện đã có: gắn href vào dạng tương ứng (đường dẫn tính từ on-thi/) */
 OT[5].sec[2][2][0].href="../on-hsk5/ta-tranh.html";
+/* HSK5 · Đọc: 3 dạng mở trang luyện đọc thi-thu/hsk5-doc.html#d1|d2|d3 (bộ 1: 8 bài cô soạn, có đáp án + giải thích, 11/12/2026) */
+OT[5].sec[1][2].forEach(d=>{d.href="thi-thu/hsk5-doc.html#"+d.k;d.x=(d.x?d.x+" · ":"")+"Bộ 1 · có đáp án và giải thích"});
 /* HSK6 Viết (câu 81 văn bản ứng dụng, câu 82 nghị luận): trang Luyện viết HSK6 (khóa mật khẩu) */
 OT[6].sec[2][2][0].href="../luyen-viet-hsk6/";OT[6].sec[2][2][1].href="../luyen-viet-hsk6/";
 OT[5].sec[2][2][0].x="Đang có flashcard + luyện dịch cụm tả tranh; bản 4 tranh sắp ra mắt · Cô chấm";
