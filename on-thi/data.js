@@ -112,7 +112,7 @@ const THEM={};
 OT[5].sec[2][2][0].href="../on-hsk5/ta-tranh.html";
 /* HSK6 Viết (câu 81 văn bản ứng dụng, câu 82 nghị luận): trang Luyện viết HSK6 (khóa mật khẩu) */
 OT[6].sec[2][2][0].href="../luyen-viet-hsk6/";OT[6].sec[2][2][1].href="../luyen-viet-hsk6/";
-OT[5].sec[2][2][0].x="Đang có bản tả 1 tranh (đề cũ); bản 4 tranh sắp ra mắt · Cô chấm";
+OT[5].sec[2][2][0].x="Đang có flashcard + luyện dịch cụm tả tranh; bản 4 tranh sắp ra mắt · Cô chấm";
 /* HSK3 · Nói: 3 dạng mở trang luyện nói HSKK3 (on-thi/hskk/hskk3-luyen-noi.html) */
 OT[3].noi.d.forEach((d,i)=>{d.href="hskk/hskk3-luyen-noi.html#p"+(i+1)});
 /* Thi thử full đề (tính giờ). Đề cũ dạng 2.0 ghi tag "Đề 2.0". k = khóa lưu điểm ct_ot_<cấp>_<k> (đề 3.0) */
