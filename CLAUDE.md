@@ -18,3 +18,8 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - Vào trang chỉ hiện các tab, chưa mở mục nào; bấm tab mới hiện ô bài; bấm lại thì đóng. Link `#ten-muc` mở sẵn tab đó.
 - Ảnh nền: `nen:"/cothaotiengtrung/img/nen-co-ba-la.jpg"` (hoặc ảnh khác cô gửi); để trống = nền kem.
 - Mẫu đang dùng thật: trang `on-thi-hsk6/` (bản khóa).
+
+## Trang tuyển sinh (`tuyen-sinh/`, từ 12/12/2026)
+- `du-lieu.js`: thông tin các lớp (công khai). `DANG_TUYEN` = các lớp hiện trên trang chủ (nút nhấp nháy) và trang danh sách. KHÔNG ghi học phí vào file này.
+- Mỗi lớp một trang `<mã>.html` (chỉ đặt `window.LOP`), giao diện chung ở `lop.js` + `lop.css`.
+- `tu-van.html` = Bảng tư vấn cho giáo viên (học phí, tin nhắn thông tin lớp, câu hỏi hỏi khách, mẫu trả lời) — bản ĐÃ KHÓA, mật khẩu giáo viên riêng (hỏi cô Thảo, không ghi vào repo). Sửa: giải mã bằng mật khẩu → sửa → khóa lại bằng `tools/khoa-trang.py`. Mở khóa xong, trang lưu học phí vào localStorage `ts_gv_phi` để máy giáo viên thấy giá trên các trang lớp.

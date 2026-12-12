@@ -1,0 +1,82 @@
+/* Trang tuyển sinh (12/12/2026) – khung theo mẫu thẻ, màu thương hiệu cô Thảo */
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e7;color:#2b1a20;font:400 16px/1.65 "Be Vietnam Pro","Nunito",system-ui,sans-serif}
+.zh{font-family:"Noto Serif SC","Songti SC",serif}
+a{color:inherit}
+.ts-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px clamp(14px,5vw,64px);background:#fbf5e6;border-bottom:1px solid #eadfc4;font-weight:600;font-size:.95rem}
+.ts-top a{text-decoration:none;color:#6b3a4c}.ts-top a:hover{color:#7a1f45}
+.ts-logo{display:flex;align-items:center;gap:8px;font-weight:800;color:#7a1f45!important}.ts-logo img{width:30px;height:30px;border-radius:50%}
+.ts-ban{position:relative;overflow:hidden;text-align:center;color:#fff;padding:46px 18px 40px;background:radial-gradient(90% 120% at 85% 10%,rgba(255,255,255,.12),transparent 55%),linear-gradient(135deg,#4f1229,#7a1f45 60%,#8e2a4f)}
+.ts-bz{position:absolute;right:-10px;top:-40px;font-size:15rem;line-height:1;color:#fff;opacity:.06;pointer-events:none}
+.ts-nhan{display:inline-block;background:var(--a);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 18px;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.ts-ban h1{margin:12px 0 0;font:700 clamp(2.6rem,8vw,5rem)/1.05 "Noto Serif",Georgia,serif}
+.ts-ban h1 em{font-style:normal;color:var(--a2)}
+.ts-mo{margin:8px 0 0;font-style:italic;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(.8rem,2.2vw,1rem);color:#f6e7ec}
+.ts-chip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.ts-chip span{background:#fff;color:#3a2a30;border-radius:12px;padding:7px 16px;font-weight:600;font-size:.92rem;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.ts-phi{background:var(--a);color:#fff;text-align:center;padding:16px 12px;font-weight:700}
+.ts-phi b{font-size:1.5rem;margin:0 6px;letter-spacing:.02em}
+.ts-lich{display:flex;justify-content:space-between;gap:16px;background:#fff;padding:14px clamp(16px,6vw,90px);border-bottom:1px solid #eadfc4}
+.ts-lich>div{display:flex;align-items:center;gap:12px}.ts-lich>div+div{text-align:right;flex-direction:row-reverse}
+.ts-lich i{font-style:normal;font-size:1.7rem}
+.ts-lich small{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:#7a6a70;font-weight:700}
+.ts-lich b{font-size:1.08rem;color:#3a1a28}
+.ts-sap{color:#a0707f;font-style:italic;font-weight:600}
+.ts-wrap{max-width:720px;margin:0 auto;padding:30px 16px 10px;display:flex;flex-direction:column;gap:22px}
+.ts-the{background:#fff;border:1px solid #ece3d0;border-radius:20px;box-shadow:0 6px 18px -10px rgba(60,20,30,.25);overflow:hidden}
+.ts-the h2{display:flex;align-items:center;gap:14px;margin:0;padding:16px 22px;border-bottom:1px solid #f0e8d8;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:#3a1a28}
+.ts-the h2 i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem}
+.ts-in{padding:16px 22px 20px}
+.ts-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ts-ul li{position:relative;padding-left:22px}
+.ts-ul li:before{content:"✦";position:absolute;left:0;top:.05em;color:var(--a);font-size:.8rem}
+.ts-ul b{color:#3a1a28}
+.ts-cam{margin-top:14px;background:#e8f5ec;border:1px solid #b9dfc6;color:#1f6b3e;border-radius:14px;padding:14px 16px;font-weight:700}
+.ts-note{margin-top:14px;background:#fff8ea;border-left:4px solid var(--a);border-radius:12px;padding:12px 16px;font-style:italic}
+.ts-gtb{display:flex;gap:18px;align-items:center}.ts-gtb img{width:92px;flex:none;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.ts-bai{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ts-bai li{display:flex;align-items:center;gap:14px;padding:9px 16px;border-radius:12px;background:#f3f5f9;border:1px solid #e3e8f0}
+.ts-bai li:nth-child(even){background:#fdf6ea;border-color:#f1e3c8}
+.ts-bai i{font-style:normal;font:700 1.15rem "Noto Serif",serif;color:var(--a);min-width:26px;text-align:center}
+.ts-bai b{display:block;font-size:1.05rem;font-weight:600}
+.ts-bai small{display:block;color:#6b5560;font-style:italic}
+.ts-gia1{text-align:center}.ts-gia1>b{display:block;font:800 clamp(2.4rem,9vw,3.4rem)/1.1 "Be Vietnam Pro",sans-serif;color:var(--a)}
+.ts-gia1>b small{font-size:.45em}.ts-gia1 span{display:block;font-weight:700}.ts-gia1 em{color:#7a6a70;font-size:.9rem}
+.ts-gv{display:flex;gap:18px;align-items:flex-start}
+.ts-gv img{width:110px;height:130px;object-fit:cover;object-position:top;border-radius:14px;flex:none;background:#f3e2b0}
+.ts-gv h3{margin:0;font:600 1.35rem "Noto Serif",serif;color:#3a1a28}.ts-gv>div>small{display:block;font-style:italic;color:#7a6a70;margin-bottom:8px}
+.ts-dk{max-width:720px;margin:24px auto 40px;padding:30px 20px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(135deg,#4f1229,#7a1f45)}
+.ts-dk h2{margin:0;font:600 1.5rem "Noto Serif",serif}.ts-dk p{margin:6px 0 18px;color:#f6e7ec}
+.ts-zl{display:inline-flex;align-items:center;gap:10px;background:#0068ff;color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;padding:14px 28px;border-radius:999px;box-shadow:0 0 0 6px rgba(0,104,255,.25),0 10px 24px rgba(0,0,0,.3)}
+.ts-zl b{background:#fff;color:#0068ff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+.ts-zl:hover{background:#0057d6}.ts-dk small{display:block;margin-top:16px;color:#f3d77a}
+/* danh sách lớp */
+.ts-list{max-width:980px;margin:0 auto;padding:30px 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.ts-lc{display:flex;flex-direction:column;background:#fff;border:1px solid #ece3d0;border-top:6px solid var(--a);border-radius:20px;text-decoration:none;overflow:hidden;box-shadow:0 6px 18px -10px rgba(60,20,30,.3);transition:transform .15s,box-shadow .15s}
+.ts-lc:hover{transform:translateY(-4px);box-shadow:0 14px 28px -12px rgba(60,20,30,.4)}
+.ts-lc img{height:170px;object-fit:contain;background:#faf4e6;padding:14px}
+.ts-lc>div{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
+.ts-lt{font:700 1.8rem "Noto Serif",serif;color:#3a1a28}.ts-lt em{font-style:normal;color:var(--a)}
+.ts-lc p{margin:0 0 10px;color:#6b5560;font-weight:600}
+.ts-lc ul{list-style:none;margin:0 0 12px;padding:0;font-size:.95rem}
+.ts-gia{margin-top:auto;font:800 1.7rem "Be Vietnam Pro",sans-serif;color:var(--a)}.ts-gia small{font-size:.55em}
+.ts-xem{margin-top:10px;align-self:flex-start;background:var(--a);color:#fff;font-weight:800;padding:8px 18px;border-radius:999px}
+.ts-nhay{animation:tsNhay 1.1s ease-in-out infinite}
+@keyframes tsNhay{50%{opacity:.55;transform:scale(1.06)}}
+@media(max-width:600px){
+ .ts-top{font-size:.85rem}.ts-logo{display:none!important}
+ .ts-lich{flex-direction:column;gap:10px}.ts-lich>div+div{text-align:left;flex-direction:row}
+ .ts-the h2{padding:14px 16px}.ts-in{padding:14px 16px 18px}
+ .ts-gv{flex-direction:column;align-items:center;text-align:center}.ts-gv .ts-ul{text-align:left}
+ .ts-gtb img{width:72px}
+}
+@media(prefers-reduced-motion:reduce){.ts-nhay{animation:none}}
+/* học phí ẩn với khách, chỉ hiện ở chế độ giáo viên (12/12/2026) */
+.ts-lh{margin:0 0 12px;font-size:1.05rem}
+.ts-zl2{margin-bottom:14px;font-size:1rem;padding:11px 22px;box-shadow:0 6px 16px rgba(0,104,255,.3)}
+.ts-gia1>span{margin-top:4px}
+.ts-gvgia{background:#fff8e1;border:2px dashed #c9a227;border-radius:14px;padding:10px 14px;margin:6px 0 10px;color:#5c1730;font-weight:600}
+.ts-gvgia b{color:#7a1f45;font-size:1.1em}
+.ts-gvbar{background:#c9a227;color:#3a0f20;text-align:center;font-weight:700;font-size:.9rem;padding:6px 10px}
+.ts-gvbar a{color:#3a0f20}
+.ts-gvlink{text-align:center;margin:-20px 0 30px;font-size:.85rem}.ts-gvlink a{color:#a08a90;text-decoration:none}.ts-gvlink a:hover{color:#7a1f45}

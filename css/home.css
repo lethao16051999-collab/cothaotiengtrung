@@ -101,3 +101,19 @@
  .h2-chip1{top:8%;left:8%;font-size:1.2rem}.h2-chip2{bottom:16%;right:4%;font-size:.8rem}
  .h2-cloud{width:100%;height:46px}
 }
+/* ===== Lớp đang tuyển sinh trên banner (12/12/2026) – thay dòng chữ phụ, nhấp nháy ===== */
+.h2-ts{margin:0 0 26px;max-width:520px}
+.h2-ts[hidden]{display:none}
+.h2-ts-h{display:inline-flex;align-items:center;gap:10px;background:#fbeec0;color:#c0182f;text-decoration:none;font:900 clamp(1.15rem,2.4vw,1.5rem)/1.2 var(--ui,Nunito,sans-serif);text-transform:uppercase;letter-spacing:.03em;padding:10px 20px;border-radius:14px;box-shadow:0 0 0 0 rgba(243,215,122,.7);animation:tsNhay 1.2s ease-in-out infinite,tsGlow 1.6s ease-out infinite}
+.h2-ts-h i{width:12px;height:12px;border-radius:50%;background:#e0233d;box-shadow:0 0 0 0 rgba(224,35,61,.7);animation:tsDot 1.2s ease-out infinite}
+.h2-ts-h span{font-size:1.4em;line-height:.8;transition:transform .15s}
+.h2-ts-h:hover{background:#fff6d9}.h2-ts-h:hover span{transform:translateX(4px)}
+.h2-ts-l{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.h2-ts-l a{display:flex;flex-direction:column;min-width:118px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-left:5px solid var(--a);color:#fff;text-decoration:none;transition:background .15s,transform .15s}
+.h2-ts-l a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.h2-ts-l b{font:900 1.15rem var(--ui,Nunito,sans-serif)}.h2-ts-l small{font-size:.8rem;color:#f3d77a;font-weight:700}
+@keyframes tsNhay{50%{opacity:.6}}
+@keyframes tsGlow{0%{box-shadow:0 0 0 0 rgba(243,215,122,.7)}100%{box-shadow:0 0 0 16px rgba(243,215,122,0)}}
+@keyframes tsDot{0%{box-shadow:0 0 0 0 rgba(224,35,61,.7)}100%{box-shadow:0 0 0 10px rgba(224,35,61,0)}}
+@media(max-width:860px){.h2-ts{margin:0 auto 22px}.h2-ts-l{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.h2-ts-h,.h2-ts-h i{animation:none}}
