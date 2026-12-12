@@ -1,6 +1,7 @@
 /* ===== TOCFL B1 · Làm lại đến khi đạt (10/11/2026 theo cô Thảo) =====
-   1. Đề 50 câu (④ Luyện đề): chưa đạt 40/50 → khóa đáp án + giải thích câu sai, nút "🔁 Làm lại N câu sai (lần k)".
-      Lần làm lại chỉ hiện nhóm có câu sai; câu đúng giữ nguyên. Đạt rồi mới mở đáp án và nút "Làm lại đề".
+   1. Đề 50 câu (④ Luyện đề): nộp xong luôn hiện đáp án + giải thích (từ 12/12/2026, trước đây khóa đến khi đạt).
+      Chưa đạt 40/50 → nút "🔁 Làm lại N câu sai (lần k)"; lần làm lại chỉ hiện nhóm có câu sai, câu đúng giữ nguyên.
+      Mỗi lần nộp lưu ở tb_hist{bài} (index.html) để mở lại "📖 Xem lại".
       Lưu trên máy: tbx{bài} = {lan, ans, s1 (điểm lần 1), pass}. Sổ theo dõi: "Nộp test … Làm lại câu sai (lần N) · lần 1: x/50".
    2. Dịch Việt → Trung (③ Ngữ pháp · Luyện nhanh 2): học viên có mã gõ câu, nộp cho cô chấm (tab ✍ Chấm bài, "TOCFL B1 · Bài N").
       Câu trùng đáp án (hoặc trùng câu cô đã chấm đúng) máy chấm ✓; còn lại chờ cô. Cô chấm xong mà chưa đạt (< 80% hoặc còn câu chưa làm)
@@ -30,7 +31,7 @@ const _paneExam=paneExam,_examView=examView,_finish=finish;
 paneExam=function(){_paneExam();const x=J(XK(N),null);if(!x||x.pass)return;
  QS=allQ();const wrong=QS.filter(q=>x.ans[q.id]!==q.q.a).length,go=$("#go");if(!go)return;
  const card=document.createElement("div");card.className="note llbox";card.style.marginTop=".8rem";
- card.innerHTML=`🔁 <b>Lần ${x.lan} em được ${x.sc}/50, chưa đạt</b> (cần 40/50). Em làm lại <b>${wrong} câu sai</b>, câu đúng giữ nguyên.${x.lan>1?` <span class="muted">(lần 1: ${x.s1}/50)</span>`:""}<div class="row-flex" style="margin-top:.6rem"><button class="btn" id="llgo">🔁 Làm lại ${wrong} câu sai (lần ${x.lan+1})</button></div><p class="muted" style="margin:.4rem 0 0">Đạt 40/50 rồi em mới làm lại cả đề và xem đáp án.</p>`;
+ card.innerHTML=`🔁 <b>Lần ${x.lan} em được ${x.sc}/50, chưa đạt</b> (cần 40/50). Em làm lại <b>${wrong} câu sai</b>, câu đúng giữ nguyên.${x.lan>1?` <span class="muted">(lần 1: ${x.s1}/50)</span>`:""}<div class="row-flex" style="margin-top:.6rem"><button class="btn" id="llgo">🔁 Làm lại ${wrong} câu sai (lần ${x.lan+1})</button></div><p class="muted" style="margin:.4rem 0 0">Muốn xem lại đáp án + giải thích lần trước: bấm <b>📖 Xem lại</b> ở khung bên dưới.</p>`;
  go.closest(".row-flex").after(card);go.style.display="none";
  $("#llgo").onclick=()=>{const nm=($("#nm").value||"").trim()||x.name||"";if(!nm){$("#nmw").textContent="Em điền họ tên trước nhé.";return}store.set("tb_name",nm);
   const keep={};QS.forEach(q=>{if(x.ans[q.id]===q.q.a)keep[q.id]=q.q.a});
@@ -58,11 +59,9 @@ finish=function(auto){const redo=EX.redo||0;
  if(!pass){
   const wrong=QS.filter(q=>x.ans[q.id]!==q.q.a).length;
   again.textContent=`🔁 Làm lại ${wrong} câu sai (lần ${x.lan+1})`;again.onclick=()=>{EX.on=false;paneExam();setTimeout(()=>{const b=$("#llgo");if(b)b.click()},30)};
-  const hide=()=>{$$("#rvl .rv.x").forEach(r=>{[...r.children].forEach(c=>{if(/Đáp án:|💡/.test(c.textContent))c.remove()});if(!r.querySelector(".lllock"))r.insertAdjacentHTML("beforeend",`<div class="lllock">🔒 Đáp án và giải thích mở khi em <b>đạt 40/50</b>. Em làm lại câu này trước nhé.</div>`)})};
-  hide();if(onl)onl.addEventListener("change",()=>setTimeout(hide,0));
-  const box=document.createElement("section");box.className="card llbox";box.innerHTML=`<p style="margin:0">🔁 <b>Chưa đạt</b>: em làm lại <b>${wrong} câu sai</b> (câu đúng giữ nguyên) cho đến khi đạt 40/50. Lời đoạn nghe vẫn xem được để em nghe kỹ hơn.</p>`;
+  const box=document.createElement("section");box.className="card llbox";box.innerHTML=`<p style="margin:0">🔁 <b>Chưa đạt</b>: em đọc kỹ <b>đáp án + giải thích</b> từng câu sai bên dưới, rồi bấm <b>Làm lại ${wrong} câu sai</b> (câu đúng giữ nguyên) cho đến khi đạt 40/50.</p>`;
   p.firstElementChild.after(box)}
- else if(x.lan>1){const box=document.createElement("section");box.className="card llbox";box.innerHTML=`<p style="margin:0">🎉 <b>Đạt</b> sau ${x.lan} lần làm (lần 1: ${x.s1}/50). Giờ em xem đáp án, giải thích, và làm lại cả đề nếu muốn.</p>`;p.firstElementChild.after(box)}};
+ else if(x.lan>1){const box=document.createElement("section");box.className="card llbox";box.innerHTML=`<p style="margin:0">🎉 <b>Đạt</b> sau ${x.lan} lần làm (lần 1: ${x.s1}/50). Em có thể làm lại cả đề nếu muốn.</p>`;p.firstElementChild.after(box)}};
 
 /* =================== 2. DỊCH VIỆT → TRUNG (cô chấm) =================== */
 const RK=n=>"ct_tdn_"+LV+"_"+n,DK=n=>"ct_tdd_"+LV+"_"+n;
