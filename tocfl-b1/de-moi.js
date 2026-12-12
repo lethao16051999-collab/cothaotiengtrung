@@ -6,11 +6,11 @@
      Làm lại câu sai (lamlai.js) vẫn nghe từng đoạn như cũ.
    - 🧑‍🏫 Chữa bài · Giáo viên: trình chiếu từng câu toàn màn hình, A−/A+, hiện đáp án từng câu hoặc cả đề, giải thích,
      lời nghe tô vàng từ khóa, điều khiển phần nghe (phát/dừng, lùi/tới 1 câu, nghe lại, tốc độ), 📌 ghim bài đọc.
-   Bật cho bài nào: thêm số bài vào DM_BAI. Nạp SAU lamlai.js. ===== */
+   Cô Thảo đã duyệt 12/12/2026 → bật cho mọi đề (DM_BAI="all"). Thời gian giữ 60 phút, không làm nút Pinyin. Nạp SAU lamlai.js. ===== */
 (function(){
 if(typeof paneExam!="function"||typeof examView!="function")return;
-const DM_BAI=[5];
-const on=()=>DM_BAI.includes(+N);
+const DM_BAI="all";  /* đã duyệt 12/12/2026: dùng cho mọi đề. Muốn giới hạn: ghi mảng số bài, vd [5] */
+const on=()=>DM_BAI==="all"||DM_BAI.includes(+N);
 const J=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const P=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
 
