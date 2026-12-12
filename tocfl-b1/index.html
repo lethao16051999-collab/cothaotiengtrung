@@ -314,12 +314,12 @@ $('#fsm').onclick=()=>{FS=Math.max(13,FS-1);store.set('tb_fs',FS);applyFS()};
 $('#fsp').onclick=()=>{FS=Math.min(26,FS+1);store.set('tb_fs',FS);applyFS()};
 
 /* ---------- GIỌNG ĐỌC ---------- */
-const VS=Object.assign({F:'',M:'',N:'',rate:0.9,label:true},store.get('tb_voice',{}));
+const VS=Object.assign({F:'',M:'',N:'',rate:0.95,label:true},store.get('tb_voice',{}));
 let VOICES=[];
 const isTW=v=>/zh[-_]TW|Hant|臺灣|台灣|Taiwan/i.test(v.lang+' '+v.name);
 const isZH=v=>/^(zh|cmn|yue)/i.test(v.lang)||/Chinese|中文|國語|普通话/i.test(v.name);
-const maleRe=/\bmale\b|男|Yun|Kangkang|Zhiwei|Li-?mu|Liang|Wang|Danny|Han\b/i;
-const femRe=/female|女|Mei|Ting|Hsiao|Xiao|Yaoyao|Huihui|HanHan|Sin-?ji|Tian|Lili|Lin/i;
+const maleRe=/\bmale\b|男|Yun|雲|云|Kangkang|Zhiwei|Li-?mu|Liang|Wang|Danny|Han\b/i;
+const femRe=/female|女|Mei|Ting|Hsiao|Xiao|Yaoyao|Huihui|HanHan|Sin-?ji|Tian|Lili|\bLin\b|曉|晓/i;
 function gender(v){if(/female|女/i.test(v.name))return'F';if(maleRe.test(v.name))return'M';if(femRe.test(v.name))return'F';return'?'}
 function rank(v){return (isTW(v)?0:/HK|yue/i.test(v.lang)?2:1)*10+(/Natural|Online|Neural|Enhanced|Premium/i.test(v.name)?0:1)}
 function loadVoices(){
@@ -327,6 +327,11 @@ function loadVoices(){
   VOICES=all.filter(isZH).sort((a,b)=>rank(a)-rank(b));
   const has=u=>VOICES.some(v=>v.voiceURI===u);
   const fem=VOICES.filter(v=>gender(v)!=='M'), mal=VOICES.filter(v=>gender(v)==='M');
+  /* mặc định cô Thảo chọn (12/12/2026): nữ 曉臻 HsiaoChen · nam 雲哲 YunJhe · người đọc 曉雨 HsiaoYu, tốc độ 0.95 */
+  const pick=re=>(VOICES.find(v=>re.test(v.name)&&/Natural|Online/i.test(v.name))||VOICES.find(v=>re.test(v.name))||{}).voiceURI||'';
+  if(!has(VS.F))VS.F=pick(/HsiaoChen|曉臻|晓臻/i);
+  if(!has(VS.M))VS.M=pick(/YunJhe|雲哲|云哲/i);
+  if(!has(VS.N))VS.N=pick(/HsiaoYu|曉雨|晓雨/i);
   if(!has(VS.F))VS.F=(fem[0]||VOICES[0]||{}).voiceURI||'';
   if(!has(VS.M))VS.M=(mal[0]||{}).voiceURI||VS.F;
   if(!has(VS.N))VS.N=(fem.find(v=>v.voiceURI!==VS.F&&isTW(v))||fem.find(v=>v.voiceURI!==VS.F)||{}).voiceURI||VS.F;
