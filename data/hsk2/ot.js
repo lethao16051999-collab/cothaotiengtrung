@@ -919,7 +919,7 @@ sample:[["A","我们打车回去吧。","Wǒmen dǎchē huíqù ba.","Mình đi 
 ["B","那我们走路回去！","Nà wǒmen zǒulù huíqù!","Vậy mình đi bộ về!"]]}
 ]},
 /* ===== HSK2 · Ôn tập Bài 10–12 · Luyện nói theo nhiệm vụ · thêm 12/11/2026 ===== */
-{key:"2-r4",after:12,bai:[10,11,12],t:"Ôn tập Bài 10–12",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
+{key:"2-r4",after:12,bai:[10,11,12],link:{href:"on-tap-hsk2-b10-12.html",t:"📘 Ôn tập Bài 10–12",sub:"Chữ Hán · Cấu trúc · Luyện nói · Thuyết trình"},t:"Ôn tập Bài 10–12",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
 sub:"Luyện nói theo nhiệm vụ · 9 thẻ đóng vai",prep:120,time:180,
 tasks:[
 /* ---------- BÀI 10 ---------- */
