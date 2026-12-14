@@ -177,12 +177,30 @@ const HSKK={
  4:[{t:"Phần 1 · 听后复述 — Nghe rồi kể lại",p:"22 đoạn nghe thật lấy từ 2 đề thi thử HSK4 3.0. Mỗi đoạn: nghe 1 lần – nghĩ 10″ – ghi âm kể lại 40″, rồi xem ý chính, lời nghe (bật/tắt pinyin, dịch) và bài kể mẫu.",href:"hskk/hskk4-nghe-ke-lai.html",tag:"Phần 1"}],
  5:[{t:"Phần 3 · 回答问题 — Kho đề thật theo chủ đề",p:"87 lần ra đề thật (01/2024 – 09/2026), 15 chủ đề, 7 nhóm đề. Mỗi đề: đồng hồ chuẩn bị – nói, cách giải, sơ đồ ý chính, bài nói mẫu 2′30″ (bật/tắt pinyin, dịch).",href:"hskk/hskk5-tra-loi-cau-hoi.html",tag:"Phần 3"}],
  6:[]};
+/* Review đề thi thật HSKK (14/12/2026): theo lời kể của thí sinh, KHÔNG phải đề gốc. Phần thí sinh không nhớ thì ghi "chưa có thông tin", không tự bịa. Thêm đợt mới: thêm phần tử vào đầu mảng của cấp. */
+const REVK={
+ 6:[{ngay:"13/12/2026",noi:"Điểm thi Thái Nguyên · buổi sáng",nd:`
+<h3>Phần 1 · 听后复述 (2 câu)</h3>
+<ul><li><b>Câu 1:</b> kể về người bố như một “nhà sưu tập” (<span class="zh">收藏家</span>), luôn cất giữ mọi món đồ kỷ niệm của con.</li>
+<li><b>Câu 2:</b> <span class="note">chưa có thông tin – thí sinh chưa nhớ nội dung.</span></li></ul>
+<h3>Phần 2 · 看图说话 (câu 3 · 4 tranh: mua đồ nội thất)</h3>
+<ol><li>Một người phụ nữ ngồi thử ghế sofa trong trung tâm thương mại.</li>
+<li>Nhân viên đo kích thước sofa để chốt mẫu.</li>
+<li>Khách thanh toán bằng điện thoại tại quầy (<span class="zh">用手机支付</span>).</li>
+<li>Hai nhân viên khiêng đồ nội thất (<span class="zh">家具</span>) từ xe tải xuống để giao hàng.</li></ol>
+<img src="../img/review/hskk6-1312-tranh.webp" alt="4 tranh minh họa: thử sofa, đo kích thước, thanh toán bằng điện thoại, giao hàng" loading="lazy" style="width:100%;max-width:640px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0">
+<p class="note">Tranh minh họa vẽ lại theo mô tả của thí sinh, không phải tranh gốc trong đề.</p>
+<h3>Phần 3 · 回答问题 (câu 4–5)</h3>
+<ul><li><b>Câu 4:</b> kể / miêu tả một danh lam thắng cảnh, di tích lịch sử (<span class="zh">名胜古迹</span>). <span class="note">Thí sinh chưa nhớ nguyên văn câu hỏi.</span></li>
+<li><b>Câu 5:</b> <span class="zh">你喜欢在规模大的公司，还是喜欢在刚建立的公司工作？</span></li></ul>`}]};
 function drawK(){
   const lv=st.klv,L=OT[lv];
   let h=crumb([["Ôn thi",'#'],["HSKK",'#hskk'],["HSKK"+lv]])+`<div class="sum"><span class="chip">🎤 Thi nói ~${L.noi.t} phút</span><span class="chip">Gồm ${L.noi.cb} phút chuẩn bị</span><span class="chip">${L.noi.d.length} phần</span></div>`;
   h+=`<h2><span class="num">1</span>Cấu trúc đề HSKK${lv} (khung 3.0)</h2><table><thead><tr><th>Phần</th><th>Số câu</th><th>Dạng bài</th></tr></thead><tbody>${L.noi.d.map(d=>`<tr><td class="k">${esc(d.p)}</td><td class="c">${esc(d.c||"–")}</td><td>${esc(d.d)}${d.x?`<small style="display:block;color:var(--muted);margin-top:2px">⏱ ${esc(d.x)}</small>`:""}</td></tr>`).join("")}</tbody></table>`;
   const T=HSKK[lv]||[];
   h+=`<h2><span class="num">2</span>Tài liệu luyện nói HSKK${lv}</h2><div class="list">${T.length?T.map(x=>`<a class="de" href="${esc(x.href)}"><span class="code">${esc(x.tag)}<small>HSKK${lv}</small></span><span><b>${esc(x.t)}</b><p>${esc(x.p)}</p></span><span class="go">Mở →</span></a>`).join(""):`<div class="de soon"><span class="code">HSKK${lv}</span><span><b>Tài liệu luyện nói HSKK${lv}</b><p>Cô đang soạn.</p></span><span class="go">Sắp ra mắt</span></div>`}</div>`;
+  const R=REVK[lv]||[];
+  if(R.length)h+=`<h2><span class="num">3</span>Review đề thi thật HSKK${lv} (3.0)</h2><p class="note">Theo lời kể của thí sinh vừa thi, không phải đề gốc. Phần thí sinh không nhớ, cô để trống.</p>${R.map((r,i)=>`<details class="pt"${i?"":" open"} style="margin-top:8px"><summary>📝 Đề ngày ${esc(r.ngay)} · ${esc(r.noi)}</summary>${r.nd}</details>`).join("")}`;
   app.innerHTML=h;
 }
 /* Nút quay lại: lùi đúng 1 bước (nội dung → mục → cấp → chọn HSK/HSKK → trang chủ). */
