@@ -1,19 +1,24 @@
-/* ===== Mật khẩu giáo viên cùng dạy · thêm 14/12/2026 =====
-   Ô B1 trang "Cài đặt" = mật khẩu của cô Thảo (vào được mọi tab).
-   Ô B2 trang "Cài đặt" = mật khẩu giáo viên: chỉ xem và sửa tab 👥 Lớp, ✍ Chấm bài, 🎓 Đánh giá.
-   Để trống B2 = tắt quyền giáo viên. B2 phải khác B1.
+/* ===== Giáo viên cùng dạy: mỗi cô một mật khẩu, chỉ thấy lớp mình dạy · 14/12/2026 =====
+   Ô B1 trang "Cài đặt" vẫn là mật khẩu của cô Thảo (vào được mọi tab, mọi lớp).
+   Trang tính "Giáo viên" (tự tạo khi cài xong): mỗi giáo viên một dòng
+      A: Tên giáo viên   B: Mật khẩu (mỗi cô một mật khẩu, khác B1)   C: Lớp phụ trách
+   Cột C ghi ĐÚNG tên lớp như cột Lớp ở trang "Học viên"; dạy nhiều lớp thì cách nhau bằng dấu phẩy.
+   Xóa dòng hoặc xóa mật khẩu = giáo viên đó hết vào được.
+   Giáo viên chỉ thấy 3 tab 👥 Lớp, ✍ Chấm bài, 🎓 Đánh giá, và chỉ học viên / dữ liệu của lớp mình; xem và sửa được.
 
-   CẦN CÀI TRƯỚC: quantri-api.gs.txt (hàm qtGet_).
+   CẦN CÀI TRƯỚC: quantri-api.gs.txt.
    CÁCH CÀI (làm một lần):
    1. Google Sheets "Sổ theo dõi học viên" › Tiện ích mở rộng › Apps Script.
-   2. Dán toàn bộ đoạn này vào CUỐI file Code.gs (Mã.gs).
-   3. Trong hàm doPost(e), thêm dòng sau làm DÒNG ĐẦU TIÊN bên trong hàm (TRÊN các dòng _qt, _dg, _ch, _nh):
+   2. Dán toàn bộ đoạn này vào CUỐI file Code.gs (Mã.gs). (Đã dán bản cũ ngày 14/12 thì xóa bản cũ, dán bản này vào chỗ đó.)
+   3. Trong hàm doPost(e), dòng ĐẦU TIÊN bên trong hàm (TRÊN các dòng _qt, _dg, _ch, _nh) phải là:
          var _gvv = giaovienApi_(e); if (_gvv) return _gvv;
    4. Lưu › Triển khai › Quản lý tác vụ triển khai › ✏ › Phiên bản: Phiên bản mới › Triển khai (địa chỉ giữ nguyên).
-   5. Trang tính "Cài đặt": ô A2 ghi "Mật khẩu giáo viên", ô B2 ghi mật khẩu cho các cô giáo.
+   5. Mở ⚙ Quản trị trên web một lần (trang tính "Giáo viên" tự hiện), rồi điền từng giáo viên.
 
-   Cách chặn: mật khẩu B2 chỉ được dùng cho các việc trong GVV_OK; mọi việc khác vẫn báo sai mật khẩu.
-   Khi được phép, đoạn này đổi mật khẩu trong yêu cầu thành B1 rồi để các đoạn mã cũ chạy như bình thường. */
+   Cách chặn: mật khẩu giáo viên chỉ dùng được cho các việc trong GVV_OK; việc khác báo sai mật khẩu.
+   Khi được phép, đoạn này gọi lại doPost bằng mật khẩu B1 rồi LỌC kết quả, chỉ giữ học viên và dữ liệu thuộc lớp của giáo viên đó.
+   Dữ liệu gửi lên (lưu lộ trình, điểm danh, đánh giá…) cũng bị bỏ phần thuộc lớp khác. */
+var GVV_SH = "Giáo viên";
 var GVV_OK = ["dash", "qtget", "qtset", "vcho", "vcham", "dgsheet"];
 var GVV_LOAI = ["lt", "dd", "kt", "en", "ppt", "dg"];/* lộ trình, điểm danh, kiểm tra, giao bài, PPT, đánh giá. KHÔNG có ts (tuyển sinh), tkb (thời khóa biểu) */
 
@@ -21,25 +26,73 @@ function giaovienApi_(e) {
   var b;
   try { b = JSON.parse(e.postData.contents); } catch (x) { return null; }
   if (!b || !b.a) return null;
-  var sh = SpreadsheetApp.getActive().getSheetByName("Cài đặt");
-  var co = sh ? String(sh.getRange("B1").getValue()).trim() : "";
-  var gv = sh ? String(sh.getRange("B2").getValue()).trim() : "";
-  var p = String(b.pass || "").trim(), laGv = !!gv && gv !== co && p === gv;
-  if (b.a == "vaitro") return gvvOut_({ ok: true, gvv: 1, vt: co && p === co ? "co" : laGv ? "gv" : "" });
-  if (!laGv || GVV_OK.indexOf(b.a) < 0) return null;
-  if (b.a == "qtget") {
-    var r = qtGet_();
-    r.items = (r.items || []).filter(function (it) { return GVV_LOAI.indexOf(it.t) >= 0; });
-    r.qt = 1;
-    return gvvOut_(r);
+  var cd = SpreadsheetApp.getActive().getSheetByName("Cài đặt");
+  var co = cd ? String(cd.getRange("B1").getValue()).trim() : "";
+  var p = String(b.pass || "").trim();
+  var t = p && p !== co ? gvvTim_(p) : null;
+  if (b.a == "vaitro") {
+    if (co && p === co) { gvvSheet_(); return gvvOut_({ ok: true, gvv: 2, vt: "co" }); }
+    return gvvOut_(t ? { ok: true, gvv: 2, vt: "gv", ten: t.ten, lop: t.lop } : { ok: true, gvv: 2, vt: "" });
   }
-  if (b.a == "qtset") b.items = (b.items || []).filter(function (it) { return it && GVV_LOAI.indexOf(String(it.t)) >= 0; });
+  if (!t || GVV_OK.indexOf(b.a) < 0) return null;
+  var L = {};
+  t.lop.forEach(function (c) { L[gvvN_(c)] = 1; });
+  var coLop = function (c) { return !!L[gvvN_(c)]; };
+  var lopCuaKhoa = function (k) { return String(k).split("|")[0]; };
+  if (b.a == "qtset") b.items = (b.items || []).filter(function (it) { return it && GVV_LOAI.indexOf(String(it.t)) >= 0 && coLop(lopCuaKhoa(it.k)); });
+  if (b.a == "dgsheet") {
+    b.rows = (b.rows || []).filter(function (r) { return r && coLop(lopCuaKhoa(r.key)); });
+    b.dels = (b.dels || []).filter(function (k) { return coLop(lopCuaKhoa(k)); });
+  }
   b.pass = co;
   var s = JSON.stringify(b);
-  e.postData = { contents: s, type: e.postData.type, length: s.length, name: e.postData.name };
-  if (e.postData.contents !== s) return gvvOut_({ ok: false, err: "loi", msg: "Không đổi được yêu cầu (giaovienApi_)" });
-  return null;
+  var o = JSON.parse(doPost({ parameter: e.parameter || {}, postData: { contents: s, type: e.postData.type, length: s.length, name: e.postData.name } }).getContent());
+  if (o && o.ok) {
+    if (b.a == "qtget") o.items = (o.items || []).filter(function (it) { return GVV_LOAI.indexOf(it.t) >= 0 && coLop(lopCuaKhoa(it.k)); });
+    else gvvLoc_(o, coLop);
+  }
+  return gvvOut_(o);
 }
+/* Giữ lại phần tử thuộc lớp của giáo viên: phần tử có cls thì xét cls, có code thì xét học viên có thuộc lớp không */
+function gvvLoc_(o, coLop) {
+  var codes = {};
+  if (o.hv && o.hv.length) {
+    o.hv = o.hv.filter(function (h) { return h && coLop(h.cls); });
+    o.hv.forEach(function (h) { codes[h.code] = 1; });
+  }
+  Object.keys(o).forEach(function (k) {
+    if (k == "hv" || !Array.isArray(o[k])) return;
+    o[k] = o[k].filter(function (x) {
+      if (!x || typeof x != "object") return true;
+      if (x.cls != null && x.cls !== "") return coLop(x.cls);
+      if (x.code != null && x.code !== "") return o.hv ? !!codes[x.code] : false;
+      return true;
+    });
+  });
+}
+function gvvTim_(p) {
+  var sh = gvvSheet_(), n = sh.getLastRow(), r = null;
+  if (n < 2) return null;
+  sh.getRange(2, 1, n - 1, 3).getValues().some(function (v) {
+    if (String(v[1]).trim() !== p) return false;
+    r = { ten: String(v[0]).trim(), lop: String(v[2]).split(/[,;\n]/).map(function (c) { return c.trim(); }).filter(String) };
+    return true;
+  });
+  return r && r.lop.length ? r : null;
+}
+function gvvSheet_() {
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(GVV_SH);
+  if (!sh) {
+    sh = ss.insertSheet(GVV_SH);
+    sh.getRange(1, 1, 1, 3).setValues([["Tên giáo viên", "Mật khẩu", "Lớp phụ trách (đúng tên lớp, nhiều lớp cách nhau dấu phẩy)"]])
+      .setFontWeight("bold").setBackground("#5c1730").setFontColor("#ffffff");
+    sh.setFrozenRows(1);
+    sh.getRange("A:C").setNumberFormat("@");
+    sh.setColumnWidth(1, 160); sh.setColumnWidth(2, 140); sh.setColumnWidth(3, 420);
+  }
+  return sh;
+}
+function gvvN_(c) { return String(c || "").replace(/\s+/g, " ").trim().toLowerCase(); }
 function gvvOut_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
