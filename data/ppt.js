@@ -9,3 +9,5 @@ var PPT_LINK={
 };
 /* Slide ôn tập (không thuộc một bài): hiện ngay sau bài số [khóa]. Mỗi mục: [đường dẫn, tên, nhãn ô]. Thêm 30/11/2026. */
 var PPT_EXTRA={hsk1:{8:[["ppt/hsk1-on678.html","复习课 · Ôn Bài 6–7, từ mới Bài 8: vấn đáp, luyện dịch, luyện nói tình huống","Ôn 6–8"]]},hsk2:{9:[["ppt/hsk2-on789.html","复习课 · Ôn tập Bài 7–9: chữ Hán, cấu trúc, luyện nói, thuyết trình","Ôn 7–9"]],12:[["ppt/hsk2-on10-12.html","复习课 · Ôn tập Bài 10–12: chữ Hán, cấu trúc, luyện nói, thuyết trình","Ôn 10–12"]]},hsk3:{12:[["ppt/hsk3-on8-12.html","复习课 · Ôn tập Bài 8–12: chữ Hán, trò chơi 2 đội, luyện nói tình huống","Ôn 8–12"]]}};
+/* Buổi phiên âm đầu khóa (trước Bài 1): hiện ở đầu danh sách cấp. Mỗi mục: [đường dẫn, tên, nhãn ô]. Thêm 17/12/2026. */
+var PPT_PA={hsk1:[["ppt/hsk1-phien-am-b1.html","b p m f, d t n l, g k h, thanh điệu, 8 nét cơ bản, viết 你好","Buổi 1"]]};
