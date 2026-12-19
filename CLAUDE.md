@@ -28,3 +28,8 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - `js/kehoach.js`: tab và bảng một trang cho từng cấp (bản gốc ở `data/kehoach.js`, công khai).
 - `js/kehoach-excel.js`: cấp nào cô tải file .xlsx lên thì hiện cả file nhiều trang tính, sửa trên trang, tải về lại. Nội dung lưu trong Google Sheets (loại `kh`, khóa `f<cấp>|…`).
 - KHÔNG commit file kế hoạch có đề kiểm tra / bài mẫu vào repo (repo công khai). Kế hoạch mới: soạn .xlsx (dòng 1 = tiêu đề, dòng 2 = tên cột, cột đầu "Buổi" thì trang có ô chọn buổi) rồi gửi cô tải lên.
+
+## Kế hoạch quay dựng (Quản trị › 🎬, từ 19/12/2026)
+- Bảng kiểu Excel cho video TikTok/Facebook: trang Lịch tuần, Kho chủ đề (9 trụ cột, mỗi trụ cột một trang), Dạng thức, Tham khảo. Code `js/quaydung.js`, bản gốc `data/quaydung.js`.
+- Cô sửa trên web thì lưu Google Sheets loại `qd` (mỗi trang một khóa: `tuan`, `k1`…`k9`, `kx`, `dt`, `tk`), mỗi trang dưới 45.000 ký tự. Bản trên Google Sheets được dùng thay bản gốc.
+- Biến toàn cục dùng tiền tố `QDG`/`QD_`/`qd…` (tên `QD` đã có trong `js/app.js`).
