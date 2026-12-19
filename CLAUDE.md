@@ -23,3 +23,8 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - `du-lieu.js`: thông tin các lớp (công khai). `DANG_TUYEN` = các lớp hiện trên trang chủ (nút nhấp nháy) và trang danh sách. KHÔNG ghi học phí vào file này.
 - Mỗi lớp một trang `<mã>.html` (chỉ đặt `window.LOP`), giao diện chung ở `lop.js` + `lop.css`.
 - `tu-van.html` = Bảng tư vấn cho giáo viên (học phí, tin nhắn thông tin lớp, câu hỏi hỏi khách, mẫu trả lời) — bản ĐÃ KHÓA, mật khẩu giáo viên riêng (hỏi cô Thảo, không ghi vào repo). Sửa: giải mã bằng mật khẩu → sửa → khóa lại bằng `tools/khoa-trang.py`. Mở khóa xong, trang lưu học phí vào localStorage `ts_gv_phi` để máy giáo viên thấy giá trên các trang lớp.
+
+## Kế hoạch bài giảng (tab trong ⚙ Quản trị, từ 19/12/2026)
+- `js/kehoach.js`: tab và bảng một trang cho từng cấp (bản gốc ở `data/kehoach.js`, công khai).
+- `js/kehoach-excel.js`: cấp nào cô tải file .xlsx lên thì hiện cả file nhiều trang tính, sửa trên trang, tải về lại. Nội dung lưu trong Google Sheets (loại `kh`, khóa `f<cấp>|…`).
+- KHÔNG commit file kế hoạch có đề kiểm tra / bài mẫu vào repo (repo công khai). Kế hoạch mới: soạn .xlsx (dòng 1 = tiêu đề, dòng 2 = tên cột, cột đầu "Buổi" thì trang có ô chọn buổi) rồi gửi cô tải lên.
