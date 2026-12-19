@@ -32,7 +32,7 @@ function qtRow(n,cd,nd,lv){nd=String(nd||"").trim();cd=String(cd||"").trim();con
  if(w&&!qtLesOpts().includes(w))w="";
  return{n,cd,nd,w,k:/kiểm tra/i.test(nd)?"kt":/^ôn/i.test(nd)?"on":"hoc"}}
 
-let QT={d:{lt:{},dd:{},kt:{},ts:{},en:{},ppt:{},tkb:{}},dirty:{},srv:null,err:"",busy:false,ui:{wk:null}};
+let QT={d:{lt:{},dd:{},kt:{},ts:{},en:{},ppt:{},tkb:{},kh:{}},dirty:{},srv:null,err:"",busy:false,ui:{wk:null}};
 try{const o=JSON.parse(localStorage.getItem("ct_qt")||"{}");if(o.d)Object.keys(QT.d).forEach(k=>QT.d[k]=o.d[k]||{});QT.dirty=o.dirty||{}}catch(e){}
 const qtLocal=()=>{try{localStorage.setItem("ct_qt",JSON.stringify({d:QT.d,dirty:QT.dirty}))}catch(e){}};
 const qtA=s=>gvE(s).replace(/'/g,"&#39;");

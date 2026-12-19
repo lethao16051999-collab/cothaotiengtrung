@@ -1,6 +1,6 @@
 /* ===== Nền theo ngày lễ · thêm 24/10/2026 =====
    - Tự đổi nền + dải lời chúc theo lịch lễ Việt Nam / Trung Quốc (LE_DEF). Hiệu ứng rơi chỉ hiện ở Trang chủ.
-   - Cài đặt dành cho giáo viên: Bảng theo dõi (#theodoi, cần mật khẩu) › tab "🎨 Nền ngày lễ".
+   - 19/12/2026: bỏ tab cài đặt "Nền ngày lễ" trong Quản trị.
    - Cài đặt lưu trên Google Sheets (API "nen", đoạn mã nenApi_ trong Code.gs) để mọi học viên thấy.
      Chưa có đoạn mã đó thì nền vẫn chạy theo lịch mặc định; cài đặt chỉ áp dụng trên máy của cô.
    - Ngày dạng "mm-dd" lặp lại mỗi năm; ngày âm lịch ghi đủ "yyyy-mm-dd" (năm sau cô sửa ngày trong cài đặt).
@@ -271,10 +271,7 @@ async function leSave(){const cfg=LE.draft||LE.cfg;LE.busy=true;LE.msg="";gvDraw
  catch(e){LE.msg="Chưa kết nối được Google Sheets. Cài đặt đang áp dụng trên máy này."}
  LE.cfg=JSON.parse(JSON.stringify(cfg));try{localStorage.setItem(LE_KEY,JSON.stringify({t:ok?Date.now():0,cfg:LE.cfg,srv:ok?1:0}))}catch(e){}
  LE.busy=false;LE.draft=null;leApply();gvDraw()}
-if(typeof gvDraw=="function"){const _gd=gvDraw;gvDraw=function(){const nen=GV.tab=="nen";if(nen&&!GV.stu)GV.tab="tq";_gd.apply(this,arguments);if(nen)GV.tab="nen";
- const s=document.getElementById("gv"),tb=s&&s.querySelector(".gvtabs");if(!tb)return;
- const b=document.createElement("button");b.textContent="🎨 Nền ngày lễ";b.onclick=()=>{GV.stu=null;GV.tab="nen";gvDraw()};tb.appendChild(b);
- if(nen&&!GV.stu){tb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));let n=tb.nextSibling;while(n){const x=n.nextSibling;n.remove();n=x}tb.insertAdjacentHTML("afterend",lePanel())}}}
+/* Tab "🎨 Nền ngày lễ" trong Quản trị đã bỏ theo ý cô (19/12/2026). Nền vẫn tự đổi theo LE_DEF và cài đặt đã lưu; muốn đổi lịch thì sửa LE_DEF. */
 
 (function(){const st=document.createElement("style");st.textContent=`
 #lebg{position:fixed;inset:0;z-index:-1;pointer-events:none}#lebg i{position:absolute;inset:0}
