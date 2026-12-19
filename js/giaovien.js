@@ -53,3 +53,5 @@ if (typeof gvDraw == "function") {
     if (bar && !s.querySelector(".gvvtag")) bar.insertAdjacentHTML("beforebegin", `<span class="pill gvvtag" title="${gvE(GV.lops.join(", "))}">👩‍🏫 ${gvE(GV.ten || "Giáo viên")}</span>`);
   };
 }
+/* mở thẳng #theodoi bằng mật khẩu đã ghi nhớ: dữ liệu tải trước khi file này nạp, nên hỏi vai trò lại một lần (19/12/2026) */
+if (GV.pass) gvvRole().then(() => { if (gvvLa()) { gvvPrune(); gvDraw() } });

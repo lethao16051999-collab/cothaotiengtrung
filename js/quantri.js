@@ -53,10 +53,10 @@ function qtMon(s){const d=qtD(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return 
 function qtPut(t,k,v){v=Object.assign({},v,{_t:Date.now()});QT.d[t][k]=v;QT.dirty[t+"\u0001"+k]=1;qtLocal();clearTimeout(QT.ft);QT.ft=setTimeout(qtFlush,700);return v}
 async function qtFlush(){if(QT.srv!==true||QT.saving)return;const ks=Object.keys(QT.dirty);if(!ks.length)return;QT.saving=true;
  const items=ks.map(x=>{const [t,k]=x.split("\u0001"),v=(QT.d[t]||{})[k];return v?{t,k,v:JSON.stringify(v),ts:v._t}:null}).filter(Boolean);
- try{const r=await trkPost({a:"qtset",pass:GV.pass,items});if(r&&r.ok){ks.forEach(x=>{const [t,k]=x.split("\u0001"),v=(QT.d[t]||{})[k];if(!v||v._t<=Date.now())delete QT.dirty[x]});qtLocal();QT.err=""}
+ try{const r=await trkPost({a:"qtset",pass:GV.pass,items});if(r&&r.ok){ks.forEach(x=>{const [t,k]=x.split("\u0001"),v=(QT.d[t]||{})[k],it=items.find(y=>y.t==t&&y.k==k);if(!v||it&&v._t===it.ts)delete QT.dirty[x]/* sửa thêm trong lúc đang gửi thì giữ lại để gửi tiếp */});qtLocal();QT.err=""}
   else QT.err="Chưa lưu được lên Google Sheets ("+(r&&(r.err||r.msg)||"lỗi")+"). Dữ liệu vẫn giữ trên máy này."}
  catch(e){QT.err="Mất kết nối khi lưu. Dữ liệu vẫn giữ trên máy này, trang sẽ tự gửi lại."}
- QT.saving=false;const b=document.querySelector(".qtsrv");if(b)b.outerHTML=qtSrvBar()}
+ QT.saving=false;if(!QT.err&&Object.keys(QT.dirty).length){clearTimeout(QT.ft);QT.ft=setTimeout(qtFlush,700)}const b=document.querySelector(".qtsrv");if(b)b.outerHTML=qtSrvBar()}
 async function qtLoad(){if(!GV.pass||typeof trkPost!="function")return;QT.busy=true;
  try{const r=await trkPost({a:"qtget",pass:GV.pass});
   if(r&&r.qt&&r.ok){QT.srv=true;QT.err="";(r.items||[]).forEach(it=>{const L=QT.d[it.t];if(!L)return;let v;try{v=JSON.parse(it.v)}catch(e){return}
