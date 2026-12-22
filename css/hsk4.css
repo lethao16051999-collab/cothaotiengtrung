@@ -84,3 +84,5 @@ button.tok .apy.apyb{font-size:.72rem;margin-top:1px}
 /* HSK3 dùng chung lưới này: ô Mở đầu 1 cột + ô Vấn đáp 3 cột nằm cùng một hàng */
 .h4ls .vd-ls{grid-column:span 3}
 @media(max-width:600px){.h4ls .vd-ls{grid-column:auto}}
+/* HSK2: 3 bài một hàng */
+@media(min-width:601px){.h4ls.h2ls{grid-template-columns:repeat(3,minmax(0,1fr))}}
