@@ -291,6 +291,33 @@ ${g.map(x=>bar(x[0],x[1],x[2])).join("")}<p class="${ok?"okt":"ctx"}">${ok?"🎉
  h+=`<div class="card"><b>Điểm theo từng tab</b>${Object.keys(H4N).filter(k=>k!="nv"||L.nv).map(k=>bar(k=="fc"&&L.cz?"Từ vựng (thẻ từ + điền từ)":H4N[k],r[k],Object.keys(H4K).find(t=>H4K[t]==k))).join("")}</div>`;
  return h}
 
+/* ---------- Trang danh sách HSK4 (22/12/2026): ảnh bìa từng bài (img/bai4/bNN.webp, nguồn Unsplash), tên bài 1 dòng ---------- */
+const H4CV=1;/* tăng khi đổi ảnh bìa */
+function h4Covers(h){return h.replace('<div class="lessons">','<div class="lessons h4ls">').replace(/<div class="ls go" onclick="openL\((\d+)\)">/g,(m,n)=>{
+ const t=(LT4[n-1]||"").split("|")[0];return `<div class="ls go h4cv" style="--n:${Math.max(7,t.length)}" onclick="openL(${n})"><img src="img/bai4/b${String(n).padStart(2,"0")}.webp?v=${H4CV}" alt="" width="560" height="350" loading="lazy">`})}
+/* Nút "Xem hướng dẫn cách làm": từng phần nhấp nháy lần lượt, mỗi phần 1 dòng việc làm + 1 dòng "xong khi" */
+const H4GD=[
+ ["🌱 Từ vựng","Lật thẻ, bấm <b>✓ / ✗</b> → làm bài tập từ bên dưới","đánh dấu hết thẻ + làm hết câu (tính lần chọn đầu)"],
+ ["📖 Bài khóa","<b>Nghe trước</b> → chọn đáp án → rồi mới xem chữ","trả lời hết câu hỏi 4 bài khóa (tính lần chọn đầu)"],
+ ["📐 Ngữ pháp","Sắp xếp câu → dịch câu → bấm <b>📤 Nộp bài cho cô</b>","cô chấm xong"],
+ ["🎧 Nghe – Đọc","Nghe điền từ → chép câu → điền đoạn văn","làm hết các câu (tính lần làm đầu)"],
+ ["🗣 Nói","Chọn vai, bấm <b>🎤</b> nói → kể lại → nói 1 phút, bấm <b>✅ Kiểm tra</b>","nói đủ lượt của vai + bài nói 1 phút"],
+ ["✍️ Viết","Nhìn tranh đặt câu, dùng đủ từ cho sẵn → <b>✅ Kiểm tra</b>","câu nào cũng có từ cho sẵn"],
+ ["🧩 Nhiệm vụ","Nói (hoặc gõ) theo đề → viết đoạn văn → <b>Nộp bài</b>","làm đủ 2 nhiệm vụ (có từ Bài 3)"],
+ ["📝 Test nhanh","Cô đang soạn đề","tạm thời chưa cần làm"],
+ ["📈 Xem tiến độ","Phần nào chưa làm / dưới 80% → bấm <b>Làm</b> hoặc <b>Ôn lại</b>","không còn phần nào dưới 80%"]];
+let H4GT=null,H4GI=-1;
+function h4GdStop(){clearTimeout(H4GT);H4GT=null;H4GI=-1}
+function h4GdHtml(){return `<div class="h4gd" id="h4gd"><button class="btn h4gdb" id="h4gdb" onclick="h4GdTog()" aria-expanded="false" aria-controls="h4gdp">👉 Xem hướng dẫn cách làm</button><div id="h4gdp" hidden><div class="h4gds">${H4GD.map((g,i)=>`<button onclick="h4GdGo(${i},1)"><i>${i+1}</i>${g[0]}</button>`).join("")}<button class="h4gdf" onclick="h4GdGo(${H4GD.length},1)">🏁 Hoàn thành bài</button></div><div class="h4gdt" id="h4gdt" aria-live="polite"></div></div></div>`}
+function h4GdTog(){const p=$("h4gdp"),b=$("h4gdb"),op=p.hidden;h4GdStop();p.hidden=!op;b.setAttribute("aria-expanded",op);b.textContent=op?"✕ Đóng hướng dẫn":"👉 Xem hướng dẫn cách làm";
+ document.querySelectorAll(".h4cv.h4bl").forEach(e=>e.classList.remove("h4bl"));if(op)h4GdGo(0)}
+/* tay=1: học viên tự bấm một phần → dừng tự chạy, chỉ phần đó nhấp nháy */
+function h4GdGo(i,tay){clearTimeout(H4GT);const p=$("h4gdp"),t=$("h4gdt");if(!p||!t||p.hidden)return;H4GI=i;const N=H4GD.length,end=i>=N,bs=p.querySelectorAll(".h4gds button");
+ bs.forEach((b,k)=>{b.classList.toggle("h4bl",k==i);b.classList.toggle("ok",end&&k<N&&k!=N-2);b.classList.toggle("off",end&&k==N-2)});
+ t.innerHTML=end?`<b class="h4gdok">🏁 Hoàn thành bài = mọi phần đều từ 80% trở lên</b><span>Bấm vào một bài bên dưới để bắt đầu 👇</span>`:`<span>👉 ${H4GD[i][1]}</span><span class="okt">✓ <b>Xong khi:</b> ${H4GD[i][2]}</span>`;
+ const c=document.querySelector(".h4cv");if(c)c.classList.toggle("h4bl",end);
+ if(!tay&&!end)H4GT=setTimeout(()=>h4GdGo(i+1),4200)}
+
 /* ---------- Gắn vào trang chung (không sửa app.js) ---------- */
 const _h4LessonView=lessonView;lessonView=function(){return olLv>=4?h4View():_h4LessonView()};
 const _h4OpenL=openL;openL=function(n){if(olLv>=4){if(H.rec)try{H.rec.stop()}catch(e){}cur=n;h4Reset()}_h4OpenL(n)};
@@ -301,6 +328,7 @@ crumbDraw=function(){const s=SUBS.find(x=>x[0]==SUBC),c=$("crumb");if(!c)return;
  c.innerHTML=`<a onclick="go('home')">Trang chủ</a> › <a onclick="goSub('ol')">Học tiếng Trung</a> › `+(inL?`<a onclick="closeL()">${s[1]}</a> › ${lvN(olLv)} · Bài ${cur}`:inT?`${s[1]} › ${lvN(olLv)} · Bài ${tcur}`:s[1]);
  $("lh2").textContent=s[1]};
 const _h4DrawOl=drawOl;drawOl=function(){if(olLv<4||cur)return _h4DrawOl();
+ if(olLv==4){h4GdStop();$("lp-ol").innerHTML=lvBar()+h4GdHtml()+h4Covers(lessons("ol"));return}
  $("lp-ol").innerHTML=lvBar()+(olLv==5?`<div class="card note"><b>Mở rộng H4</b> · Dùng lại từ vựng và ngữ pháp trọng tâm của HSK 4 theo <b>chủ đề đời sống</b> (nhận nhà, khu dân cư, phòng tập, sinh hoạt ngoài giờ), kèm các <b>task thực tế</b> để nói và viết.</div>`:"")+`<div class="card"><b>${lvN(olLv)} · Trung cấp — mỗi bài gồm các phần:</b><br>${H4T.map(t=>`<span class="pill">${t[1]}</span>`).join("")}<p>Khác với HSK 1–2: nghe trước rồi mới xem chữ, phiên âm ẩn mặc định, có thêm phần đọc hiểu, nói tự do và viết đoạn văn. Tổng kết theo mục tiêu bài học.</p><small style="color:var(--sub)">Tiến độ lưu trên máy này.</small></div>`+lessons("ol")};
 const _h4DrawTs=drawTs;drawTs=function(){if(olLv<4)return _h4DrawTs();if(tcur){tcur=null}
  $("lp-ts").innerHTML=lvBar()+`<div class="card"><b>Bài test nhanh ${lvN(olLv)}</b><p>Sẽ làm theo dạng đề HSK 4 (nghe, đọc, viết) sau khi cô duyệt 7 phần của Bài 1. Hiện em làm phần ôn luyện tại mục <a href="#" onclick="goSub('ol');return false">Ôn luyện theo bài</a>.</p></div>`};
