@@ -1,17 +1,12 @@
 /* ===== HSK4 Bài 2: 租到了合适的房子 (sách tr.12–22) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh đặt câu cắt từ sách: img/gx/h4b2w1-6.webp, h4b2v1-3.webp */
-var _h4b2i=(f,h)=>`<img src="img/gx/h4b2${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
+ Ảnh nhìn tranh đặt câu: img/gx/h4b2v1u–3u.webp (Unsplash) */
 LD4[2]={t:"租到了合适的房子",tp:"Zūdào le héshì de fángzi",vi:"Thuê được căn nhà phù hợp",
 goals:[
  {zh:"能够听懂并交流关于租房的话题。",vi:"Nghe hiểu và trao đổi được về chủ đề thuê nhà."},
  {zh:"能够口头或书面表达租房意愿、要求等。",vi:"Nói hoặc viết được mong muốn, yêu cầu khi thuê nhà."},
  {zh:"了解中国人的住房观念。",vi:"Hiểu quan niệm về nhà ở của người Trung Quốc."}],
-warm:{
- pic:[[_h4b2i("w1"),"毕业"],[_h4b2i("w2"),"收拾"],[_h4b2i("w3"),"客厅"],[_h4b2i("w4"),"厨房"],[_h4b2i("w5"),"价格"],[_h4b2i("w6"),"种"]],
- opts:["客厅|kètīng","种|zhòng","收拾|shōushi","毕业|bìyè","厨房|chúfáng","价格|jiàgé"],
- q:[["你觉得租房子好，还是买房子好？为什么？","Em thấy thuê nhà tốt hay mua nhà tốt? Vì sao?","我觉得刚工作的时候租房子好，因为工资还不太高；工作几年以后，再买房子。"],
-    ["如果租房子，你喜欢租什么样的房子？","Nếu thuê nhà, em thích thuê căn nhà như thế nào?","我喜欢租离公司近、周围安静的房子，房租不要太贵，房间要亮一点儿。"]]},
+v2:1, /* khung mới 22/12/2026 (js/h4v2.js): như Bài 1. Bỏ Khởi động, Nói mức 2 = nt, Viết nộp cô chấm */
 words:[
 ["房东","fángdōng","dt.","chủ nhà (cho thuê)",0,["找房东|zhǎo fángdōng","房东很热情|fángdōng hěn rèqíng"],"phòng đông",""],
 ["出租","chūzū","đgt.","cho thuê",0,["出租房子|chūzū fángzi","出租信息|chūzū xìnxī"],"xuất tô","出租 = CHO thuê (người có nhà). Người đi thuê dùng 租. 出租车 = taxi."],
@@ -163,17 +158,27 @@ d2:{ /* chọn vế câu hoàn thành đoạn văn (sách) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["房东","白家月"],["李文","白家月"]],
-retell:{t:2,steps:[["顺利租到了合适的房子","shùnlì zūdào le héshì de fángzi"],["李文帮她搬家","Lǐ Wén bāng tā bānjiā"],["房东介绍房子里的东西，并告诉她怎么用","fángdōng jièshào fángzi li de dōngxi, bìng gàosu tā zěnme yòng"],["客厅里有椅子、沙发，还有一台大电视","kètīng li yǒu yǐzi, shāfā, hái yǒu yì tái dà diànshì"],["厨房里有冰箱……，不过平常在食堂吃","chúfáng li yǒu bīngxiāng……, búguò píngcháng zài shítáng chī"],["除了一张床以外，还有空调、书桌和椅子","chúle yì zhāng chuáng yǐwài, hái yǒu kōngtiáo, shūzhuō hé yǐzi"],["看完整个房子，再去买几条毛巾","kànwán zhěnggè fángzi, zài qù mǎi jǐ tiáo máojīn"]],
- kw:[["顺利","shunli"],["搬家","banjia"],["并","bing"],["客厅","keting"],["台","tai"],["厨房","chufang"],["不过","buguo"],["平常","pingchang"],["基本上","jibenshang"],["整个","zhengge"],["毛巾","maojin"]]},
-talk:{title:"租房还是买房？我想租什么样的房子？",vi:"Em thấy nên thuê nhà hay mua nhà? Nếu thuê, em muốn thuê căn như thế nào? Nói khoảng 1 phút.",
- out:[["我觉得……比较好","Quan điểm: thuê hay mua"],["由于……，所以……","Lý do"],["……，不过……","Mặt chưa tốt / ý ngược lại"],["我想租……的房子","Yêu cầu: vị trí, môi trường, giá cả"]],
- req:[["由于……所以",[["由于","youyu"],["所以","suoyi"]]],["不过",[["不过","buguo"]]],["租房 / 买房",[["租房","zufang"]],[["买房","maifang"]]],["位置 / 环境 / 价格",[["位置","weizhi"]],[["环境","huanjing"]],[["价格","jiage"]]],["就是了 (nếu dùng được)",[["就是了","jiushile"]]]],
- m:["我觉得刚工作的时候租房比较好。由于刚毕业的年轻人工资还不太高，所以买房压力太大。租房比较方便，不过有时候需要搬家。如果租房子，我想租一个位置好、离公司近的房子，周围环境要安静，价格也要合适。工作几年以后，我再买房。","Wǒ juéde gāng gōngzuò de shíhou zū fáng bǐjiào hǎo. Yóuyú gāng bìyè de niánqīngrén gōngzī hái bú tài gāo, suǒyǐ mǎi fáng yālì tài dà. Zū fáng bǐjiào fāngbiàn, búguò yǒu shíhou xūyào bānjiā. Rúguǒ zū fángzi, wǒ xiǎng zū yí ge wèizhì hǎo, lí gōngsī jìn de fángzi, zhōuwéi huánjìng yào ānjìng, jiàgé yě yào héshì. Gōngzuò jǐ nián yǐhòu, wǒ zài mǎi fáng.","Em thấy lúc mới đi làm thì thuê nhà tốt hơn. Do người trẻ mới tốt nghiệp lương còn chưa cao, nên mua nhà áp lực quá lớn. Thuê nhà khá tiện, có điều đôi khi phải chuyển nhà. Nếu thuê, em muốn thuê căn vị trí tốt, gần công ty, môi trường xung quanh yên tĩnh, giá cả cũng phải hợp lý. Đi làm vài năm rồi em mới mua nhà."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"租房还是买房？我想租什么样的房子？",tp:"Zū fáng háishi mǎi fáng? Wǒ xiǎng zū shénme yàng de fángzi?",vi:"Nên thuê nhà hay mua nhà? Em muốn thuê căn nhà như thế nào?",
+ g:[["Thuê hay mua", 0, 4], ["Căn nhà em muốn thuê", 4, 9], ["Cách tìm nhà", 9, 12]],
+ q:[
+ ["Em thấy lúc mới đi làm thì thuê nhà hợp hơn mua nhà.", "我觉得刚工作的时候，租房比买房合适。", "Wǒ juéde gāng gōngzuò de shíhou, zū fáng bǐ mǎi fáng héshì.", ["刚工作|gāng gōngzuò", "比|bǐ", "合适|héshì"], ["我觉得刚工作的时候，租房比买房更合适。"]],
+ ["Do mới tốt nghiệp, lương của người trẻ còn chưa cao lắm.", "由于刚毕业，年轻人的工资还不太高。", "Yóuyú gāng bìyè, niánqīngrén de gōngzī hái bú tài gāo.", ["由于|yóuyú", "毕业|bìyè", "工资|gōngzī"], ["由于刚毕业，年轻人工资还不太高。"]],
+ ["Vì thế lúc đầu họ không mua nhà, đều chọn thuê nhà.", "所以他们一开始不买房，都选择租房。", "Suǒyǐ tāmen yì kāishǐ bù mǎi fáng, dōu xuǎnzé zū fáng.", ["一开始|yì kāishǐ", "选择|xuǎnzé"], ["所以他们一开始都不买房，都选择租房。"]],
+ ["Thuê nhà khá tiện, có điều đôi khi phải chuyển nhà.", "租房比较方便，不过有时候需要搬家。", "Zū fáng bǐjiào fāngbiàn, búguò yǒu shíhou xūyào bānjiā.", ["不过|búguò", "搬家|bānjiā"], ["租房比较方便，不过有时候要搬家。"]],
+ ["Em muốn thuê một căn nhà gần công ty, vị trí tốt.", "我想租一个离公司近、位置好的房子。", "Wǒ xiǎng zū yí ge lí gōngsī jìn, wèizhì hǎo de fángzi.", ["离……近|lí……jìn", "位置|wèizhì"], ["我想租一个位置好、离公司近的房子。"]],
+ ["Môi trường xung quanh khu nhà phải yên tĩnh, tốt nhất là có vườn hoa.", "小区周围的环境要安静，最好有花园。", "Xiǎoqū zhōuwéi de huánjìng yào ānjìng, zuìhǎo yǒu huāyuán.", ["周围|zhōuwéi", "安静|ānjìng", "花园|huāyuán"], ["小区周围环境要安静，最好有花园。"]],
+ ["Phòng không cần quá to, nhưng nhất định phải sạch và sáng.", "房间不用太大，不过一定要干净、亮。", "Fángjiān búyòng tài dà, búguò yídìng yào gānjìng, liàng.", ["不用|búyòng", "干净|gānjìng", "亮|liàng"], ["房间不用太大，但是一定要干净、亮。"]],
+ ["Trong phòng khách tốt nhất có sofa, còn có một chiếc tivi.", "客厅里最好有沙发，还有一台电视。", "Kètīng li zuìhǎo yǒu shāfā, hái yǒu yì tái diànshì.", ["客厅|kètīng", "沙发|shāfā", "台|tái"], []],
+ ["Bếp nhỏ một chút không sao, ngày thường em không nấu ăn.", "厨房小一点儿没关系，我平常不做饭。", "Chúfáng xiǎo yìdiǎnr méi guānxi, wǒ píngcháng bú zuò fàn.", ["厨房|chúfáng", "平常|píngcháng"], ["厨房小一点没关系，我平常不做饭。"]],
+ ["Trước khi thuê nhà, em sẽ lên mạng tìm thông tin cho thuê trước.", "租房以前，我会先上网查找出租信息。", "Zū fáng yǐqián, wǒ huì xiān shàng wǎng cházhǎo chūzū xìnxī.", ["查找|cházhǎo", "出租信息|chūzū xìnxī"], []],
+ ["Tiếp đó em đi xem nhà và tìm hiểu môi trường xung quanh.", "接着我去看房子，并了解周围的环境。", "Jiēzhe wǒ qù kàn fángzi, bìng liǎojiě zhōuwéi de huánjìng.", ["接着|jiēzhe", "并|bìng", "了解|liǎojiě"], ["接着我去看房子，并了解周围环境。"]],
+ ["Nếu giá cả hợp lý, em cứ gọi điện cho chủ nhà là được.", "如果价格合适，我给房东打电话就是了。", "Rúguǒ jiàgé héshì, wǒ gěi fángdōng dǎ diànhuà jiùshì le.", ["价格|jiàgé", "房东|fángdōng", "就是了|jiùshì le"], ["要是价格合适，我给房东打电话就是了。"]]]},
 /* ===== Viết ===== */
-v1:[ /* 看图，用词语造句 — tranh cắt từ sách */
- {w:"房东",py:"fángdōng",ic:_h4b2i("v1",120),sc:"Chủ nhà dẫn người thuê đi xem nhà bếp.",r:["房东正在给他介绍厨房。","房东带他看了看房子里的厨房。"]},
- {w:"毛巾",py:"máojīn",ic:_h4b2i("v2",120),sc:"Trên kệ có rất nhiều khăn đủ màu.",r:["商店里有很多毛巾，颜色都很好看。","我准备去买几条毛巾。"]},
- {w:"理想",py:"lǐxiǎng",ic:_h4b2i("v3",120),sc:"Cổng trường Đại học Bắc Kinh.",r:["北京大学是很多学生理想的大学。","我的理想是考上北京大学。"]}],
+v1:[ /* 看图，用词语造句 · ảnh Unsplash (Jakub Żerdzicki, LumenSoft Technologies, Spacejoy) · r = câu tham khảo [câu, pinyin] */
+ {w:"房东",py:"fángdōng",img:"img/gx/h4b2v1u.webp",sc:"Một bàn tay cầm chìa khóa nhà, sau lưng là căn nhà đang mở cửa.",r:[["房东说，今天就可以搬进来。","Fángdōng shuō, jīntiān jiù kěyǐ bān jìnlai."]]},
+ {w:"毛巾",py:"máojīn",img:"img/gx/h4b2v2u.webp",sc:"Trên kệ có rất nhiều khăn đủ màu.",r:[["商店里有很多毛巾，颜色都很好看。","Shāngdiàn li yǒu hěn duō máojīn, yánsè dōu hěn hǎokàn."]]},
+ {w:"理想",py:"lǐxiǎng",img:"img/gx/h4b2v3u.webp",sc:"Phòng khách rất sáng, có sofa, tivi và cây xanh.",r:[["这个客厅又大又亮，是我理想的家。","Zhège kètīng yòu dà yòu liàng, shì wǒ lǐxiǎng de jiā."]]}],
 para:{title:"租房需求信息",vi:"Giả sử em là sinh viên mới tốt nghiệp, muốn thuê nhà. Viết một đoạn thông tin cần thuê nhà, ít nhất 120 chữ (nêu em là ai, cần thuê ở đâu, yêu cầu về vị trí, phòng, giá thuê, môi trường xung quanh).",min:120,
  req:[["由于……所以……",[["由于"],["所以"]]],["不过",[["不过"]]],["位置 / 价格 / 房租",[["位置"]],[["价格"]],[["房租"]]],["周围",[["周围"]]],["并 (nếu dùng được thì tốt)",[["并"]]]],
  self:["Câu đầu nói rõ em là ai, muốn thuê nhà ở đâu.","Nêu rõ yêu cầu: vị trí, giá thuê, phòng, môi trường xung quanh.","由于 đứng đầu vế trước; không dùng cùng lúc 由于 và 因为.","不过 đứng đầu vế sau, không đặt sau chủ ngữ.","Cuối bài có cách liên hệ; đã đọc lại một lượt, sửa lỗi chữ."],

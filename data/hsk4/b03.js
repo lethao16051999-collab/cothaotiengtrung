@@ -1,21 +1,16 @@
 /* ===== HSK4 Bài 3: 手机扫一下 (sách tr.23–34 = PDF tr.33–44) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh đặt câu cắt từ sách: img/gx/h4b3w1-6.webp, h4b3v1-3.webp
+ Ảnh nhìn tranh đặt câu: img/gx/h4b3v1u–3u.webp (Unsplash)
  MỚI từ Bài 3 (js/hsk4.js 03/11/2026):
   - cz: 选词填空 đục lỗ ở phần Từ vựng (thay Test cụm từ). Nhóm 1–2 lấy từ sách, nhóm 3–4 Claude soạn thêm.
   - gp[i].lx: 练一练 theo từng điểm ngữ pháp (完成对话 / 完成句子 của sách), câu tham khảo do Claude soạn.
   - nv: phần 🧩 Nhiệm vụ (任务活动 của sách): 小组辩论 + 写作 (bài viết dùng L.para). */
-var _h4b3i=(f,h)=>`<img src="img/gx/h4b3${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[3]={t:"手机扫一下",tp:"Shǒujī sǎo yíxià",vi:"Quét bằng điện thoại là xong",
 goals:[
  {zh:"能够听懂并交流下载App、网购、手机支付等话题。",py:"Nénggòu tīngdǒng bìng jiāoliú xiàzài App, wǎnggòu, shǒujī zhīfù děng huàtí.",vi:"Nghe hiểu và trao đổi được về các chủ đề tải App, mua sắm online, thanh toán bằng điện thoại."},
  {zh:"能够口头或书面表达手机的各种用处。",vi:"Nói hoặc viết được về các công dụng của điện thoại."},
  {zh:"了解网络时代保护个人信息的做法。",vi:"Hiểu cách bảo vệ thông tin cá nhân trong thời đại mạng."}],
-warm:{
- pic:[[_h4b3i("w1"),"保护"],[_h4b3i("w2"),"扫码支付"],[_h4b3i("w3"),"网购"],[_h4b3i("w4"),"快递员"],[_h4b3i("w5"),"管"],[_h4b3i("w6"),"法律"]],
- opts:["法律|fǎlǜ","扫码支付|sǎomǎ zhīfù","网购|wǎnggòu","快递员|kuàidìyuán","管|guǎn","保护|bǎohù"],
- q:[["你在网上购物吗？如果你网购，说说你是怎么进行网购的；如果你不网购，为什么？","Em có mua sắm trên mạng không? Nếu có, kể em mua online thế nào; nếu không, vì sao?","我经常在网上购物。我先在购物软件上找想买的东西，比较一下价格，选好以后用手机支付。两三天后，快递员就把东西送到了。"],
-    ["用手机时，你会怎样保护自己的信息？","Khi dùng điện thoại, em bảo vệ thông tin của mình thế nào?","我不会随便告诉别人密码，也不在网上发自己的身份证号和机票信息。"]]},
+v2:1, /* khung mới 22/12/2026 (js/h4v2.js): như Bài 1. Bỏ Khởi động, Nói mức 2 = nt, Viết nộp cô chấm */
 words:[
 ["十字路口","shízì lùkǒu","dt.","ngã tư",0,["到十字路口|dào shízì lùkǒu","在十字路口右转|zài shízì lùkǒu yòu zhuǎn"],"thập tự lộ khẩu",""],
 ["直接","zhíjiē","tt.","trực tiếp, thẳng (không qua khâu khác)",0,["直接右转|zhíjiē yòu zhuǎn","直接告诉我|zhíjiē gàosu wǒ"],"trực tiếp",""],
@@ -205,20 +200,27 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.32) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["陈天中","同学"],["陈天中","白家月"]],
-retell:{t:2,steps:[["刚到北京时就发现……","gāng dào Běijīng shí jiù fāxiàn ……"],["中国人在饭馆或超市结账时，几乎都用手机支付","Zhōngguórén zài fànguǎn huò chāoshì jiézhàng shí, jīhū dōu yòng shǒujī zhīfù"],["只有他们用现金结账","zhǐyǒu tāmen yòng xiànjīn jiézhàng"],["在李文的帮助下，学会了用手机支付、网购、寄快递等等","zài Lǐ Wén de bāngzhù xià, xuéhuì le yòng shǒujī zhīfù, wǎnggòu, jì kuàidì děngděng"],["不仅选择多、价格不高，而且送货很快","bùjǐn xuǎnzé duō, jiàgé bù gāo, érqiě sòng huò hěn kuài"],["很多留学生甚至改变了自己的购物习惯","hěn duō liúxuéshēng shènzhì gǎibiàn le zìjǐ de gòuwù xíguàn"],["不过，由于网购太方便了，动动手指就能……","búguò, yóuyú wǎnggòu tài fāngbiàn le, dòngdong shǒuzhǐ jiù néng ……"],["担心自己会乱花钱。怎么才能管住自己？","dānxīn zìjǐ huì luàn huā qián. Zěnme cái néng guǎnzhù zìjǐ?"]],
- kw:[["结账","jiezhang"],["几乎","jihu"],["现金","xianjin"],["帮助","bangzhu"],["网购","wanggou"],["寄","ji"],["快递","kuaidi"],["不仅","bujin"],["而且","erqie"],["甚至","shenzhi"],["改变","gaibian"],["由于","youyu"],["乱花钱","luanhuaqian"],["管","guan"]]},
-talk:{title:"用手机时，怎样保护个人信息？",vi:"Khi dùng điện thoại, em bảo vệ thông tin cá nhân thế nào? Nói khoảng 1 phút.",
- out:[["网上购物或订票时，需要提供……","Lúc nào phải cung cấp thông tin cá nhân"],["我担心……，于是……","Em lo điều gì, rồi đã làm gì"],["我不仅……，还……","Những cách em làm"],["……，甚至……","Ví dụ nổi bật, điều cần chú ý"]],
- req:[["不仅……还/而且",[["不仅","bujin"],["还","hai"]],[["不仅","bujin"],["而且","erqie"]],[["不光","buguang"],["还","hai"]],[["不光","buguang"],["而且","erqie"]]],["于是",[["于是","yushi"]]],["个人信息",[["个人信息","gerenxinxi"]]],["密码 / 身份证",[["密码","mima"]],[["身份证","shenfenzheng"]]],["甚至 (nếu dùng được)",[["甚至","shenzhi"]]]],
- m:["现在网上购物或者订票时，我们经常需要提供姓名、手机号、身份证号等个人信息。我也担心自己的个人信息不安全，于是我做了几件事。第一，我不仅不随便告诉别人密码，还经常换密码。第二，我不在网上发自己的车票、机票信息。第三，不认识的人让我扫码，我不扫。现在很多国家甚至通过法律来保护个人信息，不过我觉得，自己也要多注意。",
-    "Xiànzài wǎngshang gòuwù huòzhě dìng piào shí, wǒmen jīngcháng xūyào tígōng xìngmíng, shǒujīhào, shēnfènzhèng hào děng gèrén xìnxī. Wǒ yě dānxīn zìjǐ de gèrén xìnxī bù ānquán, yúshì wǒ zuò le jǐ jiàn shì. Dì-yī, wǒ bùjǐn bù suíbiàn gàosu biérén mìmǎ, hái jīngcháng huàn mìmǎ. Dì-èr, wǒ bú zài wǎngshang fā zìjǐ de chēpiào, jīpiào xìnxī. Dì-sān, bú rènshi de rén ràng wǒ sǎomǎ, wǒ bù sǎo. Xiànzài hěn duō guójiā shènzhì tōngguò fǎlǜ lái bǎohù gèrén xìnxī, búguò wǒ juéde, zìjǐ yě yào duō zhùyì.",
-    "Bây giờ khi mua sắm hay đặt vé trên mạng, chúng ta thường phải cung cấp họ tên, số điện thoại, số căn cước và các thông tin cá nhân khác. Em cũng lo thông tin cá nhân của mình không an toàn, thế là em đã làm mấy việc. Thứ nhất, em không những không tùy tiện cho người khác biết mật khẩu mà còn hay đổi mật khẩu. Thứ hai, em không đăng thông tin vé tàu xe, vé máy bay của mình lên mạng. Thứ ba, người lạ bảo em quét mã thì em không quét. Bây giờ nhiều nước thậm chí dùng pháp luật để bảo vệ thông tin cá nhân, có điều em nghĩ bản thân mình cũng phải chú ý nhiều hơn."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"用手机时，怎样保护个人信息？",tp:"Yòng shǒujī shí, zěnyàng bǎohù gèrén xìnxī?",vi:"Khi dùng điện thoại, em bảo vệ thông tin cá nhân thế nào?",
+ g:[["Điện thoại rất tiện", 0, 3], ["Vì sao em lo", 3, 6], ["Em bảo vệ thông tin thế nào", 6, 12]],
+ q:[
+ ["Bây giờ chúng ta dùng điện thoại để mua sắm, đặt vé, gửi chuyển phát.", "现在我们用手机购物、订票、寄快递。", "Xiànzài wǒmen yòng shǒujī gòuwù, dìng piào, jì kuàidì.", ["购物|gòuwù", "订票|dìng piào", "寄快递|jì kuàidì"], []],
+ ["Dùng điện thoại quét mã thanh toán không những tiện mà còn rất nhanh.", "用手机扫码结账不仅方便，而且很快。", "Yòng shǒujī sǎomǎ jiézhàng bùjǐn fāngbiàn, érqiě hěn kuài.", ["扫码结账|sǎomǎ jiézhàng", "不仅……而且|bùjǐn……érqiě"], ["用手机扫码支付不仅方便，而且很快。"]],
+ ["Tiện thì tiện thật, có điều em lo thông tin không an toàn.", "方便是方便，不过我担心信息不安全。", "Fāngbiàn shì fāngbiàn, búguò wǒ dānxīn xìnxī bù ānquán.", ["×是×|× shì ×", "担心|dānxīn", "安全|ānquán"], ["方便是方便，就是我担心信息不安全。"]],
+ ["Khi mua sắm trên mạng, chúng ta cần cung cấp thông tin cá nhân.", "网上购物时，我们需要提供个人信息。", "Wǎngshang gòuwù shí, wǒmen xūyào tígōng gèrén xìnxī.", ["提供|tígōng", "个人信息|gèrén xìnxī"], []],
+ ["Ví dụ họ tên, số điện thoại, thậm chí còn có số căn cước.", "比如姓名、手机号，甚至还有身份证号。", "Bǐrú xìngmíng, shǒujīhào, shènzhì hái yǒu shēnfènzhèng hào.", ["姓名|xìngmíng", "甚至|shènzhì", "身份证|shēnfènzhèng"], []],
+ ["Có người dùng bừa thông tin của người khác, thế là em rất cẩn thận.", "有人乱用别人的信息，于是我很小心。", "Yǒu rén luàn yòng biérén de xìnxī, yúshì wǒ hěn xiǎoxīn.", ["乱|luàn", "于是|yúshì", "小心|xiǎoxīn"], []],
+ ["Em không tùy tiện nói cho người khác biết mật khẩu thanh toán của mình.", "我不随便告诉别人我的手机支付密码。", "Wǒ bù suíbiàn gàosu biérén wǒ de shǒujī zhīfù mìmǎ.", ["随便|suíbiàn", "支付密码|zhīfù mìmǎ"], ["我不随便告诉别人自己的手机支付密码。", "我不随便告诉别人我的支付密码。"]],
+ ["Em không những hay đổi mật khẩu mà còn không tải phần mềm lung tung.", "我不仅常常换密码，还不乱下载软件。", "Wǒ bùjǐn chángcháng huàn mìmǎ, hái bú luàn xiàzài ruǎnjiàn.", ["不仅……还|bùjǐn……hái", "下载|xiàzài", "软件|ruǎnjiàn"], ["我不仅经常换密码，还不乱下载软件。"]],
+ ["Người không quen bảo em quét mã, em nhất định không quét.", "不认识的人让我扫码，我一定不扫。", "Bú rènshi de rén ràng wǒ sǎomǎ, wǒ yídìng bù sǎo.", ["让|ràng", "扫码|sǎomǎ"], ["不认识的人让我扫码，我一定不会扫。"]],
+ ["Em cũng không đăng vé xe và căn cước của mình lên mạng.", "我也不在网上发自己的车票和身份证。", "Wǒ yě bú zài wǎngshang fā zìjǐ de chēpiào hé shēnfènzhèng.", ["在网上发|zài wǎngshang fā", "车票|chēpiào"], []],
+ ["Bây giờ nhiều nước cũng dùng pháp luật để bảo vệ thông tin cá nhân.", "现在很多国家也用法律保护个人信息。", "Xiànzài hěn duō guójiā yě yòng fǎlǜ bǎohù gèrén xìnxī.", ["法律|fǎlǜ", "保护|bǎohù"], ["现在很多国家也通过法律保护个人信息。", "现在很多国家也用法律来保护个人信息。"]],
+ ["Có điều em thấy bản thân chúng ta cũng phải chú ý nhiều hơn.", "不过我觉得，我们自己也要多注意。", "Búguò wǒ juéde, wǒmen zìjǐ yě yào duō zhùyì.", ["不过|búguò", "多注意|duō zhùyì"], []]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về các công dụng của điện thoại.",
-v1:[ /* 看图，用词语造句 — tranh cắt từ sách tr.32 */
- {w:"结账",py:"jiézhàng",ic:_h4b3i("v1",120),sc:"Khách đưa điện thoại cho nhân viên quét mã ở quầy thu ngân.",r:["他正在用手机扫码结账。","现在在超市结账时，很多人都用手机支付。"]},
- {w:"密码",py:"mìmǎ",ic:_h4b3i("v2",120),sc:"Một người vừa cầm điện thoại vừa ghi vào sổ.",r:["他把手机密码写在了本子上，这样不太安全。","别把密码随便告诉别人。"]},
- {w:"身份证",py:"shēnfènzhèng",ic:_h4b3i("v3",120),sc:"Cô gái đặt giấy tờ lên máy kiểm tra ở nhà ga.",r:["她正在用身份证进站。","坐火车的时候，一定要带身份证。"]}],
+v1:[ /* 看图，用词语造句 · ảnh Unsplash (Zeller HQ, Quilia, Muhammad Raihan Hadianto) · r = câu tham khảo [câu, pinyin] */
+ {w:"结账",py:"jiézhàng",img:"img/gx/h4b3v1u.webp",sc:"Ở quầy thu ngân siêu thị, khách đưa điện thoại lại gần máy để trả tiền.",r:[["现在在超市结账时，很多人都用手机支付。","Xiànzài zài chāoshì jiézhàng shí, hěn duō rén dōu yòng shǒujī zhīfù."]]},
+ {w:"密码",py:"mìmǎ",img:"img/gx/h4b3v2u.webp",sc:"Màn hình điện thoại đang hiện ô nhập mật khẩu.",r:[["别把手机密码随便告诉别人。","Bié bǎ shǒujī mìmǎ suíbiàn gàosu biérén."]]},
+ {w:"身份证",py:"shēnfènzhèng",img:"img/gx/h4b3v3u.webp",sc:"Hành khách đang đi qua cửa kiểm soát vé ở nhà ga.",r:[["坐火车的时候，一定要带身份证。","Zuò huǒchē de shíhou, yídìng yào dài shēnfènzhèng."]]}],
 para:{title:"我用手机做什么",vi:"Trong cuộc sống, điện thoại có rất nhiều công dụng. Ví dụ ở Trung Quốc có thể quét mã thanh toán, đặt đồ ăn, mua sắm online… Em hãy viết một đoạn văn giới thiệu em dùng điện thoại để làm gì, <b>ít nhất 120 chữ</b> (đề 写作 của sách).",min:120,
  req:[["不仅……还/而且",[["不仅"],["还"]],[["不仅"],["而且"]],[["不光"],["还"]],[["不光"],["而且"]]],["于是 / 甚至",[["于是"]],[["甚至"]]],["支付 / 扫码 / 结账",[["支付"]],[["扫码"]],[["结账"]]],["网购 / 购物 / 快递",[["网购"]],[["购物"]],[["快递"]]],["保护 / 个人信息 (nếu dùng được)",[["保护"]],[["个人信息"]]]],
  self:["Câu đầu nêu chủ đề: điện thoại có nhiều công dụng với em.","Mỗi công dụng có ví dụ cụ thể (thanh toán, mua online, học tập, công việc…).","不仅 đứng sau chủ ngữ: 我不仅……，还……","于是 kể việc đã xảy ra, đứng đầu vế sau.","Đã đủ 120 chữ, đọc lại một lượt, sửa lỗi chữ."],
