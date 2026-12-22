@@ -293,9 +293,10 @@ ${g.map(x=>bar(x[0],x[1],x[2])).join("")}<p class="${ok?"okt":"ctx"}">${ok?"🎉
 
 /* ---------- Trang danh sách HSK4 (22/12/2026): ảnh bìa từng bài (img/bai4/bNN.webp, nguồn Unsplash), tên bài 1 dòng ---------- */
 const H4CV=1;/* tăng khi đổi ảnh bìa */
-function h4Covers(h){return h.replace('<div class="lessons">','<div class="lessons h4ls">').replace(/<div class="ls go" onclick="openL\((\d+)\)"><b>[^<]*<\/b><span class="zh lt"[^>]*>[^<]*<\/span>/g,(m,n)=>{
+/* lv = 3 dùng chung (js/bia-bai.js): ảnh img/bai3/bNN.webp */
+function h4Covers(h,lv=4,cv=H4CV){const LT=LTS[lv]||[];return h.replace('<div class="lessons">','<div class="lessons h4ls">').replace(/<div class="ls go" onclick="openL\((\d+)\)"><b>[^<]*<\/b><span class="zh lt"[^>]*>[^<]*<\/span>/g,(m,n)=>{
  /* dòng 1: Bài N + tên chữ Hán (1 dòng, cỡ chữ co theo --n) · dòng 2: tên tiếng Việt. Dấu “ ” để font hẹp cho đỡ tốn chỗ */
- const [t,vi]=(LT4[n-1]||"|").split("|"),q=(t.match(/[“”]/g)||[]).length;return `<div class="ls go h4cv" style="--n:${Math.max(6,t.length-q*.5)}" onclick="openL(${n})"><img src="img/bai4/b${String(n).padStart(2,"0")}.webp?v=${H4CV}" alt="" width="560" height="350" loading="lazy"><div class="h4tt"><b>Bài ${n}</b><span class="zh lt">${t.replace(/[“”]/g,"<i>$&</i>")}</span></div><div class="h4tv">${vi||""}</div>`})}
+ const [t,vi]=(LT[n-1]||"|").split("|"),q=(t.match(/[“”]/g)||[]).length;return `<div class="ls go h4cv" style="--n:${Math.max(6,t.length-q*.5)}" onclick="openL(${n})"><img src="img/bai${lv}/b${String(n).padStart(2,"0")}.webp?v=${cv}" alt="" width="560" height="350" loading="lazy"><div class="h4tt"><b>Bài ${n}</b><span class="zh lt">${t.replace(/[“”]/g,"<i>$&</i>")}</span></div><div class="h4tv">${vi||""}</div>`})}
 /* Nút "Xem hướng dẫn cách làm": từng phần nhấp nháy lần lượt, mỗi phần 1 dòng việc làm + 1 dòng "xong khi" */
 const H4GD=[
  ["🌱 Từ vựng","Lật thẻ, bấm <b>✓ / ✗</b> → làm bài tập từ bên dưới","đánh dấu hết thẻ + làm hết câu (chọn kỹ ngay lần đầu)"],

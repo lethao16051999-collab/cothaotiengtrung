@@ -81,3 +81,6 @@ button.tok .apy.apyb{font-size:.72rem;margin-top:1px}
 .h4cv img{grid-row:1/4;height:100%;min-height:86px;aspect-ratio:auto;margin:0}
 .h4tt{justify-content:flex-start;padding:8px 6px 0 8px}.h4tv{padding:1px 8px}.h4cv>small{margin:0;padding:0 8px 8px}
 .ls.h4cv .lt{font-size:min(1.25rem,calc((100cqw - 192px) / var(--n)))}}
+/* HSK3 dùng chung lưới này: ô Mở đầu 1 cột + ô Vấn đáp 3 cột nằm cùng một hàng */
+.h4ls .vd-ls{grid-column:span 3}
+@media(max-width:600px){.h4ls .vd-ls{grid-column:auto}}
