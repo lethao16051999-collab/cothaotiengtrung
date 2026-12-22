@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 11: 活到老学到老 (新HSK教程4下, sách tr.1–12 = PDF tr.5–16) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b11w1-6.webp, h4b11v1-3.webp
+ Khung mới 22/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b11u1-3.webp (Unsplash)
  Có đủ 3 tính năng như Bài 3–10: cz (选词填空 đục lỗ, nhóm 1–2 sách có 6 từ), gp[i].lx (练一练), nv (任务活动: 小组讨论 + 写作). */
-var _h4b11i=(f,h)=>`<img src="img/gx/h4b11${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[11]={t:"活到老学到老",tp:"Huó dào lǎo xué dào lǎo",vi:"Học, học nữa, học mãi",
 goals:[
  {zh:"能够听懂并交流终身教育、线上教学、网络学习等话题。",py:"Nénggòu tīngdǒng bìng jiāoliú zhōngshēn jiàoyù, xiànshàng jiàoxué, wǎngluò xuéxí děng huàtí.",vi:"Nghe hiểu và trao đổi được về học tập suốt đời, dạy học trực tuyến, học qua mạng."},
  {zh:"能够口头或书面表达终身教育、网络学习的意义。",py:"Nénggòu kǒutóu huò shūmiàn biǎodá zhōngshēn jiàoyù, wǎngluò xuéxí de yìyì.",vi:"Nói hoặc viết được về ý nghĩa của học tập suốt đời và học qua mạng."},
  {zh:"了解中国人的教育观。",py:"Liǎojiě Zhōngguórén de jiàoyùguān.",vi:"Tìm hiểu quan niệm về giáo dục của người Trung Quốc."}],
-warm:{
- pic:[[_h4b11i("w1"),"资料"],[_h4b11i("w2"),"家长"],[_h4b11i("w3"),"分数"],[_h4b11i("w4"),"网页"],[_h4b11i("w5"),"钢琴"],[_h4b11i("w6"),"自学"]],
- opts:["分数|fēnshù","资料|zīliào","自学|zìxué","钢琴|gāngqín","网页|wǎngyè","家长|jiāzhǎng"],
- q:[["你上过线上课吗？你觉得怎么样？","Em đã học trực tuyến bao giờ chưa? Em thấy thế nào?","我上过线上课。线上课很方便，在家里就能上课，不用花时间坐车。可是有时候网不好，听不清楚老师说话。"],
-    ["在你的国家，老年人都怎么生活？","Ở nước em, người cao tuổi thường sống thế nào?","在越南，很多老年人早上去公园散步、跳舞，有的帮孩子照顾孙子。现在也有一些老年人学用手机，跟家人视频聊天。"]]},
+v2:1, /* khung mới như Bài 1 (22/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["老年","lǎonián","dt.","tuổi già, người già",0,["老年人|lǎoniánrén","老年班|lǎoniánbān"],"lão niên","老年人 = người cao tuổi; 老年班 = lớp học dành cho người cao tuổi."],
 ["散步","sànbù","đgt.","đi dạo",0,["在公园里散步|zài gōngyuán li sànbù","散散步|sànsan bù"],"tán bộ","Từ li hợp: 散一会儿步, 散散步; ✗ 散步公园."],
@@ -207,20 +202,27 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.10–11) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["白家月","李文"],["安妮","白家月","李文"]],
-retell:{t:2,steps:[["星期六，白家月和李文去了……。王一雪的两个孩子……，他们一进门，两个孩子就……。","Xīngqīliù, Bái Jiāyuè hé Lǐ Wén qùle ……. Wáng Yīxuě de liǎng ge háizi ……, tāmen yí jìn mén, liǎng ge háizi jiù ……."],["在王一雪家，他们也聊到了……。王一雪说，以前他们……，觉得孩子……，人生才是成功的。","Zài Wáng Yīxuě jiā, tāmen yě liáodàole ……. Wáng Yīxuě shuō, yǐqián tāmen ……, juéde háizi ……, rénshēng cái shì chénggōng de."],["所以，他们只关心……，结果孩子……，每天都……。","Suǒyǐ, tāmen zhǐ guānxīn ……, jiéguǒ háizi ……, měi tiān dōu ……."],["后来，他们认识到，教育的目的不是……，而是帮助孩子……。","Hòulái, tāmen rènshi dào, jiàoyù de mùdì bú shì ……, ér shì bāngzhù háizi ……."],["于是，他们……，每天都给孩子……外出锻炼身体，或者看些……。","Yúshì, tāmen ……, měi tiān dōu gěi háizi …… wàichū duànliàn shēntǐ, huòzhě kàn xiē ……."],["白家月觉得王一雪和刘明的做法……。","Bái Jiāyuè juéde Wáng Yīxuě hé Liú Míng de zuòfǎ ……."]],
- kw:[["礼貌","limao"],["打招呼","dazhaohu"],["教育","jiaoyu"],["家长","jiazhang"],["大学","daxue"],["成功","chenggong"],["分数","fenshu"],["压力","yali"],["目的","mudi"],["而是","ershi"],["养成","yangcheng"],["做法","zuofa"]]},
-talk:{title:"活到老学到老",vi:"Kể về một người (ông bà, bố mẹ, đồng nghiệp…) vẫn kiên trì học tập dù tuổi đã cao hoặc rất bận; em nghĩ gì về việc học suốt đời. Nói khoảng 1 phút.",
- out:[["我想介绍一下我的……","Người em muốn giới thiệu"],["他/她即使……，也……","Người đó học gì, học thế nào"],["他/她学习的目的不是……，而是……","Vì sao người đó học"],["我觉得学习是一生的事情，就是说……","Suy nghĩ của em"]],
- req:[["即使……也……",[["即使","jishi"]]],["就是……也……",[["就是","jiushi"]]],["不是……而是……",[["而是","ershi"]]],["就是说",[["就是说","jiushishuo"]]],["继续 / 坚持 / 一生",[["继续","jixu"]],[["坚持","jianchi"]],[["一生","yisheng"]]]],
- m:["我想介绍一下我的奶奶。我奶奶今年六十八岁了，即使年龄大了，她也每天坚持学习。去年她开始用手机自学做菜，看了很多视频。现在她还在线上学英语，因为她想去国外看我姑姑。她说，她学习的目的不是让别人觉得她很厉害，而是让自己的生活更丰富。我觉得奶奶真棒！以前我总觉得，大学毕业以后就不用学习了。现在我认识到，学习是一生的事情，就是说，不管多大年龄，都要继续学习。我就是工作再忙，也要每天留出时间学中文。",
-    "Wǒ xiǎng jièshào yíxià wǒ de nǎinai. Wǒ nǎinai jīnnián liùshíbā suì le, jíshǐ niánlíng dà le, tā yě měi tiān jiānchí xuéxí. Qùnián tā kāishǐ yòng shǒujī zìxué zuò cài, kànle hěn duō shìpín. Xiànzài tā hái zài xiànshàng xué Yīngyǔ, yīnwèi tā xiǎng qù guówài kàn wǒ gūgu. Tā shuō, tā xuéxí de mùdì bú shì ràng biérén juéde tā hěn lìhai, ér shì ràng zìjǐ de shēnghuó gèng fēngfù. Wǒ juéde nǎinai zhēn bàng! Yǐqián wǒ zǒng juéde, dàxué bìyè yǐhòu jiù búyòng xuéxí le. Xiànzài wǒ rènshi dào, xuéxí shì yìshēng de shìqing, jiù shì shuō, bùguǎn duō dà niánlíng, dōu yào jìxù xuéxí. Wǒ jiùshì gōngzuò zài máng, yě yào měi tiān liúchū shíjiān xué Zhōngwén.",
-    "Em muốn giới thiệu bà nội em. Bà năm nay 68 tuổi, dù đã cao tuổi, ngày nào bà cũng kiên trì học. Năm ngoái bà bắt đầu dùng điện thoại tự học nấu ăn, xem rất nhiều video. Bây giờ bà còn học tiếng Anh trực tuyến, vì bà muốn ra nước ngoài thăm cô em. Bà nói mục đích học của bà không phải để người khác thấy bà giỏi, mà là để cuộc sống của mình phong phú hơn. Em thấy bà thật tuyệt! Trước đây em luôn nghĩ tốt nghiệp đại học rồi thì không cần học nữa. Bây giờ em nhận ra học tập là việc cả đời, tức là dù bao nhiêu tuổi cũng phải tiếp tục học. Em dù công việc bận đến mấy cũng phải dành thời gian mỗi ngày học tiếng Trung."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 活到老学到老). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"活到老学到老",tp:"Huó dào lǎo xué dào lǎo",vi:"Học, học nữa, học mãi",
+ g:[["Bà nội em học thế nào",0,4],["Lớp học trực tuyến của bà",4,8],["Suy nghĩ của em",8,12]],
+ q:[
+ ["Bà nội em năm nay 68 tuổi rồi, ngày nào bà cũng học.","我奶奶今年六十八岁了，她每天都学习。","Wǒ nǎinai jīnnián liùshíbā suì le, tā měi tiān dōu xuéxí.",["奶奶|nǎinai","每天都|měi tiān dōu"],[]],
+ ["Dù tuổi đã cao, bà vẫn kiên trì học những điều mới.","即使年龄大了，她也坚持学习新东西。","Jíshǐ niánlíng dà le, tā yě jiānchí xuéxí xīn dōngxi.",["即使……也……|jíshǐ…… yě……","坚持|jiānchí"],["即使年龄大了，她也坚持学新东西。"]],
+ ["Năm ngoái, bà bắt đầu dùng điện thoại tự học nấu ăn.","去年，她开始用手机自学做菜。","Qùnián, tā kāishǐ yòng shǒujī zìxué zuò cài.",["开始|kāishǐ","自学|zìxué"],["去年，她开始用手机自学做饭。"]],
+ ["Bà thường xem video, còn ghi lại cách làm.","她常常看视频，还把做法记录下来。","Tā chángcháng kàn shìpín, hái bǎ zuòfǎ jìlù xialai.",["视频|shìpín","做法|zuòfǎ","记录下来|jìlù xialai"],["她经常看视频，还把做法记录下来。"]],
+ ["Bây giờ bà còn tham gia khóa học trực tuyến, học khẩu ngữ tiếng Anh.","现在她还参加线上课程，学习英语口语。","Xiànzài tā hái cānjiā xiànshàng kèchéng, xuéxí Yīngyǔ kǒuyǔ.",["线上课程|xiànshàng kèchéng","口语|kǒuyǔ"],[]],
+ ["Lần nào thầy cô điểm danh, bà cũng vào học đúng giờ.","老师每次点名，奶奶都准时上课。","Lǎoshī měi cì diǎnmíng, nǎinai dōu zhǔnshí shàngkè.",["点名|diǎnmíng","准时|zhǔnshí"],[]],
+ ["Dù trong người không khỏe, bà cũng muốn lên mạng học.","就是身体不舒服，她也要上网学习。","Jiùshì shēntǐ bù shūfu, tā yě yào shàngwǎng xuéxí.",["就是……也……|jiùshì…… yě……","上网|shàngwǎng"],["即使身体不舒服，她也要上网学习。"]],
+ ["Mục đích học của bà không phải là thi điểm cao, mà là làm phong phú cuộc sống.","她学习的目的不是考高分，而是丰富生活。","Tā xuéxí de mùdì bú shì kǎo gāofēn, ér shì fēngfù shēnghuó.",["目的|mùdì","不是……而是……|bú shì…… ér shì……","丰富|fēngfù"],[]],
+ ["Bà nói, có kiến thức rồi thì cuộc sống không buồn chán chút nào.","奶奶说，有了知识，生活一点儿都不无聊。","Nǎinai shuō, yǒule zhīshi, shēnghuó yìdiǎnr dōu bù wúliáo.",["知识|zhīshi","一点儿都不|yìdiǎnr dōu bù","无聊|wúliáo"],["奶奶说，有了知识，生活一点儿也不无聊。"]],
+ ["Cách làm của bà thật tuyệt, người trong nhà đều rất ngưỡng mộ bà.","她的做法真棒，家里人都很羡慕她。","Tā de zuòfǎ zhēn bàng, jiā li rén dōu hěn xiànmù tā.",["棒|bàng","羡慕|xiànmù"],["她的做法真棒，家人都很羡慕她。"]],
+ ["Học tập là việc cả đời, tức là phải học đến già.","学习是一生的事情，就是说，要活到老学到老。","Xuéxí shì yìshēng de shìqing, jiù shì shuō, yào huó dào lǎo xué dào lǎo.",["一生|yìshēng","就是说|jiù shì shuō"],[]],
+ ["Em dù công việc bận đến mấy cũng phải dành thời gian học tiếng Trung.","我工作再忙，也要留出时间学中文。","Wǒ gōngzuò zài máng, yě yào liúchū shíjiān xué Zhōngwén.",["再……也……|zài…… yě……","留出时间|liúchū shíjiān"],["我就是工作再忙，也要留出时间学中文。","我即使工作再忙，也要留出时间学中文。"]]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về ý nghĩa của học tập suốt đời, học qua mạng.",
-v1:[ /* 看图，用词造句 (sách tr.11) */
- {w:"老年人",py:"lǎoniánrén",ic:_h4b11i("v1",120),sc:"Hai ông bà tóc bạc đứng cạnh nhau, cười tươi.",r:["这两位老年人每天一起去公园散步，生活很丰富。","即使年龄大了，这位老年人也坚持学习。"]},
- {w:"准时",py:"zhǔnshí",ic:_h4b11i("v2",120),sc:"Máy bay chở khách bay trên bầu trời xanh.",r:["这次的飞机准时起飞了，我们下午就能到北京。","请大家准时到机场，不要迟到。"]},
- {w:"散步",py:"sànbù",ic:_h4b11i("v3",120),sc:"Hai người đi dạo trên cầu gỗ ven hồ lúc hoàng hôn.",r:["晚饭后，他们常常在河边散步。","我和妈妈喜欢一边散步一边聊天儿。"]}],
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Jimmy Liu, Andrea Natali, Zheng Yijun) · r = câu tham khảo [câu, pinyin] */
+ {w:"老年人",py:"lǎoniánrén",img:"img/gx/h4b11u1.webp",sc:"Hai ông bà đứng cạnh nhau trong sân nhà, cười tươi.",r:[["这两位老年人每天都很开心，生活很丰富。","Zhè liǎng wèi lǎoniánrén měi tiān dōu hěn kāixīn, shēnghuó hěn fēngfù."]]},
+ {w:"准时",py:"zhǔnshí",img:"img/gx/h4b11u2.webp",sc:"Một người mặc vest xem giờ trên đồng hồ đeo tay.",r:[["他看了看时间，今天一定要准时到公司。","Tā kànle kàn shíjiān, jīntiān yídìng yào zhǔnshí dào gōngsī."]]},
+ {w:"散步",py:"sànbù",img:"img/gx/h4b11u3.webp",sc:"Hai ông bà nắm tay nhau đi dạo ngoài phố.",r:[["爷爷奶奶每天早上都一起出去散步。","Yéye nǎinai měi tiān zǎoshang dōu yìqǐ chūqu sànbù."]]}],
 para:{title:"我喜欢的课堂教学方式",vi:"Em thích thầy cô dạy trên lớp theo cách nào? Dựa vào trải nghiệm của em, viết một đoạn văn nói về cách dạy em thích và giải thích lý do, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
  req:[["即使……也…… / 就是……也……",[["即使"]],[["就是"]]],["不是……而是……",[["而是"]]],["就是说",[["就是说"]]],["线上 / 线下 / 视频 / 资料",[["线上"]],[["线下"]],[["视频"]],[["资料"]]],["口语 / 自学 / 目的 (nếu dùng được)",[["口语"]],[["自学"]],[["目的"]]]],
  self:["Câu đầu nêu cách dạy em thích (ví dụ: học theo nhóm, có video, nói nhiều…).","Kể một giờ học cụ thể em nhớ: thầy cô làm gì, em làm gì.","Giải thích vì sao em thích (2–3 lý do).","Có thể so sánh với cách dạy em không thích, hoặc học trực tuyến / trực tiếp.","Đã đủ 140 chữ, đọc lại một lượt, sửa lỗi chữ."],

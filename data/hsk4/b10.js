@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 10: 南方不懂北方的冷 (sách tr.107–118 = PDF tr.117–129) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b10w1-6.webp, h4b10v1-3.webp
+ Khung mới 22/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b10u1-3.webp (Unsplash)
  Có đủ 3 tính năng như Bài 3–9: cz (选词填空 đục lỗ), gp[i].lx (练一练), nv (任务活动: 小组讨论 + 写作). */
-var _h4b10i=(f,h)=>`<img src="img/gx/h4b10${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[10]={t:"南方不懂北方的冷",tp:"Nánfāng bù dǒng běifāng de lěng",vi:"Miền Nam chẳng hiểu cái lạnh miền Bắc",
 goals:[
  {zh:"能够听懂并交流气候与环境、生活的关系等话题。",py:"Nénggòu tīngdǒng bìng jiāoliú qìhòu yǔ huánjìng, shēnghuó de guānxi děng huàtí.",vi:"Nghe hiểu và trao đổi được về mối quan hệ giữa khí hậu với môi trường, cuộc sống."},
  {zh:"能够口头或书面表达保护环境的重要性和具体做法。",py:"Nénggòu kǒutóu huò shūmiàn biǎodá bǎohù huánjìng de zhòngyàoxìng hé jùtǐ zuòfǎ.",vi:"Nói hoặc viết được về tầm quan trọng và cách làm cụ thể để bảo vệ môi trường."},
  {zh:"了解中国南北方的气候差异及社会生活等方面的不同。",py:"Liǎojiě Zhōngguó nán-běifāng de qìhòu chāyì jí shèhuì shēnghuó děng fāngmiàn de bùtóng.",vi:"Tìm hiểu sự khác biệt về khí hậu và đời sống giữa miền Nam và miền Bắc Trung Quốc."}],
-warm:{
- pic:[[_h4b10i("w1"),"温度"],[_h4b10i("w2"),"植物"],[_h4b10i("w3"),"寒假"],[_h4b10i("w4"),"拒绝"],[_h4b10i("w5"),"垃圾"],[_h4b10i("w6"),"误会"]],
- opts:["寒假|hánjià","温度|wēndù","误会|wùhuì","植物|zhíwù","拒绝|jùjué","垃圾|lājī"],
- q:[["你住的地方气候怎么样？对你们的生活有什么影响？","Nơi em sống khí hậu thế nào? Ảnh hưởng gì đến cuộc sống của mọi người?","我住在河内，河内一年有四个季节。夏天特别热，大家都要开空调；冬天有点儿冷，还很潮湿，衣服不容易干。"],
-    ["你喜欢比较冷还是比较热的天气？为什么？","Em thích thời tiết hơi lạnh hay hơi nóng? Vì sao?","我喜欢比较冷的天气，因为冷的时候可以穿漂亮的厚衣服，还可以吃热乎乎的火锅。"]]},
+v2:1, /* khung mới như Bài 1 (22/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["小伙子","xiǎohuǒzi","dt.","chàng trai, cậu thanh niên",0,["这个小伙子|zhège xiǎohuǒzi"],"tiểu hỏa tử",""],
 ["气温","qìwēn","dt.","nhiệt độ (không khí)",0,["气温降到零下|qìwēn jiàngdào líng xià","气温很高|qìwēn hěn gāo"],"khí ôn","气温 = nhiệt độ không khí, thời tiết; 体温 = nhiệt độ cơ thể; 温度 = nhiệt độ nói chung."],
@@ -204,20 +199,27 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.117) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["王一雪","刘明"],["陈天中","王一飞"]],
-retell:{t:2,steps:[["广州和哈尔滨，一个在……，一个在……，两个城市之间的距离有……，气候……。","Guǎngzhōu hé Hā'ěrbīn, yí ge zài ……, yí ge zài ……, liǎng ge chéngshì zhījiān de jùlí yǒu ……, qìhòu ……."],["广州基本上……，而哈尔滨的冬天一般会……，到……才结束。","Guǎngzhōu jīběnshang ……, ér Hā'ěrbīn de dōngtiān yìbān huì ……, dào …… cái jiéshù."],["广州四季……，所以又叫“花城”；哈尔滨冬天……，所以也叫“冰城”。","Guǎngzhōu sìjì ……, suǒyǐ yòu jiào “Huāchéng”; Hā'ěrbīn dōngtiān ……, suǒyǐ yě jiào “Bīngchéng”."],["此外，……也不一样。哈尔滨方言和普通话……，而广州方言和普通话……。","cǐwài, …… yě bù yíyàng. Hā'ěrbīn fāngyán hé pǔtōnghuà ……, ér Guǎngzhōu fāngyán hé pǔtōnghuà ……."],["如果广州人和哈尔滨人都只使用……，那么交流……，甚至还……。","rúguǒ Guǎngzhōurén hé Hā'ěrbīnrén dōu zhǐ shǐyòng ……, nàme jiāoliú ……, shènzhì hái ……."],["其实，中国很多地方……，所以，为了……，中国人从小都要……。","qíshí, Zhōngguó hěn duō dìfang ……, suǒyǐ, wèile ……, Zhōngguórén cóngxiǎo dōu yào ……."]],
- kw:[["南方","nanfang"],["北方","beifang"],["公里","gongli"],["气候","qihou"],["冬天","dongtian"],["而","er"],["花城","huacheng"],["冰城","bingcheng"],["此外","ciwai"],["方言","fangyan"],["误会","wuhui"],["普通话","putonghua"]]},
-talk:{title:"我家乡的气候",vi:"Giới thiệu khí hậu quê em (hoặc nơi em sống) và ảnh hưởng của nó tới cuộc sống; so sánh với một nơi khác. Nói khoảng 1 phút.",
- out:[["我的家乡在……，气候……","Quê em ở đâu, khí hậu thế nào"],["夏天……，而冬天……","Các mùa trong năm"],["这样的气候对生活有……影响","Ảnh hưởng tới cuộc sống"],["如果你冬天来，说什么也得……","Lời khuyên cho người đến chơi"]],
- req:[["说什么/怎么也得",[["也得","yede"]]],["有的是",[["有的是","youdeshi"]]],["而",[["而","er"]]],["再次 (nếu dùng được)",[["再次","zaici"]]],["气候 / 气温 / 暖和 / 温度",[["气候","qihou"]],[["气温","qiwen"]],[["暖和","nuanhuo"]],[["温度","wendu"]]]],
- m:["我的家乡在河内，河内的气候和中国南方有点儿像。河内一年有四个季节，夏天特别热，气温常常达到三十七八度，而冬天比较冷，最低温度只有十度左右。河内的冬天虽然不下雪，但是很潮湿，所以感觉比温度更冷。这样的气候对我们的生活有很大影响：夏天家家都开空调，冬天衣服很长时间才能干。不过，河内有的是好吃的东西，冬天吃一碗热热的河粉，特别舒服。如果你冬天来河内，说什么也得带一件厚衣服。欢迎你再次来越南玩儿！",
-    "Wǒ de jiāxiāng zài Hénèi, Hénèi de qìhòu hé Zhōngguó nánfāng yǒudiǎnr xiàng. Hénèi yì nián yǒu sì ge jìjié, xiàtiān tèbié rè, qìwēn chángcháng dádào sānshíqī-bā dù, ér dōngtiān bǐjiào lěng, zuì dī wēndù zhǐ yǒu shí dù zuǒyòu. Hénèi de dōngtiān suīrán bú xià xuě, dànshì hěn cháoshī, suǒyǐ gǎnjué bǐ wēndù gèng lěng. Zhèyàng de qìhòu duì wǒmen de shēnghuó yǒu hěn dà yǐngxiǎng: xiàtiān jiājiā dōu kāi kōngtiáo, dōngtiān yīfu hěn cháng shíjiān cái néng gān. Búguò, Hénèi yǒu de shì hǎochī de dōngxi, dōngtiān chī yì wǎn rèrè de héfěn, tèbié shūfu. Rúguǒ nǐ dōngtiān lái Hénèi, shuō shénme yě děi dài yí jiàn hòu yīfu. Huānyíng nǐ zàicì lái Yuènán wánr!",
-    "Quê em ở Hà Nội, khí hậu Hà Nội hơi giống miền Nam Trung Quốc. Hà Nội một năm có bốn mùa, mùa hè rất nóng, nhiệt độ thường lên đến 37–38 độ, còn mùa đông khá lạnh, thấp nhất chỉ khoảng 10 độ. Mùa đông Hà Nội tuy không có tuyết nhưng rất ẩm, nên cảm giác lạnh hơn nhiệt độ thật. Khí hậu như vậy ảnh hưởng nhiều đến cuộc sống: mùa hè nhà nào cũng bật điều hòa, mùa đông quần áo rất lâu mới khô. Có điều, Hà Nội đồ ăn ngon nhiều vô kể, mùa đông ăn một bát phở nóng hổi, dễ chịu vô cùng. Nếu bạn đến Hà Nội vào mùa đông, dù thế nào cũng phải mang theo một chiếc áo dày. Chào mừng bạn lại đến Việt Nam chơi!"]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我家乡的气候). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我家乡的气候",tp:"Wǒ jiāxiāng de qìhòu",vi:"Khí hậu quê em",
+ g:[["Quê em và bốn mùa",0,4],["Khí hậu và cuộc sống",4,8],["So sánh và lời mời",8,12]],
+ q:[
+ ["Quê em ở Hà Nội, ở đó một năm có bốn mùa.","我的家乡在河内，那里一年有四个季节。","Wǒ de jiāxiāng zài Hénèi, nàli yì nián yǒu sì ge jìjié.",["家乡|jiāxiāng","季节|jìjié"],["我的家乡在河内，那儿一年有四个季节。"]],
+ ["Khí hậu Hà Nội hơi giống Quảng Châu.","河内的气候和广州有点儿像。","Hénèi de qìhòu hé Guǎngzhōu yǒudiǎnr xiàng.",["气候|qìhòu","和……有点儿像|hé…… yǒudiǎnr xiàng"],["河内的气候跟广州有点儿像。"]],
+ ["Mùa hè đặc biệt nóng, nhiệt độ không khí thường cao hơn 35 độ C.","夏天特别热，气温常常高于三十五摄氏度。","Xiàtiān tèbié rè, qìwēn chángcháng gāoyú sānshíwǔ shèshìdù.",["气温|qìwēn","高于|gāoyú","摄氏度|shèshìdù"],["夏天特别热，气温经常高于三十五摄氏度。","夏天特别热，气温常常高于三十五度。"]],
+ ["Còn mùa đông thì khá lạnh, nhiệt độ thấp nhất chỉ có mười độ.","而冬天比较冷，最低温度只有十度。","Ér dōngtiān bǐjiào lěng, zuì dī wēndù zhǐ yǒu shí dù.",["而|ér","最低温度|zuì dī wēndù"],["而冬天比较冷，最低气温只有十度。"]],
+ ["Mùa đông ra ngoài, dù thế nào cũng phải mặc áo dày.","冬天出门说什么也得穿厚衣服。","Dōngtiān chūmén shuō shénme yě děi chuān hòu yīfu.",["说什么也得|shuō shénme yě děi","厚|hòu"],["冬天出门怎么也得穿厚衣服。","冬天出门怎么着也得穿厚衣服。"]],
+ ["Khí hậu như vậy ảnh hưởng rất lớn đến cuộc sống của chúng em.","这样的气候对我们的生活影响很大。","Zhèyàng de qìhòu duì wǒmen de shēnghuó yǐngxiǎng hěn dà.",["对……影响很大|duì…… yǐngxiǎng hěn dà"],["这样的气候对我们的生活有很大影响。"]],
+ ["Mùa hè quá nóng, rất nhiều người không có điều hòa là không chịu nổi.","夏天太热，很多人没有空调就受不了。","Xiàtiān tài rè, hěn duō rén méiyǒu kōngtiáo jiù shòubuliǎo.",["空调|kōngtiáo","受不了|shòubuliǎo"],["夏天太热了，很多人没有空调就受不了。"]],
+ ["Mùa xuân rất ấm áp, trong công viên đâu đâu cũng là hoa tươi.","春天很暖和，公园里到处都是鲜花。","Chūntiān hěn nuǎnhuo, gōngyuán li dàochù dōu shì xiānhuā.",["暖和|nuǎnhuo","到处|dàochù"],["春天很暖和，公园里到处是鲜花。"]],
+ ["So với Cáp Nhĩ Tân, mùa đông Hà Nội ấm hơn nhiều.","和哈尔滨比，河内的冬天暖和多了。","Hé Hā'ěrbīn bǐ, Hénèi de dōngtiān nuǎnhuo duō le.",["和……比|hé…… bǐ","……多了|…… duō le"],["跟哈尔滨比，河内的冬天暖和多了。"]],
+ ["Nhưng Hà Nội có vô khối đồ ăn ngon.","不过河内有的是好吃的东西。","Búguò Hénèi yǒudeshì hǎochī de dōngxi.",["不过|búguò","有的是|yǒudeshì"],["但是河内有的是好吃的东西。"]],
+ ["Nếu bạn đến vào mùa đông, mình sẽ mời bạn ăn phở nóng hổi.","如果你冬天来，我就请你吃热热的河粉。","Rúguǒ nǐ dōngtiān lái, wǒ jiù qǐng nǐ chī rèrè de héfěn.",["如果……就……|rúguǒ…… jiù……","河粉|héfěn"],["要是你冬天来，我就请你吃热热的河粉。"]],
+ ["Hy vọng bạn thích nơi này, sau này lại đến Hà Nội chơi lần nữa.","希望你喜欢这里，以后再次来河内玩儿。","Xīwàng nǐ xǐhuan zhèli, yǐhòu zàicì lái Hénèi wánr.",["希望|xīwàng","再次|zàicì"],["希望你喜欢这儿，以后再次来河内玩儿。"]]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về tầm quan trọng và cách làm cụ thể để bảo vệ môi trường.",
-v1:[ /* 看图，用词造句 (sách tr.117) */
- {w:"暖和",py:"nuǎnhuo",ic:_h4b10i("v1",120),sc:"Cành hoa đào hồng nở trên nền trời trong.",r:["春天到了，天气越来越暖和，花都开了。","天气暖和了，我们一起去公园看花吧。"]},
- {w:"浪费",py:"làngfèi",ic:_h4b10i("v2",120),sc:"Một người đổ cả đĩa thức ăn còn thừa vào túi rác.",r:["这么多菜都倒了，太浪费了。","吃不完的菜可以打包，不要浪费。"]},
- {w:"后悔",py:"hòuhuǐ",ic:_h4b10i("v3",120),sc:"Một người ôm đầu gục xuống bàn, bên cạnh là bài thi.",r:["他考得不好，很后悔考试前没有认真复习。","她后悔自己说错了话，心里很难受。"]}],
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Ana Lucía Licea, Memories on 35mm, Vitaly Gariev) · r = câu tham khảo [câu, pinyin] */
+ {w:"暖和",py:"nuǎnhuo",img:"img/gx/h4b10u1.webp",sc:"Trời nắng đẹp, hoa nở, mọi người ngồi chơi trong công viên.",r:[["春天到了，天气越来越暖和，花都开了。","Chūntiān dào le, tiānqì yuè lái yuè nuǎnhuo, huā dōu kāi le."]]},
+ {w:"浪费",py:"làngfèi",img:"img/gx/h4b10u2.webp",sc:"Một ổ bánh mì còn ăn được bị vứt vào thùng rác.",r:[["还能吃的面包就这样扔了，太浪费了。","Hái néng chī de miànbāo jiù zhèyàng rēng le, tài làngfèi le."]]},
+ {w:"后悔",py:"hòuhuǐ",img:"img/gx/h4b10u3.webp",sc:"Một người ngồi trước máy tính, tay ôm mặt.",r:[["工作没做好，他很后悔自己不够认真。","Gōngzuò méi zuòhǎo, tā hěn hòuhuǐ zìjǐ búgòu rènzhēn."]]}],
 para:{title:"保护环境，从我做起",vi:"Môi trường tự nhiên gắn bó mật thiết với cuộc sống con người, bảo vệ môi trường có ý nghĩa rất lớn. Hãy viết một đoạn văn về tầm quan trọng và cách làm cụ thể để bảo vệ môi trường, <b>ít nhất 120 chữ</b> (đề 写作 của sách).",min:120,
  req:[["而",[["而"]]],["有的是 / 再次",[["有的是"]],[["再次"]]],["说什么也得",[["也得"]]],["节约 / 浪费 / 拒绝",[["节约"]],[["浪费"]],[["拒绝"]]],["垃圾分类 / 绿色 / 环保 (nếu dùng được)",[["垃圾"]],[["绿色"]],[["环保"]]]],
  self:["Câu đầu nêu chủ đề: vì sao bảo vệ môi trường quan trọng.","Nêu tình hình thực tế (rác, ô nhiễm, lãng phí… ở nơi em sống).","Đưa ra 2–3 cách làm cụ thể (đi lại xanh, tiết kiệm, phân loại rác…).","Kết luận: kêu gọi mọi người cùng làm, bắt đầu từ việc nhỏ.","Đã đủ 120 chữ, đọc lại một lượt, sửa lỗi chữ."],

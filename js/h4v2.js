@@ -21,7 +21,7 @@ const badge=v=>v==null?"":`<b class="${v>=OKP?"okt":"bad"}">${v}%</b>`;
 const BASE=H4T.map(t=>t.slice());
 const TV2=[["tv","🃏 Từ vựng"],["bk","📖 Bài khóa"],["gp","📐 Ngữ pháp + Bài tập"],["nd","🎧 Nghe – Đọc"],["ns","🗣 Nói"],["vt","✍️ Viết (cô chấm)"],["tn","📝 Test nhanh"],["sum","📈 Xem tiến độ hiện tại"]];
 const _tabs=h4Tabs;
-h4Tabs=function(L){H4T.length=0;if(L&&L.v2){TV2.forEach(t=>H4T.push(t));H4K.bk="rd";H4K.tn="tvw"}else{BASE.forEach(t=>H4T.push(t));delete H4K.bk;delete H4K.tn;_tabs(L)}};
+h4Tabs=function(L){H4T.length=0;if(L&&L.v2){delete L.nv;TV2.forEach(t=>H4T.push(t));H4K.bk="rd";H4K.tn="tvw"}else{BASE.forEach(t=>H4T.push(t));delete H4K.bk;delete H4K.tn;_tabs(L)}};
 const _draw=drawOl;drawOl=function(){if(!cur&&olLv>=4)h4Tabs(null);return _draw.apply(this,arguments)};
 const hdK=()=>"ct_h4hd_"+olLv+"_"+cur;
 const _reset=h4Reset;

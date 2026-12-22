@@ -302,12 +302,12 @@ function h4Covers(h,lv=4,cv=H4CV){const LT=LTS[lv]||[];return h.replace('<div cl
 /* Nút "Xem hướng dẫn cách làm": từng phần nhấp nháy lần lượt, mỗi phần 1 dòng việc làm + 1 dòng "xong khi" */
 const H4GD=[
  ["🌱 Từ vựng","Lật thẻ, bấm <b>✓ / ✗</b> → làm bài tập từ bên dưới","đánh dấu hết thẻ + làm hết câu (chọn kỹ ngay lần đầu)"],
- ["📖 Bài khóa","<b>Nghe trước</b> → chọn đáp án → rồi mới xem chữ","trả lời hết câu hỏi 4 bài khóa (chọn kỹ ngay lần đầu). Bài 1 thêm: luyện đọc"],
+ ["📖 Bài khóa","<b>Nghe trước</b> → chọn đáp án → rồi mới xem chữ","trả lời hết câu hỏi 4 bài khóa (chọn kỹ ngay lần đầu). Bài có 📌 Hướng dẫn thêm: luyện đọc"],
  ["📐 Ngữ pháp","Sắp xếp câu → dịch câu → bấm <b>📤 Nộp bài cho cô</b>","cô chấm đạt từ 80%"],
  ["🎧 Nghe – Đọc","Nghe điền từ → chép câu → điền đoạn văn","làm hết các câu (nghe kỹ rồi mới trả lời)"],
  ["🗣 Nói","Chọn vai, bấm <b>🎤</b> để nói → làm tiếp các mức sau","nói đủ các mức"],
  ["✍️ Viết","Nhìn tranh đặt câu, dùng từ cho sẵn → <b>✅ Kiểm tra</b> hoặc <b>Nộp bài</b>","đủ câu, đủ từ và viết xong đoạn văn"],
- ["📝 Test nhanh","Bài 1: nhìn chữ Hán, gõ phiên âm. Bài khác cô đang soạn","=Phần này chưa bắt buộc"],
+ ["📝 Test nhanh","Bài có 📌 Hướng dẫn: nhìn chữ Hán, gõ phiên âm. Bài khác cô đang soạn","=Phần này chưa bắt buộc"],
  ["📈 Xem tiến độ","Phần nào chưa làm / dưới 80% → bấm <b>Làm</b> hoặc <b>Ôn lại</b>","không còn phần nào dưới 80%"]];
 let H4GT=null,H4GI=-1;
 function h4GdStop(){clearTimeout(H4GT);H4GT=null;H4GI=-1}

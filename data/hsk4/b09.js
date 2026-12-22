@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 9: 遇见你，刚刚好 (sách tr.95–106 = PDF tr.105–116) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b9w1-6.webp, h4b9v1-3.webp
+ Khung mới 22/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b9u1-3.webp (Unsplash)
  Có đủ 3 tính năng như Bài 3–8: cz (选词填空 đục lỗ), gp[i].lx (练一练), nv (任务活动: 小组讨论 + 写作). */
-var _h4b9i=(f,h)=>`<img src="img/gx/h4b9${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[9]={t:"遇见你，刚刚好",tp:"Yùjiàn nǐ, gānggāng hǎo",vi:"Gặp được bạn, vừa đúng lúc",
 goals:[
  {zh:"能够听懂并交流关于爱情、友情的话题。",py:"Nénggòu tīngdǒng bìng jiāoliú guānyú àiqíng, yǒuqíng de huàtí.",vi:"Nghe hiểu và trao đổi được về chủ đề tình yêu, tình bạn."},
  {zh:"能够口头或书面表达爱情、友情的价值或意义。",py:"Nénggòu kǒutóu huò shūmiàn biǎodá àiqíng, yǒuqíng de jiàzhí huò yìyì.",vi:"Nói hoặc viết được về giá trị, ý nghĩa của tình yêu, tình bạn."},
  {zh:"了解中国人的爱情观、友情观。",py:"Liǎojiě Zhōngguórén de àiqíngguān, yǒuqíngguān.",vi:"Tìm hiểu quan niệm về tình yêu, tình bạn của người Trung Quốc."}],
-warm:{
- pic:[[_h4b9i("w1"),"耐心"],[_h4b9i("w2"),"支持"],[_h4b9i("w3"),"浪漫"],[_h4b9i("w4"),"祝"],[_h4b9i("w5"),"人生"],[_h4b9i("w6"),"巧克力"]],
- opts:["浪漫|làngmàn","人生|rénshēng","巧克力|qiǎokèlì","支持|zhīchí","耐心|nàixīn","祝|zhù"],
- q:[["生日这天你一般都怎么过？","Ngày sinh nhật em thường đón thế nào?","生日这天，我一般和家人一起吃饭，晚上再和好朋友出去玩儿。朋友们会给我买蛋糕，祝我生日快乐。"],
-    ["你和好朋友是怎么认识的？你们经常见面吗？","Em và bạn thân quen nhau thế nào? Các em có hay gặp nhau không?","我和好朋友是上中学的时候认识的，我们是同学。现在我们在不同的城市工作，不能经常见面，不过每天都在网上聊天儿。"]]},
+v2:1, /* khung mới như Bài 1 (22/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["祝","zhù","đgt.","chúc",0,["祝你生日快乐|zhù nǐ shēngrì kuàilè","祝他们幸福|zhù tāmen xìngfú"],"chúc",""],
 ["巧克力","qiǎokèlì","dt.","sô-cô-la",0,["一盒巧克力|yì hé qiǎokèlì"],"xảo khắc lực","Phiên âm từ tiếng Anh chocolate."],
@@ -200,20 +195,27 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.104) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["白家月","李文"],["王一雪","刘明"]],
-retell:{t:2,steps:[["王一雪比杨同乐……。","Wáng Yīxuě bǐ Yáng Tónglè ……."],["杨同乐刚来不久，王一雪对他……：人……，性格……，工作……，……积极……","Yáng Tónglè gāng lái bùjiǔ, Wáng Yīxuě duì tā ……: rén ……, xìnggé ……, gōngzuò ……, …… jījí ……"],["后来他们一起……，此次出差，让两人……，从此……。","hòulái tāmen yìqǐ ……, cǐ cì chūchāi, ràng liǎng rén ……, cóngcǐ ……."],["一次聊天儿时，王一雪了解到……，正好自己的妹妹王一飞……，于是王一雪就……。","yí cì liáotiānr shí, Wáng Yīxuě liǎojiě dào ……, zhènghǎo zìjǐ de mèimei Wáng Yīfēi ……, yúshì Wáng Yīxuě jiù ……."],["杨同乐和王一飞认识后，……，两人之间……，最后……。","Yáng Tónglè hé Wáng Yīfēi rènshi hòu, ……, liǎng rén zhījiān ……, zuìhòu ……."],["杨同乐说……，和王一雪这份……，给他带来了……。","Yáng Tónglè shuō ……, hé Wáng Yīxuě zhè fèn ……, gěi tā dàiláile ……."]],
- kw:[["进入公司","jinrugongsi"],["印象","yinxiang"],["实在","shizai"],["阳光","yangguang"],["负责","fuze"],["出差","chuchai"],["熟悉","shuxi"],["从此","congci"],["介绍","jieshao"],["产生","chansheng"],["爱情","aiqing"],["友情","youqing"]]},
-talk:{title:"我的好朋友",vi:"Giới thiệu một người bạn thân (hoặc một người quan trọng) của em: quen nhau thế nào, người đó ra sao, tình bạn có ý nghĩa gì. Nói khoảng 1 phút.",
- out:[["我和……是……的时候认识的","Quen nhau thế nào"],["他/她性格……，……很吸引我","Người đó ra sao"],["尽管……，但是……","Một kỷ niệm / khó khăn"],["我觉得友情从来都是……","Ý nghĩa của tình bạn"]],
- req:[["不……也……",[["不","bu"],["也","ye"]]],["尽管……但是/可是",[["尽管","jinguan"]]],["从来",[["从来","conglai"]]],["此 / 从此",[["此","ci"]]],["性格 / 印象 / 支持 / 理解 (nếu dùng được)",[["性格","xingge"]],[["印象","yinxiang"]],[["支持","zhichi"]],[["理解","lijie"]]]],
- m:["我想介绍一下我的好朋友小兰。我们是上大学的时候认识的，她是我的同屋。第一次见面，我对她的印象就非常好：性格阳光，说话很幽默，做事也很负责。尽管我们的性格不太一样，但是有很多共同爱好，比如都喜欢看电影、学中文。从此，我们成了好朋友。有一次我生病了，我不说她也知道我不舒服，还专门给我买了药。现在我们在不同的城市工作，不能经常见面，可是我们每天都会聊天儿。我觉得，友情从来都是相互理解、相互支持。遇见她，我很幸运。",
-    "Wǒ xiǎng jièshào yíxià wǒ de hǎo péngyou Xiǎo Lán. Wǒmen shì shàng dàxué de shíhou rènshi de, tā shì wǒ de tóngwū. Dì-yī cì jiànmiàn, wǒ duì tā de yìnxiàng jiù fēicháng hǎo: xìnggé yángguāng, shuōhuà hěn yōumò, zuò shì yě hěn fùzé. Jǐnguǎn wǒmen de xìnggé bú tài yíyàng, dànshì yǒu hěn duō gòngtóng àihào, bǐrú dōu xǐhuan kàn diànyǐng, xué Zhōngwén. Cóngcǐ, wǒmen chéngle hǎo péngyou. Yǒu yí cì wǒ shēngbìng le, wǒ bù shuō tā yě zhīdào wǒ bù shūfu, hái zhuānmén gěi wǒ mǎile yào. Xiànzài wǒmen zài bùtóng de chéngshì gōngzuò, bù néng jīngcháng jiànmiàn, kěshì wǒmen měi tiān dōu huì liáotiānr. Wǒ juéde, yǒuqíng cónglái dōu shì xiānghù lǐjiě, xiānghù zhīchí. Yùjiàn tā, wǒ hěn xìngyùn.",
-    "Em muốn giới thiệu bạn thân của em là Tiểu Lan. Chúng em quen nhau hồi đại học, bạn ấy ở cùng phòng với em. Lần đầu gặp em đã rất có ấn tượng tốt: tính cách vui tươi, nói chuyện hài hước, làm việc cũng có trách nhiệm. Tuy tính cách chúng em không giống nhau lắm, nhưng có nhiều sở thích chung, như cùng thích xem phim, học tiếng Trung. Từ đó chúng em thành bạn thân. Có lần em bị ốm, em không nói bạn ấy cũng biết em không khỏe, còn đi mua thuốc cho em. Bây giờ chúng em làm việc ở hai thành phố khác nhau, không gặp nhau thường xuyên được, nhưng ngày nào cũng trò chuyện. Em thấy tình bạn xưa nay luôn là thấu hiểu nhau, ủng hộ nhau. Gặp được bạn ấy, em thấy mình thật may mắn."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我的好朋友). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我的好朋友",tp:"Wǒ de hǎo péngyou",vi:"Người bạn thân của em",
+ g:[["Quen nhau",0,4],["Hiểu nhau và kỷ niệm",4,8],["Bây giờ và ý nghĩa của tình bạn",8,12]],
+ q:[
+ ["Em và Tiểu Lan quen nhau hồi học đại học.","我和小兰是上大学的时候认识的。","Wǒ hé Xiǎo Lán shì shàng dàxué de shíhou rènshi de.",["小兰|Xiǎo Lán","是……的|shì…… de"],["我和小兰是在上大学的时候认识的。"]],
+ ["Lần đầu gặp mặt, ấn tượng của em về bạn ấy đã rất tốt.","第一次见面，我对她的印象就非常好。","Dì-yī cì jiànmiàn, wǒ duì tā de yìnxiàng jiù fēicháng hǎo.",["对……的印象|duì…… de yìnxiàng","第一次见面|dì-yī cì jiànmiàn"],["第一次见面，我对她印象就非常好。"]],
+ ["Bạn ấy tính cách vui tươi, nói chuyện hài hước, làm việc cũng rất có trách nhiệm.","她性格阳光，说话幽默，做事也很负责。","Tā xìnggé yángguāng, shuōhuà yōumò, zuò shì yě hěn fùzé.",["阳光|yángguāng","幽默|yōumò","负责|fùzé"],["她性格阳光，说话很幽默，做事也很负责。"]],
+ ["Sự kiên nhẫn của bạn ấy rất thu hút em, từ đó chúng em thành bạn thân.","她的耐心很吸引我，从此我们成了好朋友。","Tā de nàixīn hěn xīyǐn wǒ, cóngcǐ wǒmen chéngle hǎo péngyou.",["耐心|nàixīn","吸引|xīyǐn","从此|cóngcǐ"],["她的耐心很吸引我，从此我们成为了好朋友。"]],
+ ["Mặc dù tính cách khác nhau, nhưng chúng em có rất nhiều sở thích chung.","尽管性格不同，但是我们有很多共同爱好。","Jǐnguǎn xìnggé bùtóng, dànshì wǒmen yǒu hěn duō gòngtóng àihào.",["尽管……但是……|jǐnguǎn…… dànshì……","共同爱好|gòngtóng àihào"],["尽管性格不同，可是我们有很多共同爱好。","尽管我们性格不同，但是有很多共同爱好。"]],
+ ["Có một lần em bị ốm, em không nói bạn ấy cũng biết.","有一次我生病了，我不说她也知道。","Yǒu yí cì wǒ shēngbìng le, wǒ bù shuō tā yě zhīdào.",["不……也……|bù…… yě……","生病|shēngbìng"],[]],
+ ["Bạn ấy đặc biệt đi mua thuốc cho em, em vô cùng cảm động.","她专门给我买了药，我非常感动。","Tā zhuānmén gěi wǒ mǎile yào, wǒ fēicháng gǎndòng.",["专门|zhuānmén","感动|gǎndòng"],["她专门去给我买了药，我非常感动。"]],
+ ["Bao nhiêu năm nay, bạn ấy chưa bao giờ bỏ lỡ sinh nhật em.","这么多年，她从来没有错过我的生日。","Zhème duō nián, tā cónglái méiyǒu cuòguò wǒ de shēngrì.",["从来没有|cónglái méiyǒu","错过|cuòguò"],["这么多年，她从来没错过我的生日。"]],
+ ["Bây giờ chúng em ở hai thành phố khác nhau, không thể thường xuyên gặp mặt.","现在我们在不同的城市，不能经常见面。","Xiànzài wǒmen zài bùtóng de chéngshì, bù néng jīngcháng jiànmiàn.",["不同|bùtóng","经常|jīngcháng"],["现在我们在不同的城市，不能常常见面。"]],
+ ["Nhưng ngày nào chúng em cũng trò chuyện trên mạng.","可是我们每天都在网上聊天儿。","Kěshì wǒmen měi tiān dōu zài wǎngshàng liáotiānr.",["每天都|měi tiān dōu","网上|wǎngshàng"],["但是我们每天都在网上聊天儿。"]],
+ ["Em thấy tình bạn cần thấu hiểu nhau, ủng hộ nhau.","我觉得友情需要相互理解、相互支持。","Wǒ juéde yǒuqíng xūyào xiānghù lǐjiě, xiānghù zhīchí.",["友情|yǒuqíng","相互|xiānghù"],["我觉得友情需要互相理解、互相支持。"]],
+ ["Gặp được người bạn tốt như vậy, em thấy mình rất may mắn.","能遇见这样的好朋友，我觉得很幸运。","Néng yùjiàn zhèyàng de hǎo péngyou, wǒ juéde hěn xìngyùn.",["遇见|yùjiàn","幸运|xìngyùn"],["遇见这样的好朋友，我觉得很幸运。","能遇到这样的好朋友，我觉得很幸运。"]]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về giá trị, ý nghĩa của tình yêu, tình bạn.",
-v1:[ /* 看图，用词造句 (sách tr.104) */
- {w:"精彩",py:"jīngcǎi",ic:_h4b9i("v1",120),sc:"Các cô gái đang chơi bóng rổ trong nhà thi đấu.",r:["这场篮球比赛非常精彩，大家都看得很开心。","她们打得太精彩了，观众一直在为她们加油。"]},
- {w:"友情",py:"yǒuqíng",ic:_h4b9i("v2",120),sc:"Ba cô gái ôm nhau cười bên bánh sinh nhật.",r:["她们是多年的好朋友，友情一直很深。","好朋友给她过生日，她觉得这份友情很美好。"]},
- {w:"错过",py:"cuòguò",ic:_h4b9i("v3",120),sc:"Một người đeo ba lô đứng ở sân bay nhìn máy bay cất cánh.",r:["他来晚了，错过了这班飞机。","他来晚了一步，只能看着飞机起飞，错过了这次旅行。"]}],
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Kenneth Schipper, Jogendra Singh, Nick Page) · r = câu tham khảo [câu, pinyin] */
+ {w:"精彩",py:"jīngcǎi",img:"img/gx/h4b9u1.webp",sc:"Các bạn nữ đang thi đấu bóng rổ.",r:[["这场篮球比赛非常精彩，大家都看得很开心。","Zhè chǎng lánqiú bǐsài fēicháng jīngcǎi, dàjiā dōu kàn de hěn kāixīn."]]},
+ {w:"友情",py:"yǒuqíng",img:"img/gx/h4b9u2.webp",sc:"Ba cô bạn ôm nhau cười rất tươi.",r:[["她们是多年的好朋友，友情一直很深。","Tāmen shì duō nián de hǎo péngyou, yǒuqíng yìzhí hěn shēn."]]},
+ {w:"错过",py:"cuòguò",img:"img/gx/h4b9u3.webp",sc:"Một người đứng một mình bên cửa kính sân bay, nhìn ra đường băng.",r:[["他来晚了，错过了这班飞机。","Tā lái wǎn le, cuòguòle zhè bān fēijī."]]}],
 para:{title:"我对爱情（友情）的看法",vi:"Dựa vào nội dung bài khóa, viết một đoạn văn nói quan điểm của em về tình yêu hoặc tình bạn, <b>ít nhất 120 chữ</b> (đề 写作 của sách).",min:120,
  req:[["不……也……",[["不"],["也"]]],["尽管……但是/可是",[["尽管"]]],["从来",[["从来"]]],["此 / 从此",[["此"]]],["相互 / 理解 / 支持 / 幸运 (nếu dùng được)",[["相互"]],[["理解"]],[["支持"]],[["幸运"]]]],
  self:["Câu đầu nêu chủ đề: em muốn nói về tình yêu hay tình bạn.","Nêu quan điểm chính: theo em, điều quan trọng nhất là gì.","Đưa ví dụ (chuyện của em, người thân, hoặc nhân vật trong bài).","Kết luận: cần làm gì để giữ tình cảm bền lâu.","Đã đủ 120 chữ, đọc lại một lượt, sửa lỗi chữ."],

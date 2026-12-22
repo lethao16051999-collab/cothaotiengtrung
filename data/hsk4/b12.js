@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 12: 幸福的家庭 (新HSK教程4下, sách tr.13–24 = PDF tr.17–28) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b12w1-6.webp, h4b12v1-3.webp
+ Khung mới 22/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b12u1-3.webp (Unsplash)
  Có đủ 3 tính năng: cz (选词填空, nhóm 1–2 sách 6 từ), gp[i].lx (练一练), nv (任务活动: 角色扮演 + 写作). */
-var _h4b12i=(f,h)=>`<img src="img/gx/h4b12${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[12]={t:"幸福的家庭",tp:"Xìngfú de jiātíng",vi:"Gia đình hạnh phúc",
 goals:[
  {zh:"能够听懂并交流关于幸福家庭的话题。",py:"Nénggòu tīngdǒng bìng jiāoliú guānyú xìngfú jiātíng de huàtí.",vi:"Nghe hiểu và trao đổi được về chủ đề gia đình hạnh phúc."},
  {zh:"能够口头或书面讲述幸福家庭的生活故事。",py:"Nénggòu kǒutóu huò shūmiàn jiǎngshù xìngfú jiātíng de shēnghuó gùshi.",vi:"Kể lại được bằng lời hoặc bằng văn viết câu chuyện cuộc sống của một gia đình hạnh phúc."},
  {zh:"了解中国人的亲情文化特点。",py:"Liǎojiě Zhōngguórén de qīnqíng wénhuà tèdiǎn.",vi:"Tìm hiểu đặc điểm văn hóa tình thân của người Trung Quốc."}],
-warm:{
- pic:[[_h4b12i("w1"),"鼻子"],[_h4b12i("w2"),"勇敢"],[_h4b12i("w3"),"脱"],[_h4b12i("w4"),"打折"],[_h4b12i("w5"),"毛衣"],[_h4b12i("w6"),"伤心"]],
- opts:["打折|dǎzhé","毛衣|máoyī","鼻子|bízi","勇敢|yǒnggǎn","脱|tuō","伤心|shāngxīn"],
- q:[["过节时，你会给家人买什么礼物？","Dịp lễ Tết, em thường mua quà gì cho người nhà?","过年的时候，我会给爸爸妈妈买新衣服，给爷爷奶奶买一些好吃的。如果商场打折，我还会多买几件。"],
-    ["你的家人因为一些事情伤心时，你会怎么办？","Khi người nhà buồn vì chuyện gì đó, em sẽ làm gì?","我妈妈伤心的时候，我会先陪她聊聊天儿，听她说说心里的事，然后带她出去走走，或者给她做她爱吃的菜。"]]},
+v2:1, /* khung mới như Bài 1 (22/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["毛衣","máoyī","dt.","áo len",0,["这件毛衣|zhè jiàn máoyī","穿毛衣|chuān máoyī"],"mao y","Lượng từ: 件."],
 ["样子","yàngzi","dt.","kiểu dáng; dáng vẻ",0,["样子不错|yàngzi búcuò","看样子|kàn yàngzi"],"dạng tử","Âm tiết sau đọc nhẹ: yàngzi."],
@@ -206,20 +201,27 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.22) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["王一飞","杨同乐","售货员"],["王一雪","刘明"]],
-retell:{t:2,steps:[["杨同乐的老家……，他自毕业后一直在……。","Yáng Tónglè de lǎojiā ……, tā zì bìyè hòu yìzhí zài ……."],["虽然没和父母……，但……特别好。","Suīrán méi hé fùmǔ ……, dàn …… tèbié hǎo."],["杨同乐很关心父母，无论……，他每个周末都会……。条件允许时，他会……。","Yáng Tónglè hěn guānxīn fùmǔ, wúlùn ……, tā měi ge zhōumò dōu huì ……. Tiáojiàn yǔnxǔ shí, tā huì ……."],["刘明和王一雪结婚后，一直没有和父母……，他们平时会……去看父母，帮父母……，……。","Liú Míng hé Wáng Yīxuě jiéhūn hòu, yìzhí méiyǒu hé fùmǔ ……, tāmen píngshí huì …… qù kàn fùmǔ, bāng fùmǔ ……, ……."],["这两年，刘明的……，他们……，就把父母……。","Zhè liǎng nián, Liú Míng de ……, tāmen ……, jiù bǎ fùmǔ ……."],["父母待在他们身边，他们也终于能……。","Fùmǔ dāi zài tāmen shēnbiān, tāmen yě zhōngyú néng ……."]],
- kw:[["老家","laojia"],["上海","shanghai"],["北京","beijing"],["父子","fuzi"],["母子","muzi"],["无论","wulun"],["打电话","dadianhua"],["条件允许","tiaojianyunxu"],["另外","lingwai"],["卫生","weisheng"],["母亲","muqin"],["照顾","zhaogu"],["待","dai"]]},
-talk:{title:"我的家",vi:"Kể về gia đình em: gia đình có những ai, mọi người quan tâm nhau thế nào, một câu chuyện ấm áp em nhớ nhất. Nói khoảng 1 phút.",
- out:[["我家有……口人，……","Gia đình có ai"],["无论……，我爸爸/妈妈都……","Bố mẹ quan tâm em thế nào"],["有一次，……","Một câu chuyện ấm áp"],["我觉得幸福的家庭……","Em nghĩ thế nào là gia đình hạnh phúc"]],
- req:[["无论……都……",[["无论","wulun"]]],["不是不 / 不得不 / 不能不",[["不是不","bushibu"]],[["不得不","budebu"]],[["不能不","bunengbu"]]],["为了……而……",[["为了","weile"],["而","er"]]],["不怎么",[["不怎么","buzenme"]]],["父母 / 老家 / 商量 / 伤心",[["父母","fumu"]],[["老家","laojia"]],[["商量","shangliang"]],[["伤心","shangxin"]]]],
- m:["我家有四口人：爸爸、妈妈、弟弟和我。我的老家在南定，自大学毕业后，我一直在河内工作，不怎么回家。可是无论工作多忙，我每个周末都会给父母打电话。我妈妈总是担心我为了工作而不好好吃饭，所以每次我回家，她都会做一大桌子我爱吃的菜。有一次，我工作上遇到了困难，心里很烦。妈妈对我说：“遇到困难不能不面对，要勇敢一点儿，有什么事都可以和我们商量。”听了她的话，我心里暖暖的。我觉得，幸福的家庭不是有很多钱，而是一家人互相关心、互相理解。",
-    "Wǒ jiā yǒu sì kǒu rén: bàba, māma, dìdi hé wǒ. Wǒ de lǎojiā zài Nándìng, zì dàxué bìyè hòu, wǒ yìzhí zài Hénèi gōngzuò, bù zěnme huí jiā. Kěshì wúlùn gōngzuò duō máng, wǒ měi ge zhōumò dōu huì gěi fùmǔ dǎ diànhuà. Wǒ māma zǒngshì dānxīn wǒ wèile gōngzuò ér bù hǎohǎo chī fàn, suǒyǐ měi cì wǒ huí jiā, tā dōu huì zuò yí dà zhuōzi wǒ ài chī de cài. Yǒu yí cì, wǒ gōngzuò shang yùdàole kùnnan, xīnli hěn fán. Māma duì wǒ shuō: “Yùdào kùnnan bù néng bú miànduì, yào yǒnggǎn yìdiǎnr, yǒu shénme shì dōu kěyǐ hé wǒmen shāngliang.” Tīngle tā de huà, wǒ xīnli nuǎnnuǎn de. Wǒ juéde, xìngfú de jiātíng bú shì yǒu hěn duō qián, ér shì yì jiā rén hùxiāng guānxīn, hùxiāng lǐjiě.",
-    "Nhà em có bốn người: bố, mẹ, em trai và em. Quê em ở Nam Định, từ khi tốt nghiệp đại học, em luôn làm việc ở Hà Nội, ít khi về nhà. Nhưng dù công việc bận thế nào, cuối tuần nào em cũng gọi điện cho bố mẹ. Mẹ em luôn lo em vì công việc mà không ăn uống tử tế, nên mỗi lần em về, mẹ đều nấu cả một bàn đầy món em thích. Có một lần, em gặp khó khăn trong công việc, trong lòng rất bực bội. Mẹ nói với em: “Gặp khó khăn thì không thể không đối mặt, phải dũng cảm lên, có chuyện gì cũng có thể bàn với bố mẹ.” Nghe mẹ nói, lòng em ấm áp hẳn. Em nghĩ gia đình hạnh phúc không phải là có nhiều tiền, mà là cả nhà quan tâm, thấu hiểu nhau."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我的家). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我的家",tp:"Wǒ de jiā",vi:"Gia đình em",
+ g:[["Gia đình em",0,4],["Tình thương của mẹ",4,7],["Một câu chuyện ấm áp",7,12]],
+ q:[
+ ["Nhà em có bốn người: bố, mẹ, em trai và em.","我家有四口人：爸爸、妈妈、弟弟和我。","Wǒ jiā yǒu sì kǒu rén: bàba, māma, dìdi hé wǒ.",["四口人|sì kǒu rén"],["我家有四口人，爸爸、妈妈、弟弟和我。"]],
+ ["Từ khi tốt nghiệp đại học, em luôn làm việc ở Hà Nội.","自大学毕业后，我一直在河内工作。","Zì dàxué bìyè hòu, wǒ yìzhí zài Hénèi gōngzuò.",["自……后|zì…… hòu","一直|yìzhí"],["自大学毕业以后，我一直在河内工作。"]],
+ ["Vì công việc quá bận, em ít khi về quê.","因为工作太忙，我不怎么回老家。","Yīnwèi gōngzuò tài máng, wǒ bù zěnme huí lǎojiā.",["不怎么|bù zěnme","老家|lǎojiā"],[]],
+ ["Dù bận thế nào, cuối tuần nào em cũng gọi điện cho bố mẹ.","无论多忙，我每个周末都给父母打电话。","Wúlùn duō máng, wǒ měi ge zhōumò dōu gěi fùmǔ dǎ diànhuà.",["无论……都……|wúlùn…… dōu……","父母|fùmǔ"],["无论多忙，我每个周末都会给父母打电话。"]],
+ ["Mẹ luôn lo em vì công việc mà không ăn uống tử tế.","妈妈总是担心我为了工作而不好好吃饭。","Māma zǒngshì dānxīn wǒ wèile gōngzuò ér bù hǎohǎo chī fàn.",["担心|dānxīn","为了……而……|wèile…… ér……"],["妈妈总担心我为了工作而不好好吃饭。"]],
+ ["Mỗi lần em về nhà, mẹ đều nấu rất nhiều món em thích ăn.","每次回家，她都会做很多我爱吃的菜。","Měi cì huí jiā, tā dōu huì zuò hěn duō wǒ ài chī de cài.",["每次|měi cì","爱吃的菜|ài chī de cài"],["每次回家，她都做很多我爱吃的菜。"]],
+ ["Ngửi thấy mùi vị quen thuộc, trong lòng em ấm áp lạ thường.","闻到熟悉的味道，我心里特别暖。","Wéndào shúxi de wèidào, wǒ xīnli tèbié nuǎn.",["闻到|wéndào","味道|wèidào","暖|nuǎn"],[]],
+ ["Có một lần, em gặp khó khăn trong công việc, trong lòng rất bực bội.","有一次，我工作上遇到困难，心里很烦。","Yǒu yí cì, wǒ gōngzuò shang yùdào kùnnan, xīnli hěn fán.",["遇到困难|yùdào kùnnan","烦|fán"],["有一次，我工作上遇到了困难，心里很烦。"]],
+ ["Mẹ nói, khó khăn thì không thể không đối mặt, phải dũng cảm lên một chút.","妈妈说，困难不能不面对，要勇敢一点儿。","Māma shuō, kùnnan bù néng bú miànduì, yào yǒnggǎn yìdiǎnr.",["不能不|bù néng bù","面对|miànduì","勇敢|yǒnggǎn"],[]],
+ ["Mẹ còn nói, có việc gì cũng có thể bàn bạc với bố mẹ.","她还说，有什么事都可以和父母商量。","Tā hái shuō, yǒu shénme shì dōu kěyǐ hé fùmǔ shāngliang.",["有什么事都|yǒu shénme shì dōu","商量|shāngliang"],["她还说，有什么事都可以跟父母商量。"]],
+ ["Nghe lời mẹ xong, cuối cùng em đã bình tĩnh lại.","听了妈妈的话，我终于冷静下来了。","Tīngle māma de huà, wǒ zhōngyú lěngjìng xialai le.",["终于|zhōngyú","冷静下来|lěngjìng xialai"],[]],
+ ["Em thấy, gia đình hạnh phúc chính là quan tâm lẫn nhau, thấu hiểu lẫn nhau.","我觉得，幸福的家庭就是互相关心、互相理解。","Wǒ juéde, xìngfú de jiātíng jiù shì hùxiāng guānxīn, hùxiāng lǐjiě.",["幸福|xìngfú","互相|hùxiāng"],["我觉得，幸福的家庭就是相互关心、相互理解。"]]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về cuộc sống của một gia đình hạnh phúc.",
-v1:[ /* 看图，用词造句 (sách tr.23) */
- {w:"老家",py:"lǎojiā",ic:_h4b12i("v1",120),sc:"Thị trấn cổ ven sông, nhà mái ngói, thuyền nhỏ trên sông.",r:["我的老家在一个小城，那里有一条很美的河。","每年春节，我们都会回老家看爷爷奶奶。"]},
- {w:"烦",py:"fán",ic:_h4b12i("v2",120),sc:"Cô gái bịt hai tai, mặt nhăn nhó.",r:["外边太吵了，她觉得特别烦。","最近工作太多，她心里很烦。"]},
- {w:"商量",py:"shāngliang",ic:_h4b12i("v3",120),sc:"Một người phụ nữ cúi xuống nói chuyện với đồng nghiệp đang ngồi xem tài liệu.",r:["这件事我们商量一下再决定吧。","她正在和同事商量明天开会的事。"]}],
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Diem Nhi Nguyen, engin akyurt, Jelly Marketing) · r = câu tham khảo [câu, pinyin] */
+ {w:"老家",py:"lǎojiā",img:"img/gx/h4b12u1.webp",sc:"Thị trấn cổ ven sông, một chiếc thuyền trên mặt nước.",r:[["我的老家在一个小城，那里有一条很美的河。","Wǒ de lǎojiā zài yí ge xiǎochéng, nàli yǒu yì tiáo hěn měi de hé."]]},
+ {w:"烦",py:"fán",img:"img/gx/h4b12u2.webp",sc:"Một người cau mày, hai tay ôm đầu.",r:[["最近工作太多，她心里很烦。","Zuìjìn gōngzuò tài duō, tā xīnli hěn fán."]]},
+ {w:"商量",py:"shāngliang",img:"img/gx/h4b12u3.webp",sc:"Hai đồng nghiệp cầm tài liệu, nói chuyện với nhau trong văn phòng.",r:[["他们正在商量明天开会的事。","Tāmen zhèngzài shāngliang míngtiān kāihuì de shì."]]}],
 para:{title:"大家庭还是小家庭？",vi:"Có người sống trong đại gia đình (ông bà, bố mẹ, con cái sống chung), có người sống trong gia đình nhỏ (chỉ bố mẹ và con). Em thích đại gia đình hay gia đình nhỏ? Viết đoạn văn nói lý do, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
  req:[["无论……都……",[["无论"]]],["不是不 / 不得不 / 不能不",[["不是不"]],[["不得不"]],[["不能不"]]],["为了……而……",[["为了"],["而"]]],["不怎么",[["不怎么"]]],["父母 / 照顾 / 商量 / 待 (nếu dùng được)",[["父母"]],[["照顾"]],[["商量"]],[["待"]]]],
  self:["Câu đầu nêu rõ em thích đại gia đình hay gia đình nhỏ.","Kể gia đình em hiện nay (ai sống cùng ai).","Nêu 2–3 lý do, có ví dụ cụ thể.","Có thể nói thêm điểm chưa tốt của kiểu gia đình còn lại.","Đã đủ 140 chữ, đọc lại một lượt, sửa lỗi chữ."],
