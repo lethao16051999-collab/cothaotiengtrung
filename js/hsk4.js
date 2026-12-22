@@ -297,14 +297,14 @@ function h4Covers(h){return h.replace('<div class="lessons">','<div class="lesso
  const t=(LT4[n-1]||"").split("|")[0];return `<div class="ls go h4cv" style="--n:${Math.max(7,t.length)}" onclick="openL(${n})"><img src="img/bai4/b${String(n).padStart(2,"0")}.webp?v=${H4CV}" alt="" width="560" height="350" loading="lazy">`})}
 /* Nút "Xem hướng dẫn cách làm": từng phần nhấp nháy lần lượt, mỗi phần 1 dòng việc làm + 1 dòng "xong khi" */
 const H4GD=[
- ["🌱 Từ vựng","Lật thẻ, bấm <b>✓ / ✗</b> → làm bài tập từ bên dưới","đánh dấu hết thẻ + làm hết câu (tính lần chọn đầu)"],
- ["📖 Bài khóa","<b>Nghe trước</b> → chọn đáp án → rồi mới xem chữ","trả lời hết câu hỏi 4 bài khóa (tính lần chọn đầu)"],
- ["📐 Ngữ pháp","Sắp xếp câu → dịch câu → bấm <b>📤 Nộp bài cho cô</b>","cô chấm xong"],
- ["🎧 Nghe – Đọc","Nghe điền từ → chép câu → điền đoạn văn","làm hết các câu (tính lần làm đầu)"],
- ["🗣 Nói","Chọn vai, bấm <b>🎤</b> nói → kể lại → nói 1 phút, bấm <b>✅ Kiểm tra</b>","nói đủ lượt của vai + bài nói 1 phút"],
- ["✍️ Viết","Nhìn tranh đặt câu, dùng đủ từ cho sẵn → <b>✅ Kiểm tra</b>","câu nào cũng có từ cho sẵn"],
+ ["🌱 Từ vựng","Lật thẻ, bấm <b>✓ / ✗</b> → làm bài tập từ bên dưới","đánh dấu hết thẻ + làm hết câu (chọn kỹ ngay lần đầu)"],
+ ["📖 Bài khóa","<b>Nghe trước</b> → chọn đáp án → rồi mới xem chữ","trả lời hết câu hỏi 4 bài khóa (chọn kỹ ngay lần đầu). Bài 1 thêm: luyện đọc"],
+ ["📐 Ngữ pháp","Sắp xếp câu → dịch câu → bấm <b>📤 Nộp bài cho cô</b>","cô chấm đạt từ 80%"],
+ ["🎧 Nghe – Đọc","Nghe điền từ → chép câu → điền đoạn văn","làm hết các câu (nghe kỹ rồi mới trả lời)"],
+ ["🗣 Nói","Chọn vai, bấm <b>🎤</b> để nói → làm tiếp các mức sau","nói đủ các mức"],
+ ["✍️ Viết","Nhìn tranh đặt câu, dùng từ cho sẵn → <b>✅ Kiểm tra</b> hoặc <b>Nộp bài</b>","đủ câu, đủ từ (Bài 1, 2 thêm đoạn văn)"],
  ["🧩 Nhiệm vụ","Nói (hoặc gõ) theo đề → viết đoạn văn → <b>Nộp bài</b>","làm đủ 2 nhiệm vụ (có từ Bài 3)"],
- ["📝 Test nhanh","Cô đang soạn đề","tạm thời chưa cần làm"],
+ ["📝 Test nhanh","Bài 1: nhìn chữ Hán, gõ phiên âm. Bài khác cô đang soạn","=Phần này chưa bắt buộc"],
  ["📈 Xem tiến độ","Phần nào chưa làm / dưới 80% → bấm <b>Làm</b> hoặc <b>Ôn lại</b>","không còn phần nào dưới 80%"]];
 let H4GT=null,H4GI=-1;
 function h4GdStop(){clearTimeout(H4GT);H4GT=null;H4GI=-1}
@@ -314,7 +314,7 @@ function h4GdTog(){const p=$("h4gdp"),b=$("h4gdb"),op=p.hidden;h4GdStop();p.hidd
 /* tay=1: học viên tự bấm một phần → dừng tự chạy, chỉ phần đó nhấp nháy */
 function h4GdGo(i,tay){clearTimeout(H4GT);const p=$("h4gdp"),t=$("h4gdt");if(!p||!t||p.hidden)return;H4GI=i;const N=H4GD.length,end=i>=N,bs=p.querySelectorAll(".h4gds button");
  bs.forEach((b,k)=>{b.classList.toggle("h4bl",k==i);b.classList.toggle("ok",end&&k<N&&k!=N-2);b.classList.toggle("off",end&&k==N-2)});
- t.innerHTML=end?`<b class="h4gdok">🏁 Hoàn thành bài = mọi phần đều từ 80% trở lên</b><span>Bấm vào một bài bên dưới để bắt đầu 👇</span>`:`<span>👉 ${H4GD[i][1]}</span><span class="okt">✓ <b>Xong khi:</b> ${H4GD[i][2]}</span>`;
+ t.innerHTML=end?`<b class="h4gdok">🏁 Hoàn thành bài = mọi phần đều từ 80% trở lên</b><span>Bấm vào một bài bên dưới để bắt đầu 👇</span>`:`<span>👉 ${H4GD[i][1]}</span><span class="okt">${H4GD[i][2][0]=="="?"○ "+H4GD[i][2].slice(1):"✓ <b>Xong khi:</b> "+H4GD[i][2]}</span>`;
  const c=document.querySelector(".h4cv");if(c)c.classList.toggle("h4bl",end);
  if(!tay&&!end)H4GT=setTimeout(()=>h4GdGo(i+1),4200)}
 
