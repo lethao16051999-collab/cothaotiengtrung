@@ -46,10 +46,10 @@ const _h4t=h4t;h4t=function(t){_h4t(t);if(V()&&t!="hd")top()};
 
 /* ---------- 📌 Hướng dẫn trước khi vào bài ---------- */
 window.h4Hd=function(L){
- const R=[["🃏","Từ vựng",`${L.words.length} thẻ từ, sau đó làm test cụm từ.`,"Máy chấm"],
+ const R=[["🃏","Từ vựng",`${L.words.length} thẻ từ, sau đó ${L.cz?`làm bài điền từ vào chỗ trống (${L.cz.q.length} câu)`:"làm test cụm từ"}.`,"Máy chấm"],
   ["📖","Bài khóa","Nghe trước, trả lời câu hỏi, rồi luyện đọc từng câu vào micro.","Máy chấm"],
-  ["📐","Ngữ pháp + Bài tập",`Học ${L.gp.length} điểm ngữ pháp, <b>rồi làm bài tập A (sắp xếp ${L.so.length} câu) và B (dịch ${L.tr.length} câu)</b>, bấm Nộp bài.`,"Máy + cô chấm"],
-  ["🎧","Nghe – Đọc","Nghe điền từ, chép câu, chọn từ điền chỗ trống.","Máy chấm"],
+  ["📐","Ngữ pháp + Bài tập",`Học ${L.gp.length} điểm ngữ pháp${LXN(L)?` (mỗi điểm có phần 练一练 tự luyện)`:""}, <b>rồi làm bài tập A (sắp xếp ${L.so.length} câu) và B (dịch ${L.tr.length} câu)</b>, bấm Nộp bài.`,"Máy + cô chấm"],
+  ["🎧","Nghe – Đọc",L.d1?"Nghe điền từ, chép câu, chọn từ điền chỗ trống.":"Nghe điền từ, chép câu, chọn vế câu hoàn thành đoạn văn.","Máy chấm"],
   ["🗣","Nói",`Mức 1 đóng vai theo bài khóa. Mức 2 nhìn câu tiếng Việt, nói câu tiếng Trung (${L.nt.q.length} câu).`,"Máy chấm"],
   ["✍️","Viết",`Nhìn ${L.v1.length} tranh đặt câu và viết 1 đoạn văn, bấm Nộp bài.`,"Cô chấm"],
   ["📝","Test nhanh","Nhìn chữ Hán, gõ phiên âm.","Máy chấm"]];
@@ -74,23 +74,24 @@ h4Bk=function(L,r){if(!L.v2)return _bk(L,r);const bq=r.bq||{},n=L.texts.reduce((
 window.v2Bs=s=>{H.bs=s;rr();top()};
 
 /* ---------- 3. Ngữ pháp chia bước ---------- */
+const LXN=L=>L.gp.some(g=>g.lx);
 const MA='<div class="card note"><b>Dạng A',MB='<div class="card note"><b>Dạng B';
-function gpCard(L,i){const g=L.gp[i],n=L.gp.length;
+function gpCard(L,i,r){const g=L.gp[i],n=L.gp.length;
  return `<div class="v2pt">${L.gp.map((x,k)=>`<button class="${k==i?"on":""}" onclick="v2Gi(${k})">${plain(x.h)}</button>`).join("")}</div>
 <div class="card gpb v2gp"><small class="ctx">Điểm ${i+1}/${n}</small><h4>${g.h.replace(/^\d+\.\s*/,"")}</h4>
 <div class="v2lb">📐 Công thức</div><div class="fm">${g.f[0]}<small>${g.f[1]}</small></div>
 <div class="v2lb">🎯 Cách dùng</div><p>${g.d}</p>
 <div class="v2lb">💬 Ví dụ <small>(chạm để nghe)</small></div><ul>${g.ex.map(e=>`<li onclick="spk(${S(e[0])})" style="cursor:pointer">${Z(e[0],e[1])} 🔊<div class="h4vi">${e[2]}</div></li>`).join("")}</ul>
-<div class="v2lb">⚠️ Lỗi hay gặp</div><p class="warn">${g.w.replace(/^⚠️\s*Lỗi hay gặp:\s*/,"")}</p></div>
+<div class="v2lb">⚠️ Lỗi hay gặp</div><p class="warn">${g.w.replace(/^⚠️\s*Lỗi hay gặp:\s*/,"")}</p>${g.lx?h4LxHtml(g,i,r):""}</div>${LXN(L)&&i==n-1?h4LxCopy(L):""}
 <div class="row">${i?`<button class="btn o" onclick="v2Gi(${i-1})">← Điểm ${i}</button>`:""}${i<n-1?`<button class="btn" onclick="v2Gi(${i+1})">Điểm ${i+2} →</button>`:""}<button class="btn ${i<n-1?"o":""}" onclick="v2Gs('${H.gdn?"kq":"a"}')">${H.gdn?"📤 Xem bài đã nộp":"✍️ Làm bài tập"} →</button></div>`}
 const _gp=h4Gp;
 h4Gp=function(L,r){if(!L.v2)return _gp(L,r);
- const o=_gp(L,r),i=o.indexOf("<!--TH-->"),rest=i<0?o:o.slice(i+9),a=rest.indexOf(MA),b=rest.indexOf(MB),done=a<0;H.gdn=done;
+ const o=_gp(L,r),i=o.indexOf("<!--TH-->"),rest=(i<0?o:o.slice(i+9)).replace(LXN(L)?h4LxCopy(L):"",""),a=rest.indexOf(MA),b=rest.indexOf(MB),done=a<0;H.gdn=done;
  if(!H.gs)H.gs=done?"kq":"lt";
  if(done&&(H.gs=="a"||H.gs=="b"))H.gs="kq";if(!done&&H.gs=="kq")H.gs=H.redo?"b":"a";
  const sod=L.so.map((_,k)=>(r.so||{})[k]!=null).filter(Boolean).length,trd=L.tr.filter((_,k)=>H.trS[k]&&H.trS[k]!="hint").length;
  const st=steps([["lt","Học ngữ pháp",L.gp.length+" điểm",0]].concat(done?[["kq","Bài đã nộp",r.gp!=null?"điểm "+r.gp+"%":"xem kết quả",r.gp>=OKP]]:[["a","Bài tập A","Sắp xếp câu "+sod+"/"+L.so.length,sod>=L.so.length],["b","Bài tập B","Dịch và nộp bài "+trd+"/"+L.tr.length,trd>=L.tr.length]]),H.gs,"v2Gs");
- if(H.gs=="lt")return st+gpCard(L,H.gi||0);
+ if(H.gs=="lt")return st+gpCard(L,H.gi||0,r);
  if(done)return st+rest;
  const ban=rest.slice(0,a);
  return st+ban+(H.gs=="a"?rest.slice(a,b)+`<div class="row"><button class="btn" onclick="v2Gs('b')">Tiếp: Bài tập B · Dịch câu →</button></div>`:rest.slice(b))};
@@ -164,7 +165,7 @@ h4Vt=function(L,r){if(!L.v2)return _vt(L,r);if(!H.w)wLoad();const rec=wRec(),P=L
   return `<div class="card v2pic"><img src="${it.img}" alt="${E(it.sc)}" width="720" height="480"><div class="v2w"><b>${i+1}. <span class="v2zh">${it.w}</span></b> <small class="h4py">${it.py}</small> ${bS(it.w)}</div>
 ${wItem(k,rec,pass,`<div class="ans"><b>Câu tham khảo:</b>${it.r.map(x=>`<div class="v2zh">${x[0]} ${bS(x[0])}</div><small class="h4py">${x[1]}</small>`).join("")}</div>`,ta(k,2,"Viết một câu có từ "+it.w)+`<div id="v2c${k}">${wPill(it,H.w[k])}</div>`)}</div>`}).join("")}</div>`;
  h+=`<h3 class="ab-h">Dạng 2 · Viết đoạn văn</h3><div class="card"><h3><span class="zh">${P.title}</span></h3><p>${P.vi}</p>
-${wItem("v0",rec,pass,`<details><summary>Bài tham khảo</summary><div class="v2zh v2my">${P.m[0]} ${bS(P.m[0])}</div><div class="ctx h4vi">${P.m[1]}</div></details>`,
+${wItem("v0",rec,pass,`<details><summary>Bài tham khảo</summary><div class="v2zh v2my">${P.m[0]} ${bS(P.m[0])}</div><div class="ctx h4vi">${P.m[1]}</div>${P.m[2]?`<small class="h4py">${P.m[2]}</small>`:""}</details>`,
  `<details><summary>💡 Tự kiểm tra trước khi nộp</summary><ul class="v2ul">${P.self.map(x=>`<li>${x}</li>`).join("")}</ul></details>`+ta("v0",7,"Viết đoạn văn bằng chữ Hán…")+`<div id="v2pl">${wPl(L)}</div>`)}</div>`;
  if(wIds(L).some(k=>!wLock(rec&&rec.it[k]))&&!pass){const n=wReady(L).length;
   h+=`<div class="card res chnop"><div class="row c"><button class="btn" id="v2nop" onclick="v2Nop()" ${n?"":"disabled"}>📤 Nộp bài cho cô</button></div>${chMe()?`<small class="ctx">Chưa viết hết vẫn nộp được, phần còn lại nộp sau.</small>`:`<small class="ctx">Cần <b>mã học viên</b> cô Thảo đã gửi. Bấm nộp rồi nhập mã, bài em viết vẫn giữ nguyên.</small>`}</div>`}
