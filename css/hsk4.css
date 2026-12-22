@@ -55,12 +55,15 @@ button.tok .apy.apyb{font-size:.72rem;margin-top:1px}
 @media(max-width:600px){.h4lxi{min-width:7em}}
 
 /* Danh sách bài HSK4 · ảnh bìa + tên 1 dòng + hướng dẫn nhấp nháy (22/12/2026) */
-.h4ls{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px}@media(max-width:600px){.h4ls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.h4ls{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .ls.h4cv{container-type:inline-size;position:relative;overflow:hidden;padding:0 0 10px}
 .h4cv img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;margin-bottom:8px;transition:transform .25s}
 .h4cv:hover img{transform:scale(1.05)}
-.h4cv>b{position:absolute;left:8px;top:8px;margin:0;color:#fff;background:#7a1f3d;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.ls.h4cv .lt{white-space:nowrap;margin:0 0 2px;font-size:1.05rem;font-size:min(1.2rem,calc(88cqw / var(--n)))}
+.ls.h4cv{display:flex;flex-direction:column}.h4cv>small{margin-top:auto}
+.h4tt{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;white-space:nowrap}
+.h4tt b{flex:none;margin:0;padding:1px 7px;font-size:.74rem;border-radius:8px;color:#fff;background:#7a1f3d}
+.ls.h4cv .lt{margin:0;line-height:1.5;font-size:1.05rem;font-size:min(1.25rem,calc((100cqw - 72px) / var(--n)))}.h4tt .lt i{font:normal 1em Georgia,"Times New Roman",serif}
+.h4tv{text-wrap:balance;padding:2px 8px 6px;font-size:.86rem;line-height:1.35;color:var(--t)}
 .h4gd{margin:12px 0}.h4gdb{margin:0}
 .h4gd #h4gdp{margin-top:10px;background:var(--c);border:1px solid var(--b);border-radius:18px;padding:14px}
 .h4gds{display:flex;flex-wrap:wrap;gap:8px}
@@ -72,3 +75,9 @@ button.tok .apy.apyb{font-size:.72rem;margin-top:1px}
 .h4gds button.h4bl{background:#c9a227;color:#2b1a20;border-color:#c9a227;animation:h4bl .9s ease-in-out infinite}
 .ls.h4cv.h4bl{border-color:#c9a227;animation:h4bl .9s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.h4gds button.h4bl,.ls.h4cv.h4bl{animation:none;box-shadow:0 0 0 4px rgba(201,162,39,.55)}.h4cv img{transition:none}}
+/* điện thoại: mỗi bài một hàng, ảnh bên trái, chữ bên phải (chữ Hán đủ to) */
+@media(max-width:600px){.h4ls{grid-template-columns:minmax(0,1fr);gap:10px}
+.ls.h4cv{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;column-gap:4px;padding:0;min-height:86px;text-align:left}
+.h4cv img{grid-row:1/4;height:100%;min-height:86px;aspect-ratio:auto;margin:0}
+.h4tt{justify-content:flex-start;padding:8px 6px 0 8px}.h4tv{padding:1px 8px}.h4cv>small{margin:0;padding:0 8px 8px}
+.ls.h4cv .lt{font-size:min(1.25rem,calc((100cqw - 192px) / var(--n)))}}
