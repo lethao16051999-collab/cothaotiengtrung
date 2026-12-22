@@ -10,7 +10,8 @@ const H4K={tv:"fc",gp:"gp",nd:"dt",ns:"ns",vt:"vt"};
 const H4N={fc:"Từ vựng (thẻ từ + cụm từ)",gp:"Ngữ pháp",dt:"Nghe – Đọc",ns:"Nói (đóng vai)",vt:"Viết"};
 /* 03/11/2026 (từ HSK4 Bài 3): bài có L.nv thì thêm phần "🧩 Nhiệm vụ" (任务活动 của sách) trước Tổng kết */
 H4K.nv="nv";H4N.nv="Nhiệm vụ (任务活动)";
-function h4Tabs(L){const i=H4T.findIndex(t=>t[0]=="nv");if(L&&L.nv){if(i<0)H4T.splice(H4T.findIndex(t=>t[0]=="tn"),0,["nv","🧩 Nhiệm vụ"])}else if(i>=0)H4T.splice(i,1)}
+/* 22/12/2026: cô Thảo bỏ phần Nhiệm vụ ở mọi bài. Dữ liệu nv vẫn để trong file bài nhưng không dùng; bài viết đoạn văn (L.para) hiện ở phần Viết · Dạng 2. */
+function h4Tabs(L){if(L)delete L.nv;const i=H4T.findIndex(t=>t[0]=="nv");if(L&&L.nv){if(i<0)H4T.splice(H4T.findIndex(t=>t[0]=="tn"),0,["nv","🧩 Nhiệm vụ"])}else if(i>=0)H4T.splice(i,1)}
 let H={};
 function h4Reset(){const L=HL()||{};H={t:"tv",py:false,vi:false,fcI:0,fcS:false,fcF:-1,show:{},wm:{},cm:{},cmD:{},so:null,tr:{},trS:{},gpPy:false,gpVi:false,ndPy:false,n1:{},n1D:{},n2:{},n2D:{},d1:{},d2:[null,null,null,null],d2D:false,role:(L.roles||[]).map(x=>x[1]),rpR:{},rpM:{},rec:null,recK:null,rt:{txt:"",done:false,sec:0},tk:{txt:"",done:false,sec:0},v1t:null,v1D:false,para:null,paraD:false,self:{},cz:{},lx:null,lxD:{},nvs:0,nvd:{txt:"",done:false,sec:0}};h4Tabs(L)}
 h4Reset();
@@ -304,8 +305,7 @@ const H4GD=[
  ["📐 Ngữ pháp","Sắp xếp câu → dịch câu → bấm <b>📤 Nộp bài cho cô</b>","cô chấm đạt từ 80%"],
  ["🎧 Nghe – Đọc","Nghe điền từ → chép câu → điền đoạn văn","làm hết các câu (nghe kỹ rồi mới trả lời)"],
  ["🗣 Nói","Chọn vai, bấm <b>🎤</b> để nói → làm tiếp các mức sau","nói đủ các mức"],
- ["✍️ Viết","Nhìn tranh đặt câu, dùng từ cho sẵn → <b>✅ Kiểm tra</b> hoặc <b>Nộp bài</b>","đủ câu, đủ từ (Bài 1, 2 thêm đoạn văn)"],
- ["🧩 Nhiệm vụ","Nói (hoặc gõ) theo đề → viết đoạn văn → <b>Nộp bài</b>","làm đủ 2 nhiệm vụ (có từ Bài 3)"],
+ ["✍️ Viết","Nhìn tranh đặt câu, dùng từ cho sẵn → <b>✅ Kiểm tra</b> hoặc <b>Nộp bài</b>","đủ câu, đủ từ và viết xong đoạn văn"],
  ["📝 Test nhanh","Bài 1: nhìn chữ Hán, gõ phiên âm. Bài khác cô đang soạn","=Phần này chưa bắt buộc"],
  ["📈 Xem tiến độ","Phần nào chưa làm / dưới 80% → bấm <b>Làm</b> hoặc <b>Ôn lại</b>","không còn phần nào dưới 80%"]];
 let H4GT=null,H4GI=-1;
