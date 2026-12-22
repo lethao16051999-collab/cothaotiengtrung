@@ -41,13 +41,13 @@ const h4CopyBtn=id=>`<button class="btn o sm" onclick="h4Copy('${id}')">📋 Sao
 function h4View(){const L=HL(),r=ldN(cur);
  return `<div class="lhead"><span class="no">${cur}</span><div><small>${lvN(olLv)} · Bài ${cur} · Trung cấp</small><div class="zh lt2">${L.t}</div><small>${L.tp}</small><div>${L.vi}</div></div>${vBtn()}</div>
 ${vBar()}<div class="stb" id="ltabs">${H4T.map(t=>{const k=H4K[t[0]],v=k?r[k]:null;return `<button class="${t[0]==H.t?"on":""}" onclick="h4t('${t[0]}')">${t[1]}${v!=null?` <i class="sc ${v>=80?"ok":"no"}">${v}%</i>`:""}</button>`}).join("")}</div>
-${h4PvBar()}<div class="stack h4 ${h4HP?"hidepy h4nopy":""} ${h4HV?"hidevi h4novi":""}" id="lbody">${({tv:h4Tv,bk:h4Bk,gp:h4Gp,nd:h4Nd,ns:h4Ns,vt:h4Vt,nv:h4Nv,tn:h4Tn,sum:h4Sum})[H.t](L,r)}</div>`}
+${h4PvBar()}<div class="stack h4 ${h4HP?"hidepy h4nopy":""} ${h4HV?"hidevi h4novi":""}" id="lbody">${({hd:window.h4Hd,tv:h4Tv,bk:h4Bk,gp:h4Gp,nd:h4Nd,ns:h4Ns,vt:h4Vt,nv:h4Nv,tn:h4Tn,sum:h4Sum})[H.t](L,r)}</div>`}
 
 /* ---------- 1. Khởi động · Từ vựng ---------- */
 function h4Tv(L,r){const W=L.warm,ws=L.words.map((w,j)=>j).filter(j=>H.fcF<0||L.words[j][4]==H.fcF);
  if(!ws.includes(H.fcI))H.fcI=ws[0];const w=L.words[H.fcI],k=r.fck||{},m=Object.values(k).filter(x=>x===1).length,n=L.words.length,cmk=r.cmk||{};
- let h=`<div class="card note"><b>🎯 Mục tiêu bài học</b><ol class="h4goal">${L.goals.map(g=>`<li><span class="zh">${g.zh}</span>${g.py?`<small class="h4py apy apyb">${g.py}</small>`:""}<small class="h4vi">${g.vi}</small></li>`).join("")}</ol></div>`;
- h+=`<div class="card"><h3>热身 · Khởi động</h3><p><b>1. Chọn từ đúng cho mỗi hình.</b></p><div class="h4pics">${W.pic.map((p,i)=>{const v=H.wm[i],ok=v!=null&&W.opts[v].split("|")[0]==p[1];
+ let h=L.v2?"":`<div class="card note"><b>🎯 Mục tiêu bài học</b><ol class="h4goal">${L.goals.map(g=>`<li><span class="zh">${g.zh}</span>${g.py?`<small class="h4py apy apyb">${g.py}</small>`:""}<small class="h4vi">${g.vi}</small></li>`).join("")}</ol></div>`;
+ if(W)h+=`<div class="card"><h3>热身 · Khởi động</h3><p><b>1. Chọn từ đúng cho mỗi hình.</b></p><div class="h4pics">${W.pic.map((p,i)=>{const v=H.wm[i],ok=v!=null&&W.opts[v].split("|")[0]==p[1];
   return `<div class="h4pic ${v==null?"":ok?"ok":"no"}"><div class="ic">${p[0]}</div><select class="tin" onchange="H.wm[${i}]=this.value===''?null:+this.value;rr()"><option value="">— chọn —</option>${W.opts.map((o,j)=>`<option value="${j}" ${v===j?"selected":""}>${o.split("|")[0]}</option>`).join("")}</select>${v==null?"":ok?`<small class="okt">✓ ${W.opts[v].split("|")[1]}</small>`:`<small class="bad">✗ Thử lại</small>`}</div>`}).join("")}</div>
 <p><b>2. Hai bạn một nhóm, hỏi đáp theo thực tế của mình.</b></p>${W.q.map(q=>`<div class="bub ref"><div class="hz">${q[0]} ${bS(q[0])}</div><div class="vi" style="display:block">${q[1]}</div><details><summary>Câu trả lời mẫu</summary><div class="zh">${q[2]} ${bS(q[2])}</div></details></div>`).join("")}</div>`;
  h+=`<div class="card"><h3>🃏 Thẻ từ – học theo cụm</h3><p class="ctx">Mặt trước chỉ có chữ Hán. Lật thẻ để xem phiên âm, nghĩa, cụm từ hay dùng và âm Hán Việt. Thẻ có dấu ⚠️ là từ dễ hiểu sai nghĩa.</p>
@@ -59,7 +59,7 @@ function h4Tv(L,r){const W=L.warm,ws=L.words.map((w,j)=>j).filter(j=>H.fcF<0||L.
 <p>Thẻ ${ws.indexOf(H.fcI)+1}/${ws.length} · Đã nhớ ${m}/${n} từ${r.fk==null?` · Đánh dấu đủ ${n} thẻ để tính điểm`:` · Điểm thẻ từ: <b>${r.fk}%</b>`}</p>
 <div class="chips">${ws.map(j=>`<span class="chip ${k[j]===1?"ok":k[j]===0?"no":""} ${j==H.fcI?"cur":""}" onclick="H.fcI=${j};H.fcS=false;rr()">${L.words[j][0]}<small class="apy apyb">${L.words[j][1]}</small></span>`).join("")}</div></div>`;
  if(L.cz)return h+h4CzHtml(L,r)+(r.fc!=null?`<p>Điểm phần Từ vựng (thẻ từ + điền từ): <b>${r.fc}%</b></p>`:`<p class="ctx">Điểm phần Từ vựng tính khi đã xong cả thẻ từ và bài điền từ.</p>`)+h4Next("tv");
- h+=`<div class="card"><h3>🔗 Test cụm từ</h3><p class="ctx">Từ trọng tâm kết hợp được với những từ nào? <b>Có thể chọn nhiều đáp án.</b> Chọn xong bấm Kiểm tra. Điểm tính theo lần kiểm tra đầu.</p>${L.cm.map((q,i)=>{const sel=H.cm[i]||[],d=H.cmD[i],ok=d&&sel.length==q.a.length&&q.a.every(x=>sel.includes(x));
+ h+=`<div class="card"><h3>🔗 Test cụm từ</h3><p class="ctx">Từ trọng tâm kết hợp được với những từ nào? <b>Có thể chọn nhiều đáp án.</b> Chọn xong bấm Kiểm tra. ${L.v2?"Câu sai thì làm lại, làm đúng vẫn được tính điểm.":"Điểm tính theo lần kiểm tra đầu."}</p>${L.cm.map((q,i)=>{const sel=H.cm[i]||[],d=H.cmD[i],ok=d&&sel.length==q.a.length&&q.a.every(x=>sel.includes(x));
   return `<div class="q ${d?ok?"ok":"no":""}" style="padding:10px 0"><b>${i+1}.</b> <span class="zh hd">${q.w}</span> <small class="h4py">${q.py}</small> ${bS(q.w)} <span class="ctx">+ …?</span>
 <div class="opts">${q.o.map((o,j)=>{const[a,b]=o.split("|"),on=sel.includes(j),good=q.a.includes(j);return `<button class="opt h4m ${on?"sel":""} ${d&&good?"right":""} ${d&&on&&!good?"wrong":""}" ${d?"disabled":""} onclick="h4CmT(${i},${j})"><span class="h4box">${on?"☑":"☐"}</span> <span class="zh">${a}</span>${d?`<small class="opy">${b}</small>`:""}</button>`}).join("")}</div>
 ${d?`<div class="${ok?"okt":"bad"}">${ok?"✓ Đúng hết!":"✗ Chưa đúng. Ô xanh là các từ kết hợp được."} <span class="ctx h4vi">${q.e}</span></div><div class="row"><button class="btn o sm" onclick="H.cm[${i}]=[];H.cmD[${i}]=0;rr()">Làm lại</button></div>`:`<div class="row"><button class="btn sm" onclick="h4CmCk(${i})">Kiểm tra</button></div>`}</div>`}).join("")}
@@ -78,7 +78,7 @@ function h4FcMk(v){const n=HL().words.length;h4Save(r=>{r.fck=r.fck||{};r.fck[H.
 function h4CmT(i,j){const s=H.cm[i]=H.cm[i]||[],x=s.indexOf(j);x<0?s.push(j):s.splice(x,1);rr()}
 function h4CmCk(i){const q=HL().cm[i],sel=H.cm[i]||[];if(!sel.length)return ask("Em hãy chọn ít nhất một từ.",null,1);
  const ok=sel.length==q.a.length&&q.a.every(x=>sel.includes(x));H.cmD[i]=1;
- h4Save(r=>{r.cmk=r.cmk||{};if(r.cmk[i]==null)r.cmk[i]=ok?1:0;const L=HL();if(Object.keys(r.cmk).length>=L.cm.length)r.cm=pct(Object.values(r.cmk).filter(x=>x===1).length,L.cm.length);h4TvScore(r)});rr()}
+ h4Save(r=>{r.cmk=r.cmk||{};const L=HL();if(r.cmk[i]==null||(L.v2&&ok))r.cmk[i]=ok?1:0;if(Object.keys(r.cmk).length>=L.cm.length)r.cm=pct(Object.values(r.cmk).filter(x=>x===1).length,L.cm.length);h4TvScore(r)});rr()}
 
 /* ---------- 2. Bài khóa ---------- */
 function h4Bk(L,r){const bq=r.bq||{};
@@ -102,7 +102,7 @@ function h4Gp(L,r){if(!H.so)h4SoInit(L);const trk=r.trk||{};
  let h=`<div class="card note">${GPN} Mỗi điểm: công thức → ví dụ (chạm để nghe) → lỗi người Việt hay mắc. Phiên âm và nghĩa mặc định ẩn; muốn xem thì bật ☑ Pinyin, ☑ Tiếng Việt ở thanh Hiển thị.</div>
 <div>`;
  if(!H.lx){const a=r.lxa||{};H.lx={};Object.keys(a).forEach(k=>H.lx[k]=a[k].slice())}
- h+=L.gp.map((g,gi)=>`<div class="card gpb"><h4>${g.h}</h4><div class="fm">${g.f[0]}<small>${g.f[1]}</small></div><p>${g.d}</p><ul>${g.ex.map(e=>`<li onclick="spk(${S(e[0])})" style="cursor:pointer">${Z(e[0],e[1])}<div class="h4vi">${e[2]}</div> 🔊</li>`).join("")}</ul><p class="warn">${g.w}</p>${g.lx?h4LxHtml(g,gi,r):""}</div>`).join("")+`</div>`+(L.gp.some(g=>g.lx)?h4LxCopy(L):"");
+ h+=L.gp.map((g,gi)=>`<div class="card gpb"><h4>${g.h}</h4><div class="fm">${g.f[0]}<small>${g.f[1]}</small></div><p>${g.d}</p><ul>${g.ex.map(e=>`<li onclick="spk(${S(e[0])})" style="cursor:pointer">${Z(e[0],e[1])}<div class="h4vi">${e[2]}</div> 🔊</li>`).join("")}</ul><p class="warn">${g.w}</p>${g.lx?h4LxHtml(g,gi,r):""}</div>`).join("")+`</div><!--TH-->`+(L.gp.some(g=>g.lx)?h4LxCopy(L):"");
  h+=`<div class="card note"><b>Dạng A · Sắp xếp từ thành câu</b> (giống phần 完成句子 của đề HSK 4)<br>Chạm các từ theo đúng thứ tự. Chạm từ đã chọn để bỏ ra.</div>`;
  h+=L.so.map((it,k)=>{const s=H.so[k],ok=s.st===true,bad=s.st===false;return `<div class="card q ${ok?"ok":bad?"no":""}"><b>Câu ${k+1}.</b>
 <div class="slots">${s.ch.map((i,j)=>`<button class="tok" ${ok?"disabled":`onclick="h4SoMv(${k},'c',${j})"`}>${it.t[i]}</button>`).join("")}</div>
@@ -153,9 +153,9 @@ function h4LxCopy(L){const n=L.gp.reduce((s,g)=>s+(g.lx?g.lx.it.length:0),0),d=O
 
 /* ---------- 4. Nghe – Đọc ---------- */
 const h4NdTot=L=>L.n1.length+L.n2.length+(L.d1?L.d1.q.length:0)+L.d2.a.length;
-function h4NdMk(key,ok){h4Save(r=>{r.nd=r.nd||{};if(r.nd[key]==null)r.nd[key]=ok?1:0;const L=HL(),tot=h4NdTot(L),ks=Object.keys(r.nd).filter(k=>!/^d3-/.test(k));
+function h4NdMk(key,ok){h4Save(r=>{r.nd=r.nd||{};const L=HL();if(r.nd[key]==null||(L.v2&&ok))r.nd[key]=ok?1:0;const tot=h4NdTot(L),ks=Object.keys(r.nd).filter(k=>!/^d3-/.test(k));
  if(ks.length>=tot)r.dt=pct(ks.filter(k=>r.nd[k]===1).length,tot)})}
-function h4Nd(L,r){const nd=r.nd||{};let h=`<div class="card note">Phần này luyện mục tiêu 1 và 3: nghe lấy thông tin, đọc hiểu đoạn văn. Các dạng bài giống đề HSK 4 (nghe – ${L.d1?"选词填空 – ":""}sắp xếp đoạn). Điểm tính theo lần làm đầu. Phiên âm mặc định ẩn.</div>
+function h4Nd(L,r){const nd=r.nd||{};let h=`<div class="card note">Phần này luyện mục tiêu 1 và 3: nghe lấy thông tin, đọc hiểu đoạn văn. Các dạng bài giống đề HSK 4 (nghe – ${L.d1?"选词填空 – ":""}sắp xếp đoạn). ${L.v2?"Câu sai thì cuối phần có nút làm lại, làm đúng vẫn được tính điểm.":"Điểm tính theo lần làm đầu."} Phiên âm mặc định ẩn.</div>
 <div>`;
  h+=`<div class="card"><h3>🎧 Nghe 1 · Nghe điền từ còn thiếu</h3><p class="ctx">Bấm nghe (nghe tối đa vài lần), gõ từ còn thiếu bằng chữ Hán hoặc pinyin không dấu.</p>${L.n1.map((x,i)=>{const d=H.n1D[i];
   return `<div class="q ${d==null?"":d?"ok":"no"}" style="padding:10px 0"><b>${i+1}.</b> ${bS(x[0],"🔊 Nghe")} <span class="zh">${x[1]}</span><div class="py h4py">${x[4]}</div><div class="row"><input class="tin" style="max-width:220px" value="${esc(H.n1[i]||"")}" oninput="H.n1[${i}]=this.value" ${d!=null?"disabled":""}>${d==null?`<button class="btn sm" onclick="h4N1(${i})">Kiểm tra</button>`:""}</div>${d==null?"":`<div class="${d?"okt":"bad"}">${d?"✓ Đúng.":"✗ Chưa đúng."} Đáp án: <span class="zh">${x[2]}</span> · <span class="zh">${x[0]}</span></div>${d?"":dfHtml(x[2],x[3],H.n1[i])}`}</div>`}).join("")}</div>`;
@@ -189,6 +189,7 @@ ${H.rpM[k]?`<div class="zh">${h4Tgt(y[1])} ${bS(h4Tgt(y[1]))}</div><div class="p
  :`<div class="dl"><div class="who"><b>${y[0]}</b>${SPN4[y[0]]}</div><div class="bub" onclick="spk(${S(h4Tgt(y[1]))})"><div class="hz">${y[1]} 🔊</div></div></div>`}).join("")}</div>`}).join("");
  const need=h4RpNeed(L),done=need.filter(k=>nk[k]===1).length;
  h+=`<p>Mức 1: đạt ${done}/${need.length} lượt${r.ns!=null?` · Điểm nói: <b>${r.ns}%</b>`:" · Nói đủ các lượt của vai đã chọn để tính điểm"}.</p>`;
+ if(L.v2)return h;/* bài khung mới: mức 2 ở js/h4v2.js */
  const RT=L.retell,T=L.texts[RT.t];
  h+=`<div class="card"><h3>Mức 2 · Kể lại bài khóa ${RT.t+1} (复述)</h3><p class="ctx">Nhìn chuỗi từ khóa, kể lại nội dung bằng lời của em. Không cần thuộc lòng nguyên văn.</p>
 <ol class="h4steps">${RT.steps.map(s=>`<li><span class="zh">${s[0]}</span><small class="h4py">${s[1]}</small></li>`).join("")}</ol>${h4LongUI("rt")}

@@ -285,18 +285,18 @@ ${modeSel}
 <label class="gvck"><input type="checkbox" ${CHG.hide?"checked":""} onchange="CHG.hide=this.checked;chgDraw()"> Ẩn tên (chiếu lên lớp)</label>
 <button class="btn sm" onclick="chgLoad()" ${CHG.busy?"disabled":""}>${CHG.busy?"Đang tải…":"↻ Tải lại"}</button><small class="chsv">${CHG.saving?"Đang lưu…":Object.keys(CHG.q).length?"Chưa lưu…":CHG.saved?"✓ Đã lưu "+chT(CHG.saved).split(" ")[0]:""}</small></div>`;
  /* gộp theo câu + đề: bài đã đổi đề (vd. HSK2 ngữ pháp dạng mới 16/11) thì bài nộp theo đề cũ / đề mới tách thành 2 thẻ, mỗi thẻ hiện đúng đề + đáp án của nó */
- const R=rows.filter(x=>x.lv+"-"+x.b==CHG.bai),qk=x=>x.k+"\u0001"+chgNo(x.de),ks=[...new Set(R.map(qk))].sort((a,b)=>("tqnp".indexOf(a[0])-"tqnp".indexOf(b[0]))||(parseInt(a.slice(1))-parseInt(b.slice(1)))||(chgOld(R.find(x=>qk(x)==a))-chgOld(R.find(x=>qk(x)==b))));
+ const R=rows.filter(x=>x.lv+"-"+x.b==CHG.bai),qk=x=>x.k+"\u0001"+chgNo(x.de),ks=[...new Set(R.map(qk))].sort((a,b)=>("tqnpv".indexOf(a[0])-"tqnpv".indexOf(b[0]))||(parseInt(a.slice(1))-parseInt(b.slice(1)))||(chgOld(R.find(x=>qk(x)==a))-chgOld(R.find(x=>qk(x)==b))));
  h+=`<p class="ctx">Câu giống nhau đã gộp một dòng: bấm một lần là chấm cho cả nhóm. Cô chấm xong, lần sau bạn khác viết giống thế máy tự chấm theo cô. ✓ = đúng (tranh: đúng nội dung + đúng cấu trúc), ½ = gần đúng, ✗ = sai.</p>`;
  let shown=0;
  ks.forEach(q=>{const rk=R.filter(x=>qk(x)==q),f=rk[0],k=f.k,old=chgOld(f),grp={};rk.forEach(x=>{(grp[x.key]=grp[x.key]||[]).push(x)});
   let G=Object.values(grp);if(CHG.mode=="cho")G=G.filter(g=>g.some(x=>pend(x)||CHG.tc[x.sid+"|"+x.k]));if(!G.length)return;shown++;
   G.sort((a,b)=>(b.some(pend)-a.some(pend))||b.length-a.length);
-  h+=`<div class="card chgq"><div class="chgh"><b>${f.d=="tr"?({q:"Câu hỏi ",n:"Nói "})[k[0]]||"Dịch ":"Tranh "}${+k.slice(1)+1}.</b> ${chE(f.de)}${old?` <i class="chold">đề cũ (trước khi cập nhật bài)</i>`:""}</div>
+  h+=`<div class="card chgq"><div class="chgh"><b>${f.d=="tr"?({q:"Câu hỏi ",n:"Nói ",v:"Viết đoạn văn "})[k[0]]||"Dịch ":"Tranh "}${+k.slice(1)+1}.</b> ${chE(f.de)}${old?` <i class="chold">đề cũ (trước khi cập nhật bài)</i>`:""}</div>
 ${f.d=="pc"&&f.img?`<div class="gxpic chsm"><img src="${chE(f.img)}" alt=""></div>`:""}
 <div class="chgref">Đáp án tham khảo: <span class="zh">${chE(f.ref)}</span> <small class="py">${chE(f.rp||"")}</small></div>
 ${G.map(g=>{const x=g[0],ids=g.map(y=>y.sid+"|"+y.k),cg=g.find(y=>y.g!==""&&y.g!=null),gv=cg?+cg.g:null,nx=cg?cg.nx||"":"",p=g.some(pend),mac=g.every(y=>/Máy/.test(y.st));
   const id=chE(JSON.stringify(ids));
-  return `<div class="chgg ${p?"p":gv>=1?"ok":gv>0?"mid":"no"}"><div class="chga"><span class="zh">${chE(x.v)}</span>${!hasHan(x.v)?` <small class="ctx">(pinyin)</small>`:""}
+  return `<div class="chgg ${p?"p":gv>=1?"ok":gv>0?"mid":"no"}"><div class="chga"><span class="zh" style="white-space:pre-line">${chE(x.v)}</span>${!hasHan(x.v)?` <small class="ctx">(pinyin)</small>`:""}
 <div class="chgw">${g.length>1?`<b>${g.length} bạn</b>${CHG.hide?"":": "}`:""}${CHG.hide?"":g.map(y=>chE(y.name||y.code)+(chgLan(y)?` <i class="chlan">lần ${chgLan(y)}</i>`:"")).join(", ")}${CHG.hide&&g.some(chgLan)?` <i class="chlan">có bài làm lại</i>`:""}${mac?` · <i>máy chấm</i>`:""}</div>${CHG.hide?"":chgPrev(g)}</div>
 <div class="chgb">${[[1,"✓"],[0.5,"½"],[0,"✗"]].map(([v,l])=>`<button class="${gv===v?"on":""} g${String(v).replace(".","")}" data-ids="${id}" onclick="chgMark(this,${v})">${l}</button>`).join("")}</div>
 <div class="chgc">${["Sai trật tự từ","Thiếu 了","Sai / thiếu từ","Thiếu ý","Sai ngữ pháp","Đúng nhưng chưa tự nhiên","Sai chữ Hán"].map(c=>`<button class="${nx.split("; ").includes(c)?"on":""}" data-ids="${id}" onclick="chgNx(this,'${c}')">${c}</button>`).join("")}

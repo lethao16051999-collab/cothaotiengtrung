@@ -41,7 +41,7 @@ function bcTitle(les){if(!les)return"";const T=((typeof LTS!="undefined"&&LTS[le
 function bcParts(lv,b){if(lv==7)return[["rd","Luyện đọc"],["fc","Từ vựng"],["gp","Dịch (cô chấm)"],["test","Đề TOCFL"]];if(typeof NB_P12=="undefined"||typeof LDS=="undefined")return null;
  if(typeof napOk=="function"&&!napOk(lv)){if(!BC["nap"+lv]){BC["nap"+lv]=1;napLv(lv).then(()=>{GV.tab=="bc"&&gvDraw()},()=>{})}return null}
  const L=(LDS[lv]||{})[b];if(!L)return null;
- return(lv>=4&&lv!=6?NB_P45:NB_P12).filter(p=>p[0]!="test"||(L.tsort&&L.tlis)).filter(p=>p[0]!="rd"||(L.texts&&L.texts.length)).map(p=>[p[0],p[2]])}
+ return(lv>=4&&lv!=6?NB_P45:NB_P12).filter(p=>p[0]!="test"||(L.tsort&&L.tlis)).filter(p=>p[0]!="rd"||(L.texts&&L.texts.length&&(lv<4||lv==6||L.v2))).map(p=>[p[0],p[2]])}
 
 /* số liệu một học viên trong tuần */
 function bcStu(h,W,les,cls,ses){const D=GV.data,inW=t=>t>=W.s&&t<W.e;

@@ -5,11 +5,7 @@ goals:[
  {zh:"能够听懂并交流办理入学手续和申请奖学金的信息。",vi:"Nghe hiểu và trao đổi được thông tin về thủ tục nhập học, xin học bổng."},
  {zh:"能够口头或书面表达专业选择理由及未来职业发展方向。",vi:"Nói hoặc viết được lý do chọn chuyên ngành và hướng phát triển nghề nghiệp sau này."},
  {zh:"了解外国学生在中国大学的学习和生活情况。",vi:"Hiểu được việc học tập và sinh hoạt của du học sinh ở trường đại học Trung Quốc."}],
-warm:{
- pic:[["🪪","证件"],["🎓","博士"],["🍱","食堂"],["📁","材料"],["👩‍🏫","教师"],["💪","加油"]],
- opts:["证件|zhèngjiàn","博士|bóshì","食堂|shítáng","材料|cáiliào","教师|jiàoshī","加油|jiāyóu"],
- q:[["到中国留学，需要准备什么证件和材料？","Đi du học Trung Quốc cần chuẩn bị giấy tờ và hồ sơ gì?","到中国留学，需要准备护照、签证、入学通知书，还有申请材料。"],
-    ["你打算学习什么专业？为什么？","Em định học chuyên ngành gì? Vì sao?","我打算学习国际贸易专业，因为我对经济很感兴趣，将来想在国际公司工作。"]]},
+v2:1, /* khung mới 22/12/2026 (js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["签证","qiānzhèng","dt.","thị thực, visa",0,["办签证|bàn qiānzhèng","申请签证|shēnqǐng qiānzhèng"],"thiêm chứng",""],
 ["入学","rùxué","đgt.","nhập học",0,["入学通知书|rùxué tōngzhīshū","入学手续|rùxué shǒuxù"],"nhập học",""],
@@ -161,17 +157,27 @@ d2:{ /* chọn vế câu hoàn thành đoạn văn (sách) */
 /* ===== Nói ===== */
 rp:[0,1], /* đóng vai bài khóa 1, 2 */
 roles:[["老师","白家月"],["陈天中","白家月"]],
-retell:{t:2,steps:[["随着……的发展","suízhe……de fāzhǎn"],["越来越多的外国学生","yuè lái yuè duō de wàiguó xuésheng"],["先上一年的中文课程","xiān shàng yì nián de Zhōngwén kèchéng"],["根据兴趣和需要选择专业","gēnjù xìngqù hé xūyào xuǎnzé zhuānyè"],["除了本科，还可以读硕士、博士","chúle běnkē, hái kěyǐ dú shuòshì, bóshì"],["一起学习、做研究、参加活动","yìqǐ xuéxí, zuò yánjiū, cānjiā huódòng"],["通过交流，更快地适应","tōngguò jiāoliú, gèng kuài de shìyìng"]],
- kw:[["随着","suizhe"],["发展","fazhan"],["课程","kecheng"],["专业","zhuanye"],["本科","benke"],["硕士","shuoshi"],["博士","boshi"],["研究","yanjiu"],["活动","huodong"],["交流","jiaoliu"],["适应","shiying"]]},
-talk:{title:"我为什么选这个专业？我将来想做什么？",vi:"Em chọn chuyên ngành gì, vì sao, và sau này muốn làm gì? Nói khoảng 1 phút.",
- out:[["我想学的专业是……","Chuyên ngành em muốn học"],["一方面……，另一方面……","Hai lý do chọn ngành"],["要是……，就……","Nếu (xin được học bổng / học tốt…) thì…"],["将来我想当 / 成为……","Dự định nghề nghiệp sau này"]],
- req:[["一方面……另一方面",[["一方面","yifangmian"],["另一方面","lingyifangmian"]]],["要是……就",[["要是","yaoshi"],["就","jiu"]]],["将来",[["将来","jianglai"]]],["当 / 成为",[["成为","chengwei"]],[["当","dang"]]],["专业",[["专业","zhuanye"]]]],
- m:["我打算来中国读国际中文教育专业。我选择这个专业，一方面是因为我很喜欢中文，另一方面是因为越南需要很多中文老师。要是能申请到奖学金，我就能减轻家里的经济压力。将来，我想成为一名中文教师。","Wǒ dǎsuàn lái Zhōngguó dú guójì Zhōngwén jiàoyù zhuānyè. Wǒ xuǎnzé zhège zhuānyè, yì fāngmiàn shì yīnwèi wǒ hěn xǐhuan Zhōngwén, lìng yì fāngmiàn shì yīnwèi Yuènán xūyào hěn duō Zhōngwén lǎoshī. Yàoshi néng shēnqǐng dào jiǎngxuéjīn, wǒ jiù néng jiǎnqīng jiā li de jīngjì yālì. Jiānglái, wǒ xiǎng chéngwéi yì míng Zhōngwén jiàoshī.","Em định sang Trung Quốc học chuyên ngành Giáo dục Hán ngữ quốc tế. Em chọn ngành này, một mặt vì em rất thích tiếng Trung, mặt khác vì Việt Nam cần nhiều giáo viên tiếng Trung. Nếu xin được học bổng, em sẽ giảm được áp lực tài chính cho gia đình. Sau này em muốn trở thành giáo viên tiếng Trung."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我为什么选这个专业？我将来想做什么？). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我为什么选这个专业？我将来想做什么？",tp:"Wǒ wèi shénme xuǎn zhège zhuānyè? Wǒ jiānglái xiǎng zuò shénme?",vi:"Vì sao em chọn chuyên ngành này? Sau này em muốn làm gì?",
+ g:[["Chọn ngành",0,4],["Hồ sơ và học bổng",4,7],["Cuộc sống du học và dự định",7,12]],
+ q:[
+ ["Em định sang Trung Quốc du học, học chuyên ngành Giáo dục Hán ngữ quốc tế.","我打算去中国留学，读国际中文教育专业。","Wǒ dǎsuàn qù Zhōngguó liúxué, dú guójì Zhōngwén jiàoyù zhuānyè.",["打算|dǎsuàn","国际中文教育|guójì Zhōngwén jiàoyù"],["我打算来中国留学，读国际中文教育专业。","我打算去中国留学，学国际中文教育专业。"]],
+ ["Em chọn chuyên ngành này, một mặt là vì em thích tiếng Trung.","我选择这个专业，一方面是因为我喜欢中文。","Wǒ xuǎnzé zhège zhuānyè, yì fāngmiàn shì yīnwèi wǒ xǐhuan Zhōngwén.",["选择|xuǎnzé","一方面|yì fāngmiàn"],[]],
+ ["Mặt khác, cũng là vì Việt Nam rất cần giáo viên tiếng Trung.","另一方面，也是因为越南很需要中文老师。","Lìng yì fāngmiàn, yě shì yīnwèi Yuènán hěn xūyào Zhōngwén lǎoshī.",["另一方面|lìng yì fāngmiàn","需要|xūyào"],["另一方面，也是因为越南很需要中文教师。"]],
+ ["Cùng với sự phát triển của hai nước, người học tiếng Trung ngày càng nhiều.","随着两国的发展，学中文的人越来越多。","Suízhe liǎng guó de fāzhǎn, xué Zhōngwén de rén yuè lái yuè duō.",["随着|suízhe","越来越|yuè lái yuè"],["随着两国的发展，学习中文的人越来越多。"]],
+ ["Em đã chuẩn bị xong hộ chiếu, ảnh và hồ sơ xin học.","我已经准备好了护照、照片和申请材料。","Wǒ yǐjīng zhǔnbèi hǎo le hùzhào, zhàopiàn hé shēnqǐng cáiliào.",["准备好|zhǔnbèi hǎo","申请材料|shēnqǐng cáiliào"],[]],
+ ["Em nghe nói sinh viên thể hiện tốt có cơ hội giành được học bổng.","我听说表现好的学生有机会获得奖学金。","Wǒ tīngshuō biǎoxiàn hǎo de xuésheng yǒu jīhuì huòdé jiǎngxuéjīn.",["表现好|biǎoxiàn hǎo","获得|huòdé"],[]],
+ ["Nếu xin được học bổng thì có thể giảm bớt áp lực tài chính.","要是申请到奖学金，就能减轻经济压力。","Yàoshi shēnqǐng dào jiǎngxuéjīn, jiù néng jiǎnqīng jīngjì yālì.",["要是……就……|yàoshi……jiù……","减轻|jiǎnqīng"],["要是能申请到奖学金，就能减轻经济压力。"]],
+ ["Sau khi đến Trung Quốc, em muốn học khóa tiếng Trung một năm trước.","到中国以后，我想先上一年的中文课程。","Dào Zhōngguó yǐhòu, wǒ xiǎng xiān shàng yì nián de Zhōngwén kèchéng.",["先|xiān","课程|kèchéng"],["来中国以后，我想先上一年的中文课程。"]],
+ ["Em muốn tham gia hoạt động của trường, giao lưu nhiều với sinh viên Trung Quốc.","我想参加校园活动，和中国学生多交流。","Wǒ xiǎng cānjiā xiàoyuán huódòng, hé Zhōngguó xuésheng duō jiāoliú.",["校园活动|xiàoyuán huódòng","交流|jiāoliú"],["我想参加校园活动，多和中国学生交流。"]],
+ ["Thông qua giao lưu, em có thể thích nghi nhanh hơn với cuộc sống ở đó.","通过交流，我能更快地适应那里的生活。","Tōngguò jiāoliú, wǒ néng gèng kuài de shìyìng nàli de shēnghuó.",["通过|tōngguò","适应|shìyìng"],["通过交流，我能更快地适应那儿的生活。"]],
+ ["Có bất cứ vấn đề gì, em đều có thể đi hỏi thầy cô và bạn học.","有任何问题，我都可以去问老师和同学。","Yǒu rènhé wèntí, wǒ dōu kěyǐ qù wèn lǎoshī hé tóngxué.",["任何……都|rènhé…… dōu"],["有任何问题，我都可以问老师和同学。"]],
+ ["Sau khi tốt nghiệp đại học, em muốn trở thành một giáo viên tiếng Trung.","大学毕业以后，我想成为一名中文教师。","Dàxué bìyè yǐhòu, wǒ xiǎng chéngwéi yì míng Zhōngwén jiàoshī.",["毕业|bìyè","成为|chéngwéi"],["大学毕业以后，我想成为一名中文老师。"]]]},
 /* ===== Viết ===== */
-v1:[ /* 看图，用词语造句 — tranh tạm bằng biểu tượng, sẽ thay tranh sách khi cô gửi */
- {w:"申请",py:"shēnqǐng",ic:"📝🎓",sc:"Một bạn sinh viên đang điền đơn xin học bổng.",r:["她正在申请奖学金。","他想申请去中国留学的奖学金。"]},
- {w:"通知",py:"tōngzhī",ic:"📩😄",sc:"Một bạn vui mừng nhận được giấy báo nhập học.",r:["他收到了大学的入学通知书，高兴极了。","老师通知我们下周一开始上课。"]},
- {w:"压力",py:"yālì",ic:"📚😩",sc:"Một bạn ôn thi đến khuya, trông rất mệt.",r:["快考试了，她的学习压力很大。","要是压力太大，就出去走走吧。"]}],
+v1:[ /* 看图，用词语造句 · ảnh Unsplash (Leon Seibert, Vitaly Gariev, Borja Verbena) · r = câu tham khảo [câu, pinyin] */
+ {w:"申请",py:"shēnqǐng",img:"img/gx/h4b1v1.webp",sc:"Một người đang điền vào tờ đơn.",r:[["她正在准备申请奖学金的材料。","Tā zhèngzài zhǔnbèi shēnqǐng jiǎngxuéjīn de cáiliào."]]},
+ {w:"通知",py:"tōngzhī",img:"img/gx/h4b1v2.webp",sc:"Một bạn đọc tờ giấy vừa nhận được, trông rất vui.",r:[["她收到了大学的入学通知书，高兴极了。","Tā shōudào le dàxué de rùxué tōngzhīshū, gāoxìng jí le."]]},
+ {w:"压力",py:"yālì",img:"img/gx/h4b1v3.webp",sc:"Khuya rồi, một bạn vẫn ngồi học, hai tay ôm đầu.",r:[["快考试了，他的学习压力很大。","Kuài kǎoshì le, tā de xuéxí yālì hěn dà."]]}],
 para:{title:"我想学的专业和将来的打算",vi:"Viết đoạn văn 80–100 chữ về chuyên ngành em muốn học (hoặc đang học), lý do chọn ngành và dự định sau này.",min:80,
  req:[["一方面……另一方面……",[["一方面"],["另一方面"]]],["要是……就……",[["要是"],["就"]]],["将来",[["将来"]]],["当 / 成为",[["成为"]],[["当"]]],["随着 (nếu dùng được thì tốt)",[["随着"]]]],
  self:["Câu đầu nói rõ chuyên ngành.","Có ít nhất 2 lý do, nối bằng 一方面……另一方面……","就 đứng sau chủ ngữ của vế sau.","Không viết ✗ 任何的 / ✗ 随着 + danh từ không có thay đổi.","Đã đọc lại một lượt, sửa lỗi chữ."],

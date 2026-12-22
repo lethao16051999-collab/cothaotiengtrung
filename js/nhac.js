@@ -6,7 +6,7 @@
    Nạp SAU js/home.js. Cần js/track.js (trkPost, TRKME, trkIn). ===== */
 let NB={st:null,hide:false,busy:false};
 const NB_P12=[["rd","bk","Luyện đọc bài khóa"],["fc","fc","Flashcard"],["gp","gp","Ngữ pháp · Mẫu câu"],["dt","dt","Nghe chép"],["ns","ns","Luyện nói"],["test","ts","Test nhanh"]];
-const NB_P45=[["fc","tv","Khởi động · Từ vựng"],["gp","gp","Ngữ pháp"],["dt","nd","Nghe – Đọc"],["ns","ns","Nói"],["vt","vt","Viết"]];
+const NB_P45=[["fc","tv","Từ vựng"],["rd","bk","Luyện đọc bài khóa"],["gp","gp","Ngữ pháp"],["dt","nd","Nghe – Đọc"],["ns","ns","Nói"],["vt","vt","Viết"]];
 const NB_OK=80;
 const nbE=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const nbLvN=l=>typeof lvN=="function"?lvN(l):"HSK "+l;
@@ -32,7 +32,7 @@ function nbInfo(){const s=NB.st;if(!trkIn()||!s||!s.lesson)return null;
  const lv=+s.lesson.lv,b=+s.lesson.b;
  if(typeof napOk=="function"&&!napOk(lv)){napLv(lv).then(nbDraw,()=>{});return null}
  const L=(LDS[lv]||{})[b];if(!L)return null;
- const r=nbProg(lv,b),P=(lv>=4?NB_P45:NB_P12).filter(p=>p[0]!="test"||(L.tsort&&L.tlis)).filter(p=>p[0]!="rd"||(L.texts&&L.texts.length));
+ const r=nbProg(lv,b),P=(lv>=4?NB_P45:NB_P12).filter(p=>p[0]!="test"||(L.tsort&&L.tlis)).filter(p=>p[0]!="rd"||(L.texts&&L.texts.length&&(lv<4||lv==6||L.v2)));
  const parts=P.map(p=>({k:p[0],tab:p[1],n:p[2],v:r[p[0]]!=null?Math.round(r[p[0]]):null}));
  parts.forEach(p=>p.st=p.v==null?"no":p.v>=NB_OK?"ok":"low");
  const todo=parts.filter(p=>p.st!="ok"),T=(LTS[lv]||[])[b-1];
