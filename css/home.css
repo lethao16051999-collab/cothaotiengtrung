@@ -117,3 +117,7 @@
 @keyframes tsDot{0%{box-shadow:0 0 0 0 rgba(224,35,61,.7)}100%{box-shadow:0 0 0 10px rgba(224,35,61,0)}}
 @media(max-width:860px){.h2-ts{margin:0 auto 22px}.h2-ts-l{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.h2-ts-h,.h2-ts-h i{animation:none}}
+
+/* ===== Ảnh cô đội mũ Noel (22/12/2026): ảnh cao hơn 132px phần mũ, giữ nguyên cỡ người ===== */
+.h2-r img.noel{max-height:min(642px,84.9vh)}
+@media(max-width:860px){.h2-r:has(img.noel){height:390px}.h2-r img.noel{max-height:390px}}
