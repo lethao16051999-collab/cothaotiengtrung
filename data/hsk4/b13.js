@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 13: 美好的日子 (新HSK教程4下, sách tr.25–36 = PDF tr.29–40) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b13w1-6.webp, h4b13v1-3.webp
+ Khung mới 24/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b13u1-3.webp (Unsplash)
  Có đủ 3 tính năng: cz (选词填空, nhóm 1–2 sách 6 từ), gp[i].lx (练一练), nv (任务活动: 小组讨论 + 写作). */
-var _h4b13i=(f,h)=>`<img src="img/gx/h4b13${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[13]={t:"美好的日子",tp:"Měihǎo de rìzi",vi:"Những ngày tươi đẹp",
 goals:[
  {zh:"能够听懂并交流节日生活方面的话题。",py:"Nénggòu tīngdǒng bìng jiāoliú jiérì shēnghuó fāngmiàn de huàtí.",vi:"Nghe hiểu và trao đổi được về chủ đề cuộc sống ngày lễ Tết."},
  {zh:"能够口头或书面表达节日特点、节日活动等内容。",py:"Nénggòu kǒutóu huò shūmiàn biǎodá jiérì tèdiǎn, jiérì huódòng děng nèiróng.",vi:"Nói hoặc viết được về đặc điểm, hoạt động của ngày lễ Tết."},
  {zh:"了解中国人特别重视传统节日背后的文化内涵。",py:"Liǎojiě Zhōngguórén tèbié zhòngshì chuántǒng jiérì bèihòu de wénhuà nèihán.",vi:"Hiểu ý nghĩa văn hóa khiến người Trung Quốc đặc biệt coi trọng các ngày lễ truyền thống."}],
-warm:{
- pic:[[_h4b13i("w1"),"喊"],[_h4b13i("w2"),"兄弟"],[_h4b13i("w3"),"树林"],[_h4b13i("w4"),"葡萄"],[_h4b13i("w5"),"月饼"],[_h4b13i("w6"),"老虎"]],
- opts:["兄弟|xiōngdì","老虎|lǎohǔ","树林|shùlín","葡萄|pútao","月饼|yuèbing","喊|hǎn"],
- q:[["你的国家有哪些重要节日？这些节日到来时人们会吃什么美食？","Nước em có những ngày lễ quan trọng nào? Khi những ngày lễ ấy đến, mọi người ăn món gì?","越南最重要的节日是春节，春节的时候人们会吃粽子，我们叫“bánh chưng”。中秋节的时候，孩子们会吃月饼，晚上还会出去看灯。"],
-    ["你和兄弟姐妹或者好朋友节假日在一起时都会做些什么？","Ngày lễ, ngày nghỉ, em và anh chị em hoặc bạn thân thường cùng làm gì?","节假日的时候，我和哥哥常常一起回老家看爷爷奶奶，有时候也和好朋友一起去看电影、吃好吃的。"]]},
+v2:1, /* khung mới như Bài 1 (24/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["熊","xióng","dt.","con gấu",0,["熊和老虎|xióng hé lǎohǔ","大熊猫|dàxióngmāo"],"hùng",""],
 ["老虎","lǎohǔ","dt.","con hổ",0,["一只老虎|yì zhī lǎohǔ"],"lão hổ","Lượng từ: 只. 老 ở đây không có nghĩa “già”."],
@@ -216,20 +211,27 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.35) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["刘小明","王一雪","刘明"],["白家月","安妮","王一飞","杨同乐","陈天中"]],
-retell:{t:2,steps:[["中秋节时中国人一般都……。但是有些人由于……，不能回家，只能一个人……过节。","Zhōngqiūjié shí Zhōngguórén yìbān dōu ……. Dànshì yǒuxiē rén yóuyú ……, bù néng huí jiā, zhǐ néng yí ge rén …… guò jié."],["周力就是……。他是……，今年中秋假期，要负责……。","Zhōu Lì jiù shì ……. Tā shì ……, jīnnián Zhōngqiū jiàqī, yào fùzé ……."],["周力的父母知道周力……后，就决定来一次……。","Zhōu Lì de fùmǔ zhīdào Zhōu Lì …… hòu, jiù juédìng lái yí cì ……."],["早上五点左右他们就……，大约七点就来到了……。","Zǎoshang wǔ diǎn zuǒyòu tāmen jiù ……, dàyuē qī diǎn jiù láidàole ……."],["在儿子家，他们做了一桌……，有……等等，还有……。周力下班回家，看到……，他感觉特别幸福。","Zài érzi jiā, tāmen zuòle yì zhuō ……, yǒu …… děngděng, hái yǒu ……. Zhōu Lì xiàbān huí jiā, kàndào ……, tā gǎnjué tèbié xìngfú."],["这个中秋节，地点……，但……。","Zhège Zhōngqiūjié, dìdiǎn ……, dàn ……."]],
- kw:[["中秋节","zhongqiujie"],["工作需要","gongzuoxuyao"],["之中","zhizhong"],["铁路","tielu"],["人员","renyuan"],["反向团圆","fanxiangtuanyuan"],["左右","zuoyou"],["大约","dayue"],["高铁","gaotie"],["烤肉","kaorou"],["西红柿","xihongshi"],["出现","chuxian"],["幸福","xingfu"]]},
-talk:{title:"我最喜欢的节日",vi:"Giới thiệu ngày lễ em thích nhất: đó là ngày gì, mọi người làm gì, ăn gì, vì sao em thích. Nói khoảng 1 phút.",
- out:[["我最喜欢的节日是……","Ngày lễ em thích nhất"],["作为……，……对我们来说有着……的意义","Ý nghĩa của ngày lễ"],["……到来时，人们会……","Mọi người làm gì, ăn gì"],["每当回忆起……，我……","Một kỷ niệm của em"]],
- req:[["作为",[["作为","zuowei"]]],["大约 / 左右",[["大约","dayue"]],[["左右","zuoyou"]]],["一……比一……",[["比一","biyi"]]],["怎么都 / 也 + 不 / 没",[["怎么都","zenmedou"]],[["怎么也","zenmeye"]]],["传统 / 意义 / 团圆 / 美食",[["传统","chuantong"]],[["意义","yiyi"]],[["团圆","tuanyuan"]],[["美食","meishi"]]]],
- m:["我最喜欢的节日是越南的春节。作为越南最重要的传统节日，春节对我们来说有着特别的意义，是一家人团圆的日子。春节到来时，不管在哪儿工作，大家都想回家过年。春节前，我们要打扫卫生，还要准备各种美食，最有名的是“bánh chưng”。除夕晚上，一家人一边吃年夜饭，一边聊天儿，大约十二点，大家互相祝新年快乐。这几年，我们家过年一年比一年热闹。每当回忆起童年，我最美好的记忆也都发生在过年时。小时候，我和哥哥大年初一早上六点左右就起床，穿上新衣服去给爷爷奶奶拜年。那种幸福的感觉，我怎么也忘不了。",
-    "Wǒ zuì xǐhuan de jiérì shì Yuènán de Chūnjié. Zuòwéi Yuènán zuì zhòngyào de chuántǒng jiérì, Chūnjié duì wǒmen lái shuō yǒuzhe tèbié de yìyì, shì yì jiā rén tuányuán de rìzi. Chūnjié dàolái shí, bùguǎn zài nǎr gōngzuò, dàjiā dōu xiǎng huí jiā guònián. Chūnjié qián, wǒmen yào dǎsǎo wèishēng, hái yào zhǔnbèi gèzhǒng měishí, zuì yǒumíng de shì “bánh chưng”. Chúxī wǎnshang, yì jiā rén yìbiān chī niányèfàn, yìbiān liáotiānr, dàyuē shí'èr diǎn, dàjiā hùxiāng zhù xīnnián kuàilè. Zhè jǐ nián, wǒmen jiā guònián yì nián bǐ yì nián rènao. Měi dāng huíyì qǐ tóngnián, wǒ zuì měihǎo de jìyì yě dōu fāshēng zài guònián shí. Xiǎoshíhou, wǒ hé gēge dànián chūyī zǎoshang liù diǎn zuǒyòu jiù qǐchuáng, chuānshang xīn yīfu qù gěi yéye nǎinai bàinián. Nà zhǒng xìngfú de gǎnjué, wǒ zěnme yě wàng bu liǎo.",
-    "Ngày lễ em thích nhất là Tết Nguyên đán của Việt Nam. Là ngày lễ truyền thống quan trọng nhất của Việt Nam, Tết có ý nghĩa đặc biệt với chúng em, là ngày cả nhà đoàn tụ. Khi Tết đến, dù làm việc ở đâu, mọi người đều muốn về nhà ăn Tết. Trước Tết, chúng em phải dọn dẹp nhà cửa, còn chuẩn bị đủ loại món ngon, nổi tiếng nhất là bánh chưng. Đêm giao thừa, cả nhà vừa ăn cơm tất niên vừa trò chuyện, khoảng mười hai giờ, mọi người chúc nhau năm mới vui vẻ. Mấy năm nay, nhà em ăn Tết năm sau vui hơn năm trước. Mỗi khi nhớ lại tuổi thơ, những ký ức đẹp nhất của em cũng đều diễn ra vào dịp Tết. Hồi nhỏ, sáng mùng một em và anh trai dậy khoảng sáu giờ, mặc quần áo mới đi chúc Tết ông bà. Cảm giác hạnh phúc ấy, em thế nào cũng không quên được."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我最喜欢的节日). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我最喜欢的节日",tp:"Wǒ zuì xǐhuan de jiérì",vi:"Ngày lễ em thích nhất",
+ g:[["Giới thiệu ngày lễ", 0, 3], ["Trước Tết và đêm giao thừa", 3, 6], ["Sáng mùng một", 6, 9], ["Kỷ niệm của em", 9, 12]],
+ q:[
+ ["Ngày lễ em thích nhất là Tết Nguyên đán của Việt Nam.", "我最喜欢的节日是越南的春节。", "Wǒ zuì xǐhuan de jiérì shì Yuènán de Chūnjié.", ["节日|jiérì", "春节|Chūnjié"], ["越南的春节是我最喜欢的节日。"]],
+ ["Là ngày lễ truyền thống, Tết có ý nghĩa đặc biệt.", "作为传统节日，春节有着特别的意义。", "Zuòwéi chuántǒng jiérì, Chūnjié yǒuzhe tèbié de yìyì.", ["作为|zuòwéi", "传统|chuántǒng", "有着……意义|yǒuzhe…… yìyì"], ["作为传统节日，春节有特别的意义。"]],
+ ["Khi Tết đến, mọi người đều muốn về nhà ăn Tết.", "春节到来时，大家都想回家过年。", "Chūnjié dàolái shí, dàjiā dōu xiǎng huí jiā guònián.", ["到来|dàolái", "过年|guònián"], ["春节到来的时候，大家都想回家过年。", "春节到来时，人们都想回家过年。"]],
+ ["Trước Tết, chúng em phải dọn dẹp vệ sinh, chuẩn bị món ngon.", "春节前，我们要打扫卫生、准备美食。", "Chūnjié qián, wǒmen yào dǎsǎo wèishēng, zhǔnbèi měishí.", ["打扫卫生|dǎsǎo wèishēng", "美食|měishí"], ["春节前，我们要打扫卫生，还要准备美食。"]],
+ ["Tối giao thừa, cả nhà vừa ăn cơm vừa trò chuyện.", "除夕晚上，一家人一边吃饭一边聊天儿。", "Chúxī wǎnshang, yì jiā rén yìbiān chī fàn yìbiān liáotiānr.", ["除夕|Chúxī", "一边……一边……|yìbiān…… yìbiān……"], ["除夕晚上，一家人一边吃年夜饭一边聊天儿。"]],
+ ["Khoảng mười hai giờ, mọi người chúc nhau năm mới vui vẻ.", "大约十二点，大家互相祝新年快乐。", "Dàyuē shí'èr diǎn, dàjiā hùxiāng zhù xīnnián kuàilè.", ["大约|dàyuē", "互相|hùxiāng", "祝|zhù"], ["十二点左右，大家互相祝新年快乐。"]],
+ ["Hôm sau, khoảng sáu giờ sáng, em đã dậy rồi.", "第二天早上六点左右，我就起床了。", "Dì-èr tiān zǎoshang liù diǎn zuǒyòu, wǒ jiù qǐchuáng le.", ["左右|zuǒyòu", "就……了|jiù…… le"], ["第二天早上大约六点，我就起床了。"]],
+ ["Em mặc quần áo mới, đi thăm ông bà.", "我穿上新衣服，去看爷爷奶奶。", "Wǒ chuānshang xīn yīfu, qù kàn yéye nǎinai.", ["穿上|chuānshang", "爷爷奶奶|yéye nǎinai"], ["我穿上新衣服去看爷爷奶奶。", "我穿着新衣服去看爷爷奶奶。"]],
+ ["Mấy năm nay, nhà em ăn Tết năm sau náo nhiệt hơn năm trước.", "这几年，我们家过年一年比一年热闹。", "Zhè jǐ nián, wǒmen jiā guònián yì nián bǐ yì nián rènao.", ["一年比一年|yì nián bǐ yì nián", "热闹|rènao"], ["这几年，我家过年一年比一年热闹。"]],
+ ["Mỗi khi nhớ lại tuổi thơ, em đều nhớ đến Tết.", "每当回忆起童年，我都会想起春节。", "Měi dāng huíyì qǐ tóngnián, wǒ dōu huì xiǎngqǐ Chūnjié.", ["每当|měi dāng", "回忆起|huíyì qǐ", "童年|tóngnián"], ["每当回忆起童年，我都想起春节。"]],
+ ["Cảm giác hạnh phúc ấy, em thế nào cũng không quên được.", "那种幸福的感觉，我怎么也忘不了。", "Nà zhǒng xìngfú de gǎnjué, wǒ zěnme yě wàng bu liǎo.", ["感觉|gǎnjué", "怎么也……不……|zěnme yě…… bù……"], ["那种幸福的感觉，我怎么都忘不了。"]],
+ ["Vì vậy, Tết vẫn là ngày lễ em thích nhất.", "所以，春节仍然是我最喜欢的节日。", "Suǒyǐ, Chūnjié réngrán shì wǒ zuì xǐhuan de jiérì.", ["仍然|réngrán"], ["所以，春节还是我最喜欢的节日。"]]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về đặc điểm và hoạt động của ngày lễ Tết.",
-v1:[ /* 看图，用词造句 (sách tr.36) */
- {w:"剧院",py:"jùyuàn",ic:_h4b13i("v1",120),sc:"Sân khấu nhà hát lớn, dàn nhạc đang biểu diễn.",r:["今天晚上剧院里有一场音乐会，来了很多人。","中秋节时，剧院会举办很多演出活动。"]},
- {w:"景区",py:"jǐngqū",ic:_h4b13i("v2",120),sc:"Vạn Lý Trường Thành uốn lượn trên núi, mây trắng phủ quanh.",r:["长城是北京最有名的景区之一。","这个景区真大、真美，一天都看不完。"]},
- {w:"节假日",py:"jiéjiàrì",ic:_h4b13i("v3",120),sc:"Cả gia đình đi dạo trên phố treo đầy đèn lồng đỏ.",r:["节假日的时候，街道上到处都是人。","每到节假日，我们一家人都会出去走走。"]}],
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Manuel Nägeli, William Olivieri, Norbert Braun) · r = câu tham khảo [câu, pinyin] */
+ {w:"剧院",py:"jùyuàn",img:"img/gx/h4b13u1.webp",sc:"Nhà hát đông khán giả, dàn nhạc đang biểu diễn trên sân khấu.",r:[["今天晚上，剧院里有一场精彩的演出。","Jīntiān wǎnshang, jùyuàn li yǒu yì chǎng jīngcǎi de yǎnchū."]]},
+ {w:"景区",py:"jǐngqū",img:"img/gx/h4b13u2.webp",sc:"Vạn Lý Trường Thành uốn lượn trên núi xanh.",r:[["长城是北京最有名的景区之一。","Chángchéng shì Běijīng zuì yǒumíng de jǐngqū zhī yī."]]},
+ {w:"节假日",py:"jiéjiàrì",img:"img/gx/h4b13u3.webp",sc:"Phố treo đèn lồng đỏ, rất đông người đi chơi tối.",r:[["节假日的时候，街道上到处都是人。","Jiéjiàrì de shíhou, jiēdào shang dàochù dōu shì rén."]]}],
 para:{title:"我最喜欢过的节日",vi:"Ở nước em, em thích đón ngày lễ nào nhất? Viết một đoạn văn kể câu chuyện đã xảy ra khi đón lễ, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
  req:[["作为",[["作为"]]],["大约 / 左右",[["大约"]],[["左右"]]],["一……比一……",[["比一"]]],["怎么都 / 也 + 不 / 没",[["怎么都"]],[["怎么也"]]],["回忆 / 童年 / 团圆 / 传统 (nếu dùng được)",[["回忆"]],[["童年"]],[["团圆"]],[["传统"]]]],
  self:["Câu đầu giới thiệu ngày lễ em thích nhất.","Giới thiệu ngắn: ngày lễ vào lúc nào, mọi người thường làm gì, ăn gì.","Kể một câu chuyện cụ thể đã xảy ra vào dịp lễ đó (thời gian, ai, chuyện gì).","Câu kết: cảm nghĩ của em, vì sao câu chuyện đáng nhớ.","Đã đủ 140 chữ, đọc lại một lượt, sửa lỗi chữ."],

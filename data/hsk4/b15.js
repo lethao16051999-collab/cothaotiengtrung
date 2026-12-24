@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 15: 我去应聘了 (quyển 4下, sách tr.50–61 = PDF tr.54–65) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b15w1-6.webp, h4b15v1-3.webp
+ Khung mới 24/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b15u1-3.webp (Unsplash)
  Có đủ 3 tính năng như Bài 3–10: cz (选词填空 đục lỗ), gp[i].lx (练一练), nv (任务活动: 角色扮演 + 写作). */
-var _h4b15i=(f,h)=>`<img src="img/gx/h4b15${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[15]={t:"我去应聘了",tp:"Wǒ qù yìngpìn le",vi:"Tôi đi ứng tuyển rồi",
 goals:[
  {zh:"能够听懂并交流应聘、面试、实习等信息。",py:"Nénggòu tīngdǒng bìng jiāoliú yìngpìn, miànshì, shíxí děng xìnxī.",vi:"Nghe hiểu và trao đổi được thông tin về ứng tuyển, phỏng vấn, thực tập."},
  {zh:"能够口头或书面表达求职经历。",py:"Nénggòu kǒutóu huò shūmiàn biǎodá qiúzhí jīnglì.",vi:"Nói hoặc viết được về trải nghiệm tìm việc."},
  {zh:"了解中国大学生的实习情况及意义。",py:"Liǎojiě Zhōngguó dàxuéshēng de shíxí qíngkuàng jí yìyì.",vi:"Tìm hiểu tình hình và ý nghĩa của việc thực tập đối với sinh viên Trung Quốc."}],
-warm:{
- pic:[[_h4b15i("w1"),"理发"],[_h4b15i("w2"),"工厂"],[_h4b15i("w3"),"短信"],[_h4b15i("w4"),"镜子"],[_h4b15i("w5"),"面试"],[_h4b15i("w6"),"毕业生"]],
- opts:["工厂|gōngchǎng","镜子|jìngzi","理发|lǐfà","面试|miànshì","短信|duǎnxìn","毕业生|bìyèshēng"],
- q:[["你以前实习过吗？是在哪儿实习的？","Trước đây em đã từng thực tập chưa? Thực tập ở đâu?","实习过。去年暑假，我在河内一家中国公司实习了两个月，主要帮同事翻译文件。"],
-    ["你觉得面试的时候需要注意哪些方面？","Em thấy khi phỏng vấn cần chú ý những mặt nào?","我觉得面试的时候要穿正式一点儿的衣服，不能迟到，回答问题的时候要放松，说话要清楚。"]]},
+v2:1, /* khung mới như Bài 1 (24/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["期中","qīzhōng","dt.","giữa kỳ",0,["期中考试|qīzhōng kǎoshì"],"kỳ trung","期末 qīmò = cuối kỳ."],
 ["医药","yīyào","dt.","y dược, thuốc men",0,["医药公司|yīyào gōngsī"],"y dược",""],
@@ -199,21 +194,28 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.59) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["陈天中","李文"],["陈天中","李文"]],
-retell:{t:2,steps:[["李文收到了一条短信，告诉他……，让他下周一……。","Lǐ Wén shōudàole yì tiáo duǎnxìn, gàosu tā ……, ràng tā xià zhōuyī ……."],["他看到信息后，激动得……，在屋子里……。","Tā kàndào xìnxī hòu, jīdòng de ……, zài wūzi li ……."],["为了给大家……，他去理发店……，又去商店……，还打算在镜子前……。","Wèile gěi dàjiā ……, tā qù lǐfàdiàn ……, yòu qù shāngdiàn ……, hái dǎsuàn zài jìngzi qián ……."],["他觉得这次实习是……。","Tā juéde zhè cì shíxí shì ……."],["他希望不仅能够……，还能够……，为将来找工作……。","Tā xīwàng bùjǐn nénggòu ……, hái nénggòu ……, wèi jiānglái zhǎo gōngzuò ……."]],
- kw:[["短信","duanxin"],["面试","mianshi"],["实习","shixi"],["激动","jidong"],["扔","reng"],["印象","yinxiang"],["理发","lifa"],["镜子","jingzi"],["自我介绍","ziwojieshao"],["开始","kaishi"],["运用","yunyong"],["基础","jichu"]]},
-talk:{title:"我的一次应聘（实习）经历",vi:"Kể về một lần em đi ứng tuyển, phỏng vấn hoặc thực tập (có thật hoặc tưởng tượng): đơn vị nào, em đã chuẩn bị gì, quá trình ra sao, em học được gì. Nói khoảng 1 phút.",
- out:[["我去……应聘 / 实习","Đơn vị, vị trí"],["我先……，然后……","Các bước ứng tuyển"],["面试是由……来……的","Buổi phỏng vấn"],["这次经历让我……","Điều em học được"]],
- req:[["再也不 / 再也没",[["再也","zaiye"]]],["由",[["由","you"]]],["把……VV / V了V",[["把","ba"]]],["不如",[["不如","buru"]]],["应聘 / 面试 / 实习 / 经历",[["应聘","yingpin"]],[["面试","mianshi"]],[["实习","shixi"]],[["经历","jingli"]]]],
- m:["去年暑假，我去北宁的一家中国电子公司应聘了翻译实习生。我先在网上报名，填写了个人信息，然后参加了笔试，主要考中文和越南文翻译。笔试以后，公司通知我去面试。面试前一天，我把头发理了理，还在镜子前把自我介绍练了练。那天是由人事部门的负责人来面试的，他让我介绍了自己的学习经历和对工作的想法。我有点儿紧张，不过最后还是通过了。实习的两个月里，我发现在课堂上学翻译不如在工厂里真正做一遍，很多细节书上都没有。现在我再也不怕说中文了。这次经历对我以后找工作肯定有帮助。",
-    "Qùnián shǔjià, wǒ qù Běiníng de yì jiā Zhōngguó diànzǐ gōngsī yìngpìnle fānyì shíxíshēng. Wǒ xiān zài wǎngshàng bàomíng, tiánxiěle gèrén xìnxī, ránhòu cānjiāle bǐshì, zhǔyào kǎo Zhōngwén hé Yuènánwén fānyì. Bǐshì yǐhòu, gōngsī tōngzhī wǒ qù miànshì. Miànshì qián yì tiān, wǒ bǎ tóufa lǐle lǐ, hái zài jìngzi qián bǎ zìwǒ jièshào liànle liàn. Nà tiān shì yóu rénshì bùmén de fùzérén lái miànshì de, tā ràng wǒ jièshàole zìjǐ de xuéxí jīnglì hé duì gōngzuò de xiǎngfǎ. Wǒ yǒudiǎnr jǐnzhāng, búguò zuìhòu háishi tōngguò le. Shíxí de liǎng ge yuè li, wǒ fāxiàn zài kètáng shang xué fānyì bùrú zài gōngchǎng li zhēnzhèng zuò yí biàn, hěn duō xìjié shū shang dōu méiyǒu. Xiànzài wǒ zài yě bú pà shuō Zhōngwén le. Zhè cì jīnglì duì wǒ yǐhòu zhǎo gōngzuò kěndìng yǒu bāngzhù.",
-    "Hè năm ngoái, em ứng tuyển vị trí thực tập sinh phiên dịch ở một công ty điện tử Trung Quốc tại Bắc Ninh. Em đăng ký trên mạng trước, điền thông tin cá nhân, sau đó thi viết, chủ yếu thi dịch Trung – Việt. Sau vòng thi viết, công ty báo em đi phỏng vấn. Hôm trước buổi phỏng vấn, em đi tỉa tóc, còn đứng trước gương tập giới thiệu bản thân. Hôm đó do trưởng phòng nhân sự phỏng vấn, anh ấy bảo em giới thiệu quá trình học tập và suy nghĩ về công việc. Em hơi căng thẳng, nhưng cuối cùng vẫn đỗ. Trong hai tháng thực tập, em nhận ra học dịch trên lớp không bằng thật sự làm một lần trong nhà máy, rất nhiều chi tiết trong sách không có. Bây giờ em không còn sợ nói tiếng Trung nữa. Lần trải nghiệm này chắc chắn có ích cho việc tìm việc sau này của em."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我的一次应聘（实习）经历). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我的一次实习经历",tp:"Wǒ de yí cì shíxí jīnglì",vi:"Một lần thực tập của em",
+ g:[["Đơn vị em ứng tuyển", 0, 2], ["Đăng ký và chuẩn bị", 2, 6], ["Buổi phỏng vấn", 6, 9], ["Điều em học được", 9, 12]],
+ q:[
+ ["Hè năm ngoái, em đi ứng tuyển ở một công ty Trung Quốc.", "去年暑假，我去一家中国公司应聘了。", "Qùnián shǔjià, wǒ qù yì jiā Zhōngguó gōngsī yìngpìn le.", ["暑假|shǔjià", "应聘|yìngpìn"], ["去年暑假，我去一家中国公司应聘。"]],
+ ["Công ty đó đang tuyển thực tập sinh biết tiếng Trung.", "那家公司正在招聘会中文的实习生。", "Nà jiā gōngsī zhèngzài zhāopìn huì Zhōngwén de shíxíshēng.", ["招聘|zhāopìn", "实习生|shíxíshēng"], ["那家公司正在招聘会说中文的实习生。", "那家公司正在招聘会汉语的实习生。"]],
+ ["Em đăng ký trên mạng trước, điền thông tin cá nhân.", "我先在网上报名，填写了个人信息。", "Wǒ xiān zài wǎngshàng bàomíng, tiánxiěle gèrén xìnxī.", ["报名|bàomíng", "填写|tiánxiě", "个人信息|gèrén xìnxī"], ["我先在网上报名，填写个人信息。"]],
+ ["Sau khi thi viết, công ty nhắn tin báo em đi phỏng vấn.", "笔试以后，公司发短信通知我去面试。", "Bǐshì yǐhòu, gōngsī fā duǎnxìn tōngzhī wǒ qù miànshì.", ["笔试|bǐshì", "短信|duǎnxìn", "通知|tōngzhī"], ["笔试后，公司发短信通知我去面试。"]],
+ ["Hôm trước buổi phỏng vấn, em tập qua phần giới thiệu bản thân.", "面试前一天，我把自我介绍练了练。", "Miànshì qián yì tiān, wǒ bǎ zìwǒ jièshào liànle liàn.", ["把……V了V|bǎ…… V le V", "自我介绍|zìwǒ jièshào"], ["面试前一天，我把自我介绍练了一下。"]],
+ ["Em còn đến tiệm cắt tóc, tỉa lại tóc.", "我还去理发店，把头发理了理。", "Wǒ hái qù lǐfàdiàn, bǎ tóufa lǐle lǐ.", ["理发店|lǐfàdiàn", "把头发|bǎ tóufa"], ["我还去理发店把头发理了理。"]],
+ ["Hôm đó do người phụ trách bộ phận đến phỏng vấn.", "那天是由部门负责人来面试的。", "Nà tiān shì yóu bùmén fùzérén lái miànshì de.", ["是由……来……的|shì yóu…… lái…… de", "负责人|fùzérén"], ["那天是由部门负责人面试的。"]],
+ ["Tuy em hơi căng thẳng, nhưng trả lời khá tốt.", "我虽然有点儿紧张，但是答得不错。", "Wǒ suīrán yǒudiǎnr jǐnzhāng, dànshì dá de búcuò.", ["紧张|jǐnzhāng", "答得|dá de"], ["虽然我有点儿紧张，但是答得不错。", "我虽然有点儿紧张，但是回答得不错。"]],
+ ["Nghe tin đã qua vòng phỏng vấn, em vô cùng xúc động.", "听到通过面试的消息，我非常激动。", "Tīngdào tōngguò miànshì de xiāoxi, wǒ fēicháng jīdòng.", ["通过|tōngguò", "消息|xiāoxi", "激动|jīdòng"], ["听到通过了面试的消息，我非常激动。"]],
+ ["Khi thực tập em nhận ra, đọc sách không bằng tự mình làm một lần.", "实习时我发现，看书不如自己做一遍。", "Shíxí shí wǒ fāxiàn, kàn shū bùrú zìjǐ zuò yí biàn.", ["发现|fāxiàn", "不如|bùrú", "一遍|yí biàn"], ["实习的时候我发现，看书不如自己做一遍。"]],
+ ["Từ đó về sau, em không còn sợ nói tiếng Trung nữa.", "从那以后，我再也不怕说中文了。", "Cóng nà yǐhòu, wǒ zài yě bú pà shuō Zhōngwén le.", ["从那以后|cóng nà yǐhòu", "再也不|zài yě bù"], ["从那以后，我再也不怕说汉语了。"]],
+ ["Dù kết quả thế nào, trải nghiệm lần này đều rất có ích.", "不论结果怎么样，这次经历都很有用。", "Búlùn jiéguǒ zěnmeyàng, zhè cì jīnglì dōu hěn yǒuyòng.", ["不论……都……|búlùn…… dōu……", "经历|jīnglì"], ["无论结果怎么样，这次经历都很有用。"]]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về trải nghiệm tìm việc, ứng tuyển và lời khuyên khi đi phỏng vấn.",
-v1:[ /* 看图，用词造句 (sách tr.59) */
- {w:"扔",py:"rēng",ic:_h4b15i("v1",120),sc:"Một bàn tay bỏ rác vào thùng rác phân loại.",r:["我们要把垃圾扔到对应的垃圾桶里。","吃完的饮料瓶别乱扔，要扔进垃圾桶。"]},
- {w:"答案",py:"dá'àn",ic:_h4b15i("v2",120),sc:"Cô bé chống cằm suy nghĩ bên bàn đầy sách vở.",r:["这道题太难了，她想了很久也没想出答案。","她一边看书一边想这个问题的答案。"]},
- {w:"激动",py:"jīdòng",ic:_h4b15i("v3",120),sc:"Chàng trai cầm điện thoại, nắm tay reo mừng.",r:["他收到了公司的面试通知，激动得跳了起来。","看到手机上的好消息，他非常激动。"]}],
-para:{title:"给朋友的应聘建议清单",vi:"Một người bạn của em sắp đi ứng tuyển ở một công ty quốc tế. Dựa vào nội dung đóng vai phỏng vấn ở trên, hãy viết cho bạn ấy một <b>danh sách lời khuyên khi ứng tuyển</b>, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Vitaly Gariev, JESHOOTS.COM, Oyemike Princewill) · r = câu tham khảo [câu, pinyin] */
+ {w:"扔",py:"rēng",img:"img/gx/h4b15u1.webp",sc:"Một người đi nhặt chai nhựa, túi ni lông bị vứt trên mặt đất.",r:[["不要把垃圾扔在地上。","Búyào bǎ lājī rēng zài dìshang."]]},
+ {w:"答案",py:"dá'àn",img:"img/gx/h4b15u2.webp",sc:"Cô gái cắn bút chì, nhìn máy tính, nghĩ mãi chưa ra.",r:[["这道题太难了，她想了很久也没想出答案。","Zhè dào tí tài nán le, tā xiǎngle hěn jiǔ yě méi xiǎngchū dá'àn."]]},
+ {w:"激动",py:"jīdòng",img:"img/gx/h4b15u3.webp",sc:"Chàng trai nhìn điện thoại, cười rất tươi.",r:[["看到手机上的好消息，他非常激动。","Kàndào shǒujī shang de hǎo xiāoxi, tā fēicháng jīdòng."]]}],
+para:{title:"给朋友的应聘建议清单",vi:"Một người bạn của em sắp đi ứng tuyển ở một công ty quốc tế. Hãy viết cho bạn ấy một <b>danh sách lời khuyên khi ứng tuyển</b>, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
  req:[["由",[["由"]]],["不如",[["不如"]]],["把……VV / V一V / V了V",[["把"]]],["再也不 / 再也没",[["再也"]]],["面试 / 笔试 / 经历 / 自我介绍 (nếu dùng được)",[["面试"]],[["笔试"]],[["经历"]],[["自我介绍"]]]],
  self:["Câu mở đầu: gọi tên bạn, nói em biết bạn sắp đi ứng tuyển.","Lời khuyên trước khi đi: tìm hiểu công ty, chuẩn bị hồ sơ, tập giới thiệu.","Lời khuyên trong buổi phỏng vấn: trang phục, thời gian, cách trả lời.","Lời khuyên sau phỏng vấn và lời chúc.","Đã đủ 140 chữ, đọc lại một lượt, sửa lỗi chữ."],
  m:["小林：听说你下个星期要去一家国际公司面试，我给你写了几条建议。第一，面试前先把公司的情况了解了解，比如公司是做什么的、招聘的是哪个部门。第二，把自我介绍写下来，在镜子前多练一练，特别是自己的学习经历和实习经历。第三，面试那天穿一身正式的衣服，头发也理一理，一定要早点儿出门，千万不能迟到。第四，面试一般是由部门负责人来问问题的，回答的时候不用太紧张，不知道的不要乱说，诚实一点儿不如说很多空话。第五，可以谈谈自己的优点和缺点，说明你为什么想来这家公司。上次我面试迟到了，从那以后我就再也不敢迟到了。不论结果怎么样，这都是一次很有用的经历。祝你面试顺利！",

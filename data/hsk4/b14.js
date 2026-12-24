@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 14: 合适才买 (quyển 4下, sách tr.38–49 = PDF tr.42–53) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b14w1-6.webp, h4b14v1-3.webp
+ Khung mới 24/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b14u1-3.webp (Unsplash)
  Có đủ 3 tính năng như Bài 3–10: cz (选词填空 đục lỗ), gp[i].lx (练一练), nv (任务活动: 角色扮演 + 写作). */
-var _h4b14i=(f,h)=>`<img src="img/gx/h4b14${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[14]={t:"合适才买",tp:"Héshì cái mǎi",vi:"Hợp thì mới mua",
 goals:[
  {zh:"能够听懂并交流线下购物时打折、商品比较等相关信息。",py:"Nénggòu tīngdǒng bìng jiāoliú xiànxià gòuwù shí dǎzhé, shāngpǐn bǐjiào děng xiāngguān xìnxī.",vi:"Nghe hiểu và trao đổi được thông tin về giảm giá, so sánh hàng hóa khi mua sắm ở cửa hàng."},
  {zh:"能够口头或书面表达购买意愿。",py:"Nénggòu kǒutóu huò shūmiàn biǎodá gòumǎi yìyuàn.",vi:"Nói hoặc viết được mong muốn mua hàng của mình."},
  {zh:"了解中国人的消费观。",py:"Liǎojiě Zhōngguórén de xiāofèiguān.",vi:"Tìm hiểu quan niệm tiêu dùng của người Trung Quốc."}],
-warm:{
- pic:[[_h4b14i("w1"),"茶叶"],[_h4b14i("w2"),"降价"],[_h4b14i("w3"),"盒子"],[_h4b14i("w4"),"抱歉"],[_h4b14i("w5"),"装"],[_h4b14i("w6"),"外套"]],
- opts:["盒子|hézi","茶叶|cháyè","降价|jiàngjià","外套|wàitào","装|zhuāng","抱歉|bàoqiàn"],
- q:[["当你想买一个东西时，会不会等它降价的时候才买？","Khi muốn mua một món đồ, em có đợi nó giảm giá rồi mới mua không?","会。我想买新手机的时候，一般会等到商场打折的时候再买，这样能省不少钱。"],
-    ["买东西时，你觉得质量和价格哪个更重要？","Khi mua đồ, em thấy chất lượng và giá cả cái nào quan trọng hơn?","我觉得质量更重要。便宜的东西如果质量不好，用几次就坏了，还得再买，反而更浪费钱。"]]},
+v2:1, /* khung mới như Bài 1 (24/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["茶叶","cháyè","dt.","lá trà, chè",0,["买茶叶|mǎi cháyè","茶叶店|cháyè diàn"],"trà diệp",""],
 ["究竟","jiūjìng","phó từ","rốt cuộc, cuối cùng thì",0,["究竟买哪种|jiūjìng mǎi nǎ zhǒng","究竟去哪儿了|jiūjìng qù nǎr le"],"cứu cánh","Dùng trong câu hỏi để truy hỏi đến cùng (xem Ngữ pháp 1)."],
@@ -205,20 +200,27 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.47) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["安妮","售货员"],["王一雪","王一飞"]],
-retell:{t:2,steps:[["李文的朋友徐前在商业区……，专门卖……。","Lǐ Wén de péngyou Xú Qián zài shāngyèqū ……, zhuānmén mài ……."],["他的店里商品……，既有几十年前的……，也有……等等，很吸引年轻人。","Tā de diàn li shāngpǐn ……, jì yǒu jǐshí nián qián de ……, yě yǒu …… děngděng, hěn xīyǐn niánqīngrén."],["徐前说，自己……，知道年轻人……。他也常和来店里的……，了解……。","Xú Qián shuō, zìjǐ ……, zhīdào niánqīngrén ……. Tā yě cháng hé lái diàn li de ……, liǎojiě ……."],["前段时间刚进的盲盒很快就……。许多年轻人表示，在徐前的店里能……。","Qián duàn shíjiān gāng jìn de mánghé hěn kuài jiù ……. Xǔduō niánqīngrén biǎoshì, zài Xú Qián de diàn li néng ……."],["小店虽然小，但东西……，加上店员……，使得小店的生意……。","Xiǎo diàn suīrán xiǎo, dàn dōngxi ……, jiāshàng diànyuán ……, shǐde xiǎo diàn de shēngyi ……."],["李文觉得自己的朋友……。","Lǐ Wén juéde zìjǐ de péngyou ……."]],
- kw:[["商业区","shangyequ"],["年轻人","nianqingren"],["种类","zhonglei"],["游戏机","youxiji"],["盲盒","manghe"],["顾客","guke"],["缺货","quehuo"],["表示","biaoshi"],["加上","jiashang"],["态度","taidu"],["友好","youhao"],["生意","shengyi"]]},
-talk:{title:"我的购物习惯",vi:"Kể về thói quen mua sắm của em: em hay mua ở đâu, mua gì, khi mua em chú ý điều gì (giá, chất lượng, kiểu dáng…), em có phải “người mua sắm tỉnh táo” không. Nói khoảng 1 phút.",
- out:[["我一般在……买东西","Em hay mua sắm ở đâu"],["买东西时，我首先……，然后……","Em chú ý điều gì khi mua"],["对于……，我……","Thái độ với khuyến mãi, giảm giá"],["我觉得合适的才是最好的","Kết luận"]],
- req:[["究竟",[["究竟","jiujing"]]],["首先……，然后/其次……",[["首先","shouxian"]]],["加上",[["加上","jiashang"]]],["对于",[["对于","duiyu"]]],["降价 / 促销 / 牌子 / 质量",[["降价","jiangjia"]],[["促销","cuxiao"]],[["牌子","paizi"]],[["质量","zhiliang"]]]],
- m:["我觉得自己是一个比较冷静的购物者。平时我一般在超市买吃的，衣服和鞋常常在网上买，因为网上商品种类多，价钱也比较便宜。买东西的时候，我首先会想想自己究竟需要不需要，然后再看质量和价格。对于促销活动，我一般不太相信广告，因为有的商品降价以后，价钱还是比别的地方高。上个月，我想买一双运动鞋，在三家店仔细比较了以后，最后买了一个老牌子的。这双鞋质量很好，加上样式我也喜欢，所以穿着特别舒服。我觉得，买东西不一定要买最贵的，合适的才是最好的。",
-    "Wǒ juéde zìjǐ shì yí ge bǐjiào lěngjìng de gòuwùzhě. Píngshí wǒ yìbān zài chāoshì mǎi chī de, yīfu hé xié chángcháng zài wǎngshàng mǎi, yīnwèi wǎngshàng shāngpǐn zhǒnglèi duō, jiàqián yě bǐjiào piányi. Mǎi dōngxi de shíhou, wǒ shǒuxiān huì xiǎngxiang zìjǐ jiūjìng xūyào bu xūyào, ránhòu zài kàn zhìliàng hé jiàgé. Duìyú cùxiāo huódòng, wǒ yìbān bú tài xiāngxìn guǎnggào, yīnwèi yǒude shāngpǐn jiàngjià yǐhòu, jiàqián háishi bǐ bié de dìfang gāo. Shàng ge yuè, wǒ xiǎng mǎi yì shuāng yùndòngxié, zài sān jiā diàn zǐxì bǐjiàole yǐhòu, zuìhòu mǎile yí ge lǎo páizi de. Zhè shuāng xié zhìliàng hěn hǎo, jiāshàng yàngshì wǒ yě xǐhuan, suǒyǐ chuānzhe tèbié shūfu. Wǒ juéde, mǎi dōngxi bù yídìng yào mǎi zuì guì de, héshì de cái shì zuì hǎo de.",
-    "Em thấy mình là người mua sắm khá tỉnh táo. Bình thường em hay mua đồ ăn ở siêu thị, quần áo và giày thì thường mua trên mạng, vì trên mạng nhiều loại hàng, giá cũng khá rẻ. Khi mua đồ, trước hết em sẽ nghĩ xem rốt cuộc mình có cần hay không, sau đó mới xem chất lượng và giá cả. Đối với các chương trình khuyến mãi, em thường không tin quảng cáo lắm, vì có những món giảm giá rồi mà vẫn đắt hơn chỗ khác. Tháng trước, em muốn mua một đôi giày thể thao, sau khi so sánh kỹ ở ba cửa hàng, cuối cùng em mua một đôi của hãng lâu năm. Đôi giày này chất lượng rất tốt, cộng thêm kiểu dáng em cũng thích, nên đi rất êm. Em thấy mua đồ không nhất thiết phải mua cái đắt nhất, cái phù hợp mới là tốt nhất."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我的购物习惯). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我的购物习惯",tp:"Wǒ de gòuwù xíguàn",vi:"Thói quen mua sắm của em",
+ g:[["Em hay mua ở đâu", 0, 3], ["Em chọn đồ thế nào", 3, 7], ["Một lần mua giày", 7, 11], ["Kết luận", 11, 12]],
+ q:[
+ ["Em thấy mình là một người mua sắm tỉnh táo.", "我觉得自己是一个冷静的购物者。", "Wǒ juéde zìjǐ shì yí ge lěngjìng de gòuwùzhě.", ["冷静|lěngjìng", "购物者|gòuwùzhě"], ["我觉得自己是一位冷静的购物者。", "我觉得自己是一个冷静购物者。"]],
+ ["Bình thường em mua đồ ăn ở siêu thị, mua quần áo trên mạng.", "我平时在超市买吃的，在网上买衣服。", "Wǒ píngshí zài chāoshì mǎi chī de, zài wǎngshàng mǎi yīfu.", ["平时|píngshí", "网上|wǎngshàng"], ["平时我在超市买吃的，在网上买衣服。"]],
+ ["Hàng trên mạng nhiều chủng loại, giá cũng rẻ.", "网上的商品种类多，价钱也便宜。", "Wǎngshàng de shāngpǐn zhǒnglèi duō, jiàqián yě piányi.", ["商品|shāngpǐn", "种类|zhǒnglèi", "价钱|jiàqián"], ["网上的商品种类很多，价钱也很便宜。", "网上的商品种类多，价格也便宜。"]],
+ ["Khi mua đồ, trước hết em xem có cần hay không.", "买东西时，我首先看需要不需要。", "Mǎi dōngxi shí, wǒ shǒuxiān kàn xūyào bu xūyào.", ["首先|shǒuxiān", "需要不需要|xūyào bu xūyào"], ["买东西的时候，我首先看需要不需要。", "买东西时，我首先看需不需要。"]],
+ ["Sau đó, em mới so sánh kỹ chất lượng và giá cả.", "然后，我再仔细比较质量和价格。", "Ránhòu, wǒ zài zǐxì bǐjiào zhìliàng hé jiàgé.", ["然后|ránhòu", "仔细|zǐxì", "质量|zhìliàng"], ["然后，我再仔细比较质量和价钱。"]],
+ ["Đối với các hoạt động khuyến mãi, em không tin quảng cáo lắm.", "对于促销活动，我不太相信广告。", "Duìyú cùxiāo huódòng, wǒ bú tài xiāngxìn guǎnggào.", ["对于|duìyú", "促销|cùxiāo", "广告|guǎnggào"], []],
+ ["Có món hàng giảm giá rồi vẫn đắt hơn cửa hàng khác.", "有的商品降价以后，还是比别的店贵。", "Yǒude shāngpǐn jiàngjià yǐhòu, háishi bǐ bié de diàn guì.", ["降价|jiàngjià", "还是|háishi", "比……贵|bǐ…… guì"], ["有的商品降价后，还是比别的店贵。", "有些商品降价以后，还是比别的店贵。"]],
+ ["Tháng trước, em muốn mua một đôi giày thể thao mới.", "上个月，我想买一双新的运动鞋。", "Shàng ge yuè, wǒ xiǎng mǎi yì shuāng xīn de yùndòngxié.", ["一双|yì shuāng", "运动鞋|yùndòngxié"], ["上个月，我想买一双新运动鞋。"]],
+ ["Kiểu giày rất nhiều, em không biết rốt cuộc nên mua đôi nào.", "鞋的样式很多，我不知道究竟买哪双。", "Xié de yàngshì hěn duō, wǒ bù zhīdào jiūjìng mǎi nǎ shuāng.", ["样式|yàngshì", "究竟|jiūjìng"], ["鞋的样式很多，我不知道究竟买哪双好。", "鞋的样式很多，我不知道究竟该买哪双。"]],
+ ["Cuối cùng, em mua một đôi giày thể thao của hãng lâu năm.", "最后，我买了一双老牌子的运动鞋。", "Zuìhòu, wǒ mǎile yì shuāng lǎo páizi de yùndòngxié.", ["最后|zuìhòu", "牌子|páizi"], []],
+ ["Đôi giày này chất lượng tốt, cộng thêm kiểu mới, em rất hài lòng.", "这双鞋质量好，加上样式新，我很满意。", "Zhè shuāng xié zhìliàng hǎo, jiāshàng yàngshì xīn, wǒ hěn mǎnyì.", ["加上|jiāshàng", "满意|mǎnyì"], ["这双鞋质量很好，加上样式新，我很满意。"]],
+ ["Em thấy không cần mua cái đắt nhất, cái phù hợp mới là tốt nhất.", "我觉得不用买最贵的，合适的才是最好的。", "Wǒ juéde búyòng mǎi zuì guì de, héshì de cái shì zuì hǎo de.", ["不用|búyòng", "合适|héshì", "才是|cái shì"], ["我觉得不需要买最贵的，合适的才是最好的。"]]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> để nói về việc mua sắm và mong muốn mua hàng của em.",
-v1:[ /* 看图，用词造句 (sách tr.48) */
- {w:"商品",py:"shāngpǐn",ic:_h4b14i("v1",120),sc:"Kệ hàng trong cửa hàng bày đầy bát, đĩa, cốc.",r:["这家店的商品种类很多，价格也不贵。","超市里的商品都放得很整齐。"]},
- {w:"仔细",py:"zǐxì",ic:_h4b14i("v2",120),sc:"Cậu bé cầm kính lúp soi kỹ cây cỏ trong vườn.",r:["小男孩拿着放大镜仔细地看着植物。","他看得很仔细，连一片小叶子也不放过。"]},
- {w:"友好",py:"yǒuhǎo",ic:_h4b14i("v3",120),sc:"Cô gái trẻ mỉm cười nắm tay đỡ một cụ bà.",r:["这个女孩对老奶奶很友好。","她态度友好，经常帮助邻居家的老人。"]}],
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Nathália Rosa, Elizaveta Dushechkina, Clay Banks) · r = câu tham khảo [câu, pinyin] */
+ {w:"商品",py:"shāngpǐn",img:"img/gx/h4b14u1.webp",sc:"Hai dãy kệ siêu thị xếp đầy hàng hóa.",r:[["这家超市的商品种类很多，价格也不贵。","Zhè jiā chāoshì de shāngpǐn zhǒnglèi hěn duō, jiàgé yě bú guì."]]},
+ {w:"仔细",py:"zǐxì",img:"img/gx/h4b14u2.webp",sc:"Bé gái cầm kính lúp soi trước mắt.",r:[["小女孩正在仔细地看一个东西。","Xiǎo nǚhái zhèngzài zǐxì de kàn yí ge dōngxi."]]},
+ {w:"友好",py:"yǒuhǎo",img:"img/gx/h4b14u3.webp",sc:"Người bán hàng mỉm cười với khách ở quầy thanh toán.",r:[["售货员对顾客的态度很友好。","Shòuhuòyuán duì gùkè de tàidu hěn yǒuhǎo."]]}],
 para:{title:"我的购物经历",vi:"Bình thường em mua sắm thế nào? Hãy dựa vào trải nghiệm đi siêu thị hoặc trung tâm thương mại mua đồ của em, viết một đoạn văn <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
  req:[["首先……，然后/其次……",[["首先"]]],["对于 / 加上",[["对于"]],[["加上"]]],["究竟",[["究竟"]]],["降价 / 促销 / 打折",[["降价"]],[["促销"]],[["折"]]],["质量 / 价格 / 牌子 (nếu dùng được)",[["质量"]],[["价格"]],[["牌子"]]]],
  self:["Câu đầu nêu chủ đề: em thường mua sắm ở đâu, mua gì.","Kể một lần mua sắm cụ thể (thời gian, nơi mua, mua gì).","Nói em đã chọn như thế nào: xem gì trước, xem gì sau.","Cảm nhận / bài học: có hài lòng không, “hợp mới mua”.","Đã đủ 140 chữ, đọc lại một lượt, sửa lỗi chữ."],
