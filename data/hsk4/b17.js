@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 17: 运动让我更健康 (quyển 4下, sách tr.74–85 = PDF tr.78–89; PDF 83 bị xoay ngang) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b17w1-6.webp, h4b17v1-3.webp
+ Khung mới 24/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b17u1-3.webp (Unsplash)
  Có đủ 3 tính năng như Bài 3–16: cz (选词填空 đục lỗ), gp[i].lx (练一练), nv (任务活动: 调查 + 写作调查报告). */
-var _h4b17i=(f,h)=>`<img src="img/gx/h4b17${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[17]={t:"运动让我更健康",tp:"Yùndòng ràng wǒ gèng jiànkāng",vi:"Vận động giúp tôi khỏe hơn",
 goals:[
  {zh:"能够听懂并交流健身方式、锻炼习惯等内容。",py:"Nénggòu tīngdǒng bìng jiāoliú jiànshēn fāngshì, duànliàn xíguàn děng nèiróng.",vi:"Nghe hiểu và trao đổi được về cách tập thể dục, thói quen rèn luyện."},
  {zh:"能够口头或书面表达自己的健身经历和喜爱的运动。",py:"Nénggòu kǒutóu huò shūmiàn biǎodá zìjǐ de jiànshēn jīnglì hé xǐ'ài de yùndòng.",vi:"Nói hoặc viết được về trải nghiệm tập luyện và môn thể thao em yêu thích."},
  {zh:"了解乒乓球在中国的发展和影响。",py:"Liǎojiě pīngpāngqiú zài Zhōngguó de fāzhǎn hé yǐngxiǎng.",vi:"Tìm hiểu sự phát triển và ảnh hưởng của bóng bàn ở Trung Quốc."}],
-warm:{
- pic:[[_h4b17i("w1"),"果汁"],[_h4b17i("w2"),"教练"],[_h4b17i("w3"),"酸奶"],[_h4b17i("w4"),"操场"],[_h4b17i("w5"),"健身房"],[_h4b17i("w6"),"饼干"]],
- opts:["酸奶|suānnǎi","饼干|bǐnggān","果汁|guǒzhī","教练|jiàoliàn","操场|cāochǎng","健身房|jiànshēnfáng"],
- q:[["你去过健身房吗？你喜欢去健身房锻炼身体吗？","Em đã đến phòng gym bao giờ chưa? Em có thích đến phòng gym tập luyện không?","去过。我每个星期去两次健身房，下班以后去，每次练一个小时左右。我觉得在健身房锻炼又方便又有效果。"],
-    ["你喜欢看什么体育比赛？你有喜欢的运动员或球队吗？","Em thích xem thi đấu thể thao gì? Em có vận động viên hay đội bóng nào yêu thích không?","我喜欢看足球比赛，特别是越南国家队的比赛。每次越南队赢了，大家都会到街上庆祝。"]]},
+v2:1, /* khung mới như Bài 1 (24/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["路过","lùguò","đgt.","đi qua, ghé qua",0,["路过你们家|lùguò nǐmen jiā","路过一家咖啡店|lùguò yì jiā kāfēidiàn"],"lộ quá",""],
 ["趟","tàng","lượng từ","chuyến, lượt (đi lại)",0,["去一趟健身房|qù yí tàng jiànshēnfáng","跑一趟|pǎo yí tàng"],"thảng","⚠️ 趟 dùng cho chuyến đi – về (去一趟上海); 次 dùng chung cho số lần. Vị trí: V + 一趟 + nơi chốn."],
@@ -201,21 +196,28 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.83) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["王一雪","杨同乐"],["王一雪","杨同乐"]],
-retell:{t:2,steps:[["有人爱……，有人喜欢……，还有一部分人……，杨同乐就是……。","Yǒu rén ài ……, yǒu rén xǐhuan ……, hái yǒu yí bùfen rén ……, Yáng Tónglè jiù shì ……."],["杨同乐认为健身房……是因为……——环境……、设备……，可以……。","Yáng Tónglè rènwéi jiànshēnfáng …… shì yīnwèi …… —— huánjìng ……, shèbèi ……, kěyǐ ……."],["另外，健身房里一般还……，能帮助大家……，……也更好。","Lìngwài, jiànshēnfáng li yìbān hái ……, néng bāngzhù dàjiā ……, …… yě gèng hǎo."],["仅仅经过……，杨同乐就感觉自己的身体……。","Jǐnjǐn jīngguò ……, Yáng Tónglè jiù gǎnjué zìjǐ de shēntǐ ……."],["教练也表扬他……，并鼓励……，还说随着……，人看起来也会……。","Jiàoliàn yě biǎoyáng tā ……, bìng gǔlì ……, hái shuō suízhe ……, rén kàn qilai yě huì ……."]],
- kw:[["操场","caochang"],["健身房","jianshenfang"],["其中之一","qizhongzhiyi"],["好处","haochu"],["环境","huanjing"],["设备","shebei"],["全身","quanshen"],["教练","jiaolian"],["准确","zhunque"],["效果","xiaoguo"],["表扬","biaoyang"],["进步","jinbu"],["鼓励","guli"],["帅","shuai"]]},
-talk:{title:"我喜欢的运动",vi:"Giới thiệu môn thể thao em thích hoặc trải nghiệm tập luyện của em: em tập môn gì, ở đâu, mỗi tuần mấy lần, vì sao chọn môn đó, tập rồi có thay đổi gì. Nói khoảng 1 phút.",
- out:[["我最喜欢的运动是……","Môn thể thao em thích"],["我每周……次，每次……","Tần suất, thời gian"],["我选择……是因为……","Lý do"],["锻炼以后，我……；教练 / 朋友表扬我……","Thay đổi, kết quả"]],
- req:[["连……也 / 都……",[["连","lian"]]],["一A一B",[["一来一回","yilaiyihui"]],[["一问一答","yiwenyida"]],[["一大一小","yidayixiao"]],[["一男一女","yinanyinv"]]],["表扬 / 鼓励",[["表扬","biaoyang"]],[["鼓励","guli"]]],["健身 / 锻炼 / 教练",[["健身","jianshen"]],[["锻炼","duanlian"]],[["教练","jiaolian"]]]],
- m:["我最喜欢的运动是羽毛球。以前我工作很忙，很少锻炼，体重增加了不少，连爬三楼都觉得累。去年公司旁边新开了一家体育馆，我就办了一张会员卡，每周下班后去打两次，每次一个半小时。我选择羽毛球是因为它不需要太多设备，并且可以锻炼全身。刚开始我的动作不太标准，教练一个动作一个动作地教我，还鼓励我坚持下去。仅仅三个月，我的身体就比以前健康多了。上个月公司举办羽毛球比赛，我和同事一男一女组成一队，最后赢得了第二名，经理还表扬我们进步很快。",
-    "Wǒ zuì xǐhuan de yùndòng shì yǔmáoqiú. Yǐqián wǒ gōngzuò hěn máng, hěn shǎo duànliàn, tǐzhòng zēngjiāle bù shǎo, lián pá sān lóu dōu juéde lèi. Qùnián gōngsī pángbiān xīn kāile yì jiā tǐyùguǎn, wǒ jiù bànle yì zhāng huìyuánkǎ, měi zhōu xiàbān hòu qù dǎ liǎng cì, měi cì yí ge bàn xiǎoshí. Wǒ xuǎnzé yǔmáoqiú shì yīnwèi tā bù xūyào tài duō shèbèi, bìngqiě kěyǐ duànliàn quánshēn. Gāng kāishǐ wǒ de dòngzuò bú tài biāozhǔn, jiàoliàn yí ge dòngzuò yí ge dòngzuò de jiāo wǒ, hái gǔlì wǒ jiānchí xiaqu. Jǐnjǐn sān ge yuè, wǒ de shēntǐ jiù bǐ yǐqián jiànkāng duō le. Shàng ge yuè gōngsī jǔbàn yǔmáoqiú bǐsài, wǒ hé tóngshì yì nán yì nǚ zǔchéng yí duì, zuìhòu yíngdéle dì-èr míng, jīnglǐ hái biǎoyáng wǒmen jìnbù hěn kuài.",
-    "Môn thể thao em thích nhất là cầu lông. Trước đây em bận việc, ít vận động, tăng cân khá nhiều, ngay cả leo lên tầng ba cũng thấy mệt. Năm ngoái cạnh công ty mới mở một nhà thi đấu, em làm luôn một thẻ hội viên, mỗi tuần sau giờ làm đi đánh hai lần, mỗi lần một tiếng rưỡi. Em chọn cầu lông vì không cần nhiều thiết bị, hơn nữa có thể rèn luyện toàn thân. Lúc đầu động tác của em chưa chuẩn lắm, huấn luyện viên dạy em từng động tác một, còn động viên em kiên trì. Chỉ ba tháng, sức khỏe của em đã tốt hơn trước nhiều. Tháng trước công ty tổ chức giải cầu lông, em và một đồng nghiệp một nam một nữ lập thành một đội, cuối cùng giành giải nhì, giám đốc còn khen chúng em tiến bộ rất nhanh."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我喜欢的运动). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我喜欢的运动",tp:"Wǒ xǐhuan de yùndòng",vi:"Môn vận động em thích",
+ g:[["Trước đây", 0, 3], ["Em bắt đầu đi tập", 3, 8], ["Thay đổi của em", 8, 12]],
+ q:[
+ ["Môn vận động em thích nhất hiện nay là tập gym.", "我现在最喜欢的运动是健身。", "Wǒ xiànzài zuì xǐhuan de yùndòng shì jiànshēn.", ["健身|jiànshēn"], ["现在我最喜欢的运动是健身。"]],
+ ["Trước đây công việc quá bận, ngay cả cuối tuần cũng không có thời gian rèn luyện.", "以前工作太忙，连周末都没有时间锻炼。", "Yǐqián gōngzuò tài máng, lián zhōumò dōu méiyǒu shíjiān duànliàn.", ["连……都……|lián …… dōu ……", "锻炼|duànliàn"], ["以前工作太忙，连周末也没有时间锻炼。"]],
+ ["Em tăng cân khá nhiều, leo cầu thang cũng thấy mệt.", "我的体重增加了不少，爬楼都觉得累。", "Wǒ de tǐzhòng zēngjiāle bù shǎo, pá lóu dōu juéde lèi.", ["体重增加|tǐzhòng zēngjiā", "爬楼|pá lóu"], ["我的体重增加了不少，爬楼也觉得累。"]],
+ ["Năm ngoái, cạnh công ty mới mở một phòng gym.", "去年，公司旁边新开了一家健身房。", "Qùnián, gōngsī pángbiān xīn kāile yì jiā jiànshēnfáng.", ["新开|xīn kāi", "健身房|jiànshēnfáng"], []],
+ ["Em đã làm một thẻ hội viên, mỗi tuần đi hai chuyến.", "我办了一张会员卡，每周去两趟。", "Wǒ bànle yì zhāng huìyuánkǎ, měi zhōu qù liǎng tàng.", ["会员卡|huìyuánkǎ", "趟|tàng"], ["我办了一张会员卡，每周去两次。"]],
+ ["Thiết bị ở đó rất đầy đủ, còn có huấn luyện viên chuyên nghiệp.", "那里设备很全，还有专业的教练。", "Nàli shèbèi hěn quán, hái yǒu zhuānyè de jiàoliàn.", ["设备|shèbèi", "教练|jiàoliàn"], ["那里的设备很全，还有专业的教练。"]],
+ ["Lúc mới bắt đầu động tác của em không chuẩn, rất dễ bị thương.", "刚开始我的动作不标准，很容易受伤。", "Gāng kāishǐ wǒ de dòngzuò bù biāozhǔn, hěn róngyì shòushāng.", ["动作|dòngzuò", "标准|biāozhǔn", "受伤|shòushāng"], ["刚开始我的动作不准确，很容易受伤。"]],
+ ["Lúc tập, em và huấn luyện viên một người hỏi một người đáp, rất thú vị.", "上课时，我和教练一问一答，很有意思。", "Shàngkè shí, wǒ hé jiàoliàn yí wèn yì dá, hěn yǒu yìsi.", ["上课时|shàngkè shí", "一问一答|yí wèn yì dá"], ["上课的时候，我和教练一问一答，很有意思。"]],
+ ["Huấn luyện viên thường khen em tiến bộ nhanh, động viên em kiên trì.", "教练常常表扬我进步快，鼓励我坚持。", "Jiàoliàn chángcháng biǎoyáng wǒ jìnbù kuài, gǔlì wǒ jiānchí.", ["表扬|biǎoyáng", "进步|jìnbù", "鼓励|gǔlì"], ["教练经常表扬我进步快，鼓励我坚持。"]],
+ ["Chỉ vẻn vẹn ba tháng, cơ thể em đã khỏe hơn nhiều.", "仅仅三个月，我的身体就健康多了。", "Jǐnjǐn sān ge yuè, wǒ de shēntǐ jiù jiànkāng duō le.", ["仅仅|jǐnjǐn", "……多了|…… duō le"], ["仅仅三个月，我的身体就好多了。"]],
+ ["Bây giờ ngay cả mẹ em cũng bắt đầu tập gym, em càng phải kiên trì.", "现在连我妈妈都开始健身，我更要坚持。", "Xiànzài lián wǒ māma dōu kāishǐ jiànshēn, wǒ gèng yào jiānchí.", ["连……都……，……更……|lián …… dōu ……, …… gèng ……"], ["现在连妈妈都开始健身了，我更要坚持。"]],
+ ["Vận động có rất nhiều lợi ích, bạn cũng đến thử xem nhé!", "运动有很多好处，你也来试试吧！", "Yùndòng yǒu hěn duō hǎochù, nǐ yě lái shìshi ba!", ["好处|hǎochù", "试试|shìshi"], []]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về thói quen rèn luyện, trải nghiệm tập luyện và môn thể thao em yêu thích.",
-v1:[ /* 看图，用词造句 (sách tr.83) */
- {w:"赢得",py:"yíngdé",ic:_h4b17i("v1",120),sc:"Mẹ ôm con gái, cô bé đeo huy chương, cầm vợt và cúp.",r:["女儿在网球比赛中赢得了第一名，妈妈特别高兴。","她努力训练了一年，终于赢得了这次比赛。"]},
- {w:"受伤",py:"shòushāng",ic:_h4b17i("v2",120),sc:"Cô bé ngồi dưới sàn, bác sĩ đang xem chân cho em.",r:["她跑步的时候不小心受伤了，医生正在给她检查。","运动前不活动身体，很容易受伤。"]},
- {w:"球迷",py:"qiúmí",ic:_h4b17i("v3",120),sc:"Một nhóm cổ động viên giơ tay reo hò trên khán đài.",r:["球队赢了，球迷们激动得跳了起来。","这些球迷每场比赛都来现场给球队加油。"]}],
-para:{title:"同学们的运动情况调查报告",vi:"Sắp đến hội thao của trường, cô giáo muốn biết tình hình vận động của các bạn. Dựa vào kết quả khảo sát ở phần đóng vai bên trên, hãy viết <b>một bản báo cáo khảo sát</b>, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Peter Zhan, Towfiqu barbhuiya, Jimmy Conover) · r = câu tham khảo [câu, pinyin] */
+ {w:"赢得",py:"yíngdé",img:"img/gx/h4b17u1.webp",sc:"Một cầu thủ đeo huy chương, cười rất tươi giữa các đồng đội.",r:[["他们队赢得了比赛，大家都非常高兴。","Tāmen duì yíngdéle bǐsài, dàjiā dōu fēicháng gāoxìng."]]},
+ {w:"受伤",py:"shòushāng",img:"img/gx/h4b17u2.webp",sc:"Một người đang chống nạng.",r:[["他踢球的时候腿受伤了，走路很不方便。","Tā tī qiú de shíhou tuǐ shòushāng le, zǒulù hěn bù fāngbiàn."]]},
+ {w:"球迷",py:"qiúmí",img:"img/gx/h4b17u3.webp",sc:"Người hâm mộ trên khán đài giơ tay reo hò.",r:[["球队赢了，球迷们激动极了。","Qiúduì yíng le, qiúmímen jīdòng jí le."]]}],
+para:{title:"同学们的运动情况调查报告",vi:"Sắp đến hội thao của trường, cô giáo muốn biết tình hình vận động của các bạn. Em hãy hỏi vài bạn trong lớp hoặc người quen (có tập luyện không, tập môn gì, vì sao, mỗi tuần mấy lần), rồi viết <b>một bản báo cáo khảo sát</b>, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
  req:[["其中",[["其中"]]],["连……也 / 都……",[["连"]]],["一A一B (nếu dùng được)",[["一来一回"]],[["一男一女"]],[["一大一小"]],[["一问一答"]]],["表扬 / 鼓励",[["表扬"]],[["鼓励"]]],["锻炼 / 健身 / 习惯 / 每周",[["锻炼"]],[["健身"]],[["习惯"]],[["每周"]]]],
  self:["Mở đầu: khảo sát mấy bạn, khảo sát những nội dung gì.","Kết quả 1: bao nhiêu bạn có thói quen rèn luyện, những cách rèn luyện nào.","Kết quả 2: lý do chọn cách đó, mỗi tuần tập mấy lần, mỗi lần bao lâu.","Kết luận và đề nghị cho hội thao.","Đã đủ 140 chữ, đọc lại một lượt, sửa lỗi chữ."],
  m:["为了了解同学们的运动情况，我在班里调查了八位同学，问了他们是否有锻炼的习惯、锻炼方式、选择的原因以及每周锻炼的次数和时长。调查发现，八位同学中有六位有锻炼的习惯，其中三位喜欢跑步，两位喜欢去健身房健身，还有一位喜欢打乒乓球。喜欢跑步的同学说，跑步不需要设备，在操场就能练，非常方便；去健身房的同学觉得那里设备全，还有专业教练。他们一般每周锻炼三到四次，每次一个小时左右。另外两位同学因为工作太忙，连周末都要加班，更没有时间锻炼了。我觉得，运动对身体有很多好处，希望大家都能参加这次运动会，老师也可以多表扬、多鼓励不爱运动的同学。",

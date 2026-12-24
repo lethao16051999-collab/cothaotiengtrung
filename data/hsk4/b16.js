@@ -1,18 +1,13 @@
 /* ===== HSK4 Bài 16: 计划赶不上变化 (quyển 4下, sách tr.62–73 = PDF tr.66–77) =====
  words: [chữ Hán, pinyin, loại từ, nghĩa, bài khóa (0-3), cụm từ ["Hán|pinyin"], âm Hán Việt, lưu ý]
- Ảnh khởi động và nhìn tranh cắt từ sách: img/gx/h4b16w1-6.webp, h4b16v1-3.webp
+ Khung mới 24/12/2026 (js/h4v2.js). Ảnh nhìn tranh: img/gx/h4b16u1-3.webp (Unsplash)
  Có đủ 3 tính năng như Bài 3–15: cz (选词填空 đục lỗ), gp[i].lx (练一练), nv (任务活动: 小组辩论 + 写作). */
-var _h4b16i=(f,h)=>`<img src="img/gx/h4b16${f}.webp" alt="" loading="lazy" style="width:100%;max-width:${h?220:160}px;height:${h||100}px;object-fit:cover;border-radius:10px;display:block;margin:auto">`;
 LD4[16]={t:"计划赶不上变化",tp:"Jìhuà gǎn bu shàng biànhuà",vi:"Kế hoạch không theo kịp thay đổi",
 goals:[
  {zh:"能够听懂并交流生活和工作中的计划与变化。",py:"Nénggòu tīngdǒng bìng jiāoliú shēnghuó hé gōngzuò zhōng de jìhuà yǔ biànhuà.",vi:"Nghe hiểu và trao đổi được về kế hoạch và thay đổi trong cuộc sống, công việc."},
  {zh:"能够口头或书面表达自己的计划安排和调整方式。",py:"Nénggòu kǒutóu huò shūmiàn biǎodá zìjǐ de jìhuà ānpái hé tiáozhěng fāngshì.",vi:"Nói hoặc viết được về cách em sắp xếp kế hoạch và điều chỉnh khi có thay đổi."},
  {zh:"了解人们对做计划的不同看法以及如何应对变化。",py:"Liǎojiě rénmen duì zuò jìhuà de bùtóng kànfǎ yǐjí rúhé yìngduì biànhuà.",vi:"Tìm hiểu các quan điểm khác nhau về việc lập kế hoạch và cách ứng phó với thay đổi."}],
-warm:{
- pic:[[_h4b16i("w1"),"旅行"],[_h4b16i("w2"),"早晨"],[_h4b16i("w3"),"时间表"],[_h4b16i("w4"),"观看"],[_h4b16i("w5"),"增加"],[_h4b16i("w6"),"失望"]],
- opts:["时间表|shíjiānbiǎo","观看|guānkàn","增加|zēngjiā","早晨|zǎochen","旅行|lǚxíng","失望|shīwàng"],
- q:[["你平时经常做计划吗？一般会做哪些计划？","Bình thường em có hay lập kế hoạch không? Thường lập những kế hoạch gì?","我平时经常做计划。每个星期天晚上，我会把下个星期的工作和学习安排好，还会做每个月的花钱计划。"],
-    ["你觉得做计划重要吗？为什么？","Em thấy lập kế hoạch có quan trọng không? Vì sao?","我觉得做计划很重要。有了计划，做事更有把握，不会忘记重要的事情。不过计划也要灵活，因为计划常常赶不上变化。"]]},
+v2:1, /* khung mới như Bài 1 (24/12/2026, js/h4v2.js): Hướng dẫn trước khi vào, bỏ Khởi động, Ngữ pháp chia bước, Nói 2 mức, Viết nộp cô chấm */
 words:[
 ["本来","běnlái","phó từ/tt.","vốn dĩ, lúc đầu; vốn có",0,["本来计划好了|běnlái jìhuà hǎo le","本来的计划|běnlái de jìhuà"],"bản lai","Nói việc lúc đầu định làm nhưng sau thay đổi: 我本来想去，可是……"],
 ["只好","zhǐhǎo","phó từ","đành phải",0,["只好在家复习|zhǐhǎo zài jiā fùxí","只好取消|zhǐhǎo qǔxiāo"],"chỉ hảo","Không có cách nào khác nên đành làm vậy; đứng sau chủ ngữ: 我只好……"],
@@ -203,21 +198,28 @@ d2:{ /* 选择合适的内容完成短文 (sách tr.71) */
 /* ===== Nói ===== */
 rp:[0,1],
 roles:[["王一雪","白家月"],["杨同乐","王一雪"]],
-retell:{t:2,steps:[["在生活和工作中，有的人喜欢做计划，他们会……，然后按照……，觉得这样做……。","Zài shēnghuó hé gōngzuò zhōng, yǒude rén xǐhuan zuò jìhuà, tāmen huì ……, ránhòu ànzhào ……, juéde zhèyàng zuò ……."],["相反，也有一部分人……，他们认为……，想到什么……，感觉……。","Xiāngfǎn, yě yǒu yí bùfen rén ……, tāmen rènwéi ……, xiǎngdào shénme ……, gǎnjué ……."],["其实，事前做计划是好是坏……。","Qíshí, shìqián zuò jìhuà shì hǎo shì huài ……."],["严格按照计划做事，常常能……；而不做计划，说不定……。","Yángé ànzhào jìhuà zuò shì, chángcháng néng ……; ér bú zuò jìhuà, shuōbudìng ……."],["无论做不做计划，只要既能……，又能……，就是……。","Wúlùn zuò bu zuò jìhuà, zhǐyào jì néng ……, yòu néng ……, jiù shì ……."]],
- kw:[["计划","jihua"],["提前","tiqian"],["详细","xiangxi"],["时间表","shijianbiao"],["把握","bawo"],["相反","xiangfan"],["轻松","qingsong"],["标准","biaozhun"],["严格","yange"],["取得","qude"],["说不定","shuobuding"],["灵活","linghuo"],["调整","tiaozheng"]]},
-talk:{title:"我的一次计划变化",vi:"Kể về một lần kế hoạch của em bị thay đổi (du lịch, hẹn bạn, công việc, kỳ thi…): lúc đầu em định làm gì, chuyện gì xảy ra, em đã điều chỉnh thế nào, em nghĩ gì về thay đổi đó. Nói khoảng 1 phút.",
- out:[["我本来计划……","Kế hoạch lúc đầu"],["可是……，我不得不 / 只好……","Thay đổi xảy ra"],["我把……取消 / 推迟了，并且……","Em xử lý thế nào"],["我觉得……，说不定……","Suy nghĩ của em"]],
- req:[["把……了",[["把","ba"]]],["并且",[["并且","bingqie"]]],["说不定",[["说不定","shuobuding"]]],["却",[["却","que"]]],["本来 / 推迟 / 取消 / 只好",[["本来","benlai"]],[["推迟","tuichi"]],[["取消","quxiao"]],[["只好","zhihao"]]]],
- m:["上个月，我本来计划和公司的同事一起去下龙湾旅行，车票和酒店都订好了。可是出发前两天，天气预报说那几天会一直下大雨，我们不得不把旅行推迟了。说实话，我当时有点儿失望，因为我们准备了很久。不过，那个周末我却过得很轻松：早晨去家附近的公园逛了逛，下午把房间打扫干净了，并且观看了一部很有趣的中国电影。现在我觉得，计划赶不上变化是很正常的事。下次遇到变化，说不定也会有新的收获，关键是要灵活调整，学会接受变化。",
-    "Shàng ge yuè, wǒ běnlái jìhuà hé gōngsī de tóngshì yìqǐ qù Xiàlóng Wān lǚxíng, chēpiào hé jiǔdiàn dōu dìng hǎo le. Kěshì chūfā qián liǎng tiān, tiānqì yùbào shuō nà jǐ tiān huì yìzhí xià dà yǔ, wǒmen bùdébù bǎ lǚxíng tuīchí le. Shuō shíhuà, wǒ dāngshí yǒudiǎnr shīwàng, yīnwèi wǒmen zhǔnbèile hěn jiǔ. Búguò, nàge zhōumò wǒ què guò de hěn qīngsōng: zǎochen qù jiā fùjìn de gōngyuán guàngle guàng, xiàwǔ bǎ fángjiān dǎsǎo gānjìng le, bìngqiě guānkànle yí bù hěn yǒuqù de Zhōngguó diànyǐng. Xiànzài wǒ juéde, jìhuà gǎn bu shàng biànhuà shì hěn zhèngcháng de shì. Xià cì yùdào biànhuà, shuōbudìng yě huì yǒu xīn de shōuhuò, guānjiàn shì yào línghuó tiáozhěng, xuéhuì jiēshòu biànhuà.",
-    "Tháng trước, lúc đầu em định cùng đồng nghiệp ở công ty đi du lịch vịnh Hạ Long, vé xe và khách sạn đều đặt xong rồi. Nhưng hai ngày trước khi đi, dự báo thời tiết nói mấy ngày đó mưa to liên tục, chúng em đành phải hoãn chuyến đi. Nói thật, lúc đó em hơi thất vọng, vì chúng em đã chuẩn bị rất lâu. Nhưng cuối tuần ấy em lại sống rất thoải mái: sáng sớm đi dạo công viên gần nhà, chiều dọn dẹp phòng sạch sẽ, rồi còn xem một bộ phim Trung Quốc rất thú vị. Bây giờ em thấy kế hoạch không theo kịp thay đổi là chuyện rất bình thường. Lần sau gặp thay đổi, biết đâu cũng có điều thu hoạch mới, mấu chốt là phải điều chỉnh linh hoạt, học cách chấp nhận thay đổi."]},
+/* Nói mức 2 · nói dịch câu Việt → Trung (nội dung theo đề mức 3 cũ: 我的一次计划变化). [nghĩa, câu mẫu, pinyin, gợi ý từ, câu khác cũng đúng] */
+nt:{title:"我的一次计划变化",tp:"Wǒ de yí cì jìhuà biànhuà",vi:"Một lần kế hoạch của em bị thay đổi",
+ g:[["Kế hoạch lúc đầu", 0, 2], ["Thay đổi bất ngờ", 2, 6], ["Cuối tuần của em", 6, 9], ["Suy nghĩ của em", 9, 12]],
+ q:[
+ ["Tháng trước, lúc đầu em định đi du lịch vịnh Hạ Long với đồng nghiệp.", "上个月，我本来计划和同事去下龙湾旅行。", "Shàng ge yuè, wǒ běnlái jìhuà hé tóngshì qù Xiàlóng Wān lǚxíng.", ["本来|běnlái", "下龙湾|Xiàlóng Wān"], ["上个月，我本来打算和同事去下龙湾旅行。"]],
+ ["Vé xe và khách sạn đều đặt xong rồi, mọi người đều rất vui.", "车票和酒店都订好了，大家都很高兴。", "Chēpiào hé jiǔdiàn dōu dìng hǎo le, dàjiā dōu hěn gāoxìng.", ["订好|dìng hǎo"], []],
+ ["Nhưng hai ngày trước khi xuất phát, bỗng nhiên trời đổ mưa to.", "可是出发前两天，忽然下起了大雨。", "Kěshì chūfā qián liǎng tiān, hūrán xià qǐle dà yǔ.", ["出发|chūfā", "忽然|hūrán"], ["但是出发前两天，忽然下起了大雨。", "可是出发前两天，突然下起了大雨。"]],
+ ["Chúng em buộc phải hoãn chuyến du lịch sang tháng sau.", "我们不得不把旅行推迟到下个月。", "Wǒmen bùdébù bǎ lǚxíng tuīchí dào xià ge yuè.", ["不得不|bùdébù", "把……推迟到……|bǎ …… tuīchí dào ……"], ["我们只好把旅行推迟到下个月。"]],
+ ["Em đã hủy khách sạn, đồng thời báo cho các đồng nghiệp.", "我把酒店取消了，并且告诉了同事们。", "Wǒ bǎ jiǔdiàn qǔxiāo le, bìngqiě gàosule tóngshìmen.", ["把……取消了|bǎ …… qǔxiāo le", "并且|bìngqiě"], []],
+ ["Chuẩn bị lâu như vậy mà lại không đi được, em hơi thất vọng.", "准备了那么久却没去成，我有点儿失望。", "Zhǔnbèile nàme jiǔ què méi qùchéng, wǒ yǒudiǎnr shīwàng.", ["却|què", "没去成|méi qùchéng", "失望|shīwàng"], ["准备了这么久却没去成，我有点儿失望。"]],
+ ["Có điều, cuối tuần đó em lại sống rất thoải mái.", "不过，那个周末我却过得很轻松。", "Búguò, nàge zhōumò wǒ què guò de hěn qīngsōng.", ["却|què", "过得轻松|guò de qīngsōng"], []],
+ ["Sáng sớm, em đi dạo ở công viên gần nhà.", "早晨，我去家附近的公园逛了逛。", "Zǎochen, wǒ qù jiā fùjìn de gōngyuán guàngle guàng.", ["早晨|zǎochen", "逛了逛|guàngle guàng"], ["早上，我去家附近的公园逛了逛。"]],
+ ["Buổi chiều, em ở nhà xem một bộ phim thú vị.", "下午，我在家观看了一部有趣的电影。", "Xiàwǔ, wǒ zài jiā guānkànle yí bù yǒuqù de diànyǐng.", ["观看|guānkàn", "一部|yí bù", "有趣|yǒuqù"], ["下午，我在家看了一部有趣的电影。"]],
+ ["Bây giờ em thấy, kế hoạch không theo kịp thay đổi là rất bình thường.", "现在我觉得，计划赶不上变化很正常。", "Xiànzài wǒ juéde, jìhuà gǎn bu shàng biànhuà hěn zhèngcháng.", ["赶不上|gǎn bu shàng", "正常|zhèngcháng"], ["现在我觉得，计划赶不上变化是很正常的。"]],
+ ["Gặp thay đổi, biết đâu cũng sẽ có phát hiện mới.", "遇到变化，说不定也会有新的发现。", "Yùdào biànhuà, shuōbudìng yě huì yǒu xīn de fāxiàn.", ["说不定|shuōbudìng", "发现|fāxiàn"], []],
+ ["Mấu chốt là phải điều chỉnh linh hoạt, học cách chấp nhận thay đổi.", "关键是要灵活调整，学会接受变化。", "Guānjiàn shì yào línghuó tiáozhěng, xuéhuì jiēshòu biànhuà.", ["关键|guānjiàn", "灵活调整|línghuó tiáozhěng", "接受|jiēshòu"], []]]},
 /* ===== Viết ===== */
-vtNote:"Phần này luyện mục tiêu 2: <b>viết</b> về cách em sắp xếp kế hoạch và điều chỉnh khi có thay đổi.",
-v1:[ /* 看图，用词造句 (sách tr.72) */
- {w:"逛",py:"guàng",ic:_h4b16i("v1",120),sc:"Một đôi nam nữ đi trong cửa hàng quần áo.",r:["周末他们一起去商场逛了逛，买了几件衣服。","他们俩很喜欢在周末逛商店。"]},
- {w:"有趣",py:"yǒuqù",ic:_h4b16i("v2",120),sc:"Mẹ và bé nằm trên giường cùng xem sách / máy tính bảng.",r:["妈妈给孩子讲了一个很有趣的故事。","这本书里的故事很有趣，孩子听得很高兴。"]},
- {w:"错误",py:"cuòwù",ic:_h4b16i("v3",120),sc:"Một người chỉ vào tập tài liệu, người kia giơ tay ra hiệu dừng lại.",r:["经理发现这份材料里有一个错误，让他马上改。","他在合同里发现了几个错误。"]}],
-para:{title:"给朋友的建议",vi:"Một người bạn của em dạo này luôn không hoàn thành được nhiệm vụ. Dựa vào nội dung tranh luận ở trên, hãy viết cho bạn ấy <b>một bức thư góp ý</b>, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
+v1:[ /* 看图，用词造句 · ảnh Unsplash (Vitaly Gariev) · r = câu tham khảo [câu, pinyin] */
+ {w:"逛",py:"guàng",img:"img/gx/h4b16u1.webp",sc:"Hai cô gái đứng trong cửa hàng quần áo, xung quanh treo nhiều quần áo.",r:[["周末，她和朋友一起去商店逛了逛。","Zhōumò, tā hé péngyou yìqǐ qù shāngdiàn guàngle guàng."]]},
+ {w:"有趣",py:"yǒuqù",img:"img/gx/h4b16u2.webp",sc:"Mẹ và con trai ngồi trên sofa cùng xem một quyển sách.",r:[["妈妈正在给儿子读一本有趣的书。","Māma zhèngzài gěi érzi dú yì běn yǒuqù de shū."]]},
+ {w:"错误",py:"cuòwù",img:"img/gx/h4b16u3.webp",sc:"Một người đàn ông ngồi ở bàn làm việc, xem kĩ một tờ tài liệu.",r:[["他检查材料的时候，发现了一个错误。","Tā jiǎnchá cáiliào de shíhou, fāxiànle yí ge cuòwù."]]}],
+para:{title:"给朋友的建议",vi:"Một người bạn của em dạo này luôn không hoàn thành được nhiệm vụ. Theo em, lập kế hoạch và điều chỉnh linh hoạt giúp ích gì? Hãy viết cho bạn ấy <b>một bức thư góp ý</b>, <b>ít nhất 140 chữ</b> (đề 写作 của sách).",min:140,
  req:[["并且",[["并且"]]],["说不定",[["说不定"]]],["把……了",[["把"]]],["却",[["却"]]],["计划 / 时间表 / 调整 / 灵活 (nếu dùng được)",[["时间表"]],[["调整"]],[["灵活"]],[["计划"]]]],
  self:["Câu mở đầu: gọi tên bạn, nói em biết dạo này bạn hay không làm xong việc.","Lời khuyên 1: lập kế hoạch, viết thời gian biểu chi tiết.","Lời khuyên 2: khi có thay đổi thì điều chỉnh linh hoạt, việc quan trọng làm trước.","Lời động viên, lời chúc ở cuối.","Đã đủ 140 chữ, đọc lại một lượt, sửa lỗi chữ."],
  m:["小明：最近听你说，工作总是完不成，常常要加班，我给你提几个建议。第一，每天早晨花五分钟做个计划，把当天要做的事情写下来，并且按照重要程度排好顺序。重要的事情先做，不重要的可以等到有时间再做。第二，做一张详细的时间表，每件事大概用多长时间，心里要有把握。第三，计划常常赶不上变化，如果忽然有新任务，不要着急，灵活调整一下就好。你上次把所有事情都放在最后一天做，却遇到了电脑坏了，结果只好晚上加班。第四，做完一件事，就在本子上把它划了，这样心情也会轻松一些。你试试这些办法，说不定下个月你就能按时完成任务了。加油！",
