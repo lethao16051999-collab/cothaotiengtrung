@@ -153,6 +153,9 @@ td.z{font-family:"Noto Sans SC",sans-serif;font-size:17px;white-space:nowrap}
     <a href="#dang-de" data-v="dang-de">① Cách giải 7 nhóm đề</a>
     <a href="#kho-de" data-v="kho-de">② Kho đề theo chủ đề</a>
     <a href="#bai-mau" data-v="bai-mau" id="navDone">③ Bài mẫu</a>
+    <a href="#dan-chung" data-v="dan-chung">④ Dẫn chứng</a>
+    <a href="#mo-bai" data-v="mo-bai">⑤ Mở bài hay</a>
+    <a href="#ket-bai" data-v="ket-bai">⑥ Kết bài hay</a>
   </nav>
 </div></header>
 
@@ -202,6 +205,11 @@ td.z{font-family:"Noto Sans SC",sans-serif;font-size:17px;white-space:nowrap}
   <div class="card" style="padding:14px 18px"><b>Đề đã có bài mẫu đầy đủ</b> <span class="muted">· đề thật ra nhiều lần trước, sau đó là đề mẫu chính thức · bấm thẻ để mở</span></div>
   <div class="qs" id="doneList"></div>
 </section>
+
+<!-- ============ DẪN CHỨNG · MỞ BÀI · KẾT BÀI (nội dung: hskk5-dan-chung.js) ============ -->
+<section class="view" id="v-dan-chung"></section>
+<section class="view" id="v-mo-bai"></section>
+<section class="view" id="v-ket-bai"></section>
 
 <!-- ============ VIEW 4: CHI TIẾT ĐỀ ============ -->
 <section class="view" id="v-de">
@@ -266,6 +274,8 @@ td.z{font-family:"Noto Sans SC",sans-serif;font-size:17px;white-space:nowrap}
     <div id="sample" class="hl"></div>
     <div class="stat" id="stat"></div>
   </div>
+
+  <div class="card" id="dcCard"></div>
 
   <div class="two">
     <div class="card">
@@ -489,5 +499,6 @@ $('mmNext').onclick=mmNext;$('mmAll').onclick=mmAll;$('mmFold').onclick=mmFold;
 
 show();
 </script>
+<script src="hskk5-dan-chung.js?v=1"></script>
 </body>
 </html>
