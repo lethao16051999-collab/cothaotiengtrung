@@ -3,7 +3,7 @@
    Bài nào để trống "" thì trang hiện "Sắp có". Tên bài lấy tự động từ giáo trình trên trang. */
 var PPT_LINK={
  hsk1:{1:"ppt/hsk1-b01.html",2:"",3:"ppt/hsk1-b03.html",4:"ppt/hsk1-b04.html",5:"ppt/hsk1-b05.html",6:"ppt/hsk1-b06.html",7:"ppt/hsk1-b07.html",8:"ppt/hsk1-b08.html",9:"ppt/hsk1-b09.html",10:"ppt/hsk1-b10.html",11:"ppt/hsk1-b11.html",12:"ppt/hsk1-b12.html",13:"ppt/hsk1-b13.html",14:"ppt/hsk1-b14.html",15:"ppt/hsk1-b15.html"},
- hsk2:{1:"ppt/hsk2-b01.html",2:"",3:"",4:"",5:"ppt/hsk2-b05.html",6:"ppt/hsk2-b06.html",7:"ppt/hsk2-b07.html",8:"ppt/hsk2-b08.html",9:"ppt/hsk2-b09.html",10:"ppt/hsk2-b10.html",11:"ppt/hsk2-b11.html",12:"ppt/hsk2-b12.html",13:"",14:"",15:"ppt/hsk2-b15.html"},
+ hsk2:{1:"ppt/hsk2-b01.html",2:"",3:"",4:"",5:"ppt/hsk2-b05.html",6:"ppt/hsk2-b06.html",7:"ppt/hsk2-b07.html",8:"ppt/hsk2-b08.html",9:"ppt/hsk2-b09.html",10:"ppt/hsk2-b10.html",11:"ppt/hsk2-b11.html",12:"ppt/hsk2-b12.html",13:"ppt/hsk2-b13.html",14:"",15:"ppt/hsk2-b15.html"},
  hsk3:{1:"ppt/hsk3-b01.html",2:"ppt/hsk3-b02.html",3:"ppt/hsk3-b03.html",4:"ppt/hsk3-b04.html",5:"ppt/hsk3-b05.html",6:"ppt/hsk3-b06.html",7:"ppt/hsk3-b07.html",8:"",9:"",10:"",11:"ppt/hsk3-b11.html",12:"ppt/hsk3-b12.html",13:"",14:"",15:"ppt/hsk3-b15.html",16:"",17:"ppt/hsk3-b17.html",18:"ppt/hsk3-b18.html"},
  hsk4:{1:"ppt/hsk4-b01.html",2:"ppt/hsk4-b02.html",3:"ppt/hsk4-b03.html",4:"ppt/hsk4-b04.html",5:"ppt/hsk4-b05.html",6:"ppt/hsk4-b06.html",7:"ppt/hsk4-b07.html",8:"ppt/hsk4-b08.html",9:"ppt/hsk4-b09.html",10:"ppt/hsk4-b10.html",11:"",12:"",13:"",14:"",15:"",16:"",17:"",18:"",19:"",20:""}
 };
