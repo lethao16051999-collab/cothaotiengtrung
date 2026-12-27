@@ -135,7 +135,7 @@ li.open .ans{display:block}
 }
 @media print{.fold{display:none!important}}
 </style>
-<script src="so-loi.js"></script>
+<script src="so-loi.js?v=2"></script>
 </head>
 <body>
 <div class="app">
@@ -442,7 +442,7 @@ function cham(li){const ta=li.querySelector('textarea.in');if(!ta)return;const v
 }
 function curLesson(){const m=/^#bai-(\d+)$/.exec(location.hash);return D.find(x=>x.n===(m?+m[1]:1))||D[0]}
 function buildText(l){
- const out=['Họ và tên: '+(nm.trim()||'(chưa điền)'),'Bài '+l.n+': '+l.cn+' – '+l.vn,'BÀI TẬP DỊCH VIỆT → TRUNG',''];let done=0,tot=0;
+ const out=['Họ và tên: '+(nm.trim()||'(chưa điền)'),'Bài '+l.n+': '+l.cn+' – '+l.vn,'BÀI TẬP DỊCH VIỆT → TRUNG',SoLoi.dongNop('HSK1-'+l.n),''];let done=0,tot=0;
  l.pts.forEach((p,i)=>{out.push((i+1)+'. '+p.t+' ('+p.cn+')');p.q.forEach((q,j)=>{tot++;const a=(A[l.n+'-'+i+'-'+j]||'').trim();if(a)done++;out.push('  '+(j+1)+') '+q[0]);out.push('     → '+(a||'(chưa làm)'))});out.push('')});
  out.push('Đã làm: '+done+'/'+tot+' câu');return out.join('\n')}
 
@@ -462,12 +462,12 @@ function grammar(l){
  </section>`).join('');
 }
 function exercises(l){
- const total=l.pts.length*5;
+ const total=l.pts.reduce((s,p)=>s+p.q.length,0),k='HSK1-'+l.n,nop=SoLoi.daNop(k),mo=SoLoi.xemDuoc(k);
  return `<div class="who"><label for="nm">Họ và tên học sinh</label><input id="nm" type="text" autocomplete="name" placeholder="Nhập họ tên của em" value="${esc(nm)}"></div>
- <div class="bar"><p>Dịch Việt → Trung (${total} câu). Gõ câu trả lời vào ô, rồi bấm “Đáp án” để tự kiểm tra.</p><div class="acts"><button class="btn" id="all">Hiện tất cả đáp án</button><button class="btn pri" id="cp">Sao chép bài làm</button></div></div>
+ <div class="bar"><p>Dịch Việt → Trung (${total} câu). ${mo?(nop?'Em đã nộp bài. So câu của em với đáp án bên dưới nhé.':'Đang mở đáp án cho giáo viên.'):'Làm đủ các câu rồi bấm “Nộp bài cho cô”, đáp án sẽ hiện ra.'}</p><div class="acts">${mo?`<button class="btn" id="all">${nop?'Ẩn':'Hiện'} tất cả đáp án</button>`:''}${nop?'<button class="btn" id="lai">Làm lại từ đầu</button>':''}<button class="btn pri" id="cp">${nop?'Sao chép lại bài làm':'📤 Nộp bài cho cô'}</button></div></div>
  <div id="msg" class="msg" role="status"></div><textarea id="cpbox" class="cpbox" readonly hidden></textarea>`+
  l.pts.map((p,i)=>`<section class="card"><h3 class="grp">${i+1}. ${esc(p.t)} <span class="zh gcn">${esc(p.cn)}</span></h3>
-  <ol class="q">${p.q.map((q,j)=>`<li data-slbox><div class="qv"><span class="vn">${esc(q[0])}</span><button type="button" class="sh">Đáp án</button></div><textarea class="in zh" rows="1" lang="zh" data-k="${l.n}-${i}-${j}" placeholder="Gõ câu tiếng Trung…">${esc(A[l.n+'-'+i+'-'+j]||'')}</textarea><div class="ans"><div class="h zh">${esc(q[1])}</div><div class="p">${esc(q[2])}</div></div><div class="slw">${SoLoi.btn('h1-'+l.n+'-'+i+'-'+j)}</div></li>`).join('')}</ol></section>`).join('');
+  <ol class="q">${p.q.map((q,j)=>`<li data-slbox${nop?' class="open"':''}><div class="qv"><span class="vn">${esc(q[0])}</span>${mo?`<button type="button" class="sh">${nop?'Ẩn':'Đáp án'}</button>`:''}</div><textarea class="in zh" rows="1" lang="zh" data-k="${l.n}-${i}-${j}"${nop?" readonly":""} placeholder="Gõ câu tiếng Trung…">${esc(A[l.n+'-'+i+'-'+j]||'')}</textarea>${mo?`<div class="ans"><div class="h zh">${esc(q[1])}</div><div class="p">${esc(q[2])}</div></div>`:""}<div class="slw">${SoLoi.btn('h1-'+l.n+'-'+i+'-'+j)}</div></li>`).join('')}</ol></section>`).join('')+SoLoi.oGV();
 }
 function render(){
  const m=/^#bai-(\d+)$/.exec(location.hash);let n=m?+m[1]:1;
@@ -482,19 +482,25 @@ main.addEventListener('click',e=>{
  const t=e.target.closest('[data-t]');
  if(t){tab=t.dataset.t;try{localStorage.setItem('hsk1tab',tab)}catch(_){};render();return}
  const s=e.target.closest('.sh');
- if(e.target.id==='cp'){const txt=buildText(curLesson()),box=document.getElementById('cpbox'),msg=document.getElementById('msg');
-  if(!nm.trim()){msg.textContent='Em hãy điền họ tên trước khi sao chép nhé.';msg.className='msg warn';document.getElementById('nm').focus();return}
-  const fb=()=>{box.hidden=false;box.value=txt;box.focus();box.select();msg.className='msg';msg.textContent='Máy không cho sao chép tự động – em bấm giữ/Ctrl+C đoạn chữ bên dưới để sao chép.'};
-  try{navigator.clipboard.writeText(txt).then(()=>{box.hidden=true;msg.className='msg ok';msg.textContent='Đã sao chép bài làm! Em dán (Ctrl+V) vào Zalo/Messenger để gửi cô.'},fb)}catch(_){fb()}
+ if(e.target.id==='lai'){const b=e.target,l=curLesson();
+  if(!b.dataset.chac){b.dataset.chac=1;b.textContent='Bấm lần nữa để xóa bài và làm lại';setTimeout(()=>{delete b.dataset.chac;b.textContent='Làm lại từ đầu'},3000);return}
+  l.pts.forEach((p,i)=>p.q.forEach((q,j)=>delete A[l.n+'-'+i+'-'+j]));save();SoLoi.lamLai('HSK1-'+l.n);render();return}
+ if(e.target.id==='cp'){const l=curLesson(),key='HSK1-'+l.n;let msg=document.getElementById('msg');
+  if(!nm.trim()){msg.textContent='Em hãy điền họ tên trước khi nộp nhé.';msg.className='msg warn';document.getElementById('nm').focus();return}
+  const trong=[...main.querySelectorAll('ol.q textarea.in')].filter(t=>!t.value.trim()),moi=!SoLoi.daNop(key)&&!trong.length;
+  if(moi){SoLoi.ghiNop(key);render();main.querySelectorAll('ol.q li').forEach(cham);msg=document.getElementById('msg')}
+  const txt=buildText(l),box=document.getElementById('cpbox'),them=moi?' Đáp án đã mở bên dưới.':trong.length?' Còn '+trong.length+' câu chưa làm, em làm đủ rồi nộp lại thì đáp án mới mở.':'';
+  const fb=()=>{box.hidden=false;box.value=txt;box.focus();box.select();msg.className='msg';msg.textContent='Máy không cho sao chép tự động – em bấm giữ/Ctrl+C đoạn chữ bên dưới để gửi cô.'+them};
+  try{navigator.clipboard.writeText(txt).then(()=>{box.hidden=true;msg.className='msg ok';msg.textContent='Đã sao chép bài làm! Em dán (Ctrl+V) vào Zalo/Messenger để gửi cô.'+them},fb)}catch(_){fb()}
   return}
- if(s){const li=s.closest('li');li.classList.toggle('open');s.textContent=li.classList.contains('open')?'Ẩn':'Đáp án';if(li.classList.contains('open'))cham(li);return}
- if(e.target.id==='all'){const lis=main.querySelectorAll('ol.q li');const open=![...lis].every(x=>x.classList.contains('open'));lis.forEach(x=>{x.classList.toggle('open',open);x.querySelector('.sh').textContent=open?'Ẩn':'Đáp án';if(open)cham(x)});e.target.textContent=open?'Ẩn tất cả đáp án':'Hiện tất cả đáp án'}
+ if(s){const li=s.closest('li');li.classList.toggle('open');s.textContent=li.classList.contains('open')?'Ẩn':'Đáp án';if(li.classList.contains('open')&&SoLoi.daNop('HSK1-'+curLesson().n))cham(li);return}
+ if(e.target.id==='all'){const lis=main.querySelectorAll('ol.q li');const open=![...lis].every(x=>x.classList.contains('open'));lis.forEach(x=>{x.classList.toggle('open',open);x.querySelector('.sh').textContent=open?'Ẩn':'Đáp án';if(open&&SoLoi.daNop('HSK1-'+curLesson().n))cham(x)});e.target.textContent=open?'Ẩn tất cả đáp án':'Hiện tất cả đáp án'}
 });
 main.addEventListener('input',e=>{const t=e.target;
  if(t.id==='nm'){nm=t.value;save();return}
  if(t.dataset&&t.dataset.k){A[t.dataset.k]=t.value;save();t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
-render();SoLoi.fab();
+window.SoLoiVe=render;render();SoLoi.fab();
 }
 </script>
 <button class="fold" id="fold" type="button">«</button>

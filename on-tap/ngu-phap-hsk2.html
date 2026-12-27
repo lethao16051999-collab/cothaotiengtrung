@@ -137,7 +137,7 @@ h1{margin:4px 0 2px;font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--
 }
 @media print{.fold{display:none!important}}
 </style>
-<script src="so-loi.js"></script>
+<script src="so-loi.js?v=2"></script>
 </head>
 <body>
 <div class="app">
@@ -181,7 +181,7 @@ function drawSo(q){const m=+q.dataset.m,o=soState(m);
  q.querySelector('.pool').innerHTML=o.s.c.map((w,i)=>o.pk.includes(i)?`<button class="w used" disabled tabindex="-1">${esc(w)}</button>`:`<button class="w" data-i="${i}">${esc(w)}</button>`).join('');
  q.querySelector('.tray').innerHTML=o.pk.length?o.pk.map((i,j)=>`<button class="w in" data-j="${j}">${esc(o.s.c[i])}</button>`).join(''):'<span class="hint">Câu của em sẽ hiện ở đây</span>';
  q.classList.remove('right','wrong');if(o.st==='right'||o.st==='wrong')q.classList.add(o.st);
- q.querySelector('.res').textContent=o.st==='right'?'✓ Đúng rồi!':o.st==='wrong'?'✗ Chưa đúng, bấm “Làm lại” để thử lại.':'';
+ q.querySelector('.res').textContent=o.st==='right'?'✓ Đúng rồi!':o.st==='wrong'?SoLoi.daNop('HSK2-'+D[cur].n)?'✗ Chưa đúng, em so với đáp án nhé.':'✗ Chưa đúng, bấm “Làm lại” để thử lại.':'';
 }
 function drawScore(){const el=$('score');if(!el)return;const n=soItems().length;let ok=0,done=0;for(let m=1;m<=n;m++){const st=soState(m).st;if(st==='right')ok++;if(st==='right'||st==='wrong')done++;}el.innerHTML=`Máy chấm: <b>${ok}/${n}</b> câu đúng · đã làm ${done}/${n}`;}
 window.SoLoiData=id=>{const r=/^h2-(\d+)-([AB])(\d+)$/.exec(id);if(!r)return null;const l=D.find(x=>x.n===+r[1]);if(!l)return null;const k=+r[3];let c=0,hit=null;
@@ -199,6 +199,7 @@ function buildText(){
  const l=D[cur];let done=0,tot=0;const L=[];
  L.push('Họ và tên: '+name.trim());
  L.push('Bài '+l.n+': '+l.cn+' ('+l.vn+')');
+ const dn=SoLoi.dongNop(kn());if(dn)L.push(dn);
  L.push('','A. DỊCH SANG TIẾNG TRUNG');
  let n=0;l.pts.forEach(p=>p.tr.forEach(q=>{n++;tot++;const v=val('A'+n).trim();if(v)done++;L.push(n+'. '+q[0],'→ '+(v||'(chưa làm)'));}));
  L.push('','B. SẮP XẾP THÀNH CÂU ĐÚNG');
@@ -208,10 +209,16 @@ function buildText(){
 }
 async function copyWork(){
  const msg=$('msg');
- if(!name.trim()){msg.textContent='Em hãy điền họ và tên trước khi sao chép bài làm.';msg.className='msg bad';$('hs').focus();$('hs').scrollIntoView({block:'center'});return;}
+ if(!name.trim()){msg.textContent='Em hãy điền họ và tên trước khi nộp bài.';msg.className='msg bad';$('hs').focus();$('hs').scrollIntoView({block:'center'});return;}
+ const l=D[cur],nA=l.pts.reduce((s,p)=>s+p.tr.length,0),nB=soItems().length;let con=0;
+ for(let i=1;i<=nA;i++)if(!val('A'+i).trim())con++;
+ for(let i=1;i<=nB;i++){const st=soState(i).st;if(st!=='right'&&st!=='wrong')con++;}
+ const moi=!con&&!SoLoi.daNop(kn());
+ if(moi){SoLoi.ghiNop(kn());showAll=true;render();}
+ const them=moi?' Đáp án đã mở ở từng câu.':con?' Còn '+con+' câu chưa làm, em làm đủ rồi nộp lại thì đáp án mới mở.':'';
  const txt=buildText();
- try{await navigator.clipboard.writeText(txt);$('cp').textContent='Đã sao chép ✓';$('manual').hidden=true;setTimeout(()=>{if($('cp'))$('cp').textContent='Sao chép bài làm'},2500);}
- catch(e){const box=$('manual'),mt=$('mt');box.hidden=false;mt.value=txt;grow(mt);mt.focus();mt.select();box.scrollIntoView({block:'center'});}
+ try{await navigator.clipboard.writeText(txt);$('manual').hidden=true;$('cpmsg').textContent='✓ Đã sao chép! Em dán vào Zalo / Messenger gửi cô.'+them;}
+ catch(e){$('cpmsg').textContent=them.trim();const box=$('manual'),mt=$('mt');box.hidden=false;mt.value=txt;grow(mt);mt.focus();mt.select();box.scrollIntoView({block:'center'});}
 }
 try{const s=JSON.parse(localStorage.getItem('hsk2np')||'{}');if(s.py===false)usePy=false;}catch(e){}
 
@@ -226,51 +233,54 @@ function grammar(l){
   <div class="err"><b>Lưu ý lỗi sai: </b>${esc(p.err)}</div>
  </article>`).join('');
 }
+const kn=()=>'HSK2-'+D[cur].n;
 function exercises(l){
- let n=0,m=0;
+ let n=0,m=0;const nop=SoLoi.daNop(kn()),mo=SoLoi.xemDuoc(kn());
  const A=l.pts.map((p,k)=>`<div class="grp"><h3><span class="tag">NP ${k+1}</span><span class="gt"><b>${esc(p.v)}</b><small class="zh">${esc(p.t)}</small></span></h3>
-  ${p.tr.map(t=>{n++;return `<div class="q${showAll?' show':''}" data-slbox data-a="${n}"><span class="qn">${n}.</span><span class="qt">${esc(t[0])}</span><textarea class="inp zh" rows="1" data-k="A${n}" placeholder="Gõ chữ Hán…" aria-label="Câu ${n}">${esc(val("A"+n))}</textarea><div class="ans"><button class="tog">${showAll?"Ẩn":"Đáp án"}</button><span class="a zh">${esc(t[1])}</span></div><div class="slw">${SoLoi.btn('h2-'+l.n+'-A'+n)}</div></div>`}).join('')}</div>`).join('');
+  ${p.tr.map(t=>{n++;return `<div class="q${showAll?' show':''}" data-slbox data-a="${n}"><span class="qn">${n}.</span><span class="qt">${esc(t[0])}</span><textarea class="inp zh" rows="1" data-k="A${n}"${nop?" readonly":""} placeholder="Gõ chữ Hán…" aria-label="Câu ${n}">${esc(val("A"+n))}</textarea><div class="ans">${mo?`<button class="tog">${showAll?"Ẩn":"Đáp án"}</button>`:""}${mo?`<span class="a zh">${esc(t[1])}</span>`:""}</div><div class="slw">${SoLoi.btn('h2-'+l.n+'-A'+n)}</div></div>`}).join('')}</div>`).join('');
  const B=l.pts.map((p,k)=>`<div class="grp"><h3><span class="tag">NP ${k+1}</span><span class="gt"><b>${esc(p.v)}</b><small class="zh">${esc(p.t)}</small></span></h3>
-  ${p.so.map(s=>{m++;return `<div class="q so${showAll?' show':''}" data-m="${m}" data-slbox><span class="qn">${m}.</span><div class="pool zh"></div><div class="tray zh" aria-label="Câu em sắp xếp"></div><div class="res"></div><div class="ans"><button class="redo">Làm lại</button><button class="tog">${showAll?"Ẩn":"Đáp án"}</button><span class="a zh">${esc(s.a)}</span></div><div class="slw">${SoLoi.btn('h2-'+l.n+'-B'+m)}</div></div>`}).join('')}</div>`).join('');
+  ${p.so.map(s=>{m++;return `<div class="q so${showAll?' show':''}" data-m="${m}" data-slbox><span class="qn">${m}.</span><div class="pool zh"></div><div class="tray zh" aria-label="Câu em sắp xếp"></div><div class="res"></div><div class="ans">${nop?"":`<button class="redo">Làm lại</button>`}${mo?`<button class="tog">${showAll?"Ẩn":"Đáp án"}</button>`:""}${mo?`<span class="a zh">${esc(s.a)}</span>`:""}</div><div class="slw">${SoLoi.btn('h2-'+l.n+'-B'+m)}</div></div>`}).join('')}</div>`).join('');
  return `<div class="who"><label for="hs">Họ và tên học sinh</label><input id="hs" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh" value="${esc(name)}"><p class="msg" id="msg" role="status"></p></div>
  <section class="sec"><h2>A. Dịch sang tiếng Trung</h2><p>Dịch các câu sau sang tiếng Trung, dùng đúng điểm ngữ pháp của nhóm (${n} câu).</p>${A}</section>
  <section class="sec"><h2>B. Sắp xếp thành câu đúng</h2><p>Bấm lần lượt các từ theo đúng thứ tự. Xếp đủ từ, máy sẽ tự chấm. Bấm vào từ đã chọn để bỏ ra.</p><div class="score" id="score"></div>${B}</section>
- <div class="send"><button class="cp" id="cp">Sao chép bài làm</button><span>Sau khi sao chép, dán vào Zalo / Messenger gửi cô.</span></div>
- <div class="manual" id="manual" hidden><p>Máy này không cho sao chép tự động. Hãy bôi đen toàn bộ đoạn dưới đây rồi sao chép:</p><textarea id="mt" readonly></textarea></div>`;
+ <div class="send"><button class="cp" id="cp">${nop?'Sao chép lại bài làm':'📤 Nộp bài cho cô'}</button>${nop?'<button class="tog" id="lai">Làm lại từ đầu</button>':''}<span id="cpmsg" role="status">${nop?'Em đã nộp bài, đáp án đã mở. Dán bài vào Zalo / Messenger gửi cô nhé.':'Làm đủ cả phần A và B rồi nộp, đáp án sẽ hiện ra.'}</span></div>
+ <div class="manual" id="manual" hidden><p>Máy này không cho sao chép tự động. Hãy bôi đen toàn bộ đoạn dưới đây rồi sao chép:</p><textarea id="mt" readonly></textarea></div>${SoLoi.oGV()}`;
 }
 function render(){
- const l=D[cur];
+ const l=D[cur];if(!SoLoi.xemDuoc(kn()))showAll=false;
  $('kick').textContent=`Bài ${l.n} / 15`;
  $('h1').textContent=l.cn; $('sub').textContent=l.vn;
  document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==cur));
  $('t-np').setAttribute('aria-selected',tab==='np'); $('t-bt').setAttribute('aria-selected',tab==='bt');
- $('o-py').hidden=tab!=='np'; $('o-ans').hidden=tab!=='bt';
+ $('o-py').hidden=tab!=='np'; $('o-ans').hidden=tab!=='bt'||!SoLoi.xemDuoc(kn());
  $('o-py').setAttribute('aria-pressed',usePy); $('o-ans').setAttribute('aria-pressed',showAll);
  $('o-ans').textContent=showAll?'Ẩn tất cả đáp án':'Hiện tất cả đáp án';
  $('body').className=usePy?'':'nopy';
  $('body').innerHTML=tab==='np'?grammar(l):exercises(l);
  document.querySelectorAll('#body .inp').forEach(grow);
  document.querySelectorAll('#body .so').forEach(drawSo);drawScore();
- if(showAll)document.querySelectorAll('#body .q[data-a]').forEach(cham);
+ if(showAll&&SoLoi.daNop(kn()))document.querySelectorAll('#body .q[data-a]').forEach(cham);
 }
-function go(i,push){cur=i;showAll=false;if(push&&location.hash!=='#bai-'+D[i].n)location.hash='bai-'+D[i].n;render();$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');window.scrollTo({top:0});}
-function fromHash(){const m=/^#bai-(\d+)$/.exec(location.hash);const i=m?Math.min(15,Math.max(1,+m[1]))-1:0;if(i!==cur||!$('body').innerHTML){cur=i;showAll=false;render();}}
+function go(i,push){cur=i;showAll=SoLoi.daNop(kn());if(push&&location.hash!=='#bai-'+D[i].n)location.hash='bai-'+D[i].n;render();$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');window.scrollTo({top:0});}
+function fromHash(){const m=/^#bai-(\d+)$/.exec(location.hash);const i=m?Math.min(15,Math.max(1,+m[1]))-1:0;if(i!==cur||!$('body').innerHTML){cur=i;showAll=SoLoi.daNop(kn());render();}}
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,true);});
 $('t-np').onclick=()=>{tab='np';render();};
 $('t-bt').onclick=()=>{tab='bt';render();};
 $('o-py').onclick=()=>{usePy=!usePy;try{localStorage.setItem('hsk2np',JSON.stringify({py:usePy}))}catch(e){}render();};
 $('o-ans').onclick=()=>{showAll=!showAll;render();};
-$('body').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const q=b.closest('.q');q.classList.toggle('show');b.textContent=q.classList.contains('show')?'Ẩn':'Đáp án';if(q.classList.contains('show')&&q.dataset.a)cham(q);});
+$('body').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b||b.id==='lai')return;const q=b.closest('.q');q.classList.toggle('show');b.textContent=q.classList.contains('show')?'Ẩn':'Đáp án';if(q.classList.contains('show')&&q.dataset.a&&SoLoi.daNop(kn()))cham(q);});
 $('body').addEventListener('input',e=>{const x=e.target;if(x.classList.contains('inp')){ans[key(x.dataset.k)]=x.value;grow(x);saveAns();}else if(x.id==='hs'){name=x.value;try{localStorage.setItem('hsk2name',name)}catch(_){}if(name.trim()){$('msg').textContent='';$('msg').className='msg';}}});
 $('body').addEventListener('click',e=>{if(e.target.id==='cp'){copyWork();return;}
- const w=e.target.closest('.so .w,.so .redo');if(!w)return;const q=w.closest('.so'),m=+q.dataset.m;let pk=picked(m);
+ if(e.target.id==='lai'){const b=e.target;if(!b.dataset.chac){b.dataset.chac=1;b.textContent='Bấm lần nữa để xóa bài và làm lại';setTimeout(()=>{delete b.dataset.chac;b.textContent='Làm lại từ đầu'},3000);return;}
+  const p='b'+D[cur].n;Object.keys(ans).forEach(k=>{if(k.startsWith(p+'A')||k.startsWith(p+'B'))delete ans[k]});saveAns();SoLoi.lamLai(kn());showAll=false;render();window.scrollTo({top:0});return;}
+ const w=e.target.closest('.so .w,.so .redo');if(!w||SoLoi.daNop(kn()))return;const q=w.closest('.so'),m=+q.dataset.m;let pk=picked(m);
  if(w.classList.contains('redo'))pk=[];else if(w.classList.contains('in'))pk.splice(+w.dataset.j,1);else if(w.dataset.i!==undefined)pk.push(+w.dataset.i);
  ans[key('B'+m)]=pk.join(',');if(!pk.length)delete ans[key('B'+m)];saveAns();drawSo(q);drawScore();
  if(w.dataset.i!==undefined&&soState(m).st==='wrong'){if(SoLoi.add(SoLoiData('h2-'+D[cur].n+'-B'+m),true))SoLoi.note(q,'Câu này đã được đưa vào Sổ lỗi sai để em ôn lại.');}else if(w.classList.contains('redo'))SoLoi.note(q,'');});
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);};
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowDown'&&e.altKey&&cur<14)go(cur+1,true);if(e.key==='ArrowUp'&&e.altKey&&cur>0)go(cur-1,true);});
 window.addEventListener('hashchange',fromHash);
-fromHash();SoLoi.fab();
+window.SoLoiVe=render;fromHash();SoLoi.fab();
 }
 </script>
 <button class="fold" id="fold" type="button">«</button>
