@@ -43,6 +43,7 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 
 ## Đóng vai nhân vật (`dong-vai/`, từ 28/12/2026)
 - Mục "🎬 Đóng vai nhân vật" trong bài học, đứng ngay sau "🗣 Luyện nói" (cô Thảo chốt tên và vị trí). Code `js/dongvai.js`; số bài đã có ở `DVCO`.
-- `dong-vai/hsk1.html` (Bài 1–15), `dong-vai/hsk2.html` (Bài 1–10), `dong-vai/hsk3.html` (Bài 10–12): mỗi trang một file, chỉ học viên có mã (đoạn script chặn đầu file giống `ppt/`). Bản gốc là các artifact "Truyện bài khóa HSK1/HSK2/HSK3" của cô; sửa ở đó xong thì cập nhật lại file tương ứng, giữ 4 chỗ riêng của web: script chặn, tên trang, link về, nút `bBack`.
+- `dong-vai/hsk1.html` (Bài 1–15), `dong-vai/hsk2.html` (Bài 1–10), `dong-vai/hsk3.html` (Bài 10–12), `dong-vai/hsk4.html` (Bài 1–3): mỗi trang một file, chỉ học viên có mã (đoạn script chặn đầu file giống `ppt/`). Bản gốc là các artifact "Truyện bài khóa HSK1/HSK2/HSK3/HSK4" của cô; sửa ở đó xong thì cập nhật lại file tương ứng, giữ 4 chỗ riêng của web: script chặn, tên trang, link về, nút `bBack`.
 - HSK3 thêm bài: trong `hsk3.html` thêm từ vào `them(<bài>,…)`, bài khóa vào `T`, tên bài vào `BAI`, mở rộng `mr(…)`, bối cảnh `SC` (đồ trên bàn: `DO`); rồi thêm số bài vào `DVCO[3]`. Mã bài hai chữ số dùng `BJ/SO_/GOC`, không cắt chuỗi theo vị trí.
+- HSK4 (`hsk4.html`): đoạn văn không có người nói thì AI Tiểu Ngữ kể (`solo:"para"`, người nghe ở `e`), câu dài của sách tách thành nhiều lượt nhưng ghép lại phải đúng nguyên văn. Mục lục HSK4 là `H4T`, `js/dongvai.js` chèn qua `h4Tabs`. Từ điển `D`, bài khóa `T`, bối cảnh `S4`, `SC`, `PL`, `KW`, đồ trên bàn `THEM`.
 - Bản thu giọng học viên chỉ nằm trong trình duyệt, không gửi đi.
