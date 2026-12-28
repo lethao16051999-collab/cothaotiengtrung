@@ -37,3 +37,6 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 ## Bài đăng tuyển sinh (Quản trị › 🎯 Tuyển sinh › 📝 Bài đăng, từ 28/12/2026)
 - Code và bài gốc: `js/baidang.js` (công khai, không ghi học phí, tên học viên). Cô sửa trên web thì lưu Google Sheets loại `ts`, khóa `bai`, dùng thay bài gốc: muốn thay cả bộ bài sau khi cô đã sửa thì sửa `BDG_DEF` và tăng `BDG_V` (xem ghi chú trong file; bộ cũ cất ở khóa `bai_cu`).
 - Cách viết cô chọn (28/12/2026): ngắn, mở bằng nỗi lo của phụ huynh rồi đến cách lớp cô giải quyết; không dùng giọng hài. Sĩ số ghi 6–10 bạn.
+
+## Nhóm đăng (Quản trị › 🎯 Tuyển sinh › 👥 Nhóm đăng, từ 28/12/2026)
+- `js/nhomdang.js`: danh sách nhóm Facebook quanh Thanh Hà, mỗi ngày gợi ý 4 nhóm đã tham gia, nghỉ 3 ngày mới lặp. Lưu Google Sheets loại `ts`, khóa `nhom`. Không làm chức năng tự đăng vào nhóm (spam, dễ khóa tài khoản).
