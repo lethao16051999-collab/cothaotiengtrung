@@ -43,5 +43,6 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 
 ## Đóng vai nhân vật (`dong-vai/`, từ 28/12/2026)
 - Mục "🎬 Đóng vai nhân vật" trong bài học, đứng ngay sau "🗣 Luyện nói" (cô Thảo chốt tên và vị trí). Code `js/dongvai.js`; số bài đã có ở `DVCO`.
-- `dong-vai/hsk1.html` (Bài 1–15), `dong-vai/hsk2.html` (Bài 1–10): mỗi trang một file, chỉ học viên có mã (đoạn script chặn đầu file giống `ppt/`). Bản gốc là hai artifact "Truyện bài khóa HSK1/HSK2" của cô; sửa ở đó xong thì cập nhật lại hai file, giữ 4 chỗ riêng của web: script chặn, tên trang, link về, nút `bBack`.
+- `dong-vai/hsk1.html` (Bài 1–15), `dong-vai/hsk2.html` (Bài 1–10), `dong-vai/hsk3.html` (Bài 10–12): mỗi trang một file, chỉ học viên có mã (đoạn script chặn đầu file giống `ppt/`). Bản gốc là các artifact "Truyện bài khóa HSK1/HSK2/HSK3" của cô; sửa ở đó xong thì cập nhật lại file tương ứng, giữ 4 chỗ riêng của web: script chặn, tên trang, link về, nút `bBack`.
+- HSK3 thêm bài: trong `hsk3.html` thêm từ vào `them(<bài>,…)`, bài khóa vào `T`, tên bài vào `BAI`, mở rộng `mr(…)`, bối cảnh `SC` (đồ trên bàn: `DO`); rồi thêm số bài vào `DVCO[3]`. Mã bài hai chữ số dùng `BJ/SO_/GOC`, không cắt chuỗi theo vị trí.
 - Bản thu giọng học viên chỉ nằm trong trình duyệt, không gửi đi.
