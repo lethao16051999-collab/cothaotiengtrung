@@ -40,3 +40,8 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 
 ## Nhóm đăng (Quản trị › 🎯 Tuyển sinh › 👥 Nhóm đăng, từ 28/12/2026)
 - `js/nhomdang.js`: danh sách nhóm Facebook quanh Thanh Hà, mỗi ngày gợi ý 4 nhóm đã tham gia, nghỉ 3 ngày mới lặp. Lưu Google Sheets loại `ts`, khóa `nhom`. Không làm chức năng tự đăng vào nhóm (spam, dễ khóa tài khoản).
+
+## Đóng vai nhân vật (`dong-vai/`, từ 28/12/2026)
+- Mục "🎬 Đóng vai nhân vật" trong bài học, đứng ngay sau "🗣 Luyện nói" (cô Thảo chốt tên và vị trí). Code `js/dongvai.js`; số bài đã có ở `DVCO`.
+- `dong-vai/hsk1.html` (Bài 1–15), `dong-vai/hsk2.html` (Bài 1–5): mỗi trang một file, chỉ học viên có mã (đoạn script chặn đầu file giống `ppt/`). Bản gốc là hai artifact "Truyện bài khóa HSK1/HSK2" của cô; sửa ở đó xong thì cập nhật lại hai file, giữ 4 chỗ riêng của web: script chặn, tên trang, link về, nút `bBack`.
+- Bản thu giọng học viên chỉ nằm trong trình duyệt, không gửi đi.

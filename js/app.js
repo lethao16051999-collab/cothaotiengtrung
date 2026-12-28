@@ -165,7 +165,7 @@ function lessonView(){const L=LD[cur],r=ldN(cur);setTabs(L);if(!LTABS.some(t=>t[
  return `
 <div class="lhead"><span class="no">${cur}</span><div><small>HSK ${olLv} · Bài ${cur}</small><div class="zh lt2">${L.t}</div><small>${L.tp}</small><div>${L.vi}</div></div>${vBtn()}</div>
 ${vBar()}<div class="stb" id="ltabs">${LTABS.map(t=>`<button class="${t[0]==ltab?"on":""}" onclick="lt('${t[0]}')">${t[1]}${tsc(r,t[0])!=null?` <i class="sc ${tsc(r,t[0])>=80?"ok":"no"}">${tsc(r,t[0])}%</i>`:""}</button>`).join("")}</div>
-${pvBar()}<div class="stack ${hidePy?"hidepy":""} ${hideVi?"hidevi":""}" id="lbody">${({wu:vWu,hd:vHd,vd:(L,r)=>window.vVd?vVd(L,r):"",bk:vBk,fc:vFc,gp:vGp,dt:vDt,ns:vNs,tn:vTn,sum:vSum})[ltab](L,r)}</div>`}
+${pvBar()}<div class="stack ${hidePy?"hidepy":""} ${hideVi?"hidevi":""}" id="lbody">${({wu:vWu,hd:vHd,vd:(L,r)=>window.vVd?vVd(L,r):"",bk:vBk,fc:vFc,gp:vGp,dt:vDt,ns:vNs,dv:(L,r)=>window.vDv?vDv(L,r):"",tn:vTn,sum:vSum})[ltab](L,r)}</div>`}
 const nextBtn=k=>{const i=LTABS.findIndex(t=>t[0]==k);return i<LTABS.length-1?`<button class="btn" onclick="lt('${LTABS[i+1][0]}')">Tiếp: ${LTABS[i+1][1]} →</button>`:""};
 /* Phần "Test nhanh" trong mục lục bài: giới thiệu + nút vào bài test (điểm lấy từ r.test) */
 const tsc=(r,k)=>k=="tn"?r.test:r[k];
