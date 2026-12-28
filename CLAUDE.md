@@ -33,3 +33,7 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - Bảng kiểu Excel cho video TikTok/Facebook: trang Lịch tuần, Kho chủ đề (9 trụ cột, mỗi trụ cột một trang), Dạng thức, Tham khảo. Code `js/quaydung.js`, bản gốc `data/quaydung.js`.
 - Cô sửa trên web thì lưu Google Sheets loại `qd` (mỗi trang một khóa: `tuan`, `k1`…`k9`, `kx`, `dt`, `tk`), mỗi trang dưới 45.000 ký tự. Bản trên Google Sheets được dùng thay bản gốc.
 - Biến toàn cục dùng tiền tố `QDG`/`QD_`/`qd…` (tên `QD` đã có trong `js/app.js`).
+
+## Bài đăng tuyển sinh (Quản trị › 🎯 Tuyển sinh › 📝 Bài đăng, từ 28/12/2026)
+- Code và bài gốc: `js/baidang.js` (công khai, không ghi học phí, tên học viên). Cô sửa trên web thì lưu Google Sheets loại `ts`, khóa `bai`, dùng thay bài gốc: muốn đổi bài sau khi cô đã sửa thì phải sửa trên web, sửa `BDG_DEF` không có tác dụng.
+- Bài tuyển sinh nói về giao tiếp, chưa nhắc kỳ thi HSK; sĩ số ghi 6–10 bạn.
