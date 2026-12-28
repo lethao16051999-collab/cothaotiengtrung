@@ -1,9 +1,9 @@
 /* ===== 🎬 Đóng vai nhân vật (28/12/2026) =====
-   Mục trong bài học HSK1 (Bài 1–15) và HSK2 (Bài 1–5), đứng ngay sau 🗣 Luyện nói.
+   Mục trong bài học HSK1 (Bài 1–15) và HSK2 (Bài 1–10), đứng ngay sau 🗣 Luyện nói.
    Trang chơi: dong-vai/hsk1.html, dong-vai/hsk2.html; link thẳng #b<bài>-<bài khóa>, vd. dong-vai/hsk1.html#b3-1.
    Chỉ học viên có mã mới vào được (chặn ở cả đây và đầu hai trang kia).
    Có thêm bài mới: sửa số bài trong DVCO. Nạp SAU js/nav.js, TRƯỚC js/router.js. ===== */
-const DVCO={1:15,2:5},DVGOC=new URL("../dong-vai/",document.currentScript.src).href;
+const DVCO={1:15,2:10},DVGOC=new URL("../dong-vai/",document.currentScript.src).href;
 const dvCo=()=>!!(cur&&cur<=(DVCO[olLv]||0));
 const _dvST=setTabs;setTabs=function(L){_dvST(L);if(!L||!dvCo())return;const i=LTABS.findIndex(t=>t[0]=="ns");if(i>=0)LTABS.splice(i+1,0,["dv","🎬 Đóng vai nhân vật"])};
 function dvXong(){try{return JSON.parse(localStorage.getItem(olLv==1?"cothao-bk-done":"cothao-bk2-done"))||{}}catch(e){return {}}}
