@@ -47,3 +47,7 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - HSK3 thêm bài: trong `hsk3.html` thêm từ vào `them(<bài>,…)`, bài khóa vào `T`, tên bài vào `BAI`, mở rộng `mr(…)`, bối cảnh `SC` (đồ trên bàn: `DO`); rồi thêm số bài vào `DVCO[3]`. Mã bài hai chữ số dùng `BJ/SO_/GOC`, không cắt chuỗi theo vị trí.
 - HSK4 (`hsk4.html`): đoạn văn không có người nói thì AI Tiểu Ngữ kể (`solo:"para"`, người nghe ở `e`), câu dài của sách tách thành nhiều lượt nhưng ghép lại phải đúng nguyên văn. Mục lục HSK4 là `H4T`, `js/dongvai.js` chèn qua `h4Tabs`. Từ điển `D`, bài khóa `T`, bối cảnh `S4`, `SC`, `PL`, `KW`, đồ trên bàn `THEM`.
 - Bản thu giọng học viên chỉ nằm trong trình duyệt, không gửi đi.
+
+## File nghe giáo trình (từ 29/12/2026)
+- `js/nghe-sgk.js`: đầu phần 📖 Bài khóa HSK1 Bài 1–15 có nút mở trình phát YouTube đúng bài. Mã video ở `NSGK[cấp][bài]`.
+- Video của kênh khác nên chỉ nhúng, KHÔNG tách mp3 đưa vào repo.
