@@ -1,9 +1,11 @@
-/* ===== 🎧 File nghe giáo trình HSK1 (29/12/2026) =====
-   Đầu phần 📖 Bài khóa của HSK1 Bài 1–15: nút mở trình phát YouTube đúng bài, nổi ở góc dưới để vừa nghe vừa nhìn chữ.
+/* ===== 🎧 File nghe giáo trình HSK1–3 (29/12/2026) =====
+   Đầu phần 📖 Bài khóa của HSK1, HSK2 (Bài 1–15), HSK3 (Bài 1–18): nút mở trình phát YouTube đúng bài, nổi ở góc dưới để vừa nghe vừa nhìn chữ.
    Video của kênh "Easy Chinese - Tiếng Trung Cũng Dễ Mà", chỉ NHÚNG bằng trình phát của YouTube, không tải file về repo.
    Trình phát nằm ngoài khung bài học vì rr() vẽ lại cả bài (để trong bài sẽ bị ngắt tiếng).
    Video bị gỡ hoặc có bản khác: đổi mã trong NSGK[cấp][bài]. Nạp SAU js/read.js, js/dongvai.js, TRƯỚC js/router.js. ===== */
-const NSGK={1:{1:"dR4QCgVP2Sg",2:"hXkFbTEx_Wo",3:"WC0KI0aEY0s",4:"zjgMbuDzcZ8",5:"uYmwnJ0nWyI",6:"DecNQzRyChg",7:"RgeCpWE3oS0",8:"DL8LfyCPc0s",9:"6t6tcHyEOqI",10:"-tN_o3WPSOY",11:"eI8ovtAhHgw",12:"K6RzEHXdSrU",13:"XEr4eQmOkUE",14:"FtuVI5admwQ",15:"BergRqsppWM"}};
+const NSGK={1:{1:"dR4QCgVP2Sg",2:"hXkFbTEx_Wo",3:"WC0KI0aEY0s",4:"zjgMbuDzcZ8",5:"uYmwnJ0nWyI",6:"DecNQzRyChg",7:"RgeCpWE3oS0",8:"DL8LfyCPc0s",9:"6t6tcHyEOqI",10:"-tN_o3WPSOY",11:"eI8ovtAhHgw",12:"K6RzEHXdSrU",13:"XEr4eQmOkUE",14:"FtuVI5admwQ",15:"BergRqsppWM"},
+ 2:{1:"uNdD3gu0Vg4",2:"aWE9nS0hUbk",3:"kiglTQzzsm8",4:"xi-8H-6SF5g",5:"hfCiX_gTC2g",6:"mgIq3LuYcOQ",7:"4VMhhn9a8Vs",8:"72DG8G2I1Ec",9:"lfFqJRwNlr8",10:"8O9KQvB0aug",11:"a34fOaGHwOE",12:"RRyuGfosGD4",13:"qDGQKemOJ64",14:"fHekuEhgBDg",15:"BxBXn33ZU3M"},
+ 3:{1:"QVZe1sAmVmg",2:"sRsErwJfm-o",3:"nABNheWstKo",4:"YEUHy2Mpp6s",5:"HhqDJQFOsXk",6:"nQSpjKyOc6s",7:"aS7S_jK4Q9I",8:"CTfzJP3MeUk",9:"400YRiI5uzE",10:"VLawi20MrYY",11:"AuU7JK4A1B0",12:"xAVRCZKe4YU",13:"AE74efq07Oc",14:"DiRXkgb9q8U",15:"hbGSFGLWf-Y",16:"NyKpU1ryECE",17:"gdOX4iIfe_I",18:"Zb9-Iv6PTlE"}};
 let NSD=null; /* {k:"cấp/bài", el} khi trình phát đang mở */
 const nsgkId=()=>cur&&(NSGK[olLv]||{})[cur]||null;
 function nsgkDong(){if(!NSD)return;NSD.el.remove();NSD=null;document.body.classList.remove("nsgk-on");nsgkNut()}

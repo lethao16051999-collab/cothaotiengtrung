@@ -49,5 +49,5 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - Bản thu giọng học viên chỉ nằm trong trình duyệt, không gửi đi.
 
 ## File nghe giáo trình (từ 29/12/2026)
-- `js/nghe-sgk.js`: đầu phần 📖 Bài khóa HSK1 Bài 1–15 có nút mở trình phát YouTube đúng bài. Mã video ở `NSGK[cấp][bài]`.
+- `js/nghe-sgk.js`: đầu phần 📖 Bài khóa HSK1, HSK2 (Bài 1–15), HSK3 (Bài 1–18) có nút mở trình phát YouTube đúng bài. Mã video ở `NSGK[cấp][bài]`.
 - Video của kênh khác nên chỉ nhúng, KHÔNG tách mp3 đưa vào repo.
