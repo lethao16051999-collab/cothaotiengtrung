@@ -162,6 +162,18 @@ body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;over
 @media(min-width:900px) and (max-height:700px){.lo{gap:5px}.lo button{padding:3px 8px;font-size:12.5px;line-height:1.22}.lo b{font-size:17px}.lo .p{font-size:12px}}
 @media(min-width:900px) and (max-height:760px){.lhero:not(.vz){height:122px}}
 
+.lon{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.lon input{flex:1 1 300px;max-width:400px;min-height:40px;border:2px solid var(--c);border-radius:99px;padding:0 14px;font:16px 'Be Vietnam Pro',sans-serif;background:#fff;color:var(--ink)}.lon input:focus-visible{outline:3px solid var(--gold)}.lon span{flex:1 1 220px}
+@media(min-width:701px) and (max-height:760px){.tim .tps{gap:6px;top:10px;height:calc(100% - 46px)}.tp{padding:3px 8px;line-height:1.2;font-size:13.5px}}
+@media(max-width:700px){.list .tp{font-size:10.5px;padding:3px 1px}.lon span{font-size:12px}}
+@media(max-width:899px){.sh.learn{min-height:80vh}}
+@media(min-width:1200px) and (min-height:480px){.sh.learn{width:min(1200px,95vw)}.lo{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:900px) and (max-height:760px){.sh.learn{height:97vh}.lbd{padding-bottom:10px}.lft{padding-top:6px}.lon{margin-bottom:5px}}
+@media(min-width:900px) and (max-height:760px){.lhero.vz{height:124px}}
+.ln dd a.yt{display:inline-flex;align-items:center;min-height:30px;margin:2px 6px 0 0;padding:2px 12px;border-radius:99px;background:#c4161c;color:#fff;font-size:13px;font-weight:600;text-decoration:none;vertical-align:middle}
+.ln dd a.yt:hover{background:#9d1015}.ln dd a.yt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(min-width:900px){.ln dd a.yt{margin:0 0 0 8px;min-height:26px}}
+@media(max-width:899px){.ln dd a.yt{min-height:38px}}
+
 /* hướng dẫn lần đầu */
 .tour{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 30% 80%,#1c74adee,#0d3f63f5);display:none;align-items:flex-end;justify-content:center}
 .tour.on{display:flex}
@@ -711,7 +723,308 @@ const TQ3=[{id:'lo',ic:'🔥',n:'Từ lóng',hz:'网络流行语',py:'wǎngluò 
 ['Douban','豆瓣','Dòubàn','4b-7',[['Trang chủ','https://www.douban.com'],['Dùng để','Chấm điểm phim, sách, nhạc'],['Mẹo chọn phim','Phim trên 8 điểm thường đáng xem'],['Từ cần biết','评分 chấm điểm, 影评 bài bình phim, 小组 nhóm']],['这部电影豆瓣评分很高。','Zhè bù diànyǐng Dòubàn píngfēn hěn gāo.','Phim này điểm Douban rất cao.']],
 ['Baidu Tieba','百度贴吧','Bǎidù Tiēbā','4a-1',[['Trang chủ','https://tieba.baidu.com'],['Dùng để','Diễn đàn theo chủ đề: trò chơi, trường học, thần tượng'],['Vai trò','Nơi sinh ra nhiều từ lóng đầu những năm 2010'],['Từ cần biết','楼主 chủ bài đăng, 顶 đẩy bài, 沙发 người bình luận đầu tiên']],['楼主说得对。','Lóuzhǔ shuō de duì.','Chủ thớt nói đúng.']]]}];
 TQ.splice(TQ.length-1,0,...TQ3);
-const loHtml=w=>`<p class="lon">Bấm vào từ để nghe. ° = nay ít dùng. Từ lóng chỉ hợp nói chuyện thân mật.</p><div class="lo">${w.map(q=>`<button data-say="${esc(q[0].split(' / ')[0])}"><b>${esc(q[0])}</b><span class="p">${esc(q[1])}</span><em>${esc(q[2])}</em></button>`).join('')}</div>`;
+const loThe=w=>w.map(q=>`<button data-say="${esc(q[0].split(' / ')[0])}"><b>${esc(q[0])}</b><span class="p">${esc(q[1])}</span><em>${esc(q[2])}</em></button>`).join('');
+const loHtml=w=>`<div class="lon"><input id="loq" type="search" placeholder="Tìm trong ${TATCA.length} từ: chữ Hán, pinyin, tiếng Việt" aria-label="Tìm từ lóng" autocomplete="off"><span>Bấm vào từ để nghe. ° = nay ít dùng. Chỉ hợp nói chuyện thân mật.</span></div><div class="lo" id="lov">${loThe(w)}</div>`;
+/* tìm từ lóng: bỏ dấu, tìm ở mọi nhóm */
+document.addEventListener('input',e=>{if(e.target.id!=='loq')return;const k=khongDau(e.target.value.trim()),g=TQ.find(t=>t.id==='lo').it[+document.querySelector('.ltabs [aria-pressed=true]').dataset.i][6].lo;
+ const r=k?TATCA.filter(q=>khongDau(q.join(' ')).includes(k)||khongDau(q[1]).replace(/ /g,'').includes(k.replace(/ /g,''))):g;$('lov').innerHTML=loThe(r)||'<p>Chưa có từ này.</p>'});
+
+/* ===== Bổ sung 29/12/2026: thêm từ lóng, mục Người nổi tiếng, mục Sách nên đọc ===== */
+const tuLong=s=>s.trim().split('\n').map(x=>x.split('|'));
+const THEM={ // thêm vào nhóm sẵn có
+'2000 – 2009':`网友|wǎngyǒu|bạn trên mạng
+恐龙|kǒnglóng|°con gái xấu (chê) – nên tránh
+潜水|qiánshuǐ|"lặn" – chỉ đọc, không bình luận
+顶|dǐng|ủng hộ, đẩy bài lên
+楼主|lóuzhǔ|chủ thớt
+小资|xiǎozī|sống kiểu tiểu tư sản, chuộng thẩm mỹ
+富二代|fù èr dài|con nhà giàu, cậu ấm cô chiêu
+蚁族|yǐzú|°cử nhân nghèo ở trọ chung đông như kiến`,
+'2010 – 2013':`坑爹|kēng diē|lừa người ta à, hố quá – hơi thô
+伤不起|shāng bu qǐ|°không chịu nổi tổn thương nữa
+元芳，你怎么看|Yuánfāng, nǐ zěnme kàn|°Nguyên Phương, ngươi thấy sao?
+不明觉厉|bù míng jué lì|không hiểu nhưng thấy ghê gớm
+累觉不爱|lèi jué bú ài|°mệt quá, thấy không yêu nổi nữa
+任性|rènxìng|có tiền nên thích làm gì thì làm
+壕|háo|giàu sụ (nhại 土豪)
+小确幸|xiǎo quèxìng|niềm vui nhỏ mà chắc chắn`,
+'2014 – 2016':`然并卵|rán bìng luǎn|°nhưng chẳng ích gì – hơi thô
+城会玩|chéng huì wán|°dân thành phố biết chơi thật
+我想静静|wǒ xiǎng jìngjìng|tôi muốn yên tĩnh một mình
+吓死宝宝了|xià sǐ bǎobao le|°sợ chết cục cưng rồi
+脑洞大开|nǎodòng dà kāi|trí tưởng tượng bay xa
+老司机|lǎo sījī|tay lão luyện (đôi khi có ý bậy)
+葛优躺|Gě Yōu tǎng|°nằm ườn ra ghế
+一言不合就|yì yán bù hé jiù|hơi tí là…`,
+'2017 – 2019':`确认过眼神|quèrènguo yǎnshén|°nhìn ánh mắt là biết hợp nhau
+打call|dǎ call|cổ vũ hết mình
+C位|C wèi|vị trí trung tâm
+隐形贫困人口|yǐnxíng pínkùn rénkǒu|nhìn sang mà thật ra không có tiền
+土味情话|tǔwèi qínghuà|câu thả thính sến súa
+种草|zhòngcǎo|bị/được khơi ý muốn mua
+拔草|bácǎo|mua cho hết thèm, hoặc hết muốn mua
+皮一下|pí yíxià|đùa nghịch một chút`,
+'2020 – 2021':`躺赢|tǎngyíng|nằm không cũng thắng
+YYDS|yǒngyuǎn de shén|viết hoa của yyds: mãi đỉnh
+觉醒年代|juéxǐng niándài|thời thức tỉnh (từ tên phim)
+野性消费|yěxìng xiāofèi|mua "hoang dã" để ủng hộ hãng
+夺笋|duó sǔn|quá đáng ghê (多损啊)
+有内味儿了|yǒu nèi wèir le|đúng "vị" rồi đấy
+小镇做题家|xiǎozhèn zuòtíjiā|học trò tỉnh lẻ giỏi thi cử (tự giễu)
+耗子尾汁|hàozi wěi zhī|°tự lo lấy thân (nhại 好自为之)`,
+'2022 – 2023':`退退退|tuì tuì tuì|lùi lùi lùi! (xua điều xui)
+大冤种|dà yuānzhǒng|đứa chịu thiệt nhất hội
+精神内耗|jīngshén nèihào|tự dằn vặt mệt mỏi
+精神状态|jīngshén zhuàngtài|"tình trạng tinh神" – khoe độ bất ổn cho vui
+淄博烧烤|Zībó shāokǎo|cơn sốt đồ nướng Tri Bác
+City walk|chéngshì mànbù|đi bộ khám phá thành phố
+质疑，理解，成为|zhìyí, lǐjiě, chéngwéi|nghi ngờ – thấu hiểu – trở thành
+爱达未来|Ài Dá wèilái|chúc thi đỗ (tên bài văn thành meme)`,
+'2024':`浓人 / 淡人|nóng rén / dàn rén|người nồng nhiệt / người nhạt, bình thản
+古希腊掌管XX的神|gǔ Xīlà zhǎngguǎn XX de shén|"thần Hy Lạp cai quản XX" – siêu giỏi khoản đó
+美强惨|měi qiáng cǎn|đẹp, giỏi mà khổ (nhân vật phim)
+银发力量|yínfà lìliàng|sức mạnh tóc bạc, người lớn tuổi năng động
+智性恋|zhìxìngliàn|bị thu hút bởi người thông minh
+松弛有度|sōngchí yǒu dù|có lúc căng có lúc chùng
+电子榨菜|diànzǐ zhàcài|"dưa muối điện tử" – video xem lúc ăn
+听劝|tīngquàn|biết nghe góp ý`,
+'2025 – 2026':`爱你老己|ài nǐ lǎojǐ|yêu bạn lắm, bản thân ơi
+预制XX|yùzhì XX|XX "làm sẵn", rập khuôn
+XX基础，XX不基础|XX jīchǔ, XX bù jīchǔ|cái này đơn giản thì cái kia phải nổi bật
+赛博对账|sàibó duìzhàng|dân mạng các nước so cuộc sống với nhau
+数字游民|shùzì yóumín|dân du mục số, làm từ xa
+苏超|Sūchāo|giải bóng đá phong trào Giang Tô
+外耗|wàihào|xả bực ra ngoài thay vì tự dằn vặt
+你已急哭|nǐ yǐ jí kū|cuống tới khóc rồi kìa (trêu)`,
+'Số và viết tắt':`999|jiǔ jiǔ jiǔ|bền lâu, hoặc đỉnh hơn cả 666
+886|bā bā liù|bye bye nhé (拜拜了)
+7456|qī sì wǔ liù|°tức chết mất (气死我了)
+0|líng|không có gì; điểm 0
+3Q|sān Q|thank you
+plmm|piàoliang mèimei|em gái xinh đẹp
+gg|gēge / good game|anh trai; hoặc "thua rồi"
+srds|suīrán dànshì|tuy vậy nhưng mà
+yygq|yīn yáng guài qì|nói móc, mỉa mai
+kdl|kē dào le|"đẩy thuyền" trúng rồi, ngọt quá
+nsdd|nǐ shuō de duì|bạn nói đúng
+zqsg了|zhēnqíng shígǎn le|°nghiêm túc động lòng rồi
+ddl|deadline|hạn chót
+pyq|péngyouquān|bảng tin WeChat
+`,
+'Đi học, đi làm':`加班狗|jiābāngǒu|"chó tăng ca" – tự giễu
+开夜车|kāi yèchē|thức đêm học/làm
+学神|xuéshén|thần học, giỏi hơn cả 学霸
+保研|bǎoyán|được tuyển thẳng cao học
+二战|èrzhàn|thi lại lần hai
+铁饭碗|tiě fànwǎn|"bát cơm sắt" – việc ổn định
+甩锅|shuǎi guō|đổ lỗi cho người khác
+穿小鞋|chuān xiǎoxié|bị cấp trên gây khó dễ
+拍马屁|pāi mǎpì|nịnh nọt
+空降兵|kōngjiàngbīng|sếp từ nơi khác "nhảy dù" xuống
+职场小白|zhíchǎng xiǎobái|người mới đi làm
+团建|tuánjiàn|đi teambuilding`,
+'Tình cảm, bạn bè':`塑料姐妹|sùliào jiěmèi|chị em bằng mặt không bằng lòng
+死党|sǐdǎng|bạn thân nhất
+男闺蜜|nán guīmì|bạn thân khác giới (nam)
+暗恋|ànliàn|yêu thầm
+劈腿|pītuǐ|bắt cá hai tay
+分手|fēnshǒu|chia tay
+前任|qiánrèn|người yêu cũ
+异地恋|yìdìliàn|yêu xa
+高冷|gāolěng|lạnh lùng, khó gần
+情场高手|qíngchǎng gāoshǒu|cao thủ tình trường
+发好人卡|fā hǎorénkǎ|từ chối khéo "anh là người tốt"
+冷暴力|lěng bàolì|im lặng, lạnh nhạt làm đau người kia`};
+THEM['2020 – 2021']=THEM['2020 – 2021'].replace(/YYDS.*\n/,'瑞思拜|ruìsībài|respect, nể quá\n');
+THEM['2022 – 2023']=THEM['2022 – 2023'].replace('tinh神','tinh thần');
+THEM['Số và viết tắt']=THEM['Số và viết tắt'].replace(/zqsg了.*\n/,'xdm|xiōngdìmen|anh em ơi\n').replace(/\n0\|.*/,'\n1|yī|có mặt, đã nhận (trả lời trong nhóm)');
+const MOI=[ // nhóm mới
+['Hot 2026','2026年新词','èr líng èr liù nián xīncí',`幸福者退让|xìngfúzhě tuìràng|đang hạnh phúc thì không hơn thua
+纯过日子|chún guò rìzi|chỉ lo sống tốt từng ngày
+奥德赛时期|Àodésài shíqī|giai đoạn chông chênh sau khi ra trường
+严肃XX|yánsù XX|XX một cách "nghiêm túc" (việc nhỏ nói cho to)
+大后果|dà hòuguǒ|hỏng việc rồi (ngược với 大结果)
+青梅牛马|qīngméi niúmǎ|đồng nghiệp vào làm cùng lúc, cùng khổ
+嘉豪|Jiāháo|cậu trai thích thể hiện, hơi "trẻ trâu"
+蒸蚌|zhēngbàng|giỏi lắm (nhại 真棒)
+低山臭水遇知音|dī shān chòu shuǐ yù zhīyīn|gặp người hiểu được trò nhảm của mình
+我要验牌|wǒ yào yàn pái|tôi phải kiểm tra bài – không tin đâu
+养龙虾|yǎng lóngxiā|"nuôi tôm hùm" – nuôi trợ lý AI OpenClaw
+豆包型人格|Dòubāo xíng réngé|người dễ tính, sai thì nhận lỗi ngay
+城巴佬|chéngbālǎo|dân phố không biết chuyện nhà quê
+样人笑幻|yàng rén xiào huàn|sợ người ta cười (nhại 让人笑话)
+从我开始三代不准…|cóng wǒ kāishǐ sān dài bù zhǔn…|từ đời tôi, ba đời cấm… (than ngành học)
+心理委员|xīnlǐ wěiyuán|"ban cán sự tâm lý" – gọi khi không ổn
+数字实习生|shùzì shíxíshēng|"thực tập sinh số" – các công cụ AI
+走个面儿|zǒu ge miànr|làm cho đủ lệ bộ
+我们都是酸黄瓜|wǒmen dōu shì suān huángguā|chúng ta đều là người bình thường, chi li
+人生只是支线|rénshēng zhǐshì zhīxiàn|việc này chỉ là nhiệm vụ phụ của đời
+胆子肥嘟嘟的|dǎnzi féidūdū de|gan "mập mạp" ghê
+难绷|nán bēng|khó nhịn cười, khó giữ bình tĩnh
+肉体上班，精神下班|ròutǐ shàngbān, jīngshén xiàbān|người ở chỗ làm, hồn đã về nhà
+不知道，我的身材很曼妙|bù zhīdào, wǒ de shēncái hěn mànmiào|câu đánh trống lảng khi không muốn trả lời`],
+['Khen ngợi','夸人','kuā rén',`牛|niú|giỏi, đỉnh
+太牛了|tài niú le|quá đỉnh
+厉害了|lìhai le|ghê đấy
+绝了|jué le|tuyệt cú mèo
+神仙颜值|shénxiān yánzhí|đẹp như thần tiên
+人美心善|rén měi xīn shàn|người đẹp nết cũng đẹp
+宝藏男孩 / 宝藏女孩|bǎozàng nánhái / bǎozàng nǚhái|người càng tìm hiểu càng thấy hay
+大佬|dàlǎo|cao thủ, trùm
+大神|dàshén|bậc thầy
+国宝级|guóbǎo jí|tầm quốc bảo
+天花板|tiānhuābǎn|"trần nhà" – đỉnh cao nhất
+教科书级别|jiàokēshū jíbié|chuẩn như sách giáo khoa
+有两把刷子|yǒu liǎng bǎ shuāzi|có nghề, có tài
+稳|wěn|chắc ăn, vững
+飒|sà|ngầu, dứt khoát (con gái)
+A爆了|A bào le|quá ngầu, đầy khí chất
+又美又飒|yòu měi yòu sà|vừa đẹp vừa ngầu
+爱了爱了|ài le ài le|mê rồi mê rồi
+瑞思拜了|ruìsībài le|nể thật rồi
+可盐可甜|kě yán kě tián|lúc ngầu lúc ngọt đều được
+有被惊艳到|yǒu bèi jīngyàn dào|bị làm cho choáng vì đẹp
+宠粉|chǒng fěn|cưng chiều người hâm mộ
+实力派|shílìpài|phái thực lực
+yyds本人|yǒngyuǎn de shén běnrén|chính là "mãi đỉnh"
+封神|fēngshén|hay tới mức thành huyền thoại
+太香了|tài xiāng le|quá hời, quá đã`],
+['Chê, cà khịa','吐槽','tǔcáo',`无语|wúyǔ|cạn lời
+离谱|lípǔ|vô lý hết sức
+离大谱|lí dà pǔ|cực kỳ vô lý
+奇葩|qípā|kỳ quặc, dị
+下头|xiàtóu|tụt hứng, mất thiện cảm
+玻璃心|bōlixīn|dễ tổn thương, mỏng manh
+杠精|gàngjīng|thánh cãi
+键盘侠|jiànpánxiá|anh hùng bàn phím
+圣母|shèngmǔ|"thánh mẫu" – tốt bụng sai chỗ
+双标|shuāngbiāo|tiêu chuẩn kép
+作|zuō|nhõng nhẽo, tự gây chuyện
+矫情|jiáoqing|làm màu, õng ẹo
+装|zhuāng|giả vờ, làm bộ
+辣眼睛|là yǎnjing|cay mắt, không dám nhìn
+狗血|gǒuxuè|sến, tình tiết quá đà
+智商税|zhìshāng shuì|"thuế thông minh" – tiền mất vì cả tin
+割韭菜|gē jiǔcài|"cắt hẹ" – moi tiền người nhẹ dạ
+翻车|fānchē|hỏng việc, lật xe
+塌房|tāfáng|thần tượng dính bê bối
+阴阳怪气|yīn yáng guài qì|nói bóng gió, mỉa mai
+没眼看|méi yǎn kàn|không nỡ nhìn
+槽点满满|cáodiǎn mǎnmǎn|đầy chỗ để chê
+普信|pǔxìn|bình thường mà quá tự tin – ý chê
+妈宝男|mābǎonán|con trai bám váy mẹ`],
+['Mua sắm, ăn uống','购物 · 吃喝','gòuwù · chīhē',`薅羊毛|hāo yángmáo|"vặt lông cừu" – săn khuyến mãi
+白嫖|báipiáo|dùng chùa – hơi thô
+秒杀|miǎoshā|giờ vàng, săn trong một giây
+凑单|còudān|mua thêm cho đủ đơn giảm giá
+拼单|pīndān|mua chung
+踩雷|cǎiléi|"giẫm mìn" – mua phải đồ dở
+避雷|bìléi|tránh mìn, cảnh báo đừng mua
+避坑|bìkēng|tránh hố
+性价比|xìngjiàbǐ|đáng tiền
+平替|píngtì|hàng thay thế giá mềm
+穷鬼套餐|qióngguǐ tàocān|suất ăn "nhà nghèo", giá rẻ
+轻奢|qīngshē|sang vừa túi tiền
+断舍离|duànshělí|bỏ bớt đồ, sống tối giản
+吃土|chītǔ|"ăn đất" – hết sạch tiền
+撸串|lū chuàn|đi ăn xiên nướng
+吃货|chīhuò|người mê ăn
+深夜放毒|shēnyè fàngdú|đăng ảnh đồ ăn lúc nửa đêm
+续命|xùmìng|"nối mạng sống" – nhờ cà phê, trà sữa
+奶茶自由|nǎichá zìyóu|uống trà sữa không cần nghĩ giá
+光盘|guāngpán|ăn hết sạch đĩa
+舌尖上的|shéjiān shàng de|"trên đầu lưỡi" – nói về món ngon
+网红店|wǎnghóng diàn|quán nổi trên mạng
+炫饭|xuàn fàn|ăn lấy ăn để
+退货|tuìhuò|trả hàng`],
+['Livestream, thần tượng, game','直播 · 追星 · 游戏','zhíbō · zhuīxīng · yóuxì',`主播|zhǔbō|người livestream
+老铁|lǎotiě|anh em chí cốt (giọng Đông Bắc)
+家人们|jiārénmen|cả nhà ơi
+带货|dàihuò|livestream bán hàng
+刷礼物|shuā lǐwù|tặng quà cho người livestream
+刷屏|shuāpíng|tràn ngập màn hình
+弹幕|dànmù|bình luận chạy trên màn hình
+涨粉|zhǎng fěn|tăng người theo dõi
+掉粉|diào fěn|mất người theo dõi
+蹭热度|cèng rèdù|ké độ nổi, ăn theo
+上热搜|shàng rèsōu|lên tìm kiếm nóng
+追星|zhuīxīng|theo đuổi thần tượng
+爱豆|àidòu|idol, thần tượng
+路人粉|lùrén fěn|người có cảm tình, chưa thành fan
+黑粉|hēifěn|anti-fan
+脱粉|tuōfěn|thôi làm fan
+应援|yìngyuán|cổ vũ thần tượng
+追剧|zhuījù|cày phim
+剧透|jùtòu|tiết lộ nội dung
+开挂|kāiguà|bật hack; giỏi như có hack
+氪金|kèjīn|nạp tiền vào game
+肝|gān|cày ngày cày đêm
+猪队友|zhū duìyǒu|đồng đội "tạ"
+菜|cài|gà, chơi kém`]];
+{const T=TQ.find(t=>t.id==='lo'),bo=q=>q.length===3&&q[0];
+ LONG.forEach(g=>{if(THEM[g[0]])g[3].push(...tuLong(THEM[g[0]]).filter(bo))});
+ const i=LONG.findIndex(g=>g[0]==='2025 – 2026')+1;
+ MOI.forEach((g,k)=>{g[3]=tuLong(g[3]);T.it.splice(k?T.it.length:i,0,[g[0],g[1],g[2],'',[],null,{lo:g[3]}])})}
+const TATCA=TQ.find(t=>t.id==='lo').it.flatMap(m=>m[6].lo);
+const khongDau=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+
+const TQ4=[{id:'ng',ic:'🌟',n:'Người nổi tiếng',hz:'中国名人',py:'Zhōngguó míngrén',c:'#9a6a00',src:'',it:[
+['Nhà tư tưởng','思想家','sīxiǎngjiā','',[['孔子 Khổng Tử','551–479 TCN – đạo Nho, đề cao lễ nghĩa, học hành; lời dạy chép trong Luận ngữ'],['老子 Lão Tử','Đạo gia – sống thuận tự nhiên, "vô vi"'],['庄子 Trang Tử','Nổi tiếng với giấc mơ hóa bướm 庄周梦蝶'],['孟子 Mạnh Tử','Cho rằng con người vốn thiện 性本善; chuyện "mẹ Mạnh Tử ba lần chuyển nhà"'],['孙子 Tôn Tử','Tác giả Binh pháp Tôn Tử']],['三人行，必有我师焉。','Sān rén xíng, bì yǒu wǒ shī yān.','Ba người cùng đi, ắt có người là thầy ta. (Khổng Tử)'],{row:[['孔子','Khổng Tử'],['老子','Lão Tử'],['孟子','Mạnh Tử'],['孙子','Tôn Tử']]}],
+['Hoàng đế','皇帝','huángdì','',[['秦始皇 Tần Thủy Hoàng','Thống nhất Trung Quốc năm 221 TCN'],['汉武帝 Hán Vũ Đế','Mở rộng nhà Hán, cử Trương Khiên đi Tây Vực'],['唐太宗 Đường Thái Tông','Lý Thế Dân – thời thịnh trị Trinh Quán'],['武则天 Võ Tắc Thiên','Nữ hoàng đế duy nhất trong lịch sử Trung Quốc'],['康熙 Khang Hy','Trị vì 61 năm, lâu nhất']],['武则天是中国唯一的女皇帝。','Wǔ Zétiān shì Zhōngguó wéiyī de nǚ huángdì.','Võ Tắc Thiên là nữ hoàng đế duy nhất của Trung Quốc.'],{row:[['秦始皇','Tần'],['汉武帝','Hán'],['武则天','Đường – Chu'],['康熙','Thanh']]}],
+['Tướng và quân sư','名将 · 军师','míngjiàng · jūnshī','',[['诸葛亮 Gia Cát Lượng','Quân sư nước Thục, biểu tượng của trí tuệ'],['关羽 Quan Vũ','Biểu tượng của lòng trung nghĩa, được thờ là Quan Công'],['曹操 Tào Tháo','Nhà chính trị, cũng là nhà thơ'],['岳飞 Nhạc Phi','Danh tướng thời Tống, gắn với bốn chữ 精忠报国'],['花木兰 Hoa Mộc Lan','Nhân vật trong dân ca: thay cha ra trận']],['三个臭皮匠，顶个诸葛亮。','Sān ge chòu píjiàng, dǐng ge Zhūgě Liàng.','Ba anh thợ da bằng một Gia Cát Lượng.'],{row:[['诸葛亮','trí'],['关羽','nghĩa'],['岳飞','trung'],['花木兰','hiếu']]}],
+['Bốn mỹ nhân','四大美女','sì dà měinǚ','',[['西施 Tây Thi','Thời Xuân Thu – 沉鱼: cá mải nhìn mà chìm'],['王昭君 Vương Chiêu Quân','Thời Hán – 落雁: nhạn sa; gả sang Hung Nô để giữ hòa bình'],['貂蝉 Điêu Thuyền','Thời Tam Quốc – 闭月: trăng trốn sau mây; là nhân vật văn học'],['杨贵妃 Dương Quý Phi','Thời Đường – 羞花: hoa phải thẹn'],['Thành ngữ','沉鱼落雁，闭月羞花 – khen người đẹp']],['情人眼里出西施。','Qíngrén yǎnli chū Xīshī.','Trong mắt người yêu ai cũng thành Tây Thi.'],{row:[['西施','chìm cá'],['王昭君','sa nhạn'],['貂蝉','trăng ẩn'],['杨贵妃','hoa thẹn']]}],
+['Nhà thơ','诗人','shīrén','',[['屈原 Khuất Nguyên','Thời Chiến Quốc, gắn với Tết Đoan ngọ'],['李白 Lý Bạch','"Thi tiên" 诗仙, thơ phóng khoáng, thích rượu và trăng'],['杜甫 Đỗ Phủ','"Thi thánh" 诗圣, viết về nỗi khổ của dân'],['苏轼 Tô Thức','Tức Tô Đông Pha – thơ, thư pháp và cả món thịt Đông Pha'],['李清照 Lý Thanh Chiếu','Nữ thi nhân nổi tiếng nhất thời Tống']],['床前明月光，疑是地上霜。','Chuáng qián míngyuè guāng, yí shì dì shàng shuāng.','Đầu giường trăng sáng rọi, ngỡ mặt đất phủ sương. (Lý Bạch)'],{row:[['李白','thi tiên'],['杜甫','thi thánh'],['苏轼','Tống'],['李清照','nữ sĩ']]}],
+['Nhà khoa học','科学家','kēxuéjiā','',[['祖冲之 Tổ Xung Chi','Tính số π chính xác tới 7 chữ số từ thế kỷ 5'],['李时珍 Lý Thời Trân','Thời Minh, viết 《本草纲目》 Bản thảo cương mục'],['钱学森 Tiền Học Sâm','Cha đẻ ngành tên lửa, vũ trụ Trung Quốc'],['袁隆平 Viên Long Bình','1930–2021, "cha đẻ lúa lai"'],['屠呦呦 Đồ U U','Giải Nobel Y học 2015 nhờ thuốc sốt rét từ cây thanh hao']],['袁隆平是“杂交水稻之父”。','Yuán Lóngpíng shì "zájiāo shuǐdào zhī fù".','Viên Long Bình là "cha đẻ lúa lai".'],{row:[['祖冲之','toán'],['李时珍','y dược'],['袁隆平','lúa lai'],['屠呦呦','Nobel']]}],
+['Nhà văn','作家','zuòjiā','',[['鲁迅 Lỗ Tấn','1881–1936, 《阿Q正传》 AQ chính truyện, 《狂人日记》 Nhật ký người điên'],['老舍 Lão Xá','《骆驼祥子》 Lạc Đà Tường Tử, kịch 《茶馆》 Quán trà'],['张爱玲 Trương Ái Linh','《倾城之恋》 Tình yêu khuynh thành'],['莫言 Mạc Ngôn','Giải Nobel Văn học 2012'],['余华 Dư Hoa','《活着》 Sống – rất quen với độc giả Việt Nam']],['你读过鲁迅的书吗？','Nǐ dúguo Lǔ Xùn de shū ma?','Bạn đọc sách của Lỗ Tấn chưa?'],{row:[['鲁迅','Lỗ Tấn'],['老舍','Lão Xá'],['莫言','Mạc Ngôn'],['余华','Dư Hoa']]}],
+['Nhân vật cận hiện đại','近现代人物','jìnxiàndài rénwù','',[['孙中山 Tôn Trung Sơn','1866–1925, lãnh đạo Cách mạng Tân Hợi'],['毛泽东 Mao Trạch Đông','1893–1976, người tuyên bố thành lập nước CHND Trung Hoa năm 1949'],['周恩来 Chu Ân Lai','1898–1976, thủ tướng đầu tiên'],['邓小平 Đặng Tiểu Bình','1904–1997, khởi xướng cải cách mở cửa'],['Trên tiền giấy','Chân dung Mao Trạch Đông in trên tờ nhân dân tệ']],['这个人在历史上很有名。','Zhège rén zài lìshǐ shàng hěn yǒumíng.','Người này rất nổi tiếng trong lịch sử.'],{row:[['1911','Tân Hợi'],['1949','lập nước'],['1978','mở cửa']]}],
+['Doanh nhân','企业家','qǐyèjiā','',[['马云 Mã Vân (Jack Ma)','Đồng sáng lập Alibaba (1999); từng là giáo viên tiếng Anh'],['马化腾 Mã Hóa Đằng','Đồng sáng lập Tencent (1998) – QQ, WeChat'],['任正非 Nhậm Chính Phi','Sáng lập Huawei (1987)'],['雷军 Lôi Quân','Sáng lập Xiaomi (2010)'],['Khác','张一鸣 (ByteDance – Douyin, TikTok), 王传福 (BYD), 梁文锋 (DeepSeek)']],['他是一家公司的老板。','Tā shì yì jiā gōngsī de lǎobǎn.','Anh ấy là ông chủ một công ty.'],{row:[['阿里','Alibaba'],['腾讯','Tencent'],['华为','Huawei'],['小米','Xiaomi']]}],
+['Diễn viên, đạo diễn','演员 · 导演','yǎnyuán · dǎoyǎn','',[['成龙 Thành Long','Ngôi sao phim hành động Hồng Kông'],['李连杰 Lý Liên Kiệt','Nổi tiếng từ 《少林寺》 (1982)'],['巩俐 Củng Lợi · 章子怡 Chương Tử Di','Hai nữ diễn viên có tên tuổi quốc tế'],['胡歌 Hồ Ca · 赵丽颖 Triệu Lệ Dĩnh','Quen thuộc với khán giả phim truyền hình ở Việt Nam'],['张艺谋 Trương Nghệ Mưu','Đạo diễn 《英雄》, lễ khai mạc Olympic Bắc Kinh 2008']],['你最喜欢哪个演员？','Nǐ zuì xǐhuan nǎge yǎnyuán?','Bạn thích diễn viên nào nhất?'],{row:[['演员','diễn viên'],['导演','đạo diễn'],['主角','vai chính'],['配角','vai phụ']]}],
+['Vận động viên','运动员','yùndòngyuán','',[['姚明 Diêu Minh','Bóng rổ, cao 2,26 m, số 1 lượt tuyển chọn NBA 2002'],['刘翔 Lưu Tường','Huy chương vàng 110 m rào Olympic 2004'],['李娜 Lý Na','Quần vợt, vô địch Roland Garros 2011, Úc mở rộng 2014'],['郎平 Lang Bình','Bóng chuyền: vô địch Olympic cả khi là cầu thủ lẫn khi làm huấn luyện viên'],['Thế hệ mới','郑钦文 (quần vợt), 潘展乐 (bơi), 全红婵 (nhảy cầu) – đều có vàng Olympic Paris 2024']],['姚明是篮球运动员。','Yáo Míng shì lánqiú yùndòngyuán.','Diêu Minh là vận động viên bóng rổ.'],{row:[['篮球','bóng rổ'],['网球','quần vợt'],['排球','bóng chuyền'],['跳水','nhảy cầu']]}]]},
+{id:'sa',ic:'📚',n:'Sách nên đọc',hz:'值得读的书',py:'zhídé dú de shū',c:'#3f6b3a',src:'',it:[
+['Mới học (HSK1–3)','入门读物','rùmén dúwù','',[['《汉语风》','Bộ truyện đọc theo cấp độ, cấp 1 chỉ dùng khoảng 300 từ'],['成语故事','Truyện thành ngữ ngắn: 守株待兔 ôm cây đợi thỏ, 画蛇添足 vẽ rắn thêm chân'],['中国民间故事','Truyện dân gian: Ngưu Lang Chức Nữ, Thần bút Mã Lương'],['绘本 truyện tranh','《没头脑和不高兴》 – hài hước, câu ngắn'],['Mẹo','Trang nào có hơn 5 từ lạ thì chọn sách dễ hơn']],['这本书很简单。','Zhè běn shū hěn jiǎndān.','Quyển sách này rất đơn giản.'],{row:[['300','từ là đọc được'],['图','có tranh'],['短','câu ngắn']]}],
+['Thiếu nhi, thiếu niên','儿童文学','értóng wénxué','',[['《草房子》','Nhà cỏ – 曹文轩 Tào Văn Hiên, giải Andersen 2016'],['《城南旧事》','Chuyện cũ thành Nam – 林海音, tuổi thơ ở Bắc Kinh xưa'],['《宝葫芦的秘密》','Bí mật quả bầu thần – 张天翼'],['《皮皮鲁总动员》','Loạt truyện vui của 郑渊洁'],['Trình độ','Khoảng HSK4, câu trong sáng, dễ hiểu']],['我小时候看过这个故事。','Wǒ xiǎoshíhou kànguo zhège gùshi.','Hồi nhỏ tôi từng đọc truyện này.'],{row:[['草房子','nhà cỏ'],['城南旧事','thành Nam'],['HSK4','trình độ']]}],
+['Tứ đại danh tác','四大名著','sì dà míngzhù','',[['《西游记》','Tây Du Ký – 吴承恩; dễ vào nhất'],['《三国演义》','Tam Quốc diễn nghĩa – 罗贯中'],['《水浒传》','Thủy Hử – 施耐庵'],['《红楼梦》','Hồng Lâu Mộng – 曹雪芹; khó nhất, giàu văn hóa nhất'],['Nên đọc bản nào','Bản thiếu nhi 青少版 hoặc bản tiếng Việt trước, nguyên tác để sau HSK6']],['四大名著你看过几本？','Sì dà míngzhù nǐ kànguo jǐ běn?','Bốn tác phẩm lớn bạn đọc mấy cuốn rồi?'],{row:[['西游','Tây Du'],['三国','Tam Quốc'],['水浒','Thủy Hử'],['红楼','Hồng Lâu']]}],
+['Triết lý cổ','国学经典','guóxué jīngdiǎn','',[['《论语》','Luận ngữ – lời dạy của Khổng Tử, câu ngắn, hay được trích'],['《道德经》','Đạo đức kinh – Lão Tử, khoảng 5.000 chữ'],['《孙子兵法》','Binh pháp Tôn Tử – hay dùng trong kinh doanh'],['《三字经》','Tam tự kinh – mỗi câu ba chữ, trẻ em học thuộc'],['《菜根谭》','Thái căn đàm – lời khuyên đối nhân xử thế']],['人之初，性本善。','Rén zhī chū, xìng běn shàn.','Người sinh ra, tính vốn thiện. (Tam tự kinh)'],{row:[['论语','Khổng Tử'],['道德经','Lão Tử'],['兵法','Tôn Tử']]}],
+['Tiểu thuyết hiện đại','现代小说','xiàndài xiǎoshuō','',[['《活着》','Sống – 余华; câu đơn giản, xúc động, hợp HSK5'],['《许三观卖血记》','Chuyện Hứa Tam Quan bán máu – 余华'],['《边城》','Biên thành – 沈从文; gắn với cổ trấn Phượng Hoàng, Hồ Nam'],['《围城》','Vây thành – 钱钟书; châm biếm hôn nhân, trí thức'],['《平凡的世界》','Thế giới bình phàm – 路遥; truyền cảm hứng cho nhiều thanh niên']],['这本小说让我很感动。','Zhè běn xiǎoshuō ràng wǒ hěn gǎndòng.','Tiểu thuyết này làm tôi rất xúc động.'],{row:[['活着','Sống'],['边城','Biên thành'],['围城','Vây thành']]}],
+['Khoa học viễn tưởng','科幻小说','kēhuàn xiǎoshuō','',[['《三体》','Tam thể – 刘慈欣; giải Hugo 2015, đã dịch tiếng Việt'],['《流浪地球》','Địa cầu lưu lạc – 刘慈欣; truyện ngắn, dễ đọc hơn Tam thể, đã dựng phim'],['《北京折叠》','Bắc Kinh gấp lại – 郝景芳; giải Hugo 2016'],['Trình độ','HSK6, nhiều thuật ngữ; nên xem phim trước rồi đọc']],['《三体》在国外也很有名。','"Sāntǐ" zài guówài yě hěn yǒumíng.','Tam thể nổi tiếng cả ở nước ngoài.'],{row:[['三体','Tam thể'],['2015','giải Hugo'],['流浪地球','đã lên phim']]}],
+['Kiếm hiệp','武侠小说','wǔxiá xiǎoshuō','',[['金庸 Kim Dung','《射雕英雄传》 Anh hùng xạ điêu, 《神雕侠侣》 Thần điêu hiệp lữ, 《天龙八部》 Thiên long bát bộ'],['古龙 Cổ Long','《多情剑客无情剑》 (Tiểu Lý Phi Đao), 《楚留香传奇》 Sở Lưu Hương'],['Từ quen','江湖 giang hồ, 师父 sư phụ, 武功 võ công, 大侠 đại hiệp'],['Lợi thế','Từ Hán Việt dày đặc nên người Việt đọc vào rất nhanh']],['我爸爸很喜欢看武侠小说。','Wǒ bàba hěn xǐhuan kàn wǔxiá xiǎoshuō.','Bố tôi rất thích đọc truyện kiếm hiệp.'],{row:[['江湖','giang hồ'],['武功','võ công'],['大侠','đại hiệp']]}],
+['Tản văn, đời sống','散文','sǎnwén','',[['《我的阿勒泰》','A Lặc Thái của tôi – 李娟; đời sống thảo nguyên Tân Cương, đã dựng phim'],['《背影》','Bóng lưng – 朱自清 (1925); bài ngắn về người cha, có trong sách giáo khoa'],['《我与地坛》','Tôi và Địa Đàn – 史铁生; về nghị lực và tình mẹ'],['《撒哈拉的故事》','Chuyện sa mạc Sahara – 三毛; vui, nhiều chuyến đi'],['Vì sao nên đọc','Bài ngắn, đọc trọn trong một buổi']],['我每天睡觉前看几页书。','Wǒ měi tiān shuìjiào qián kàn jǐ yè shū.','Trước khi ngủ mỗi ngày tôi đọc vài trang.'],{row:[['背影','bóng lưng'],['阿勒泰','A Lặc Thái'],['地坛','Địa Đàn']]}],
+['Đọc thế nào, ở đâu','怎么读','zěnme dú','',[['Ứng dụng','微信读书 WeRead, 番茄小说, 豆瓣读书 (xem điểm trước khi chọn)'],['Từ điển','Pleco – chạm vào chữ là ra nghĩa'],['Ba bước','Đọc lướt nắm ý → gạch 5–10 từ quan trọng → đọc thành tiếng một đoạn'],['Bản song ngữ','Đọc bản Việt một chương trước, rồi đọc bản Trung'],['Lưu ý','Nên dùng sách, bản điện tử có bản quyền']],['读书破万卷，下笔如有神。','Dú shū pò wàn juàn, xià bǐ rú yǒu shén.','Đọc muôn quyển sách, hạ bút như có thần. (Đỗ Phủ)'],{row:[['看','đọc lướt'],['查','tra từ'],['读','đọc to']]}]]}];
+TQ.splice(TQ.findIndex(t=>t.id==='lo'),0,...TQ4);
+
+/* Link YouTube cho mục Phim (thêm 29/12/2026): tên phim: [mã video, nhãn, mã danh sách phát nếu có].
+   Ưu tiên kênh của hãng phim, đài, nhà phát hành; đã kiểm tra còn mở được ngày 29/12/2026. Link hỏng thì sửa/xóa ở đây. */
+const YT={
+'《西游记》':['BqmtOT5ltXg','Trọn bộ 25 tập','PLIj4BzSwQ-_vEoA22D6dwwQoAFuLUMl_v'],
+'《还珠格格》':['hGyQPJ1E3Tg','Trọn phần 1','PL4P1OCiJ7Wk8aPA6lDmrgY4_IdfKyVNvJ'],
+'《甄嬛传》':['mh7T6j_zCx4','Trọn bộ · sub Anh','PLq4C2mfRvS_licdPfHsiRkj_FawJQq4sW'],
+'《琅琊榜》':['x-gVdZAVNUA','Trọn bộ · sub Anh','PLtt_YYUGi1gXRt2XVJZrHDBkZECcfmuAJ'],
+'《陈情令》':['BfKhREVFLkQ','Tập 1 · sub Anh'],
+'《家有儿女》':['PC3DmhI-3tU','Trọn phần 1','PLLDXNuGXnpZE6Cew0kbKs4F5t1fa8PUQX'],
+'《以家人之名》':['6M6Mgksix1o','Tập 1 · sub Anh'],
+'《去有风的地方》':['uuhIJIlvd5Y','Tập 1'],
+'《小欢喜》':['mTMb8e_gDzE','Trọn bộ 49 tập','PLkvG4EWPDB0kkjJ-RBHMFdCLDFzn5UNlJ'],
+'《太平年》':['wyWmBwiy0ew','Trọn bộ · sub Anh','PLSIJismKOisGNoFkLY4ssZpK6wXhHE6aB'],
+'《主角》':['jkiHZ0Z604I','Tập 1 · sub Anh'],
+'《家业》':['OvpQSrjbri0','Tập 1–5 · nhiều sub'],
+'《生命树》':['Cf6AZIa3XZM','Danh sách tập','PL2Vcf2jYz5df-FSTFTK5jrpBcsOfEsn0g'],
+'《大闹天宫》':['bjQ4MSwgV98','Xem phim'],
+'《喜羊羊与灰太狼》':['CTv5KGvYF0o','Tập 1'],
+'《熊出没》':['40drEraCV5U','Phim lẻ 奇幻空间'],
+'《长安三万里》':['BXcNs9G4Klo','Trailer'],
+'《浪浪山小妖怪》':['XmpXSsyqPjI','Trailer'],
+'《大鱼海棠》':['ErQLQMpRPXk','Trailer'],
+'《哪吒之魔童闹海》':['4IYzenrmBoo','Trailer'],
+'《哪吒2》':['4IYzenrmBoo','Trailer'],
+'《哪吒》 1 và 2':['4IYzenrmBoo','Trailer phần 2'],
+'《长津湖》':['PiYrtiyAjvs','Trailer'],
+'《战狼2》':['6sXYefAAolo','Trailer'],
+'《你好，李焕英》':['hNoSeZe5VvM','Trailer'],
+'《霸王别姬》':['FFiHfDBt9lE','Trailer'],
+'《卧虎藏龙》':['q-HrIQLdaNE','Trailer'],
+'《英雄》':['81-5-n65oS4','Trailer']};
+const ytHtml=r=>{const k=Object.keys(YT).filter(t=>r[0]===t||r[1].includes(t));return k.map(t=>`<a class="yt" href="https://www.youtube.com/watch?v=${YT[t][0]}${YT[t][2]?'&amp;list='+YT[t][2]:''}" target="_blank" rel="noopener" aria-label="Xem ${esc(t)} trên YouTube">▶ ${k.length>1?t.replace(/[《》]/g,'')+': ':''}${YT[t][1]}</a>`).join('')};
+TQ.find(t=>t.id==='ph').src='Link YouTube: ưu tiên kênh hãng phim, đài, nhà phát hành. Doanh thu: Cục Điện ảnh TQ, Đăng Tháp';
 
 /* ---- giao diện mục Tìm hiểu ---- */
 const TH5=L.length; // số thứ tự của tab Tìm hiểu
@@ -724,7 +1037,7 @@ function openTopic(id,i){const t=TQ.find(t=>t.id===id),m=t.it[i],n=t.it.length,l
  open(`<div class="ln" style="--c:${t.c}"><div class="lnav${n>14?' many':''}"><h3>${t.ic} ${t.n}</h3><div class="ltabs">${t.it.map((q,j)=>`<button data-tp="${id}" data-i="${j}" aria-pressed="${j===i}">${esc(q[0])}</button>`).join('')}</div></div>
 <div class="lbd${lo?' nl':''}">${lo?'':`<div class="lhero${m[6]?' vz':''}">${m[6]?viz(m[6]):m[3]?`<img src="${IMG(m[3])}" alt="">${credit(m[3])}${id==='tinh'?'':'<span class="cap">Ảnh minh họa</span>'}`:`<div class="big" aria-hidden="true">${m[1].split(' ')[0]}</div>`}</div>`}
 <div class="ttl"><h2 id="shT" class="hz">${m[1]}</h2><span class="py">${m[2]}</span><span class="vi">${esc(m[0])}</span></div>
-${lo?loHtml(m[6].lo):''}<dl>${m[4].map(r=>`<div><dt>${esc(r[0])}</dt><dd>${/^https:/.test(r[1])?`<a href="${r[1]}" target="_blank" rel="noopener">${r[1].slice(8)} ↗</a>`:esc(r[1])}</dd></div>`).join('')}</dl>
+${lo?loHtml(m[6].lo):''}<dl>${m[4].map(r=>`<div><dt>${esc(r[0])}</dt><dd>${/^https:/.test(r[1])?`<a href="${r[1]}" target="_blank" rel="noopener">${r[1].slice(8)} ↗</a>`:esc(r[1])}${id==='ph'?ytHtml(r):''}</dd></div>`).join('')}</dl>
 ${m[5]?`<div class="phr"><button class="spk" data-say="${esc(m[5][0])}" aria-label="Nghe câu tiếng Trung">🔊</button><div><b>${esc(m[5][0])}</b><span class="p">${esc(m[5][1])}</span><em>${esc(m[5][2])}</em></div></div>`:''}
 <div class="lft"><button class="btn" data-tp="${id}" data-i="${(i+n-1)%n}">‹ Trước</button><small>${t.src?'Nguồn: '+esc(t.src):''}</small><button class="btn pri" data-tp="${id}" data-i="${(i+1)%n}">Tiếp ›</button></div></div></div>`);
  shEl.classList.add('learn');const a=sc.querySelector('.ltabs [aria-pressed=true]');if(a){const p=a.parentNode;p.scrollLeft=a.offsetLeft-p.offsetLeft-60;p.scrollTop=a.offsetTop-p.offsetTop-120}}
@@ -784,7 +1097,7 @@ function paint(){ // màu tỉnh, thanh trên, ô chọn, nút bay tiếp
  if(lv===TH5){document.documentElement.style.setProperty('--lv','#b3261e');const PC=['#f3c98b','#f0b6a0','#cfe0a0','#a9d8c4','#f5dd8c','#dcb9d6'];
   document.querySelectorAll('.pv').forEach((p,i)=>{p.setAttribute('class','pv hit');delete p.dataset.k;p.dataset.tp='tinh';p.dataset.z=p.dataset.p;p.style.setProperty('--pc',PC[i*5%6===0?i%6:(i*7+3)%6])});
   $('now').textContent='Chọn chủ đề, hoặc bấm vào một tỉnh trên bản đồ';
-  $('list').innerHTML=$('tps').innerHTML=TQ.map(topicBtn).join('');$('list').style.setProperty('--cols',5);return}
+  $('list').innerHTML=$('tps').innerHTML=TQ.map(topicBtn).join('');$('list').style.setProperty('--cols',6);return}
  document.querySelectorAll('.pv').forEach(p=>{delete p.dataset.tp;delete p.dataset.z});
  const v=L[lv],ns=stg.filter(n=>n.li===lv),tot=stg.length,dn=stg.filter(n=>done.has(n.k)).length,w=nextOf(lv);
  document.documentElement.style.setProperty('--lv',v.c);
