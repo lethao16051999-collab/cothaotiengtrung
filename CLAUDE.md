@@ -51,3 +51,8 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 ## File nghe giáo trình (từ 29/12/2026)
 - `js/nghe-sgk.js`: đầu phần 📖 Bài khóa HSK1, HSK2 (Bài 1–15), HSK3 (Bài 1–18) có nút mở trình phát YouTube đúng bài. Mã video ở `NSGK[cấp][bài]`.
 - Video của kênh khác nên chỉ nhúng, KHÔNG tách mp3 đưa vào repo.
+
+## Đánh dấu và ghi chú đề HSKK5 (từ 29/12/2026)
+- `on-thi/hskk/hskk5-danh-dau.js`: nút Đã đọc / Đã làm / Ghi chú trên từng đề của `hskk5-tra-loi-cau-hoi.html`. Lưu trên máy (`ct_gd_hskk5`); máy đã đăng nhập Quản trị thì đồng bộ Google Sheets loại `gd`, khóa `hskk5|<câu hỏi chữ Hán>`.
+- Ghi chú gắn theo câu hỏi chữ Hán (`q.qs`): sửa hoặc gộp đề thì giữ câu cũ trong `q.qs` để không mất ghi chú.
+- Cô bấm "📋 Sao chép mọi ghi chú" rồi dán vào chat để yêu cầu sửa bài. Không commit nội dung ghi chú vào repo.

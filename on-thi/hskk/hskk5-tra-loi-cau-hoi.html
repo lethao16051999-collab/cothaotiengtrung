@@ -334,7 +334,7 @@ TYPES.forEach(t=>{
 
 /* ---------- bank ---------- */
 function card(q){const ty=tmap[q.type];const main=q.qs[0];
-  return `<div class="q ${q.done?'done':''}" ${q.done?`onclick="location.hash='de-${q.done}'"`:''}>
+  return `<div class="q ${q.done?'done':''}" data-qi="${BANK.indexOf(q)}" ${q.done?`onclick="location.hash='de-${q.done}'"`:''}>
    <div class="meta"><span class="pill" style="background:${ty.c}22;color:${ty.c}">${ty.short}</span>
    ${q.qs.length>1?`<span class="pill p-gold">🔥 ${q.qs.length} lần</span>`:''}
    ${q.qs.some(v=>/2026/.test(v[2]))?'<span class="pill" style="background:#e5f4ec;color:#2f8f5b">🆕 2026</span>':''}
@@ -500,5 +500,6 @@ $('mmNext').onclick=mmNext;$('mmAll').onclick=mmAll;$('mmFold').onclick=mmFold;
 show();
 </script>
 <script src="hskk5-dan-chung.js?v=1"></script>
+<script src="hskk5-danh-dau.js?v=1"></script>
 </body>
 </html>
