@@ -56,3 +56,14 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - `on-thi/hskk/hskk5-danh-dau.js`: nút Đã đọc / Đã làm / Ghi chú trên từng đề của `hskk5-tra-loi-cau-hoi.html`. Lưu trên máy (`ct_gd_hskk5`); máy đã đăng nhập Quản trị thì đồng bộ Google Sheets loại `gd`, khóa `hskk5|<câu hỏi chữ Hán>`.
 - Ghi chú gắn theo câu hỏi chữ Hán (`q.qs`): sửa hoặc gộp đề thì giữ câu cũ trong `q.qs` để không mất ghi chú.
 - Cô bấm "📋 Sao chép mọi ghi chú" rồi dán vào chat để yêu cầu sửa bài. Không commit nội dung ghi chú vào repo.
+
+## Chế độ ban đêm cả web (từ 30/12/2026)
+- `js/ban-dem.js` nạp ngay sau `<meta charset>` trong `<head>` của mọi trang (đường dẫn tương đối theo độ sâu thư mục). Trang mới cũng phải thêm dòng này. Không gắn vào `ppt/` (slide chiếu lớp) và các trang khóa mật khẩu.
+- Màu tối do Dark Reader (`js/lib/darkreader.min.js`, MIT) tự tính từ màu gốc, nên KHÔNG viết CSS tối riêng cho từng trang; chỉ chỗ nào ra màu sai mới thêm luật `html[data-dem] …`. Lưu ở `ct_dem`.
+- Nút 🌙 nằm trong phần tử có `data-ban-dem` nếu trang có, không thì nổi ở góc dưới bên trái.
+
+## Nghe rảnh tay HSKK5 (từ 30/12/2026)
+- `on-thi/hskk/hskk5-ranh-tay.js`, mở bằng `#nghe` hoặc `#nghe-<mã đề>` trên `hskk5-tra-loi-cau-hoi.html`. File tiếng và phụ đề ở `on-thi/hskk/nghe/` (`<mã>.mp3`, `<mã>.json`, `ds.js` = danh sách đề đã có tiếng).
+- Giọng đọc máy Kokoro v1.1-zh (Apache 2.0): giọng nữ zf_001 đọc bài, giọng nam zm_010 đọc đề; phát âm theo đúng pinyin ghi trong bài mẫu.
+- Sửa chữ trong bài mẫu thì phải làm lại file tiếng + phụ đề của đề đó, nếu không lời đọc sẽ lệch với bài.
+- Video mp4 từng đề KHÔNG đưa vào repo (nặng khoảng 0,5 GB).
