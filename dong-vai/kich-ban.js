@@ -9,6 +9,8 @@ const giu=()=>{try{localStorage.setItem(KS,JSON.stringify(nho))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const box=document.createElement("section");box.id="kbT";box.setAttribute("aria-live","polite");$("stage").appendChild(box);
 let luot=0;
+const MO='<button data-kb="an" class="kbo">Mở kịch bản</button>';/* chỉ hiện khi kịch bản đang thu gọn */
+const thu=()=>$("app").classList.toggle("kban",la()&&H.S.ph!="kb"&&!!nho.an);
 const la=()=>!!(H.S&&PH.includes(H.S.ph)),K=()=>H.S.kb,t=()=>T[H.S.t],sp=l=>l[0].split("、"),goc=n=>(GR[n]||[n])[0];
 /* những người có lời, theo thứ tự trong bài */
 const noiDuoc=()=>t().c.filter(c=>t().l.some(l=>sp(l).includes(c)));
@@ -54,11 +56,11 @@ function danhsach(){const k=K();return `<ol class="kbl">${t().l.map((l,i)=>{cons
  return `<li id="kb${i}" class="${on?"on":""}" ${on?'aria-current="step"':""}>${anh(mot()?k.A:x?k[x]:sp(l)[0],x,"s")}<div><div class="t"><b>${l[0]}</b> · ${a.length?a.map(y=>esc(ten(y))).join(" và "):"Máy"} ${kq(i)?`<span class="k ${k.pc[i]<70?"y":""}">· ${kq(i)}</span>`:""}</div><div class="l">${dan(l)}${l[2]}</div>${han(l,m,1)}</div>${k.m<2?`<button data-kb="mo" data-v="${i}" aria-label="${m==2?"Ẩn":"Xem"} chữ Hán câu ${i+1}">${m==2?"Ẩn":"Gợi ý"}</button>`:""}</li>`}).join("")}</ol>`}
 function dien(){const S=H.S,k=K(),i=k.i,l=t().l[i],a=ai(i),n=t().l.length,m=a.length?Math.max(k.m,k.mo[i]||0):2,v=H.V[H.vk(S.t,i)]||{},hai=H.PHONE&&!H.noSp&&!H.noRec,xong=k.noi[i],cuoi=i==n-1;
  const nx=cuoi?"Kết thúc":a.length&&ai(i+1).length&&ai(i+1)[0]!=a[0]?`Đến lượt ${esc(ten(ai(i+1)[0]))}`:"Câu tiếp";
- box.innerHTML=`<div class="kbw">${anh(mot()?k.A:a[0]?k[a[0]]:sp(l)[0],a[0]||"","s")}<div><b>${a.length>1?"Hai bạn cùng nói":a.length?(k.k==1?"Lượt của bạn":"Lượt của "+esc(ten(a[0]))):"Máy đang nói"}</b><span>vai ${l[0]}</span></div><em>Câu ${i+1}/${n}</em></div>
+ box.innerHTML=`<div class="kbw">${anh(mot()?k.A:a[0]?k[a[0]]:sp(l)[0],a[0]||"","s")}<div><b>${a.length>1?"Hai bạn cùng nói":a.length?(k.k==1?"Lượt của bạn":"Lượt của "+esc(ten(a[0]))):"Máy đang nói"}</b><span>vai ${l[0]}</span></div><em>Câu ${i+1}/${n}</em>${MO}</div>
  <p class="kbv">${dan(l)}${l[2]}</p>${han(l,m,1)}
  <div class="kbb">${a.length?`${H.noMic?"":`<button data-kb="mic" data-v="${hai?"say":"both"}" class="${xong?"":"main"}">${H.MIC}${H.noSp?"Thu âm":xong?"Nói lại":"Nói câu này"}</button>${hai?`<button data-kb="mic" data-v="rec">${H.MIC}Thu âm</button>`:""}`}${m<2?`<button data-kb="goi">${m?"Gợi ý chữ Hán":"Gợi ý phiên âm"}</button>`:""}<button data-kb="mau">Nghe mẫu</button>${v.url?'<button data-kb="toi">Nghe giọng vừa thu</button>':""}<button data-kb="sau" class="${xong||H.noMic?"main":""}">${nx}</button>`:`<button data-kb="mau">Nghe lại</button><button data-kb="sau" class="main">${nx}</button>`}${i?'<button data-kb="lui">Câu trước</button>':""}</div>
  <p id="kbK">${a.length?k.msg&&k.mi==i?k.msg:H.noMic?"Máy này chưa dùng được micro. Bạn nói to rồi bấm sang câu sau.":"":""}${xong&&l[3]?`<br>Mẹo: ${l[3]}`:""}</p>`;
- $("opts").innerHTML=`<h2>Kịch bản</h2>${muc()}${danhsach()}`;
+ $("opts").innerHTML=`<div class="kbt"><h2>Kịch bản</h2><button data-kb="an">Thu gọn</button></div>${muc()}${danhsach()}`;
  const e=$("kb"+i);if(e&&innerWidth>=960){const r=$("reply"),y=e.offsetTop-r.offsetTop;r.scrollTo({top:Math.max(0,y-r.clientHeight/3),behavior:"smooth"})}}
 function mic(mode,b){const S=H.S,k=K(),i=k.i,key=H.vk(S.t,i),ok=()=>la()&&H.S.ph=="dien"&&H.vk(H.S.t,K().i)==key;luot++;
  H.mic(S.t,i,mode,h=>{if(!ok())return;const q=box.querySelector(`[data-kb="mic"][data-v="${mode}"]`);if(q){q.className="rec";q.innerHTML=H.recTx(mode!="rec"&&!H.noSp)}$("kbK").textContent=h?"Máy nghe: "+h:"Bạn nói đi, nói xong bấm dừng."},
@@ -72,16 +74,16 @@ function het(){const k=K(),xs=k.k==2?["A","B"]:["A"],n=noiDuoc();
  const dong=x=>{const c=cuaAi(x),p=c.map(i=>k.pc[i]).filter(q=>q!=null),d=c.filter(i=>k.noi[i]).length;return `<div class="kbn may">${anh(mot()?k.A:k[x],x,"s")}<span><b>${esc(ten(x))}</b>${mot()?"":`, vai ${k[x]}`}<br><span class="kbh">Đã nói ${d}/${c.length} câu${p.length?`, máy nghe đúng trung bình ${Math.round(p.reduce((a,b)=>a+b,0)/p.length)}%`:""}</span></span></div>`};
  $("dots").querySelectorAll("i").forEach(e=>e.className="on");
  box.innerHTML=`<h2>${k.k==2?"Hai bạn đã diễn xong":"Bạn đã diễn xong"} “${t().n}”</h2>${xs.map(dong).join("")}
- <div class="kbb" style="margin-top:16px"><button class="main" data-kb="nghe">Nghe lại cả vở</button><button data-kb="doi">${n.length>1?"Đổi vai, diễn lại":"Diễn lại"}</button><button data-kb="chon">Chọn lại vai, ảnh</button><button data-kb="hoi">Làm câu hỏi hiểu bài</button></div>`;
- $("opts").innerHTML=`<h2>Kịch bản</h2>${muc()}${danhsach()}`}
+ <div class="kbb" style="margin-top:16px"><button class="main" data-kb="nghe">Nghe lại cả vở</button><button data-kb="doi">${n.length>1?"Đổi vai, diễn lại":"Diễn lại"}</button><button data-kb="chon">Chọn lại vai, ảnh</button><button data-kb="hoi">Làm câu hỏi hiểu bài</button>${MO}</div>`;
+ $("opts").innerHTML=`<div class="kbt"><h2>Kịch bản</h2><button data-kb="an">Thu gọn</button></div>${muc()}${danhsach()}`}
 function nghe(){H.dung();const me=++luot,L=t().l,id=H.S.t;let i=0;const f=()=>{if(me!=luot||!la()||H.S.ph!="het")return;document.querySelectorAll(".kbl li").forEach(e=>e.classList.remove("on"));if(i>=L.length)return;const j=i++,e=$("kb"+j),v=H.V[H.vk(id,j)],nx=()=>setTimeout(f,350);e.classList.add("on");e.scrollIntoView({block:"nearest",behavior:"smooth"});v&&v.url?H.phat(id,j,nx):H.speak(L[j][1],L[j][0],nx)};f()}
 function doi(){const k=K(),n=noiDuoc();if(k.k==2){if(mot()){const a=nho.A;nho.A=nho.B;nho.B=a;const m=my["我"],b=my["@B"];b?my["我"]=b:delete my["我"];m?my["@B"]=m:delete my["@B"];giu()}else[k.A,k.B]=[k.B,k.A]}else k.A=n[(n.indexOf(k.A)+1)%n.length];batDau()}
 
-function ve(){const S=H.S,k=K();({kb:chon,dien,het})[S.ph]();H.faces();
+function ve(){const S=H.S,k=K();document.querySelector("#scene svg").setAttribute("preserveAspectRatio","xMidYMid meet");({kb:chon,dien,het})[S.ph]();H.faces();
  const s=S.ph=="dien"?sp(t().l[k.i]):[],a=S.ph=="dien"?ai(k.i):[];document.querySelectorAll("#scene .ch").forEach(e=>{const n=e.dataset.n;e.classList.toggle("me",a.length>0&&s.includes(n));e.dataset.m=S.ph!="dien"?"happy":s.includes(n)?k.i?"happy":"hi":"ask"})}
 box.parentNode.parentNode.addEventListener("input",e=>{const x=e.target.dataset&&e.target.dataset.ten;if(x){nho[x]=e.target.value;giu()}});
 function bam(e){const b=e.target.closest("[data-kb]");if(!b||!H.S)return false;const v=b.dataset.v,S=H.S,k=S.kb;
- ({mo_:mo,k:()=>{k.k=nho.k=+v;if(k.k==2&&k.A==k.B&&!mot())k.B=noiDuoc().find(x=>x!=k.A);giu();H.render()},
+ ({mo_:mo,an:()=>{nho.an=nho.an?0:1;giu();thu();if(!nho.an&&innerWidth<960)$("reply").scrollIntoView({behavior:"smooth"})},k:()=>{k.k=nho.k=+v;if(k.k==2&&k.A==k.B&&!mot())k.B=noiDuoc().find(x=>x!=k.A);giu();H.render()},
  vai:()=>{const x=b.dataset.x,y=x=="A"?"B":"A";if(k.k==2&&k[y]==v)k[y]=k[x];k[x]=v;if(k.k==1&&k.B==v)k.B=noiDuoc().find(q=>q!=v);H.render()},
  anh:()=>H.faceOpen(v),muc:()=>{k.m=nho.m=+v;k.mo={};giu();H.render()},bd:batDau,chon:()=>{H.dung();luot++;S.ph="kb";k.i=S.i=0;H.render();len()},
  tranh:()=>{H.dung();luot++;S.ph="look";S.i=0;H.render();H.mid()},
@@ -89,7 +91,7 @@ function bam(e){const b=e.target.closest("[data-kb]");if(!b||!H.S)return false;c
  mic:()=>mic(v,b),mau:()=>{H.dung();const l=t().l[k.i];if(ai(k.i).length){luot++;H.speak(l[1],l[0])}else cau()},toi:()=>{H.dung();luot++;H.phat(S.t,k.i)},sau,lui,nghe,doi,
  hoi:()=>{H.dung();luot++;S.ph="quiz";S.qi=0;S.qa=null;S.qs=0;S.hint=0;H.render();len()}})[b.dataset.kb]();return true}
 /* đang bấm micro mà vẽ lại thì mất nút dừng: các nút khác đều dừng micro trước */
-return{la,mat,ve,bam,lop:()=>$("app").classList.toggle("kb",la()),
+return{la,mat,ve,bam,lop:()=>{$("app").classList.toggle("kb",la());thu()},
  matDs:()=>la()&&K().k==2?["我","@B"]:["我"],matTen:n=>n=="@B"?esc(ten("B")):n=="我"?(la()&&K().k==2?esc(ten("A")):"Mặt của tôi"):n,
  nut:'<button data-kb="mo_" class="kbm">Đóng vai một mình / theo cặp</button>'}
 };
