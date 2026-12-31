@@ -12,7 +12,7 @@ function dvMo(k){let me=null;try{me=localStorage.getItem("ct_trk_me")}catch(e){}
  try{sessionStorage.setItem("ct_dv",olLv+"/"+cur)}catch(e){}
  location.href=DVGOC+"hsk"+olLv+".html#b"+cur+"-"+k}
 window.vDv=function(L){const d=dvXong();let me=null;try{me=localStorage.getItem("ct_trk_me")}catch(e){}
- return `<div class="card note"><b>🎬 Đóng vai nhân vật</b><p style="margin:.3rem 0 0">Bước vào bối cảnh, chọn vai rồi nói câu của mình. Máy thu giọng, chấm từng chữ và cho nghe lại.${me?"":" 🔑 Phần này dành cho học viên có mã."}</p></div>
+ return `<div class="card note"><b>🎬 Đóng vai nhân vật</b><p style="margin:.3rem 0 0">Bước vào bối cảnh, chọn vai rồi nói câu của mình. Máy thu giọng, chấm từng chữ và cho nghe lại. Trong tranh có nút “Đóng vai một mình / theo cặp”: tải ảnh mặt hai bạn lên, diễn theo kịch bản lời Việt.${me?"":" 🔑 Phần này dành cho học viên có mã."}</p></div>
 ${L.texts.map((x,i)=>{const b=cur+"-"+(i+1),n=[["","Trong sách"],["s","Ở trường"],["c","Công ty"],["f","Công xưởng"],["h","Ở nhà"]].filter(a=>d[b+a[0]]).map(a=>a[1]);return `<div class="card"><h3>课文 ${i+1} · Bài khóa ${i+1}</h3><p class="ctx">📍 ${x.cv||x.ctx}</p>${n.length?`<p class="ok">✓ Đã diễn: ${n.join(", ")}</p>`:""}<div class="row c"><button class="btn" onclick="dvMo(${i+1})">▶ Vào vai</button></div></div>`}).join("")}
 ${olLv==4?h4Next("dv"):`<div class="row c">${nextBtn("dv")}</div>`}`};
 /* HSK4 dùng mục lục riêng H4T (js/hsk4.js, js/h4v2.js): chèn sau 🗣 Nói; khung bài gọi h4Dv khi H.t = "dv" */

@@ -47,6 +47,8 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - HSK3 thêm bài: trong `hsk3.html` thêm từ vào `them(<bài>,…)`, bài khóa vào `T`, tên bài vào `BAI`, mở rộng `mr(…)`, bối cảnh `SC` (đồ trên bàn: `DO`); rồi thêm số bài vào `DVCO[3]`. Mã bài hai chữ số dùng `BJ/SO_/GOC`, không cắt chuỗi theo vị trí.
 - HSK4 (`hsk4.html`): đoạn văn không có người nói thì AI Tiểu Ngữ kể (`solo:"para"`, người nghe ở `e`), câu dài của sách tách thành nhiều lượt nhưng ghép lại phải đúng nguyên văn. Mục lục HSK4 là `H4T`, `js/dongvai.js` chèn qua `h4Tabs`. Từ điển `D`, bài khóa `T`, bối cảnh `S4`, `SC`, `PL`, `KW`, đồ trên bàn `THEM`.
 - Bản thu giọng học viên chỉ nằm trong trình duyệt, không gửi đi.
+- **Đóng vai theo kịch bản** (một mình / theo cặp chung một máy, 31/12/2026): `dong-vai/kich-ban.js` + `kich-ban.css`, dùng chung cho 4 trang; sửa thì tăng `?v=` trong cả 4 trang. Lời Việt lấy thẳng từ `T[…].l`, bài mới tự có kịch bản, không phải soạn thêm.
+- Vì vậy web có thêm chỗ riêng so với artifact gốc: thẻ link `kich-ban.css`, thẻ script `kich-ban.js`, khối `const KB=KichBan({…})` sau `faceInit()`, và mọi chỗ gọi `KB.` (faces, faceInit, render, look, end, click của #app). Cập nhật từ artifact thì chỉ chép dữ liệu bài (D, T, BAI, SC…), không chép đè cả file.
 
 ## File nghe giáo trình (từ 29/12/2026)
 - `js/nghe-sgk.js`: đầu phần 📖 Bài khóa HSK1, HSK2 (Bài 1–15), HSK3 (Bài 1–18) có nút mở trình phát YouTube đúng bài. Mã video ở `NSGK[cấp][bài]`.
