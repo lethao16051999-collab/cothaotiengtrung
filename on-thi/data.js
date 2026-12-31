@@ -112,7 +112,13 @@ const DOC={5:[
  {ma:"新闻",t:"Todaii Chinese · Đọc báo tiếng Trung",d:"Báo tiếng Trung dễ đọc cho người học, có pinyin, tra từ điển ngay khi đọc, thêm video; giao diện tiếng Việt. Mở ở tab mới.",href:"https://chinese.todaiinews.com/home?hl=vi"},
  {ma:"知乎",t:"知乎日报 · Zhihu Daily",d:"Bài viết tiếng Trung của người bản xứ, cập nhật hằng ngày về đời sống, khoa học, xã hội. Không có pinyin hay dịch – hợp với bạn đã vững HSK5, muốn tập đọc tài liệu thật. Mở ở tab mới.",href:"https://daily.zhihu.com/"}]};
 /* Tài liệu luyện thêm theo kỹ năng, hiện dưới nhóm dạng (khóa không trùng Nghe/Đọc/Viết, vd "Từ vựng" = nhóm riêng ở đầu) trong mục Luyện theo dạng (9/12/2026). */
-const THEM={};
+/* HSK2 chưa có bài luyện theo dạng: tạm dẫn sang 5 bài test sau mỗi 3 bài (31/12/2026). Có bài luyện rồi thì bỏ. */
+const THEM={2:{"Bài test sau mỗi 3 bài":[
+ {t:"Bài test HSK2 · Bài 1–3",d:"Từ vựng, ngữ pháp, thuyết trình. Đạt khi từ 90%.",href:"../test-hsk2-b1-3.html"},
+ {t:"Bài test HSK2 · Bài 4–6",d:"Từ vựng, ngữ pháp, thuyết trình. Đạt khi từ 90%.",href:"../test-hsk2-b4-6.html"},
+ {t:"Bài test HSK2 · Bài 7–9",d:"Từ vựng, ngữ pháp, thuyết trình. Đạt khi từ 90%.",href:"../test-hsk2-b7-9.html"},
+ {t:"Bài test HSK2 · Bài 10–12",d:"Từ vựng, ngữ pháp, thuyết trình. Đạt khi từ 90%.",href:"../test-hsk2-b10-12.html"},
+ {t:"Bài test HSK2 · Bài 13–15",d:"Từ vựng, ngữ pháp, thuyết trình. Đạt khi từ 90%.",href:"../test-hsk2-b13-15.html"}]}};
 /* Bài luyện đã có: gắn href vào dạng tương ứng (đường dẫn tính từ on-thi/) */
 OT[5].sec[2][2][0].href="../on-hsk5/ta-tranh.html";
 /* HSK5 · Đọc: 3 dạng mở trang luyện đọc thi-thu/hsk5-doc.html#d1|d2|d3 (bộ 1: 8 bài cô soạn, có đáp án + giải thích, 11/12/2026) */
@@ -165,6 +171,8 @@ const TIP={
  6:`<p><b>Điểm mới:</b> 82 câu, khoảng 125 phút. Bỏ dạng tìm câu sai (找病句). Viết thành 2 bài: <b>văn bản thực dụng ≥ 150 chữ</b> (thông báo, thư, tin đăng) và <b>nghị luận ≥ 300 chữ</b>.</p>
 <p><b>Mẹo:</b> phần Nghe dùng nhiều chủ đề thời sự Trung Quốc (thể thao, giáo dục, phim ảnh – du lịch) → nên đọc tin tức tiếng Trung hằng tuần để quen từ mới.</p>`
 };
+/* HSK5 · Nói phần 3: mở kho 100 đề HSKK5 có bài nói mẫu (31/12/2026). Trường ghi = dòng chỉ hiện trên thẻ Luyện theo dạng. */
+OT[5].noi.d[2].href="hskk/hskk5-tra-loi-cau-hoi.html";OT[5].noi.d[2].ghi="100 đề có bài nói mẫu";
 /* HSKK4 Phần 1 (听后复述): bài luyện nghe – kể lại từ 2 đề thi thử HSK4 */
 OT[4].noi.d[0].href="hskk/hskk4-nghe-ke-lai.html";
 /* HSK1 · Luyện theo dạng: 8 dạng mở trang thi-thu/hsk1.html?dang=<mã>, câu lấy từ 2 đề thi thử HSK1 3.0 (06/12/2026) */

@@ -123,7 +123,7 @@ const lines=l=>l.map(r=>`<div class="ln"><div class="big">${esc(r[0])}</div><div
 function p1(){
   let h=`<div class="box"><p><b>Phần 1 · 听后重复</b> – Nghe rồi nhắc lại <b>nguyên câu</b>. Mỗi câu trong file được đọc 2 lần (giọng nam, giọng nữ).</p>
   <p class="note">Cách luyện: câu đang bị che → ▶ nghe → 🎙 nói ngay → bấm vào phần bị mờ để xem lại, so với câu mình nói. Nút <b>▶ Nghe rồi nói</b>: nghe xong máy tự bật ghi âm như thi thật.</p>
-  <p class="note"><b>Lỗi hay gặp của học viên Việt:</b> đọc thanh 3 thành thanh 4 (很、好、喝… phải xuống thấp); bỏ âm cuối -n/-ng (中文 zhōngwén ≠ zhōngwé); 吗 đọc nặng thành thanh 2 – 吗 là thanh nhẹ, ngắn.</p></div>`;
+  <p class="note"><b>Lỗi hay gặp của học viên Việt:</b> đọc thanh 3 thành thanh 4 (很、好、我… phải xuống thấp); bỏ âm cuối -n/-ng (中文 zhōngwén ≠ zhōngwé); 吗 đọc nặng thành thanh 2 – 吗 là thanh nhẹ, ngắn.</p></div>`;
   H.p1.forEach((b,bi)=>{h+=`<h2>${esc(b.bo)}</h2><p class="note" style="margin:-8px 0 0">${esc(b.g)}</p>`;
     b.c.forEach((c,i)=>{const id=`1-${bi+1}-${i+1}`;
       h+=`<div class="card" data-box="${id}"><div class="hd"><span class="num">${i+1}</span><div class="row"><button class="btn o" data-clip="${clip(c)}">▶ Nghe</button><button class="btn" data-clip="${clip(c)}" data-then="${b.s}" data-lb="${id}">▶ Nghe rồi nói</button><button class="btn o" data-rec="${b.s}" data-lb="${id}">🎙 Ghi âm ${b.s}″</button><span class="timer"></span></div></div>
