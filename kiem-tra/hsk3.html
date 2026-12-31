@@ -71,15 +71,19 @@ const ZB=(q,fill)=>Z(q.s).replace("（　）",`<span class="bl" id="b${q.n}">${f
 const hd=t=>`<a href="${WEB}#hoc/hsk3"${XT?' target="_blank" rel="noopener"':""}>← Danh sách bài HSK3</a><h1>${t||`Kiểm tra HSK3 · ${TB}`}</h1>`;
 
 function ve(){clearInterval(tick);document.body.className=md==2?"pyv":"";if(location.hash=="#gv")return gv();({vao,lam,kq,noi}[S.ph]||vao)()}
+/* màn hình đầu: mỗi lần chỉ hiện một bước (cô Thảo chốt 31/12/2026): 1 chọn bản → 2 lưu ý → 3 bắt đầu */
+let buoc=1;
 function vao(){
- const R=md==2?[["Nghe",14,"Chọn tranh, chọn đáp án, nghe câu hỏi chọn câu trả lời"],["Từ vựng",10,"Điền từ vào câu"],["Ngữ pháp",12,"4 điểm ngữ pháp mỗi bài"]]:[["Nghe",10,"Chọn tranh, chọn đáp án"],["Từ vựng",10,"Điền từ vào câu"],["Ngữ pháp",12,"4 điểm ngữ pháp mỗi bài"],["Đọc",8,"Nối câu, đọc đoạn văn"],["Viết",5,"3 câu viết chữ Hán, 2 câu đặt câu theo tranh"]];
- app.innerHTML=hd()+`<p class="zh">${D.bai.map((b,i)=>`Bài ${b} ${D.ten[i]}`).join(" · ")}</p>
-<div class="md"><button data-m="4" class="${md==4?"on":""}"><b>4 kỹ năng</b>45 câu · 45 phút · chữ Hán, không phiên âm</button><button data-m="2" class="${md==2?"on":""}"><b>Nghe – Nói</b>36 câu · 30 phút · có phiên âm, không viết chữ</button></div>
-<div class="box"><table><tr><th>Phần</th><th>Số câu</th><th>Làm gì</th></tr>${R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}<tr><td><b>Nói</b></td><td>2</td><td>Tả 1 bức tranh (1 phút), trả lời 1 câu hỏi (90 giây). Làm sau, tính giờ riêng khoảng 7 phút, cô Thảo chấm.</td></tr></table></div>
-<div class="box gold"><ul><li>Phần Nghe mỗi câu đọc 2 lần, <b>chỉ phát 1 lượt</b> như thi thật. Em chuẩn bị tai nghe trước.</li><li>Hết giờ máy tự nộp. Bài tự lưu trên máy khi em đang làm.</li><li>Mỗi phần đạt từ <b>80%</b>. Phần nào chưa đạt, em làm lại câu sai; đạt hết thì mới mở đáp án.</li></ul></div>
-<div class="row"><button class="btn" id="bd">${S.t0?"Làm tiếp":"Bắt đầu làm bài"}</button><button class="btn o" id="bn">Làm phần Nói</button>${XT?`<button class="btn o" id="bg">Xem đáp án (cô Thảo)</button>`:""}</div>${S.lan.length?`<p class="mu">Em đã nộp ${S.lan.length} lần. Lần đầu ${S.lan[0]}%.</p>`:""}`;
- app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{md=+b.dataset.m;put("ct_kt_md",md);load();sec="ng";if(S.ph=="lam")S.ph="vao";ve()});
- $("bd").onclick=()=>{if(!S.t0){S.t0=Date.now();S.ht=S.t0+PHUT(md)*6e4}S.ph="lam";save();ve();scrollTo(0,0)};$("bn").onclick=()=>{S.ph="noi";ve();scrollTo(0,0)};if(XT)$("bg").onclick=()=>{location.hash="gv";ve();scrollTo(0,0)}}
+ const lui=buoc>1?`<div><button class="btn o" id="lui">← Quay lại</button></div>`:"",ten=md==2?"Nghe – Nói":"4 kỹ năng";
+ app.innerHTML=(buoc==1?hd():`<h1>Kiểm tra HSK3 · ${TB}</h1><p class="mu">Bản ${ten}</p>`)+(buoc==1?`<div class="md"><button data-m="4"><b>4 kỹ năng</b>45 phút · chữ Hán</button><button data-m="2"><b>Nghe – Nói</b>30 phút · có phiên âm</button></div>${XT?`<div><button class="btn o" id="bg">Xem đáp án (cô Thảo)</button></div>`:""}`
+ :buoc==2?`<div class="box gold"><ul><li>Phần Nghe mỗi câu đọc 2 lần, <b>chỉ phát 1 lượt</b>. Em chuẩn bị tai nghe trước.</li><li>Hết giờ máy tự nộp bài.</li><li>Mỗi phần đạt từ <b>80%</b>. Chưa đạt thì làm lại câu sai.</li></ul></div><div class="row"><button class="btn" id="tt">Em đã hiểu, tiếp tục</button></div>`
+ :`<div class="md"><button id="bd"><b>${S.t0?"Làm tiếp":"Bắt đầu làm bài"}</b>${S.t0?"Đồng hồ vẫn đang chạy":`${PHUT(md)} phút, tính giờ ngay khi bấm`}</button><button id="bn"><b>Làm phần Nói</b>Khoảng 7 phút, gửi cô chấm</button></div>${S.lan.length?`<p class="mu">Em đã nộp ${S.lan.length} lần. Lần đầu ${S.lan[0]}%.</p>`:""}`)+lui;
+ const den=n=>{buoc=n;vao();scrollTo(0,0)};
+ app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{md=+b.dataset.m;put("ct_kt_md",md);load();sec="ng";buoc=S.t0||S.lan.length?3:2;if(S.ph=="lam"||S.ph=="noi")S.ph="vao";document.body.className=md==2?"pyv":"";if(S.ph=="kq")ve();else vao();scrollTo(0,0)});
+ if($("lui"))$("lui").onclick=()=>den(buoc-1);if($("tt"))$("tt").onclick=()=>den(3);
+ if($("bg"))$("bg").onclick=()=>{location.hash="gv";ve();scrollTo(0,0)};
+ if($("bd"))$("bd").onclick=()=>{if(!S.t0){S.t0=Date.now();S.ht=S.t0+PHUT(md)*6e4}S.ph="lam";save();ve();scrollTo(0,0)};
+ if($("bn"))$("bn").onclick=()=>{S.ph="noi";ve();scrollTo(0,0)}}
 
 /* ---------- câu hỏi ---------- */
 const show=q=>!S.re||S.re.includes(q.n);
