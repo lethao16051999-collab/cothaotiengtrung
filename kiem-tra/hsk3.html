@@ -2,12 +2,12 @@
 <html lang="vi"><head><meta charset="utf-8">
 <script src="../js/ban-dem.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiểm tra HSK3 Bài 1–3</title>
-<meta name="claude:search" content="Bài kiểm tra tiếng Trung HSK3 cụm Bài 1–3 của lớp cô Thảo: nghe, từ vựng, ngữ pháp, đọc, viết trong 45 phút và phần nói mô tả tranh, trả lời câu hỏi. Có bản 4 kỹ năng chữ Hán và bản nghe – nói có phiên âm, tự chấm điểm và báo phần cần ôn.">
+<title>Kiểm tra HSK3 theo cụm 3 bài</title>
+<meta name="claude:search" content="Bài kiểm tra tiếng Trung HSK3 theo cụm 3 bài (Bài 1–18) của lớp cô Thảo: nghe, từ vựng, ngữ pháp, đọc, viết trong 45 phút và phần nói mô tả tranh, trả lời câu hỏi. Có bản 4 kỹ năng chữ Hán và bản nghe – nói có phiên âm, tự chấm điểm và báo phần cần ôn.">
 <!-- Kiểm tra cụm 3 bài HSK3. Mở: hsk3.html?d=1 → nạp hsk3-c1.js (window.DE) + thư mục hsk3-c1/ (nghe.mp3, hoi-dap.mp3, ảnh Unsplash).
      Hai bản: 4 = 4 kỹ năng, 45 phút, 45 câu · 2 = nghe – nói, 30 phút, 36 câu, có phiên âm.
      Luật: mỗi phần đạt từ 80%; chưa đạt thì làm lại câu sai, đạt mới mở đáp án. Câu 44–45 và phần Nói cô chấm (gửi Zalo).
-     Lưu: ct_kt_<id>_<bản>. Gửi Sổ theo dõi qua hàng đợi ct_trk_q (giống on-thi/ketqua.js). #gv = bản xem cho giáo viên.
+     Lưu: ct_kt_<id>_<bản>. Gửi Sổ theo dõi qua hàng đợi ct_trk_q (giống on-thi/ketqua.js). #gv = đáp án + ma trận, chỉ máy đã đăng nhập Quản trị (ct_gv_pass).
      Ghi âm: MediaRecorder → đổi sang MP3 (lame.js, LGPL) để Zalo máy nào cũng mở được. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
@@ -55,12 +55,15 @@ const J=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}cat
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const XT=/claude/.test(location.hostname)||window!==top;            // bản xem thử (artifact)
 const WEB=XT?"https://lethao16051999-collab.github.io/cothaotiengtrung/":"../",ZL="0366534081";
-const ME=J("ct_trk_me",null);if(!ME&&!XT){location.replace("../#ma");return}
-const d=(new URLSearchParams(location.search).get("d")||"1").replace(/\D/g,"")||"1";
+let GV=XT;try{GV=XT||!!(localStorage.getItem("ct_gv_pass")||sessionStorage.getItem("ct_gv_pass"))}catch(e){}   // máy đã đăng nhập Quản trị: xem được đáp án
+const ME=J("ct_trk_me",null);if(!ME&&!GV){location.replace("../#ma");return}
+let d=(new URLSearchParams(location.search).get("d")||"1").replace(/\D/g,"")||"1";if(XT)d=J("ct_kt_xt",d);
+const CUM=["Bài 1–3","Bài 4–6","Bài 7–9","Bài 10–12","Bài 13–15","Bài 16–18"];
 const sc=document.createElement("script");sc.src=`hsk3-c${d}.js`;sc.onload=()=>go(window.DE);sc.onerror=()=>app.innerHTML=`<p>Không tải được đề. Em kiểm tra mạng rồi mở lại trang.</p>`;document.head.appendChild(sc);
 function hoi(t,ok,one){$("dt").innerHTML=t;$("dn").hidden=!!one;$("dl").showModal();$("dy").onclick=()=>{$("dl").close();ok&&ok()};$("dn").onclick=()=>$("dl").close()}
 
 function go(D){
+document.title=`Kiểm tra HSK3 Bài ${D.bai[0]}–${D.bai[D.bai.length-1]}`;
 const DIR=D.id+"/",TB=`Bài ${D.bai[0]}–${D.bai[D.bai.length-1]}`;
 const TEN={ng:"Nghe",tv:"Từ vựng",np:"Ngữ pháp",dc:"Đọc",vt:"Viết"},PH=m=>m==2?["ng","tv","np"]:["ng","tv","np","dc","vt"],PHUT=m=>m==2?30:45;
 const G={ng:[...D.ng1.q,...D.ng2],tv:[...D.tv1.q,...D.tv2],np:D.np,dc:[...D.dc1.q,...D.dc2.flatMap(p=>p.q)],vt:D.vt1};
@@ -77,18 +80,19 @@ const Z=s=>{if(md!=2||!D.py[s])return esc(s);return D.py[s].map(([c,p])=>p?`<rub
 const ZB=(q,fill)=>Z(q.s).replace("（　）",`<span class="bl" id="b${q.n}">${fill||"&nbsp;"}</span>`);
 const hd=t=>`<a href="${WEB}#hoc/hsk3"${XT?' target="_blank" rel="noopener"':""}>← Danh sách bài HSK3</a><h1>${t||`Kiểm tra HSK3 · <span class="nw">${TB}</span>`}</h1>`;
 
-function ve(){clearInterval(tick);document.body.className=md==2?"pyv":"";app.classList.toggle("dau",S.ph=="vao"&&location.hash!="#gv");if(location.hash=="#gv")return gv();({vao,lam,kq,noi}[S.ph]||vao)()}
+function ve(){clearInterval(tick);document.body.className=md==2?"pyv":"";app.classList.toggle("dau",S.ph=="vao"&&!(GV&&location.hash=="#gv"));if(GV&&location.hash=="#gv")return gv();({vao,lam,kq,noi}[S.ph]||vao)()}
 /* màn hình đầu: mỗi lần chỉ hiện một bước (cô Thảo chốt 31/12/2026): 1 chọn bản → 2 lưu ý → 3 bắt đầu */
 let buoc=1;
 function vao(){
  app.classList.add("dau");
  const lui=buoc>1?`<div><button class="btn o" id="lui">← Quay lại</button></div>`:"",ten=md==2?"Nghe – Nói":"4 kỹ năng";
- app.innerHTML=(buoc==1?hd():`<h1>Kiểm tra HSK3 · <span class="nw">${TB}</span></h1><p class="mu">Bản ${ten}</p>`)+(buoc==1?`<div class="md"><button data-m="4"><b>4 kỹ năng</b>45 phút · chữ Hán</button><button data-m="2"><b>Nghe – Nói</b>30 phút · có phiên âm</button></div>${XT?`<div><button class="btn o" id="bg">Xem đáp án (cô Thảo)</button></div>`:""}`
+ app.innerHTML=(buoc==1?hd():`<h1>Kiểm tra HSK3 · <span class="nw">${TB}</span></h1><p class="mu">Bản ${ten}</p>`)+(buoc==1?`<div class="md"><button data-m="4"><b>4 kỹ năng</b>45 phút · chữ Hán</button><button data-m="2"><b>Nghe – Nói</b>30 phút · có phiên âm</button></div>${GV?`<div class="row"><button class="btn o" id="bg">Xem đáp án (cô Thảo)</button></div>`:""}${XT?`<div class="row">${CUM.map((t,i)=>`<button class="btn ${i+1==d?"":"o"}" data-c="${i+1}">${t}</button>`).join("")}</div>`:""}`
  :buoc==2?`<div class="box gold"><ul><li>Phần Nghe mỗi câu đọc 2 lần, <b>chỉ phát 1 lượt</b>. Em chuẩn bị tai nghe trước.</li><li>Hết giờ máy tự nộp bài.</li><li>Mỗi phần đạt từ <b>80%</b>. Chưa đạt thì làm lại câu sai.</li></ul></div><div class="row"><button class="btn" id="tt">Em đã hiểu, tiếp tục</button></div>`
  :`<div class="md"><button id="bd"><b>${S.t0?"Làm tiếp":"Bắt đầu làm bài"}</b>${S.t0?"Đồng hồ vẫn đang chạy":`${PHUT(md)} phút, tính giờ ngay khi bấm`}</button><button id="bn"><b>Làm phần Nói</b>Khoảng 7 phút, gửi cô chấm</button></div>${S.lan.length?`<p class="mu">Em đã nộp ${S.lan.length} lần. Lần đầu ${S.lan[0]}%.</p>`:""}`)+lui;
  const den=n=>{buoc=n;vao();scrollTo(0,0)};
  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{md=+b.dataset.m;put("ct_kt_md",md);load();sec="ng";buoc=S.t0||S.lan.length?3:2;if(S.ph=="lam"||S.ph=="noi")S.ph="vao";document.body.className=md==2?"pyv":"";if(S.ph=="kq")ve();else vao();scrollTo(0,0)});
  if($("lui"))$("lui").onclick=()=>den(buoc-1);if($("tt"))$("tt").onclick=()=>den(3);
+ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{put("ct_kt_xt",b.dataset.c);location.reload()});
  if($("bg"))$("bg").onclick=()=>{location.hash="gv";ve();scrollTo(0,0)};
  if($("bd"))$("bd").onclick=()=>{if(!S.t0){S.t0=Date.now();S.ht=S.t0+PHUT(md)*6e4}S.ph="lam";save();ve();scrollTo(0,0)};
  if($("bn"))$("bn").onclick=()=>{S.ph="noi";ve();scrollTo(0,0)}}
