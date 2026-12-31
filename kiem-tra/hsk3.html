@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--b);color-scheme:light}
 .wrap{max-width:860px;margin:0 auto;padding:18px 16px 80px;display:flex;flex-direction:column;gap:16px}
 h1{margin:0;font-size:clamp(25px,5vw,34px);line-height:1.2;color:var(--pl)}h2{margin:10px 0 0;font-size:20px;color:var(--pl)}h3{margin:0;font-size:16px;color:var(--go)}p{margin:4px 0}
-a{color:var(--pl);font-weight:600}.zh{font-family:var(--z)}.mu{color:var(--mu);font-size:14px}
+a{color:var(--pl);font-weight:600}.zh{font-family:var(--z)}.nw{white-space:nowrap}.mu{color:var(--mu);font-size:14px}
 .box{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px}.gold{background:var(--gs);border-color:#E9D4A6}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button,.btn{font:600 15px var(--b);cursor:pointer}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--pl);background:var(--pl);color:#fff;border-radius:99px;padding:10px 20px;min-height:44px;text-decoration:none}.btn.o{background:var(--sf);color:var(--pl)}.btn:disabled{opacity:.45;cursor:default}
@@ -40,6 +40,13 @@ ruby{ruby-position:over}rt{font:500 .76em var(--b);color:var(--pl);padding:0 .2e
 .tm{font:700 46px/1 var(--b);color:var(--pl);font-variant-numeric:tabular-nums}.tm.r{color:var(--no)}
 audio{width:100%;max-width:420px}dialog{border:0;border-radius:16px;padding:22px;max-width:420px;color:var(--fg);background:var(--sf)}dialog::backdrop{background:#0008}ul,ol{margin:6px 0;padding-left:1.3em}
 @media(max-width:600px){.op{grid-template-columns:1fr}.op.l{grid-template-columns:repeat(6,1fr);gap:5px}.op.l button{padding:8px 0}.pics{grid-template-columns:1fr 1fr}.vt,.md{grid-template-columns:1fr}.kq div{grid-template-columns:78px 1fr 84px;font-size:14px}}
+
+/* cỡ màn hình: màn hình đầu căn giữa, nút lớn; bài thi rộng và chữ to hơn trên máy tính */
+.dau{min-height:100vh;min-height:100dvh;justify-content:center;gap:22px;padding-top:24px;padding-bottom:32px}.dau>a{font-size:17px}.dau h1{font-size:clamp(32px,5.2vw,58px)}.dau .mu{font-size:clamp(17px,1.7vw,22px)}
+.dau .md{gap:clamp(14px,2vw,26px)}.dau .md button{padding:clamp(24px,3.4vw,48px) clamp(20px,2.6vw,38px);font-size:clamp(17px,1.6vw,21px);line-height:1.5;border-color:#C9A227;border-radius:20px}.dau .md button:hover{border-color:var(--pl);background:var(--ps)}.dau .md b{font-size:clamp(25px,3vw,38px);line-height:1.25;margin-bottom:6px}
+.dau .box{font-size:clamp(18px,1.8vw,23px);line-height:1.7;padding:clamp(18px,2.6vw,34px)}.dau li+li{margin-top:8px}.dau .btn{font-size:clamp(17px,1.4vw,19px);min-height:52px;padding:12px 28px}
+@media(min-width:900px){.wrap{max-width:1120px;padding-left:28px;padding-right:28px}body{font-size:18px}.st,.bank{font-size:23px}.op button{font-size:21px;min-height:56px;padding:10px 16px}.op.l button,.op i{font-size:18px}.op.l button{min-height:52px}.tab button,.btn,h3{font-size:18px}.tab small,.mu{font-size:15px}.ck{font-size:28px}h2{font-size:25px}.box{padding:24px 28px}.q{padding:20px 0}.vt{grid-template-columns:minmax(0,420px) 1fr}.vt b{font-size:30px}textarea{font-size:22px;min-height:130px}.hp input{font-size:28px}.hp small{font-size:17px}td,th{font-size:17px}.kq div{grid-template-columns:140px 1fr 170px}.kq span{height:18px}.ex{font-size:18px}.big{max-width:860px;margin:0 auto}}
+@media(max-width:600px){body{font-size:17px}.st,.bank{font-size:20px}.op button{font-size:19px;min-height:52px}.dau .btn{width:100%}.dau .row,.dau>div{width:100%}}
 </style></head><body><main class="wrap" id="app"><p>Đang tải đề…</p></main><dialog id="dl"><p id="dt"></p><div class="row" style="margin-top:14px"><button class="btn" id="dy">Đồng ý</button><button class="btn o" id="dn">Quay lại</button></div></dialog>
 <script>
 (function(){
@@ -68,14 +75,15 @@ const dung=q=>String(S.a[q.n]||"").replace(/\s/g,"")==key(q);
 /* chữ Hán, kèm phiên âm ở bản nghe–nói */
 const Z=s=>{if(md!=2||!D.py[s])return esc(s);return D.py[s].map(([c,p])=>p?`<ruby>${c}<rt>${p}</rt></ruby>`:esc(c)).join("")};
 const ZB=(q,fill)=>Z(q.s).replace("（　）",`<span class="bl" id="b${q.n}">${fill||"&nbsp;"}</span>`);
-const hd=t=>`<a href="${WEB}#hoc/hsk3"${XT?' target="_blank" rel="noopener"':""}>← Danh sách bài HSK3</a><h1>${t||`Kiểm tra HSK3 · ${TB}`}</h1>`;
+const hd=t=>`<a href="${WEB}#hoc/hsk3"${XT?' target="_blank" rel="noopener"':""}>← Danh sách bài HSK3</a><h1>${t||`Kiểm tra HSK3 · <span class="nw">${TB}</span>`}</h1>`;
 
-function ve(){clearInterval(tick);document.body.className=md==2?"pyv":"";if(location.hash=="#gv")return gv();({vao,lam,kq,noi}[S.ph]||vao)()}
+function ve(){clearInterval(tick);document.body.className=md==2?"pyv":"";app.classList.toggle("dau",S.ph=="vao"&&location.hash!="#gv");if(location.hash=="#gv")return gv();({vao,lam,kq,noi}[S.ph]||vao)()}
 /* màn hình đầu: mỗi lần chỉ hiện một bước (cô Thảo chốt 31/12/2026): 1 chọn bản → 2 lưu ý → 3 bắt đầu */
 let buoc=1;
 function vao(){
+ app.classList.add("dau");
  const lui=buoc>1?`<div><button class="btn o" id="lui">← Quay lại</button></div>`:"",ten=md==2?"Nghe – Nói":"4 kỹ năng";
- app.innerHTML=(buoc==1?hd():`<h1>Kiểm tra HSK3 · ${TB}</h1><p class="mu">Bản ${ten}</p>`)+(buoc==1?`<div class="md"><button data-m="4"><b>4 kỹ năng</b>45 phút · chữ Hán</button><button data-m="2"><b>Nghe – Nói</b>30 phút · có phiên âm</button></div>${XT?`<div><button class="btn o" id="bg">Xem đáp án (cô Thảo)</button></div>`:""}`
+ app.innerHTML=(buoc==1?hd():`<h1>Kiểm tra HSK3 · <span class="nw">${TB}</span></h1><p class="mu">Bản ${ten}</p>`)+(buoc==1?`<div class="md"><button data-m="4"><b>4 kỹ năng</b>45 phút · chữ Hán</button><button data-m="2"><b>Nghe – Nói</b>30 phút · có phiên âm</button></div>${XT?`<div><button class="btn o" id="bg">Xem đáp án (cô Thảo)</button></div>`:""}`
  :buoc==2?`<div class="box gold"><ul><li>Phần Nghe mỗi câu đọc 2 lần, <b>chỉ phát 1 lượt</b>. Em chuẩn bị tai nghe trước.</li><li>Hết giờ máy tự nộp bài.</li><li>Mỗi phần đạt từ <b>80%</b>. Chưa đạt thì làm lại câu sai.</li></ul></div><div class="row"><button class="btn" id="tt">Em đã hiểu, tiếp tục</button></div>`
  :`<div class="md"><button id="bd"><b>${S.t0?"Làm tiếp":"Bắt đầu làm bài"}</b>${S.t0?"Đồng hồ vẫn đang chạy":`${PHUT(md)} phút, tính giờ ngay khi bấm`}</button><button id="bn"><b>Làm phần Nói</b>Khoảng 7 phút, gửi cô chấm</button></div>${S.lan.length?`<p class="mu">Em đã nộp ${S.lan.length} lần. Lần đầu ${S.lan[0]}%.</p>`:""}`)+lui;
  const den=n=>{buoc=n;vao();scrollTo(0,0)};
@@ -87,7 +95,7 @@ function vao(){
 
 /* ---------- câu hỏi ---------- */
 const show=q=>!S.re||S.re.includes(q.n);
-function op(q,o,le,rv){return `<div class="op${le?" l":""}">${o.map((x,i)=>{const k=L[i],me=S.a[q.n]==k;return `<button data-q="${q.n}" data-a="${k}" ${rv?"disabled":""} class="${rv?(q.k==k?"ok":me&&rv!=2?"bad":""):me?"on":""}">${le?k:`<i>${k}</i><span>${Z(x)}</span>`}</button>`}).join("")}</div>`}
+function op(q,o,le,rv){return `<div class="op${le?" l":""}"${le?` style="grid-template-columns:repeat(${o.length},1fr)"`:""}>${o.map((x,i)=>{const k=L[i],me=S.a[q.n]==k;return `<button data-q="${q.n}" data-a="${k}" ${rv?"disabled":""} class="${rv?(q.k==k?"ok":me&&rv!=2?"bad":""):me?"on":""}">${le?k:`<i>${k}</i><span>${Z(x)}</span>`}</button>`}).join("")}</div>`}
 const lnghe=q=>`<div class="ex zh">${q.d?q.d.map(l=>`<p>${l[0].replace("2","")}：${Z(l[1])}</p>`).join("")+(q.q?`<p>问：${Z(q.q)}</p>`:""):Z(q.s)}</div>`;
 const doan=(q)=>{const T=D.times,t=D.dc1.q.includes(q)?["hoi-dap.mp3",T.hd[11+D.dc1.q.indexOf(q)]]:["nghe.mp3",T.ng[q.n]];return t};
 const nut=q=>`<button class="btn o" data-nghe="${q.n}">Nghe câu này</button>`;
