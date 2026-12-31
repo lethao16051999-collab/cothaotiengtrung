@@ -73,6 +73,7 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 ## Bài test HSK2 sau mỗi 3 bài (từ 31/12/2026, thay trang Ôn tập)
 - `test-hsk2-b1-3.html` … `b13-15.html` (vỏ trang, chỉ đặt `BO`), code `js/test3bai.js`, giao diện `css/test3bai.css`, dữ liệu `data/hsk2/test3.js`. `on-tap-hsk2-b789.html`, `on-tap-hsk2-b10-12.html` chỉ còn chuyển hướng (giữ link cũ).
 - Hai cách làm: "Học chữ Hán" (nhìn chữ Hán gõ phiên âm; ô sắp xếp chỉ chữ Hán) và "Chỉ học phiên âm" (nhìn nghĩa tiếng Việt gõ phiên âm; ô sắp xếp có thêm phiên âm).
+- Trình tự (cô chốt): vào bài hỏi cách học trước, chưa hiện gì khác; rồi ① → ② → ③, phần sau khóa đến khi nộp phần trước, có dòng "👉 Tiếp theo" chỉ phần còn lại.
 - ĐẠT = Từ vựng ≥ 90% + Ngữ pháp ≥ 90% + cô chấm ✓ video ở tab ✍ Chấm bài (cô Thảo chốt mức 90%). Không có phần Luyện nói trong bài test.
 - Lưu vào Sổ theo dõi như "bài" 103, 106, 109, 112, 115 của HSK2 (100 + bài cuối); `gvBn` trong `js/theodoi.js` đổi thành "Test 7–9".
 - Thêm câu sắp xếp: tối thiểu 8 ô, chỉ dùng từ đã học, ghi đủ mọi thứ tự đúng vào mảng đáp án.

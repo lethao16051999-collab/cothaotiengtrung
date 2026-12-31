@@ -4,6 +4,7 @@
    ĐẠT (cô Thảo chốt) = ① ≥ 90% và ② ≥ 90% và cô xác nhận đã nhận đủ video.
    Hai cách làm (em chọn lúc đầu, SV.mode): "han" = học chữ Hán (nhìn chữ Hán gõ phiên âm, ô sắp xếp chỉ có chữ Hán);
    "py" = chỉ học phiên âm (nhìn nghĩa tiếng Việt gõ phiên âm, ô sắp xếp có thêm phiên âm).
+   Trình tự (cô Thảo 31/12): hỏi cách học trước (chưa hiện gì khác) → ① → ② → ③. Phần sau mở khi phần trước đã nộp; mỗi lúc có dòng "Tiếp theo" chỉ phần còn lại.
    Làm lại: chỉ làm lại câu sai, đáp án mở khi phần đó đạt (cùng quy tắc "làm lại đến khi đạt" 10/11/2026).
    Lưu máy: ct_t3_<bộ>_<mã HV | khach>. Có mã học viên: điểm vào ct_hsk2_b<k> (fc = từ vựng, gp = ngữ pháp, ns = video, test = thấp nhất của 2 phần),
    sự kiện + lỗi sai vào ct_trk_q (Sổ theo dõi), video vào tab ✍ Chấm bài (vnop / vkq, câu n0). ===== */
@@ -29,7 +30,7 @@ function setMode(m){const go=()=>{delete SV.v;delete SV.g;SV.mode=m;put("ct_t3_m
  if(!SV.mode||SV.mode==m)return go();ask(`<b>Đổi sang “${MN[m]}”?</b><p>Phần Từ vựng và Ngữ pháp sẽ làm lại từ đầu. Phần Thuyết trình giữ nguyên.</p>`,go,"Đổi")}
 const MN={han:"Học chữ Hán",py:"Chỉ học phiên âm"};
 function vMode(){const last=J("ct_t3_mode",null),b=(m,ic,d)=>`<button class="tp ${last==m?"on":""}" onclick="setMode('${m}')"><div class="ic">${ic}</div><div class="zh">${MN[m]}</div><div class="vi">${d}</div>${last==m?`<span class="pill">Lần trước em chọn</span>`:""}</button>`;
- return `<h2>Em đang học theo cách nào?</h2><div class="tps">${b("han","🀄","Từ vựng: nhìn chữ Hán, gõ phiên âm.<br>Sắp xếp câu: ô chỉ có chữ Hán.")}${b("py","🔤","Từ vựng: nhìn nghĩa tiếng Việt, gõ phiên âm.<br>Sắp xếp câu: ô có thêm phiên âm.")}</div>`}
+ return `<div class="note" style="margin-bottom:14px">Bài test có 3 phần, em làm lần lượt: <b>1. Từ vựng → 2. Ngữ pháp → 3. Thuyết trình</b>.</div><h2>Trước khi làm bài: em đang học theo cách nào?</h2><div class="tps">${b("han","🀄","Từ vựng: nhìn chữ Hán, gõ phiên âm.<br>Sắp xếp câu: ô chỉ có chữ Hán.")}${b("py","🔤","Từ vựng: nhìn nghĩa tiếng Việt, gõ phiên âm.<br>Sắp xếp câu: ô có thêm phiên âm.")}</div>`}
 const mBar=()=>`<p class="vi" style="margin:0 0 6px">Cách làm: <b>${MN[SV.mode]}</b> · <a href="javascript:void 0" onclick="setMode('${isPy()?"han":"py"}')" style="color:var(--p2)">đổi sang ${MN[isPy()?"han":"py"].toLowerCase().replace("hán","Hán")}</a></p>`;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 async function post(o){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o),redirect:"follow"});return r.json()}
@@ -116,27 +117,36 @@ function allDone(){if(okP("v")&&okP("g")&&vidOK()&&!SV.done){SV.done=Date.now();
 let TAB="v",GI=0,TM=null,REC=null;
 document.title=`Bài test HSK2 · Bài ${S3.b[0]}–${S3.b[2]} — Cô Thảo tiếng Trung`;
 $("#hd").innerHTML=`<div class="hd"><img src="img/logo.webp" alt=""><div><h1>Bài test HSK2 · Bài ${S3.b[0]}–${S3.b[2]} <span class="zh">测试</span></h1><small>Từ vựng · Ngữ pháp · Thuyết trình</small></div><a href="index.html">‹ Trang chủ</a></div>
-<nav id="tabs">${[["v","🀄 Từ vựng"],["g","🧩 Ngữ pháp"],["p","🎤 Thuyết trình"]].map(([t,l])=>`<button data-t="${t}">${l}</button>`).join("")}</nav>`;
+<nav id="tabs"></nav>`;
 function stopAll(){try{speechSynthesis.cancel()}catch(e){}if(TM){clearInterval(TM);TM=null}}
-function tab(t){stopAll();TAB=t;draw();scrollTo(0,0)}
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
-function draw(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==TAB));M.innerHTML=`<div id="stt">${bar()}</div>`+({v:vV,g:vG,p:vP})[TAB]();if(TAB=="p"&&PT)pCk((SV.pr||{})[PT]||"")}
+/* trình tự từng phần: phần sau mở khi phần trước đã nộp ít nhất 1 lần (hoặc đã đạt trên máy khác) */
+const PN3={v:"① Từ vựng",g:"② Ngữ pháp",p:"③ Thuyết trình"};
+const did=k=>okP(k)||!!(SV[k]&&SV[k].p1!=null);
+const open3=t=>t=="v"||(t=="g"?did("v")||!!SV.g:did("g")||!!SV.vid);
+const okT=t=>t=="p"?vidOK():okP(t);
+/* việc cần làm tiếp: phần chưa làm trước, rồi phần chưa đạt */
+function next3(){if(!did("v"))return ["v","làm phần ① Từ vựng"];if(!did("g"))return ["g","làm phần ② Ngữ pháp"];const s=vidSt();if(!s)return ["p","làm phần ③ Thuyết trình và gửi video"];
+ for(const k of ["v","g"])if(!okP(k))return [k,`làm lại các câu sai của phần ${PN3[k]} cho đủ 90%`];if(s=="lai")return ["p","quay lại video theo nhận xét của cô"];return null}
+function tab(t){if(!open3(t))return ask(`🔒 Em làm xong phần <b>${PN3[t=="g"||!open3("g")?"v":"g"]}</b> rồi mới sang phần ${PN3[t]} nhé.`);stopAll();TAB=t;draw();scrollTo(0,0)}
+function draw(){const nv=$("#tabs");nv.classList.toggle("hidden",!SV.mode);nv.innerHTML=[["v","🀄 1. Từ vựng"],["g","🧩 2. Ngữ pháp"],["p","🎤 3. Thuyết trình"]].map(([t,l])=>`<button class="${t==TAB?"on":""} ${open3(t)?"":"lk"}" onclick="tab('${t}')">${open3(t)?l:l.replace(/^\S+/,"🔒")}${okT(t)?" ✓":""}</button>`).join("");
+ if(!SV.mode){M.innerHTML=vMode();return}
+ M.innerHTML=`<div id="stt">${bar()}</div>`+({v:vV,g:vG,p:vP})[TAB]();if(TAB=="p"&&PT)pCk((SV.pr||{})[PT]||"")}
 /* cập nhật thanh kết quả mà không đụng ô đang gõ */
 function soft(){const e=$("#stt");if(e)e.innerHTML=bar();const v=$("#vbox");if(v)v.innerHTML=vidBox()}
 function bar(){const c=(k,l)=>{const p=pct(k);return `<button class="${p==null?"":p>=PASS?"ok":"no"}" onclick="tab('${k}')"><b>${p==null?"—":p+"%"}</b>${l}${p==null?"":p>=PASS?" ✓":" · cần 90%"}</button>`},vs=vidSt();
  const done=okP("v")&&okP("g")&&vidOK();
  return `<div class="st">${c("v","Từ vựng")}${c("g","Ngữ pháp")}<button class="${vs=="ok"?"ok":vs=="lai"?"no":""}" onclick="tab('p')"><b>${{ok:"✓",cho:"⏳",lai:"✗"}[vs]||"—"}</b>${{ok:"Cô đã nhận video",cho:"Video chờ cô xem",lai:"Cần gửi lại video"}[vs]||"Video thuyết trình"}</button></div>
-${done?`<div class="fin ok">🎉 ĐẠT ${TEN}</div>`:`<div class="fin wt">🎯 <b>Đạt bài test</b> khi: Từ vựng từ 90% · Ngữ pháp từ 90% · cô xác nhận đã nhận video thuyết trình.${ME?"":` <br>🔑 <b>Em chưa nhập mã học viên</b> nên điểm chưa gửi được cho cô. <a href="index.html#ma">Nhập mã</a> xong mở lại trang này, bài em làm vẫn còn.`}</div>`}`}
+${done?`<div class="fin ok">🎉 ĐẠT ${TEN}</div>`:`<div class="fin wt">${(n=>n?`👉 <b>Tiếp theo:</b> em ${n[1]}.${n[0]!=TAB?` <button class="btn sm" onclick="tab('${n[0]}')">Làm ngay ›</button>`:""}<br>`:"👉 Em đã làm xong, chờ cô xác nhận video.<br>")(next3())}🎯 <b>Đạt bài test</b> khi: Từ vựng từ 90% · Ngữ pháp từ 90% · cô xác nhận đã nhận video thuyết trình.${ME?"":` <br>🔑 <b>Em chưa nhập mã học viên</b> nên điểm chưa gửi được cho cô. <a href="index.html#ma">Nhập mã</a> xong mở lại trang này, bài em làm vẫn còn.`}</div>`}`}
 function resHead(k){const s=part(k),ok=s.p>=PASS,n=todo(k).length;
  return `<div class="card"><div class="score ${ok?"ok":"no"}">${s.p}%</div><p style="text-align:center;margin:4px 0 0">${ok?`<b>✓ Đạt phần ${k=="v"?"Từ vựng":"Ngữ pháp"}!</b>`:`<b>Chưa đạt</b> (cần từ 90%). Em xem lại bài rồi làm lại <b>${n} câu</b> chưa đúng.`}${s.lan>1?`<br><span class="vi">Làm ${s.lan} lần · lần 1: ${s.p1}%</span>`:""}</p>
-<div class="row" style="justify-content:center;margin-top:12px">${ok?`${k=="v"?`<button class="btn" onclick="tab('g')">Sang phần Ngữ pháp ›</button>`:`<button class="btn" onclick="tab('p')">Sang phần Thuyết trình ›</button>`}<button class="btn o" onclick="again('${k}')">↻ Làm lại từ đầu</button>`:`<button class="btn" onclick="redo('${k}')">🔁 Làm lại ${n} câu (lần ${s.lan+1})</button>`}</div></div>`}
+<div class="row" style="justify-content:center;margin-top:12px">${ok?`${k=="v"?`<button class="btn" onclick="tab('g')">Sang phần Ngữ pháp ›</button>`:`<button class="btn" onclick="tab('p')">Sang phần Thuyết trình ›</button>`}<button class="btn o" onclick="again('${k}')">↻ Làm lại từ đầu</button>`:`<button class="btn" onclick="redo('${k}')">🔁 Làm lại ${n} câu (lần ${s.lan+1})</button>${(t=>okT(t)?"":`<button class="btn o" onclick="tab('${t}')">Làm tiếp phần ${PN3[t]} ›</button>`)(k=="v"?"g":"p")}`}</div></div>`}
 
 /* ================= ① TỪ VỰNG ================= */
 const GUIDE=`<details class="card gd"><summary>⌨️ Cách gõ phiên âm (bấm để xem)</summary><p>Dùng bàn phím <b>tiếng Anh</b> (hoặc tiếng Việt), không dùng bàn phím tiếng Trung. Gõ chữ cái rồi gõ <b>số thanh sau mỗi âm tiết</b>, máy tự đổi thành dấu; hoặc bấm nút ā á ǎ à dưới ô đang gõ.</p>
 <table><tr><th>Phiên âm</th><th>Em gõ</th></tr><tr><td>lǎoshī</td><td><code>lao3shi1</code></td></tr><tr><td>xièxie (thanh nhẹ)</td><td><code>xie4xie</code></td></tr><tr><td>nǚ (chữ ü gõ v)</td><td><code>nv3</code></td></tr><tr><td>yíhuìr (có 儿)</td><td><code>yi2hui4r</code></td></tr></table></details>`;
 const syl=w=>[...w[0]].length-(/儿$/.test(w[0])?1:0);
 const hint=w=>w[4]?`<small class="zh">(${E(w[4])})</small>`:"";
-function vV(){if(!SV.mode)return vMode();const s=part("v");if(s.sub)return vRes();const L=s.lan>1?todo("v"):s.ord,dn=L.filter(i=>(s.a[i]||"").trim()).length;
+function vV(){const s=part("v");if(s.sub)return vRes();const L=s.lan>1?todo("v"):s.ord,dn=L.filter(i=>(s.a[i]||"").trim()).length;
  return mBar()+`<h2>${isPy()?"🔤 Nhìn nghĩa tiếng Việt, điền phiên âm":"🀄 Nhìn chữ Hán, điền phiên âm"}${s.lan>1?` · lần ${s.lan}`:""}</h2><p class="vi">${s.lan>1?`Chỉ làm lại ${L.length} từ chưa đúng, ${N.v-L.length} từ đúng đã được giữ.`:`${N.v} từ mới của Bài ${S3.b.join(", ")}.`} Đúng âm nhưng sai thanh được nửa điểm.${isPy()?" Số trong ngoặc vuông là số âm tiết của từ.":""}</p>${GUIDE}
 <div class="vg">${L.map((i,n)=>{const w=S3.w[i],o=s.old[i];return `<div class="vq"><div class="h"><i>${n+1}.</i>${isPy()?`<span class="m">${E(w[5])}</span><small class="sy">[${syl(w)}]</small>`:`<span class="c zh">${w[0]}</span>${hint(w)}`}</div><input class="pyin" data-i="${i}" value="${E(s.a[i]||"")}" placeholder="phiên âm" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Phiên âm của ${E(isPy()?w[5]:w[0])}" oninput="vIn(this)" onkeydown="vKey(event,this)">${s.lan>1?`<div class="old">Lần trước: ${o?E(o):"bỏ trống"} · ${s.sc[i]?"đúng âm, sai thanh":"sai"}</div>`:""}</div>`}).join("")}</div>
 <div class="sbar"><span id="vn" class="pill">${dn}/${L.length} từ</span><button class="btn" onclick="vSub()">📤 Nộp phần Từ vựng</button></div>`}
@@ -153,8 +163,8 @@ const gTxt=i=>{const a=part("g").a[i]||[];return a.length?a.map(k=>S3.g[i][2][k]
 const gPy=i=>{const o=(part("g").oa||{})[i]||[];return isPy()&&o.length?` <span class="py">${o.map(k=>S3.g[i][7][k]).join(" ")}</span>`:""};
 const tpy=(q,k)=>isPy()?`<small>${q[7][k]}</small>`:"";
 const gFull=i=>(part("g").a[i]||[]).length==S3.g[i][2].length;
-function vG(){if(!SV.mode)return vMode();const s=part("g");if(s.sub)return gRes();const L=s.lan>1?todo("g"):s.ord;if(GI>=L.length)GI=0;const i=L[GI],q=S3.g[i],a=s.a[i]||[],dn=L.filter(gFull).length;
- return mBar()+`<h2>🧩 Sắp xếp thành câu đúng${s.lan>1?` · lần ${s.lan}`:""}</h2><p class="vi">${s.lan>1?`Chỉ làm lại ${L.length} câu chưa đúng.`:`${N.g} câu, đủ các điểm ngữ pháp của Bài ${S3.b.join(", ")}.`} Dùng hết các ô, chạm ô trong khung để bỏ ra.</p>
+function vG(){const s=part("g");if(s.sub)return gRes();const L=s.lan>1?todo("g"):s.ord;if(GI>=L.length)GI=0;const i=L[GI],q=S3.g[i],a=s.a[i]||[],dn=L.filter(gFull).length;
+ return `<h2>🧩 Sắp xếp thành câu đúng${s.lan>1?` · lần ${s.lan}`:""}</h2><p class="vi">${s.lan>1?`Chỉ làm lại ${L.length} câu chưa đúng.`:`${N.g} câu, đủ các điểm ngữ pháp của Bài ${S3.b.join(", ")}.`} Dùng hết các ô, chạm ô trong khung để bỏ ra.</p>
 <div class="dots">${L.map((x,n)=>`<button class="${gFull(x)?"full":""} ${n==GI?"on":""}" onclick="GI=${n};draw()" aria-label="Câu ${n+1}${gFull(x)?" (đã làm)":""}">${n+1}</button>`).join("")}</div>
 <div class="card"><div class="row" style="justify-content:space-between"><span class="pill">Câu ${GI+1}/${L.length}</span><span class="vi">${a.length}/${q[2].length} ô</span></div>
 ${s.old[i]?`<div class="old">Lần trước: <span class="zh">${E(s.old[i])}</span>${gPy(i)} · chưa đúng</div>`:""}
@@ -222,6 +232,6 @@ async function vidPoll(tell){const v=SV.vid;if(!ME||!v)return;if(!v.sent)return 
 
 /* ---------- khởi động ---------- */
 if(ME&&SV.pend){const p=SV.pend;delete SV.pend;save();p.ev.forEach(e=>trk(e));if(p.err.length)trk(null,p.err)}
-const h0=location.hash.slice(1);tab(["v","g","p"].includes(h0)?h0:"v");
-if(ME){prog();flush();vidUp();vidPoll();pull().then(()=>{allDone();soft()})}
+const h0=location.hash.slice(1);TAB=["v","g","p"].includes(h0)&&open3(h0)?h0:(next3()||["v"])[0];draw();
+if(ME){prog();flush();vidUp();vidPoll();pull().then(()=>{allDone();if(TAB=="p")soft();else if(!document.activeElement.matches(".pyin"))draw()})}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"){vidPoll();flush()}});
