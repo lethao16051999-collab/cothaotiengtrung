@@ -69,6 +69,7 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - Giọng đọc máy Kokoro v1.1-zh (Apache 2.0): giọng nữ zf_001 đọc bài, giọng nam zm_010 đọc đề; phát âm theo đúng pinyin ghi trong bài mẫu.
 - Sửa chữ trong bài mẫu thì phải làm lại file tiếng + phụ đề của đề đó, nếu không lời đọc sẽ lệch với bài.
 - Video mp4 từng đề KHÔNG đưa vào repo (nặng khoảng 0,5 GB).
+- 31/12/2026: kho đủ 100/100 đề có bài mẫu và file nghe (67 đề thật, 33 đề mẫu/mô phỏng/dự đoán). Thêm đề mới thì phải có đủ: bài mẫu trong `DETAILS`, `done` trong `BANK`, mã trong `ORDER`, file tiếng + phụ đề, số giây trong `ds.js`, và sửa số đề ở `on-thi/index.html`.
 
 ## Bài test HSK2 sau mỗi 3 bài (từ 31/12/2026, thay trang Ôn tập)
 - `test-hsk2-b1-3.html` … `b13-15.html` (vỏ trang, chỉ đặt `BO`), code `js/test3bai.js`, giao diện `css/test3bai.css`, dữ liệu `data/hsk2/test3.js`. `on-tap-hsk2-b789.html`, `on-tap-hsk2-b10-12.html` chỉ còn chuyển hướng (giữ link cũ).
