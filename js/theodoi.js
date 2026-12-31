@@ -5,6 +5,8 @@
 let GV={pass:"",data:null,tab:"tq",cls:"",days:30,lv:null,eb:"",es:"",stu:null,err:"",busy:false,more:0};
 try{GV.pass=localStorage.getItem("ct_gv_pass")||sessionStorage.getItem("ct_gv_pass")||""}catch(e){}
 const gvE=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+/* HSK2: b 103–115 = bài test sau mỗi 3 bài (test-hsk2-b*.html) */
+const gvBn=(l,b,sh)=>l==2&&b>100?`Test ${b-102}–${b-100}`:(sh?"B":"Bài ")+b;
 const gvLv=l=>({1:"HSK 1",2:"HSK 2",3:"HSK 3",4:"HSK 4",5:"Mở rộng H4",6:"HSK1 · GT chuẩn",7:"TOCFL B1"})[l]||(l>20&&l<27?"Ôn thi HSK"+(l-20):"HSK "+l);/* 21–26 = mục Ôn thi HSK1–6 (on-thi/ketqua.js) */
 const gvT=ms=>{if(!ms)return"—";const d=new Date(ms),p=n=>String(n).padStart(2,"0");return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`};
 const gvAgo=ms=>{if(!ms)return"chưa vào";const d=Math.floor((Date.now()-ms)/864e5);return d<1?"hôm nay":d==1?"hôm qua":d+" ngày trước"};
@@ -66,7 +68,7 @@ function gvTd(F){const lvs=[...new Set(GV.data.tt.map(x=>x.lv))].sort();if(!lvs.
   return `<td title="${gvE(tip)}">${gvSc(x.avg)}${x.test!=null?`<small>test ${x.test}%</small>`:""}</td>`};
  const avgB=b=>{const v=rows.filter(r=>r.b==b&&r.avg!=null).map(r=>r.avg);return v.length?Math.round(v.reduce((a,c)=>a+c,0)/v.length):null};
  return `<div class="row">${lvs.map(l=>`<button class="btn sm ${l==GV.lv?"":"o"}" onclick="gvSet('lv',${l})">${gvLv(l)}</button>`).join("")}</div>
-<div class="card gvtw"><table class="gvt gvm"><thead><tr><th>Học viên</th>${bs.map(b=>`<th>Bài ${b}</th>`).join("")}</tr></thead><tbody>
+<div class="card gvtw"><table class="gvt gvm"><thead><tr><th>Học viên</th>${bs.map(b=>`<th>${gvBn(GV.lv,b)}</th>`).join("")}</tr></thead><tbody>
 ${F.hv.map(h=>`<tr><td onclick="GV.stu='${h.code}';gvDraw()"><b>${gvE(h.name)}</b></td>${bs.map(b=>cell(h.code,b)).join("")}</tr>`).join("")}
 <tr class="gvavg"><td>Trung bình</td>${bs.map(b=>`<td>${gvSc(avgB(b))}</td>`).join("")}</tr></tbody></table></div>
 <p class="ctx">Ô màu = điểm trung bình các phần của bài (xanh từ 80%, vàng 50–79%, đỏ dưới 50%). Di chuột / chạm giữ vào ô để xem điểm từng phần.</p>`}
@@ -101,7 +103,7 @@ function gvStu(F,code){const h=GV.data.hv.find(x=>x.code==code);if(!h)return"";c
 <div class="card"><h3 style="margin:0">${gvE(h.name)}</h3><p>${gvE(h.cls)} · Mã ${h.code} · ${h.st||"Đang học"}</p><p>Lần cuối vào: <b>${gvAgo(p.last)}</b> · ${p.days} ngày học · ${p.min} phút trong ${GV.days} ngày qua · Điểm TB ${gvSc(p.avg)}</p>
 ${Object.keys(bySec).length?`<p>Hay sai ở: ${Object.keys(bySec).sort((a,b)=>bySec[b]-bySec[a]).map(k=>`<span class="pill">${gvE(k)} · ${bySec[k]}</span>`).join("")}</p>`:""}</div>
 <div class="card gvtw"><b>Tiến độ từng bài</b><table class="gvt"><thead><tr><th>Bài</th><th>TB</th>${Object.keys(PNM).map(k=>`<th>${PNM[k]}</th>`).join("")}<th>Cập nhật</th></tr></thead><tbody>
-${tt.map(x=>`<tr><td>${gvLv(x.lv)} · B${x.b}</td><td>${gvSc(x.avg)}</td>${Object.keys(PNM).map(k=>`<td>${x[k]==null?`<span class="gvna">—</span>`:gvSc(x[k])}</td>`).join("")}<td><small>${gvT(x.at)}</small></td></tr>`).join("")||`<tr><td colspan="10">Chưa làm bài nào.</td></tr>`}</tbody></table></div>
+${tt.map(x=>`<tr><td>${gvLv(x.lv)} · ${gvBn(x.lv,x.b,1)}</td><td>${gvSc(x.avg)}</td>${Object.keys(PNM).map(k=>`<td>${x[k]==null?`<span class="gvna">—</span>`:gvSc(x[k])}</td>`).join("")}<td><small>${gvT(x.at)}</small></td></tr>`).join("")||`<tr><td colspan="10">Chưa làm bài nào.</td></tr>`}</tbody></table></div>
 <div class="card"><b>Hoạt động gần đây</b><ul class="gvact">${acts.map(a=>`<li><small>${gvT(a.at)}</small> ${gvE(a.t)}${a.lv?` · ${gvLv(a.lv)} Bài ${a.b}`:""}${a.m?` · ${a.m} phút`:""}${a.s?` · <b>${gvE(a.s)}</b>`:""}${a.p?`<br><small>${gvE(a.p)}</small>`:""}</li>`).join("")||"<li>Chưa có.</li>"}</ul></div>
 <div class="card"><b>Câu làm sai (${errs.length})</b>${errs.slice(0,60).map(e=>`<div class="gvel"><small>${gvT(e.at)} · ${gvLv(e.lv)} B${e.b} · ${gvE(e.sec)}</small>${e.q&&e.q!==e.c?`<div>${gvE(e.q)}</div>`:""}<div>Em trả lời: <span class="zh bad">${gvE(e.a)}</span></div><div>Đúng: <span class="zh">${gvE(e.c)}</span></div></div>`).join("")||"<p>Không có.</p>"}</div>`}
 

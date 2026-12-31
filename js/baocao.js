@@ -49,9 +49,10 @@ function bcStu(h,W,les,cls,ses){const D=GV.data,inW=t=>t>=W.s&&t<W.e;
  const min=Math.round(tc.filter(x=>x.t=="Học bài"||x.t=="Làm test").reduce((a,x)=>a+(x.m||0),0));
  const dd=D.dd||[],abs=ses.filter(d=>!dd.some(x=>x.d==d&&x.code==h.code)),st=(d)=>typeof qtDdSt=="function"?qtDdSt(cls,d,h.code):"",ex=abs.filter(d=>st(d)=="phep"),late=ses.filter(d=>st(d)=="muon");
  const tests=tc.filter(x=>x.t=="Nộp test").sort((a,b)=>a.at-b.at);
+ const t3=tc.filter(x=>/^Bài test Bài/.test(x.t)&&!/^Báo đã gửi/.test(x.s||"")).sort((a,b)=>a.at-b.at);/* bài test HSK2 sau mỗi 3 bài */
  const errs=D.ls.filter(e=>e.code==h.code&&inW(e.at)),bySec={};errs.forEach(e=>bySec[e.sec]=(bySec[e.sec]||0)+1);
  const dg=(D.dg||[]).filter(x=>x.code==h.code&&x.d>=W.ds&&x.d<W.de),stars=dg.map(x=>x.star).filter(Boolean);
- const R={days,min,abs,ex,late,ses:ses.length,tests,errs:errs.length,weakSec:Object.keys(bySec).sort((a,b)=>bySec[b]-bySec[a]).slice(0,2).map(k=>k+" ("+bySec[k]+" câu)"),
+ const R={days,min,abs,ex,late,ses:ses.length,tests,t3,errs:errs.length,weakSec:Object.keys(bySec).sort((a,b)=>bySec[b]-bySec[a]).slice(0,2).map(k=>k+" ("+bySec[k]+" câu)"),
   star:stars.length?Math.round(stars.reduce((a,b)=>a+b,0)/stars.length*10)/10:null,les};
  if(les){const r=D.tt.find(x=>x.code==h.code&&x.lv==les.lv&&x.b==les.b),P=bcParts(les.lv,les.b)||Object.keys(PNM).filter(k=>k!="test"&&r&&r[k]!=null).map(k=>[k,PNM[k]]);
   const done=P.filter(p=>r&&r[p[0]]!=null);R.avg=r&&r.avg!=null?Math.round(r.avg):null;
@@ -79,6 +80,7 @@ function bcMsg(h,R,W,cls){const ph=(BCS.to[cls]||"ph")=="ph",ng=ph?"con":"em",L=
   if(R.gpev)L.push(`• Ngữ pháp (cô chấm): ${R.gpev}.`)}
  L.push(R.days?`• Ôn bài trên web: ${R.days} ngày${R.min?`, khoảng ${R.min} phút`:""}.`:R.never?`• ${ph?"Con":"Em"} chưa đăng nhập web ôn bài bằng mã học viên lần nào.`:`• Tuần này ${ng} chưa vào web ôn bài.`);
  if(R.tests.length)L.push(`• Bài test: `+R.tests.map(t=>`${gvLv(t.lv)} Bài ${t.b} được ${t.s}`).join("; ")+".");
+ if((R.t3||[]).length)L.push(`• `+R.t3.map(t=>`${t.t}: ${t.s}`).join("; ")+".");
  if(R.otThi)L.push(`• Thi thử: ${R.otThi}.`);
  if(R.otWeak)L.push(`• Ôn thi – dạng yếu nhất: ${R.otWeak} — ${ng} cần luyện lại dạng này.`);
  if(R.weakSec.length)L.push(`• Phần ${ng} hay sai: ${R.weakSec.join(", ")} — cô sẽ chữa lại trên lớp.`);

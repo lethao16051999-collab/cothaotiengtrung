@@ -5,7 +5,7 @@
    Giao diện: js/ontap.js. Nội dung do Claude soạn theo bài khóa + ngữ pháp sách (cô duyệt).
    Mẫu câu: [chữ Hán, pinyin, nghĩa]. Hội thoại mẫu: [vai, chữ Hán, pinyin, nghĩa]. Lỗi: [sai, đúng, giải thích]. */
 var OT=window.OT||{};
-OT[2]=[{key:"2-r1",after:3,bai:[1,2,3],t:"Ôn tập Bài 1–3",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
+OT[2]=[{key:"2-r1",after:3,bai:[1,2,3],link:{href:"test-hsk2-b1-3.html",t:"📝 Bài test Bài 1–3",sub:"Từ vựng · Ngữ pháp · Thuyết trình"},t:"Ôn tập Bài 1–3",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
 sub:"Luyện nói theo nhiệm vụ · 9 thẻ đóng vai",prep:120,time:180,
 tasks:[
 /* ---------- BÀI 1 ---------- */
@@ -311,7 +311,7 @@ sample:[["A","吃个苹果吧，我都洗好了。","Chī ge píngguǒ ba, wǒ d
 ]},
 /* ===== HSK2 · Ôn tập Bài 4–6 · Luyện nói theo nhiệm vụ · thêm 12/11/2026 =====
    9 thẻ: mỗi đoạn hội thoại (课文 1–3) của Bài 4, 5, 6 có 1 nhiệm vụ thoát li sách, cùng khung với Ôn tập Bài 1–3. */
-{key:"2-r2",after:6,bai:[4,5,6],t:"Ôn tập Bài 4–6",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
+{key:"2-r2",after:6,bai:[4,5,6],link:{href:"test-hsk2-b4-6.html",t:"📝 Bài test Bài 4–6",sub:"Từ vựng · Ngữ pháp · Thuyết trình"},t:"Ôn tập Bài 4–6",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
 sub:"Luyện nói theo nhiệm vụ · 9 thẻ đóng vai",prep:120,time:180,
 tasks:[
 /* ---------- BÀI 4 ---------- */
@@ -619,7 +619,7 @@ sample:[["A","喂，生日快乐！对不起，昨天我太忙了。","Wéi, sh�
 ["A","太好了！明年你过生日，我给你做面条儿！","Tài hǎo le! Míngnián nǐ guò shēngrì, wǒ gěi nǐ zuò miàntiáor!","Hay quá! Sinh nhật năm sau, mình nấu mì cho bạn!"]]}
 ]},
 /* ===== HSK2 · Ôn tập Bài 7–9 · Luyện nói theo nhiệm vụ · thêm 12/11/2026 ===== */
-{key:"2-r3",after:9,bai:[7,8,9],link:{href:"on-tap-hsk2-b789.html",t:"📘 Ôn tập Bài 7–9",sub:"Chữ Hán · Cấu trúc · Luyện nói · Thuyết trình"},t:"Ôn tập Bài 7–9",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
+{key:"2-r3",after:9,bai:[7,8,9],link:{href:"test-hsk2-b7-9.html",t:"📝 Bài test Bài 7–9",sub:"Từ vựng · Ngữ pháp · Thuyết trình"},t:"Ôn tập Bài 7–9",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
 sub:"Luyện nói theo nhiệm vụ · 9 thẻ đóng vai",prep:120,time:180,
 tasks:[
 /* ---------- BÀI 7 ---------- */
@@ -919,7 +919,7 @@ sample:[["A","我们打车回去吧。","Wǒmen dǎchē huíqù ba.","Mình đi 
 ["B","那我们走路回去！","Nà wǒmen zǒulù huíqù!","Vậy mình đi bộ về!"]]}
 ]},
 /* ===== HSK2 · Ôn tập Bài 10–12 · Luyện nói theo nhiệm vụ · thêm 12/11/2026 ===== */
-{key:"2-r4",after:12,bai:[10,11,12],link:{href:"on-tap-hsk2-b10-12.html",t:"📘 Ôn tập Bài 10–12",sub:"Chữ Hán · Cấu trúc · Luyện nói · Thuyết trình"},t:"Ôn tập Bài 10–12",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
+{key:"2-r4",after:12,bai:[10,11,12],link:{href:"test-hsk2-b10-12.html",t:"📝 Bài test Bài 10–12",sub:"Từ vựng · Ngữ pháp · Thuyết trình"},t:"Ôn tập Bài 10–12",zh:"复习课 · 任务口语",zp:"Fùxí kè · rènwu kǒuyǔ",
 sub:"Luyện nói theo nhiệm vụ · 9 thẻ đóng vai",prep:120,time:180,
 tasks:[
 /* ---------- BÀI 10 ---------- */
@@ -1215,4 +1215,6 @@ sample:[["A","喂，今天天气不错，我们去跑步吧！","Wèi, jīntiān
 ["B","那我准备一下，要二十分钟。","Nà wǒ zhǔnbèi yíxià, yào èrshí fēnzhōng.","Vậy mình chuẩn bị chút, mất 20 phút."],
 ["A","没问题。我现在坐地铁去找你，要四十分钟。一会儿楼下见！","Méi wèntí. Wǒ xiànzài zuò dìtiě qù zhǎo nǐ, yào sìshí fēnzhōng. Yíhuìr lóu xià jiàn!","Không sao. Giờ mình đi tàu điện đến, mất 40 phút. Lát gặp dưới nhà!"],
 ["B","好，楼下见！","Hǎo, lóu xià jiàn!","Được, gặp dưới nhà!"]]}
-]}];
+]},
+/* Bài 13–15: chỉ có bài test, chưa có thẻ đóng vai */
+{key:"2-r5",after:15,bai:[13,14,15],tasks:[],link:{href:"test-hsk2-b13-15.html",t:"📝 Bài test Bài 13–15",sub:"Từ vựng · Ngữ pháp · Thuyết trình"}}];
