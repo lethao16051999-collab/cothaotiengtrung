@@ -39,3 +39,6 @@
 .kbt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}#app.kb .kbt h2{margin:0}
 .kbt button,.kbw .kbo{min-height:44px;padding:4px 14px;border:2px solid var(--plum);border-radius:12px;background:#fff;font-weight:600;font-size:15px;white-space:nowrap}
 .kbo{display:none}.kban .kbo{display:inline-block}#app.kban #reply{display:none}
+/* nút đọc ban đêm (js/ban-dem.js) không che nút "Vào hội thoại": màn rộng nằm góc phải, điện thoại chừa chỗ cuối trang */
+@media(min-width:960px){body .bd-noi{left:auto;right:max(12px,env(safe-area-inset-right,0px))}#reply{padding-bottom:64px}}
+@media(max-width:959px){body{padding-bottom:64px}}

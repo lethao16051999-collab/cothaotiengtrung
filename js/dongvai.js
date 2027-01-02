@@ -1,9 +1,9 @@
 /* ===== 🎬 Đóng vai nhân vật (28/12/2026) =====
-   Mục trong bài học HSK1 (Bài 1–15) và HSK2 (Bài 1–10), HSK3 (Bài 10–12), HSK4 (Bài 1–3), đứng ngay sau 🗣 Luyện nói.
+   Mục trong bài học HSK1 (Bài 1–15) và HSK2 (Bài 1–10), HSK3 (Bài 1–18), HSK4 (Bài 1–3), đứng ngay sau 🗣 Luyện nói.
    Trang chơi: dong-vai/hsk1.html, hsk2.html, hsk3.html, hsk4.html; link thẳng #b<bài>-<bài khóa>, vd. dong-vai/hsk1.html#b3-1.
    Chỉ học viên có mã mới vào được (chặn ở cả đây và đầu các trang kia).
    Có thêm bài mới: sửa DVCO (một số = từ Bài 1 đến bài đó; danh sách [10,11,12] = đúng các bài ấy). Nạp SAU js/nav.js, TRƯỚC js/router.js. ===== */
-const DVCO={1:15,2:10,3:[10,11,12],4:3},DVGOC=new URL("../dong-vai/",document.currentScript.src).href;
+const DVCO={1:15,2:10,3:18,4:3},DVGOC=new URL("../dong-vai/",document.currentScript.src).href;
 const dvCo=()=>{const c=DVCO[olLv];return !!(cur&&(Array.isArray(c)?c.includes(cur):cur<=(c||0)))};
 const _dvST=setTabs;setTabs=function(L){_dvST(L);if(!L||!dvCo())return;const i=LTABS.findIndex(t=>t[0]=="ns");if(i>=0)LTABS.splice(i+1,0,["dv","🎬 Đóng vai nhân vật"])};
 function dvXong(){try{return JSON.parse(localStorage.getItem(olLv==1?"cothao-bk-done":`cothao-bk${olLv}-done`))||{}}catch(e){return {}}}
