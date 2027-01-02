@@ -100,14 +100,16 @@ document.addEventListener("focusin",e=>{const t=e.target;if(!(t.matches&&t.match
 /* ---------- trạng thái 2 phần máy chấm ----------
    SV.v / SV.g = {ord:[thứ tự câu], a:{câu: bài làm}, sc:{câu: 0 | 0.5 | 1}, old:{câu: bài lần trước}, lan: lần đang làm, p1: % lần 1, p: % mới nhất, sub: đã nộp} */
 const N={v:S3.w.length,g:S3.g.length};
-function part(k){if(!SV[k]){SV[k]={ord:shuf([...Array(N[k]).keys()]),a:{},sc:{},old:{},lan:1,sub:false};if(k=="g")SV.g.til=S3.g.map(x=>shuf([...x[2].keys()]));save()}return SV[k]}
+function part(k){if(!SV[k]){SV[k]={ord:shuf([...Array(N[k]).keys()]),a:{},sc:{},old:{},lan:1,sub:false};if(k=="g")SV.g.gv=GV;if(k=="g")SV.g.til=S3.g.map(x=>shuf([...x[2].keys()]));save()}return SV[k]}
+/* GV = bản chia ô của phần sắp xếp: đổi cách chia trong test3.js thì tăng GV; bài đang làm giữ điểm từng câu, chỉ bỏ phần ô đã xếp theo cách chia cũ */
+const GV=2;if(SV.g&&SV.g.gv!==GV){Object.assign(SV.g,{a:{},old:{},oa:{},gv:GV,mig:SV.g.sub?1:0,til:S3.g.map(x=>shuf([...x[2].keys()]))});save()}
 const pct=(k,loc)=>{const a=SV[k]&&SV[k].p!=null?SV[k].p:null;if(loc)return a;const r=(J(KP,{})||{})[k=="v"?"fc":"gp"];return r!=null&&ME?Math.max(a||0,r):a};
 const okP=k=>pct(k)>=PASS;
 const todo=k=>part(k).ord.filter(i=>part(k).sc[i]!==1);
 const lock=(k,i)=>part(k).sc[i]===1;
 /* làm tròn xuống để 89,9% không thành 90% */
 function grade(k){const s=part(k),n=N[k],sum=Object.values(s.sc).reduce((a,b)=>a+b,0);s.p=Math.floor(sum/n*100);if(s.p1==null)s.p1=s.p;s.sub=true}
-function redo(k){const s=part(k);s.old={};todo(k).forEach(i=>{s.old[i]=k=="v"?s.a[i]||"":gTxt(i);if(k=="g")(s.oa=s.oa||{})[i]=(s.a[i]||[]).slice();s.a[i]=k=="v"?"":[]});s.lan++;s.sub=false;if(k=="g"){GI=0;s.til=S3.g.map(x=>shuf([...x[2].keys()]))}save();draw();scrollTo(0,0)}
+function redo(k){const s=part(k);s.old={};todo(k).forEach(i=>{s.old[i]=k=="v"?s.a[i]||"":gTxt(i);if(k=="g")(s.oa=s.oa||{})[i]=(s.a[i]||[]).slice();s.a[i]=k=="v"?"":[]});s.lan++;s.sub=false;s.mig=0;if(k=="g"){GI=0;s.til=S3.g.map(x=>shuf([...x[2].keys()]))}save();draw();scrollTo(0,0)}
 function again(k){ask("<b>Làm lại từ đầu phần này?</b><p>Điểm tốt nhất đã gửi cho cô vẫn được giữ.</p>",()=>{delete SV[k];GI=0;save();draw();scrollTo(0,0)},"Làm lại")}
 function evPart(k){const s=part(k),n=k=="v"?"Từ vựng":"Ngữ pháp";return `${n} ${s.p}% · ${s.p>=PASS?"Đạt":"Chưa đạt"}${s.lan>1?` · lần ${s.lan} (lần 1: ${s.p1}%)`:""}${isPy()?" · chỉ phiên âm":""}`}
 function finish(k,errs){save();prog();trk({t:TEN,s:evPart(k)},errs);allDone();draw();scrollTo(0,0)}
@@ -177,7 +179,7 @@ function gUn(i,j){part("g").a[i].splice(j,1);save();draw()}
 function gSub(){const s=part("g"),L=todo("g"),bl=L.filter(i=>!gFull(i)).length;ask(`<b>Nộp phần Ngữ pháp?</b>${bl?`<p>Em còn <b>${bl} câu</b> chưa xếp xong, câu chưa xong tính là sai.</p>`:""}`,()=>{const er=[];
  L.forEach(i=>{const q=S3.g[i],t=norm(gTxt(i)),ok=gFull(i)&&q[4].some(x=>norm(x)==t);s.sc[i]=ok?1:0;if(!ok)er.push({lv:LV,b:q[1],sec:"Bài test · Sắp xếp câu",q:q[0]+": "+q[2].join(" / "),a:gTxt(i)||"(bỏ trống)",c:q[4][0]})});grade("g");finish("g",er)},"Nộp bài")}
 function gRes(){const s=part("g"),ok=s.p>=PASS,L=todo("g");
- const row=(i,show)=>{const q=S3.g[i],r=s.sc[i];return `<div class="rw ${r==1?"ok":""}"><small class="vi">Bài ${q[1]} · <b class="zh" style="font-size:15px">${E(q[0])}</b></small>${r==1?"":`<div class="old">Em xếp: <span class="zh">${E(gTxt(i)||"(bỏ trống)")}</span>${isPy()&&(s.a[i]||[]).length?`<br><span class="py">${s.a[i].map(k=>q[7][k]).join(" ")}</span>`:""}</div>`}${show?`<div class="ex">${spk(q[4][0])}<div><div class="zh">${q[4][0]}</div><div class="py">${q[5]}</div><div class="vi">${E(q[6])}</div></div></div>`:""}</div>`};
+ const row=(i,show)=>{const q=S3.g[i],r=s.sc[i];return `<div class="rw ${r==1?"ok":""}"><small class="vi">Bài ${q[1]} · <b class="zh" style="font-size:15px">${E(q[0])}</b></small>${r==1||(s.mig&&!gTxt(i))?"":`<div class="old">Em xếp: <span class="zh">${E(gTxt(i)||"(bỏ trống)")}</span>${isPy()&&(s.a[i]||[]).length?`<br><span class="py">${s.a[i].map(k=>q[7][k]).join(" ")}</span>`:""}</div>`}${show?`<div class="ex">${spk(q[4][0])}<div><div class="zh">${q[4][0]}</div><div class="py">${q[5]}</div><div class="vi">${E(q[6])}</div></div></div>`:""}</div>`};
  return resHead("g")+(L.length&&!ok?`<h3>Điểm ngữ pháp em cần ôn lại</h3><p class="note">🔒 Đáp án mở khi em đạt phần này. Em mở lại phần Ngữ pháp của bài ghi bên dưới rồi làm lại. Nếu em chắc câu mình xếp là đúng, chụp màn hình gửi cô.</p>${L.map(i=>row(i,false)).join("")}`:"")
  +(ok?`<h3>Đáp án</h3>${S3.g.map((_,i)=>row(i,true)).join("")}`:"")}
 

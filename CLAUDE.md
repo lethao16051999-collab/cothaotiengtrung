@@ -77,4 +77,4 @@ Mọi trang mục lục mới (vd. Ôn thi HSK4, HSK5…) làm theo khung TAB NG
 - Trình tự (cô chốt): vào bài hỏi cách học trước, chưa hiện gì khác; rồi ① → ② → ③, phần sau khóa đến khi nộp phần trước, có dòng "👉 Tiếp theo" chỉ phần còn lại.
 - ĐẠT = Từ vựng ≥ 90% + Ngữ pháp ≥ 90% + cô chấm ✓ video ở tab ✍ Chấm bài (cô Thảo chốt mức 90%). Không có phần Luyện nói trong bài test.
 - Lưu vào Sổ theo dõi như "bài" 103, 106, 109, 112, 115 của HSK2 (100 + bài cuối); `gvBn` trong `js/theodoi.js` đổi thành "Test 7–9".
-- Thêm câu sắp xếp: tối thiểu 8 ô, chỉ dùng từ đã học, ghi đủ mọi thứ tự đúng vào mảng đáp án.
+- Thêm câu sắp xếp: mỗi câu 5–6 cụm (cô chốt 2/1/2027, tách nhỏ hơn là quá khó), cụm chứa điểm ngữ pháp để riêng; đổi cách chia ô thì tăng `GV` trong `js/test3bai.js`; chỉ dùng từ đã học, ghi đủ mọi thứ tự đúng vào mảng đáp án.
