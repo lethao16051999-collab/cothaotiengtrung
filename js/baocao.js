@@ -49,7 +49,7 @@ function bcStu(h,W,les,cls,ses){const D=GV.data,inW=t=>t>=W.s&&t<W.e;
  const min=Math.round(tc.filter(x=>x.t=="Học bài"||x.t=="Làm test").reduce((a,x)=>a+(x.m||0),0));
  const dd=D.dd||[],abs=ses.filter(d=>!dd.some(x=>x.d==d&&x.code==h.code)),st=(d)=>typeof qtDdSt=="function"?qtDdSt(cls,d,h.code):"",ex=abs.filter(d=>st(d)=="phep"),late=ses.filter(d=>st(d)=="muon");
  const tests=tc.filter(x=>x.t=="Nộp test").sort((a,b)=>a.at-b.at);
- const t3=tc.filter(x=>/^Bài test Bài/.test(x.t)&&!/^Báo đã gửi/.test(x.s||"")).sort((a,b)=>a.at-b.at);/* bài test HSK2 sau mỗi 3 bài */
+ const t3=tc.filter(x=>/^Bài test (HSK1 )?Bài/.test(x.t)&&!/^Báo đã gửi/.test(x.s||"")).sort((a,b)=>a.at-b.at);/* bài test HSK1, HSK2 sau mỗi 3 bài */
  const errs=D.ls.filter(e=>e.code==h.code&&inW(e.at)),bySec={};errs.forEach(e=>bySec[e.sec]=(bySec[e.sec]||0)+1);
  const dg=(D.dg||[]).filter(x=>x.code==h.code&&x.d>=W.ds&&x.d<W.de),stars=dg.map(x=>x.star).filter(Boolean);
  const R={days,min,abs,ex,late,ses:ses.length,tests,t3,errs:errs.length,weakSec:Object.keys(bySec).sort((a,b)=>bySec[b]-bySec[a]).slice(0,2).map(k=>k+" ("+bySec[k]+" câu)"),

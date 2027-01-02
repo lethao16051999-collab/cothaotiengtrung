@@ -1,5 +1,5 @@
-/* ===== Bài test sau mỗi 3 bài · HSK2 (31/12/2026, thay trang Ôn tập) =====
-   Trang test-hsk2-b*.html đặt window.BO = mã bộ trong T3 (data/hsk2/test3.js) rồi nạp file này.
+/* ===== Bài test sau mỗi 3 bài · HSK1 (2/1/2027), HSK2 (31/12/2026, thay trang Ôn tập) =====
+   Trang test-hsk{cấp}-b*.html đặt window.CAP = cấp (không đặt = 2), window.BO = mã bộ trong T3 (data/hsk{cấp}/test3.js) rồi nạp file này.
    ① Từ vựng: nhìn chữ Hán gõ phiên âm · ② Ngữ pháp: sắp xếp câu · ③ Thuyết trình: như cũ + báo đã gửi video qua Zalo.
    ĐẠT (cô Thảo chốt) = ① ≥ 90% và ② ≥ 90% và cô xác nhận đã nhận đủ video.
    Hai cách làm (em chọn lúc đầu, SV.mode): "han" = học chữ Hán (nhìn chữ Hán gõ phiên âm, ô sắp xếp chỉ có chữ Hán);
@@ -8,7 +8,7 @@
    Làm lại: chỉ làm lại câu sai, đáp án mở khi phần đó đạt (cùng quy tắc "làm lại đến khi đạt" 10/11/2026).
    Lưu máy: ct_t3_<bộ>_<mã HV | khach>. Có mã học viên: điểm vào ct_hsk2_b<k> (fc = từ vựng, gp = ngữ pháp, ns = video, test = thấp nhất của 2 phần),
    sự kiện + lỗi sai vào ct_trk_q (Sổ theo dõi), video vào tab ✍ Chấm bài (vnop / vkq, câu n0). ===== */
-const S3=T3[BO],PASS=90,LV=2,BK=S3.k,TEN="Bài test Bài "+S3.b[0]+"–"+S3.b[2];
+const S3=T3[BO],PASS=90,LV=window.CAP||2,BK=S3.k,TEN="Bài test "+(LV==2?"":"HSK"+LV+" ")+"Bài "+S3.b[0]+"–"+S3.b[2];
 const $=s=>document.querySelector(s),M=$("#m");
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -19,7 +19,7 @@ const put=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
 /* ---------- học viên + gửi Sổ theo dõi (dùng chung hàng đợi ct_trk_* với trang chính) ---------- */
 const API=(()=>{const u="https://script.google.com/macros/s/AKfycbzwJj7bMam8_gZHPltogTqSvxVrxI6ikvzkj6gZLm1bnk2jmrRr57Dg6IStI23Og5HZOw/exec";try{return localStorage.getItem("ct_trk_url")||u}catch(e){return u}})();
 const ME=J("ct_trk_me",null),KP="ct_hsk"+LV+"_b"+BK;
-const SK=c=>"ct_t3_"+BO+"_"+c;
+const SK=c=>"ct_t3_"+(LV==2?"":"h"+LV+"_")+BO+"_"+c;
 /* làm lúc chưa nhập mã, nhập mã xong thì chuyển bài sang tên em */
 if(ME&&!J(SK(ME.code),null)&&J(SK("khach"),null)){put(SK(ME.code),J(SK("khach"),{}));try{localStorage.removeItem(SK("khach"))}catch(e){}}
 const K=SK(ME?ME.code:"khach"),SV=J(K,{});
@@ -117,8 +117,8 @@ function allDone(){if(okP("v")&&okP("g")&&vidOK()&&!SV.done){SV.done=Date.now();
 
 /* ---------- khung trang ---------- */
 let TAB="v",GI=0,TM=null,REC=null;
-document.title=`Bài test HSK2 · Bài ${S3.b[0]}–${S3.b[2]} — Cô Thảo tiếng Trung`;
-$("#hd").innerHTML=`<div class="hd"><img src="img/logo.webp" alt=""><div><h1>Bài test HSK2 · Bài ${S3.b[0]}–${S3.b[2]} <span class="zh">测试</span></h1><small>Từ vựng · Ngữ pháp · Thuyết trình</small></div><a href="index.html">‹ Trang chủ</a></div>
+document.title=`Bài test HSK${LV} · Bài ${S3.b[0]}–${S3.b[2]} — Cô Thảo tiếng Trung`;
+$("#hd").innerHTML=`<div class="hd"><img src="img/logo.webp" alt=""><div><h1>Bài test HSK${LV} · Bài ${S3.b[0]}–${S3.b[2]} <span class="zh">测试</span></h1><small>Từ vựng · Ngữ pháp · Thuyết trình</small></div><a href="index.html">‹ Trang chủ</a></div>
 <nav id="tabs"></nav>`;
 function stopAll(){try{speechSynthesis.cancel()}catch(e){}if(TM){clearInterval(TM);TM=null}}
 /* trình tự từng phần: phần sau mở khi phần trước đã nộp ít nhất 1 lần (hoặc đã đạt trên máy khác) */
@@ -155,10 +155,10 @@ function vV(){const s=part("v");if(s.sub)return vRes();const L=s.lan>1?todo("v")
 function vIn(el){pyLive(el);const s=part("v");s.a[el.dataset.i]=el.value;save();const a=[...document.querySelectorAll(".pyin")];$("#vn").textContent=`${a.filter(x=>x.value.trim()).length}/${a.length} từ`}
 function vKey(e,el){if(e.key!="Enter"||e.isComposing)return;e.preventDefault();const a=[...document.querySelectorAll(".pyin")],n=a[a.indexOf(el)+1];if(n){n.focus();n.scrollIntoView({block:"center"})}else el.blur()}
 function vSub(){const s=part("v"),L=todo("v"),bl=L.filter(i=>!(s.a[i]||"").trim()).length;ask(`<b>Nộp phần Từ vựng?</b>${bl?`<p>Em còn <b>${bl} từ</b> chưa điền, từ bỏ trống tính là sai.</p>`:""}`,()=>{const er=[];
- L.forEach(i=>{const w=S3.w[i],r=Math.max(pyScore(w[1],s.a[i],w[0]),...(isPy()?w[6]:[]).map(p=>pyScore(p,s.a[i],w[0])))/2;s.sc[i]=r;if(r<1)er.push({lv:LV,b:w[3],sec:"Bài test · Gõ phiên âm",q:isPy()?w[5]:w[0],a:s.a[i]||"(bỏ trống)",c:w[1]+" · "+(isPy()?w[0]:w[2])})});grade("v");finish("v",er)},"Nộp bài")}
+ L.forEach(i=>{const w=S3.w[i],r=Math.max(pyScore(w[1].split(" / ")[0],s.a[i],w[0]),...(isPy()?w[6]:[]).concat(w[7]||[]).map(p=>pyScore(p,s.a[i],w[0])))/2;s.sc[i]=r;if(r<1)er.push({lv:LV,b:w[3],sec:"Bài test · Gõ phiên âm",q:isPy()?w[5]:w[0],a:s.a[i]||"(bỏ trống)",c:w[1]+" · "+(isPy()?w[0]:w[2])})});grade("v");finish("v",er)},"Nộp bài")}
 function vRes(){const s=part("v"),ok=s.p>=PASS,L=todo("v"),by={};L.forEach(i=>{const b=S3.w[i][3];(by[b]=by[b]||[]).push(i)});
  const row=(i,show)=>{const w=S3.w[i],r=s.sc[i];return `<div class="rw ${r==1?"ok":""}">${isPy()?`<b>${E(w[5])}</b>${show?` <span class="zh">${w[0]}</span>`:""}`:`<span class="zh" style="font-weight:700">${w[0]}</span> ${hint(w)}`} ${show?`<span class="py">${w[1]}</span> ${isPy()?"":`<span class="vi">· ${E(w[2])}</span>`} ${spk(w[0])}`:""}${r==1?"":`<div class="old">Em viết: ${s.a[i]?E(s.a[i]):"(bỏ trống)"} · ${r?"½ đúng âm, sai thanh":"✗ sai"}</div>`}</div>`};
- return resHead("v")+(L.length?`<h3>${ok?"Các từ còn sai":"Các từ em cần ôn lại"}</h3>${ok?"":`<p class="note">🔒 Đáp án mở khi em đạt phần này. Em mở lại Flashcard của bài (Trang chủ › Học tiếng Trung › HSK 2) để tự tìm phiên âm đúng, ${isPy()?"đọc to mỗi từ 3 lần":"chép mỗi từ 3 dòng"} rồi làm lại.</p>`}${S3.b.filter(b=>by[b]).map(b=>`<h3>Bài ${b}</h3>${by[b].map(i=>row(i,ok)).join("")}`).join("")}`:"")+(ok?`<details class="card gd"><summary>📋 Xem đáp án cả ${N.v} từ</summary>${S3.w.map((_,i)=>row(i,true)).join("")}</details>`:"")}
+ return resHead("v")+(L.length?`<h3>${ok?"Các từ còn sai":"Các từ em cần ôn lại"}</h3>${ok?"":`<p class="note">🔒 Đáp án mở khi em đạt phần này. Em mở lại Flashcard của bài (Trang chủ › Học tiếng Trung › HSK ${LV}) để tự tìm phiên âm đúng, ${isPy()?"đọc to mỗi từ 3 lần":"chép mỗi từ 3 dòng"} rồi làm lại.</p>`}${S3.b.filter(b=>by[b]).map(b=>`<h3>Bài ${b}</h3>${by[b].map(i=>row(i,ok)).join("")}`).join("")}`:"")+(ok?`<details class="card gd"><summary>📋 Xem đáp án cả ${N.v} từ</summary>${S3.w.map((_,i)=>row(i,true)).join("")}</details>`:"")}
 
 /* ================= ② NGỮ PHÁP: SẮP XẾP CÂU ================= */
 const gTxt=i=>{const a=part("g").a[i]||[];return a.length?a.map(k=>S3.g[i][2][k]).join("")+(a.length==S3.g[i][2].length?S3.g[i][3]:" …"):""};
@@ -207,7 +207,7 @@ function pRec(){if(REC)return;const b=$("#pmic"),lv=$("#plive");b.textContent="�
  REC=listen(t=>{REC=null;const ta=$("#pta");if(!ta)return;const v=(ta.value.trim()?ta.value.trim():"")+t+(/[。！？]$/.test(t)?"":"。");ta.value=v;pIn(v);b.textContent="🎤 Nói tiếp";b.disabled=false;lv.textContent=""},
   m=>{REC=null;b.textContent="🎤 Nói vào khung";b.disabled=false;lv.textContent=m},t=>{lv.textContent=t});if(!REC){b.disabled=false;b.textContent="🎤 Nói vào khung"}}
 function pCopy(){const t=S3.topics.find(x=>x[0]==PT),v=($("#pta").value||"").trim();if(!v)return ask("Em chưa có nội dung bài nói.");
- const s=`[HSK2 · ${TEN} · Thuyết trình: ${t[2]} ${t[4]}]${SV.name?"\nHọc viên: "+SV.name:""}\n${v}`;
+ const s=`[HSK${LV} · ${TEN} · Thuyết trình: ${t[2]} ${t[4]}]${SV.name?"\nHọc viên: "+SV.name:""}\n${v}`;
  (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>ask("✓ Đã sao chép! Em dán vào Zalo gửi cô cùng video nhé."),()=>ask(`<p>Em giữ vào khung để sao chép rồi gửi cô:</p><textarea rows="7" readonly onclick="this.select()">${E(s)}</textarea>`))}
 
 /* ---------- báo đã gửi video → cô xác nhận trong Quản trị › ✍ Chấm bài ----------
