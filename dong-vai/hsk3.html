@@ -135,7 +135,7 @@ button.w{border-bottom:3px dotted #d9a441}button.w:hover{background:#ffe9b3;bord
 <aside id="dict" hidden aria-label="Từ điển"><header><h2 id="dt">Từ điển</h2><button id="bClose">Đóng</button></header>
 <div id="card"><div id="big"></div><div id="dpy"></div><div id="dhv"></div><div id="dvi"></div><div id="dbtn"><button id="bSay">Nghe</button><button id="bSave">Lưu từ</button></div><div id="dex"></div></div><div id="book"></div></aside>
 </div>
-<script src="hsk3-bai.js?v=1"></script>
+<script src="hsk3-bai.js?v=2"></script>
 <script src="kich-ban.js?v=1"></script>
 <script>
 {
@@ -1293,7 +1293,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,canRec=!!(wind
 const PHONE=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||/Mac/.test(navigator.platform||"")&&navigator.maxTouchPoints>1;
 let noSp=!SR,noRec=!canRec,M=null,V={},player=null;noMic=noSp&&noRec;
 const vk=(id,i)=>id+":"+i,KR="cothao-bk3-back";
-const TEN=new Set([...Object.keys(P),"一飞","一雪","家月","天中","同乐","小雪","小明","老张","老李","王","刘","张","李","王总","李总","张总","丽姐","兰姐","玉姐","小兰姐","小李"]);
+const TEN=new Set([...Object.keys(P),"一飞","一雪","家月","天中","同乐","小雪","小明","老张","老李","王","刘","张","李","王总","李总","张总","丽姐","兰姐","玉姐","小兰姐","小李","梅姐"]);
 const HO={"两":"二","她":"他","它":"他","得":"的","地":"的","在":"再","坐":"做","作":"做","座":"做","哪":"那","吧":"把","象":"像"};
 const SO=[["12点","十二点"],["10点","十点"],["10","十"],["5","五"],["6","六"],["40000","四万"],["4000","四千"],["3000","三千"],["300","三百"],["20","二十"],["11","十一"],["12","十二"],["1","一"],["2","二"],["3","三"],["4","四"]];
 /* máy nghe trả về số Ả Rập: đổi ra chữ Hán để so với lời thoại */
